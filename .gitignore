@@ -1,0 +1,16 @@
+# Service state: accounts, password hashes, signing secret, visits, pending items. Never public.
+data/
+# Built by Actions
+out/
+out.next/
+out.old/
+.preview/
+.preview.next/
+.preview.old/
+.cache/
+# The raw fetched archive stays private
+archive/
+content/suggestions/
+node_modules/
+.env
+.DS_Store

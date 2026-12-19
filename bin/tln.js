@@ -1,0 +1,152 @@
+#!/usr/bin/env node
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { buildIndex, paths } = require('../lib/core');
+const { emit } = require('../lib/render');
+const puzzles = require('../lib/puzzles');
+const ops = require('../lib/ops');
+
+const HOME = path.join(__dirname, '..');
+const DIR = process.env.TLN_DIR || HOME;
+const OUT = process.env.TLN_OUT || path.join(DIR, 'out');
+const THEME = path.join(HOME, 'theme');
+
+const previewOf = dir => path.join(dir, '.preview');
+
+// Write a whole site into a fresh folder, then swap it into place, so no reader meets a half-written page.
+function publishFolder(target, fill) {
+  const next = target + '.next', old = target + '.old';
+  fs.rmSync(next, { recursive: true, force: true });
+  fs.mkdirSync(next, { recursive: true });
+  fill(next);
+  fs.rmSync(old, { recursive: true, force: true });
+  if (fs.existsSync(target)) fs.renameSync(target, old);
+  fs.renameSync(next, target);
+  fs.rmSync(old, { recursive: true, force: true });
+}
+
+// Things every copy of the site carries besides its pages.
+function extras(dir, folder) {
+  const media = path.join(paths(dir).content, 'media');
+  if (fs.existsSync(media)) fs.cpSync(media, path.join(folder, 'media'), { recursive: true });
+  // A handful of puzzles with their answers in the open, so the comment form can be tried where no service runs.
+  const rnd = puzzles.seeded(2026);
+  const samples = ['odd', 'peak', 'saddle', 'cube', 'spark', 'spark', 'peak', 'cube', 'odd', 'word', 'word', 'word'].map(kind => puzzles.sample(rnd, kind));
+  fs.writeFileSync(path.join(folder, 'assets', 'puzzles.json'), JSON.stringify(samples));
+  // The note to agents travels with the site, at /agents.md.
+  for (const base of [dir, HOME]) {
+    const agents = path.join(base, 'AGENTS.md');
+    if (fs.existsSync(agents)) { fs.copyFileSync(agents, path.join(folder, 'agents.md')); break; }
+  }
+}
+
+// The public site leaves drafts out. A second copy, with drafts in, is kept beside it for editors.
+function build(dir = DIR, out = OUT, opts = {}) {
+  const started = Date.now();
+  const result = buildIndex(dir, opts);
+  publishFolder(out, folder => { emit(result, folder, THEME); extras(dir, folder); });
+  publishFolder(previewOf(dir), folder => { emit(buildIndex(dir, { ...opts, drafts: true }), folder, THEME, { service: '../' }); extras(dir, folder); });
+  if (!opts.quiet) {
+    const s = result.stats;
+    console.log(`built ${s.pages} pages (${s.rebuilt} rendered, ${s.cached} from cache), ${result.index.redirects.length} redirects, ${Date.now() - started} ms`);
+  }
+  return result;
+}
+
+const USAGE = `usage:
+  tln build [--no-cache]
+  tln serve [--port 8080] [--admin <name>]            build, then serve; --admin makes that account an admin
+  tln new "Title" [--type note]                      posts start as drafts; notes are live at once
+  tln publish <page>
+  tln rename <page> --title "New title" [--slug new-address]
+  tln adopt <folder> [--base 2000] [--type post]     take in a folder of markdown, remembering its source
+  tln sources <folder>                               which adopted pages have changed upstream, or here
+  tln write <page> <file> --agent <name>             an LLM edit; hand-kept sections are enforced
+  tln user <name> [--roles admin,reviewer,author,editor] [--password ...]
+
+  <page> may be a title, an address such as w/mulch, or a number.`;
+
+function parseArgs(args) {
+  const flags = { _: [] };
+  for (let i = 0; i < args.length; i++) {
+    if (!args[i].startsWith('--')) flags._.push(args[i]);
+    else if (args[i + 1] && !args[i + 1].startsWith('--')) flags[args[i].slice(2)] = args[++i];
+    else flags[args[i].slice(2)] = true;
+  }
+  return flags;
+}
+
+const commands = {
+  build: flags => build(DIR, OUT, { noCache: !!flags['no-cache'] }),
+
+  // Builds, then serves. With --admin <name>, makes that account an admin first, and if it is new
+  // prints a password for it once. This is the only step a first run needs after installing.
+  serve(flags) {
+    if (typeof flags.admin === 'string') {
+      const users = require('../lib/accounts').openAccounts(DIR);
+      if (!users.get(flags.admin)) {
+        const password = require('crypto').randomBytes(9).toString('base64url');
+        users.create(flags.admin, { password });
+        console.log(`made the account "${flags.admin}" with the password ${password}  (shown once; change it on the account page)`);
+      }
+      users.setRoles(flags.admin, ['admin']);
+    }
+    build();
+    const port = Number(flags.port || process.env.PORT || 8080);
+    const { createService } = require('../lib/service');
+    createService({ dir: DIR, out: OUT, preview: previewOf(DIR), build: () => build(DIR, OUT, { quiet: true }) })
+      .listen(port, () => console.log(`http://localhost:${port}/`));
+  },
+
+  new(flags, title) {
+    const made = ops.create(DIR, title, { type: flags.type });
+    console.log(`${made.status === 'draft' ? 'drafted' : 'created'}: content/${made.file}`);
+    build();
+  },
+
+  publish(flags, page) { ops.publish(DIR, page); build(); },
+
+  rename(flags, page) {
+    const r = ops.rename(DIR, page, flags);
+    console.log(`"${r.from.title}" is now "${r.to.title}" at /${r.to.slug}/; ${r.rewritten} link(s) rewritten`);
+    build();
+  },
+
+  adopt(flags, folder) {
+    for (const r of ops.adopt(DIR, folder, { base: Number(flags.base || 9000), type: flags.type })) {
+      console.log(r.skipped ? `skipped "${r.title}": ${r.skipped}` : `adopted "${r.title}"`);
+    }
+    build();
+  },
+
+  sources(flags, folder) {
+    for (const s of ops.checkSources(DIR, folder)) console.log(`${s.state.padEnd(38)} ${s.title}  (${s.source})`);
+  },
+
+  write(flags, page, file) {
+    ops.saveBody(DIR, page, fs.readFileSync(file, 'utf8'), { by: flags.agent || 'cli', agent: !!flags.agent });
+    build();
+  },
+
+  user(flags, name) {
+    const users = require('../lib/accounts').openAccounts(DIR);
+    const password = typeof flags.password === 'string' ? flags.password : undefined;
+    if (!users.get(name)) users.create(name, { password });
+    else if (password) users.setPassword(name, password);
+    if (typeof flags.roles === 'string') users.setRoles(name, flags.roles.split(','));
+    console.log(`${name}: roles ${users.get(name).roles.join(', ') || 'none'}`);
+  },
+};
+
+if (require.main === module) {
+  const flags = parseArgs(process.argv.slice(2));
+  const [name, ...rest] = flags._;
+  if (!commands[name]) console.log(USAGE);
+  else {
+    try { commands[name](flags, ...rest); }
+    catch (err) { console.error(`error: ${err.message}`); process.exit(1); }
+  }
+}
+
+module.exports = { build, previewOf, THEME };

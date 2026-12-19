@@ -1,0 +1,28 @@
+{
+  "name": "longest-now",
+  "version": "1.0.0",
+  "description": "Prototype engine for The Longest Now",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node bin/tln.js build",
+    "serve": "node bin/tln.js serve",
+    "start": "node bin/tln.js serve"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "markdown-it-footnote": "^4.0.0"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "turndown": "^7.2.5"
+  }
+}

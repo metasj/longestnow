@@ -1,0 +1,894 @@
+[
+ {
+  "from": "/2003/03/",
+  "to": "/archive/2003/03/"
+ },
+ {
+  "from": "/2003/05/",
+  "to": "/archive/2003/05/"
+ },
+ {
+  "from": "/2003/06/",
+  "to": "/archive/2003/06/"
+ },
+ {
+  "from": "/2003/07/",
+  "to": "/archive/2003/07/"
+ },
+ {
+  "from": "/2003/08/",
+  "to": "/archive/2003/08/"
+ },
+ {
+  "from": "/2003/09/",
+  "to": "/archive/2003/09/"
+ },
+ {
+  "from": "/2003/10/",
+  "to": "/archive/2003/10/"
+ },
+ {
+  "from": "/2003/11/",
+  "to": "/archive/2003/11/"
+ },
+ {
+  "from": "/2003/12/",
+  "to": "/archive/2003/12/"
+ },
+ {
+  "from": "/2004/01/",
+  "to": "/archive/2004/01/"
+ },
+ {
+  "from": "/2004/02/",
+  "to": "/archive/2004/02/"
+ },
+ {
+  "from": "/2004/03/",
+  "to": "/archive/2004/03/"
+ },
+ {
+  "from": "/2004/04/",
+  "to": "/archive/2004/04/"
+ },
+ {
+  "from": "/2004/05/",
+  "to": "/archive/2004/05/"
+ },
+ {
+  "from": "/2004/06/",
+  "to": "/archive/2004/06/"
+ },
+ {
+  "from": "/2004/07/",
+  "to": "/archive/2004/07/"
+ },
+ {
+  "from": "/2004/08/",
+  "to": "/archive/2004/08/"
+ },
+ {
+  "from": "/2004/09/",
+  "to": "/archive/2004/09/"
+ },
+ {
+  "from": "/2004/10/",
+  "to": "/archive/2004/10/"
+ },
+ {
+  "from": "/2004/11/",
+  "to": "/archive/2004/11/"
+ },
+ {
+  "from": "/2004/12/",
+  "to": "/archive/2004/12/"
+ },
+ {
+  "from": "/2005/01/",
+  "to": "/archive/2005/01/"
+ },
+ {
+  "from": "/2005/02/",
+  "to": "/archive/2005/02/"
+ },
+ {
+  "from": "/2005/03/",
+  "to": "/archive/2005/03/"
+ },
+ {
+  "from": "/2005/04/",
+  "to": "/archive/2005/04/"
+ },
+ {
+  "from": "/2005/05/",
+  "to": "/archive/2005/05/"
+ },
+ {
+  "from": "/2005/06/",
+  "to": "/archive/2005/06/"
+ },
+ {
+  "from": "/2005/07/",
+  "to": "/archive/2005/07/"
+ },
+ {
+  "from": "/2005/08/",
+  "to": "/archive/2005/08/"
+ },
+ {
+  "from": "/2005/09/",
+  "to": "/archive/2005/09/"
+ },
+ {
+  "from": "/2005/10/",
+  "to": "/archive/2005/10/"
+ },
+ {
+  "from": "/2005/11/",
+  "to": "/archive/2005/11/"
+ },
+ {
+  "from": "/2005/12/",
+  "to": "/archive/2005/12/"
+ },
+ {
+  "from": "/2006/01/",
+  "to": "/archive/2006/01/"
+ },
+ {
+  "from": "/2006/02/",
+  "to": "/archive/2006/02/"
+ },
+ {
+  "from": "/2006/03/",
+  "to": "/archive/2006/03/"
+ },
+ {
+  "from": "/2006/04/",
+  "to": "/archive/2006/04/"
+ },
+ {
+  "from": "/2006/05/",
+  "to": "/archive/2006/05/"
+ },
+ {
+  "from": "/2006/06/",
+  "to": "/archive/2006/06/"
+ },
+ {
+  "from": "/2006/07/",
+  "to": "/archive/2006/07/"
+ },
+ {
+  "from": "/2006/08/",
+  "to": "/archive/2006/08/"
+ },
+ {
+  "from": "/2006/09/",
+  "to": "/archive/2006/09/"
+ },
+ {
+  "from": "/2006/10/",
+  "to": "/archive/2006/10/"
+ },
+ {
+  "from": "/2006/11/",
+  "to": "/archive/2006/11/"
+ },
+ {
+  "from": "/2006/12/",
+  "to": "/archive/2006/12/"
+ },
+ {
+  "from": "/2007/01/",
+  "to": "/archive/2007/01/"
+ },
+ {
+  "from": "/2007/02/",
+  "to": "/archive/2007/02/"
+ },
+ {
+  "from": "/2007/03/",
+  "to": "/archive/2007/03/"
+ },
+ {
+  "from": "/2007/04/",
+  "to": "/archive/2007/04/"
+ },
+ {
+  "from": "/2007/05/",
+  "to": "/archive/2007/05/"
+ },
+ {
+  "from": "/2007/07/",
+  "to": "/archive/2007/07/"
+ },
+ {
+  "from": "/2007/08/",
+  "to": "/archive/2007/08/"
+ },
+ {
+  "from": "/2007/09/",
+  "to": "/archive/2007/09/"
+ },
+ {
+  "from": "/2007/10/",
+  "to": "/archive/2007/10/"
+ },
+ {
+  "from": "/2007/11/",
+  "to": "/archive/2007/11/"
+ },
+ {
+  "from": "/2007/12/",
+  "to": "/archive/2007/12/"
+ },
+ {
+  "from": "/2008/01/",
+  "to": "/archive/2008/01/"
+ },
+ {
+  "from": "/2008/02/",
+  "to": "/archive/2008/02/"
+ },
+ {
+  "from": "/2008/03/",
+  "to": "/archive/2008/03/"
+ },
+ {
+  "from": "/2008/04/",
+  "to": "/archive/2008/04/"
+ },
+ {
+  "from": "/2008/05/",
+  "to": "/archive/2008/05/"
+ },
+ {
+  "from": "/2008/06/",
+  "to": "/archive/2008/06/"
+ },
+ {
+  "from": "/2008/07/",
+  "to": "/archive/2008/07/"
+ },
+ {
+  "from": "/2008/08/",
+  "to": "/archive/2008/08/"
+ },
+ {
+  "from": "/2008/09/",
+  "to": "/archive/2008/09/"
+ },
+ {
+  "from": "/2008/10/",
+  "to": "/archive/2008/10/"
+ },
+ {
+  "from": "/2008/11/",
+  "to": "/archive/2008/11/"
+ },
+ {
+  "from": "/2008/12/",
+  "to": "/archive/2008/12/"
+ },
+ {
+  "from": "/2009/01/",
+  "to": "/archive/2009/01/"
+ },
+ {
+  "from": "/2009/02/",
+  "to": "/archive/2009/02/"
+ },
+ {
+  "from": "/2009/03/",
+  "to": "/archive/2009/03/"
+ },
+ {
+  "from": "/2009/04/",
+  "to": "/archive/2009/04/"
+ },
+ {
+  "from": "/2009/05/",
+  "to": "/archive/2009/05/"
+ },
+ {
+  "from": "/2009/06/",
+  "to": "/archive/2009/06/"
+ },
+ {
+  "from": "/2009/07/",
+  "to": "/archive/2009/07/"
+ },
+ {
+  "from": "/2009/08/",
+  "to": "/archive/2009/08/"
+ },
+ {
+  "from": "/2009/09/",
+  "to": "/archive/2009/09/"
+ },
+ {
+  "from": "/2009/10/",
+  "to": "/archive/2009/10/"
+ },
+ {
+  "from": "/2009/11/",
+  "to": "/archive/2009/11/"
+ },
+ {
+  "from": "/2009/12/",
+  "to": "/archive/2009/12/"
+ },
+ {
+  "from": "/2010/01/",
+  "to": "/archive/2010/01/"
+ },
+ {
+  "from": "/2010/02/",
+  "to": "/archive/2010/02/"
+ },
+ {
+  "from": "/2010/03/",
+  "to": "/archive/2010/03/"
+ },
+ {
+  "from": "/2010/04/",
+  "to": "/archive/2010/04/"
+ },
+ {
+  "from": "/2010/05/",
+  "to": "/archive/2010/05/"
+ },
+ {
+  "from": "/2010/06/",
+  "to": "/archive/2010/06/"
+ },
+ {
+  "from": "/2010/07/",
+  "to": "/archive/2010/07/"
+ },
+ {
+  "from": "/2010/08/",
+  "to": "/archive/2010/08/"
+ },
+ {
+  "from": "/2010/09/",
+  "to": "/archive/2010/09/"
+ },
+ {
+  "from": "/2010/10/",
+  "to": "/archive/2010/10/"
+ },
+ {
+  "from": "/2010/11/",
+  "to": "/archive/2010/11/"
+ },
+ {
+  "from": "/2010/12/",
+  "to": "/archive/2010/12/"
+ },
+ {
+  "from": "/2011/01/",
+  "to": "/archive/2011/01/"
+ },
+ {
+  "from": "/2011/02/",
+  "to": "/archive/2011/02/"
+ },
+ {
+  "from": "/2011/03/",
+  "to": "/archive/2011/03/"
+ },
+ {
+  "from": "/2011/04/",
+  "to": "/archive/2011/04/"
+ },
+ {
+  "from": "/2011/05/",
+  "to": "/archive/2011/05/"
+ },
+ {
+  "from": "/2011/06/",
+  "to": "/archive/2011/06/"
+ },
+ {
+  "from": "/2011/07/",
+  "to": "/archive/2011/07/"
+ },
+ {
+  "from": "/2011/08/",
+  "to": "/archive/2011/08/"
+ },
+ {
+  "from": "/2011/09/",
+  "to": "/archive/2011/09/"
+ },
+ {
+  "from": "/2011/10/",
+  "to": "/archive/2011/10/"
+ },
+ {
+  "from": "/2011/11/",
+  "to": "/archive/2011/11/"
+ },
+ {
+  "from": "/2011/12/",
+  "to": "/archive/2011/12/"
+ },
+ {
+  "from": "/2012/01/",
+  "to": "/archive/2012/01/"
+ },
+ {
+  "from": "/2012/02/",
+  "to": "/archive/2012/02/"
+ },
+ {
+  "from": "/2012/03/",
+  "to": "/archive/2012/03/"
+ },
+ {
+  "from": "/2012/04/",
+  "to": "/archive/2012/04/"
+ },
+ {
+  "from": "/2012/05/",
+  "to": "/archive/2012/05/"
+ },
+ {
+  "from": "/2012/06/",
+  "to": "/archive/2012/06/"
+ },
+ {
+  "from": "/2012/07/",
+  "to": "/archive/2012/07/"
+ },
+ {
+  "from": "/2012/08/",
+  "to": "/archive/2012/08/"
+ },
+ {
+  "from": "/2012/09/",
+  "to": "/archive/2012/09/"
+ },
+ {
+  "from": "/2012/10/",
+  "to": "/archive/2012/10/"
+ },
+ {
+  "from": "/2012/11/",
+  "to": "/archive/2012/11/"
+ },
+ {
+  "from": "/2012/12/",
+  "to": "/archive/2012/12/"
+ },
+ {
+  "from": "/2013/01/",
+  "to": "/archive/2013/01/"
+ },
+ {
+  "from": "/2013/02/",
+  "to": "/archive/2013/02/"
+ },
+ {
+  "from": "/2013/03/",
+  "to": "/archive/2013/03/"
+ },
+ {
+  "from": "/2013/04/",
+  "to": "/archive/2013/04/"
+ },
+ {
+  "from": "/2013/05/",
+  "to": "/archive/2013/05/"
+ },
+ {
+  "from": "/2013/06/",
+  "to": "/archive/2013/06/"
+ },
+ {
+  "from": "/2013/07/",
+  "to": "/archive/2013/07/"
+ },
+ {
+  "from": "/2013/08/",
+  "to": "/archive/2013/08/"
+ },
+ {
+  "from": "/2013/09/",
+  "to": "/archive/2013/09/"
+ },
+ {
+  "from": "/2013/10/",
+  "to": "/archive/2013/10/"
+ },
+ {
+  "from": "/2013/11/",
+  "to": "/archive/2013/11/"
+ },
+ {
+  "from": "/2013/12/",
+  "to": "/archive/2013/12/"
+ },
+ {
+  "from": "/2014/01/",
+  "to": "/archive/2014/01/"
+ },
+ {
+  "from": "/2014/02/",
+  "to": "/archive/2014/02/"
+ },
+ {
+  "from": "/2014/03/",
+  "to": "/archive/2014/03/"
+ },
+ {
+  "from": "/2014/04/",
+  "to": "/archive/2014/04/"
+ },
+ {
+  "from": "/2014/05/",
+  "to": "/archive/2014/05/"
+ },
+ {
+  "from": "/2014/10/",
+  "to": "/archive/2014/10/"
+ },
+ {
+  "from": "/2015/06/",
+  "to": "/archive/2015/06/"
+ },
+ {
+  "from": "/2015/11/",
+  "to": "/archive/2015/11/"
+ },
+ {
+  "from": "/2016/02/",
+  "to": "/archive/2016/02/"
+ },
+ {
+  "from": "/2016/05/",
+  "to": "/archive/2016/05/"
+ },
+ {
+  "from": "/2016/06/",
+  "to": "/archive/2016/06/"
+ },
+ {
+  "from": "/2016/10/",
+  "to": "/archive/2016/10/"
+ },
+ {
+  "from": "/2016/11/",
+  "to": "/archive/2016/11/"
+ },
+ {
+  "from": "/2017/01/",
+  "to": "/archive/2017/01/"
+ },
+ {
+  "from": "/2017/03/",
+  "to": "/archive/2017/03/"
+ },
+ {
+  "from": "/2017/08/",
+  "to": "/archive/2017/08/"
+ },
+ {
+  "from": "/2018/03/",
+  "to": "/archive/2018/03/"
+ },
+ {
+  "from": "/2018/07/",
+  "to": "/archive/2018/07/"
+ },
+ {
+  "from": "/2018/12/",
+  "to": "/archive/2018/12/"
+ },
+ {
+  "from": "/2019/01/",
+  "to": "/archive/2019/01/"
+ },
+ {
+  "from": "/2019/08/",
+  "to": "/archive/2019/08/"
+ },
+ {
+  "from": "/2019/11/",
+  "to": "/archive/2019/11/"
+ },
+ {
+  "from": "/2019/12/",
+  "to": "/archive/2019/12/"
+ },
+ {
+  "from": "/2020/05/",
+  "to": "/archive/2020/05/"
+ },
+ {
+  "from": "/2020/09/",
+  "to": "/archive/2020/09/"
+ },
+ {
+  "from": "/2020/11/",
+  "to": "/archive/2020/11/"
+ },
+ {
+  "from": "/2021/04/",
+  "to": "/archive/2021/04/"
+ },
+ {
+  "from": "/2021/09/",
+  "to": "/archive/2021/09/"
+ },
+ {
+  "from": "/2022/05/",
+  "to": "/archive/2022/05/"
+ },
+ {
+  "from": "/2023/04/",
+  "to": "/archive/2023/04/"
+ },
+ {
+  "from": "/2023/05/",
+  "to": "/archive/2023/05/"
+ },
+ {
+  "from": "/2023/06/",
+  "to": "/archive/2023/06/"
+ },
+ {
+  "from": "/category/sjstories/",
+  "to": "/t/sjstories/"
+ },
+ {
+  "from": "/tag/sjstories/",
+  "to": "/t/sjstories/"
+ },
+ {
+  "from": "/category/chain-gang/",
+  "to": "/t/chain-gang/"
+ },
+ {
+  "from": "/tag/chain-gang/",
+  "to": "/t/chain-gang/"
+ },
+ {
+  "from": "/category/indescribable/",
+  "to": "/t/indescribable/"
+ },
+ {
+  "from": "/tag/indescribable/",
+  "to": "/t/indescribable/"
+ },
+ {
+  "from": "/category/poetic-justice/",
+  "to": "/t/poetic-justice/"
+ },
+ {
+  "from": "/tag/poetic-justice/",
+  "to": "/t/poetic-justice/"
+ },
+ {
+  "from": "/category/null/",
+  "to": "/t/null/"
+ },
+ {
+  "from": "/tag/null/",
+  "to": "/t/null/"
+ },
+ {
+  "from": "/category/popular-demand/",
+  "to": "/t/popular-demand/"
+ },
+ {
+  "from": "/tag/popular-demand/",
+  "to": "/t/popular-demand/"
+ },
+ {
+  "from": "/category/metrics/",
+  "to": "/t/metrics/"
+ },
+ {
+  "from": "/tag/metrics/",
+  "to": "/t/metrics/"
+ },
+ {
+  "from": "/category/fly-by-wire/",
+  "to": "/t/fly-by-wire/"
+ },
+ {
+  "from": "/tag/fly-by-wire/",
+  "to": "/t/fly-by-wire/"
+ },
+ {
+  "from": "/category/international/",
+  "to": "/t/international/"
+ },
+ {
+  "from": "/tag/international/",
+  "to": "/t/international/"
+ },
+ {
+  "from": "/category/a-la-mod/",
+  "to": "/t/a-la-mod/"
+ },
+ {
+  "from": "/tag/a-la-mod/",
+  "to": "/t/a-la-mod/"
+ },
+ {
+  "from": "/category/glory-glory-glory/",
+  "to": "/t/glory-glory-glory/"
+ },
+ {
+  "from": "/tag/glory-glory-glory/",
+  "to": "/t/glory-glory-glory/"
+ },
+ {
+  "from": "/category/too-weird-for-fiction/",
+  "to": "/t/too-weird-for-fiction/"
+ },
+ {
+  "from": "/tag/too-weird-for-fiction/",
+  "to": "/t/too-weird-for-fiction/"
+ },
+ {
+  "from": "/category/wikimania/",
+  "to": "/t/wikimania/"
+ },
+ {
+  "from": "/tag/wikimania/",
+  "to": "/t/wikimania/"
+ },
+ {
+  "from": "/category/fauxonomy/",
+  "to": "/t/fauxonomy/"
+ },
+ {
+  "from": "/tag/fauxonomy/",
+  "to": "/t/fauxonomy/"
+ },
+ {
+  "from": "/category/etech/",
+  "to": "/t/etech/"
+ },
+ {
+  "from": "/tag/etech/",
+  "to": "/t/etech/"
+ },
+ {
+  "from": "/category/joho/",
+  "to": "/t/joho/"
+ },
+ {
+  "from": "/tag/joho/",
+  "to": "/t/joho/"
+ },
+ {
+  "from": "/category/sj/",
+  "to": "/t/sj/"
+ },
+ {
+  "from": "/tag/sj/",
+  "to": "/t/sj/"
+ },
+ {
+  "from": "/category/not-so-popular/",
+  "to": "/t/not-so-popular/"
+ },
+ {
+  "from": "/tag/not-so-popular/",
+  "to": "/t/not-so-popular/"
+ },
+ {
+  "from": "/category/rogue-content-editor/",
+  "to": "/t/rogue-content-editor/"
+ },
+ {
+  "from": "/tag/rogue-content-editor/",
+  "to": "/t/rogue-content-editor/"
+ },
+ {
+  "from": "/category/blogroll/",
+  "to": "/t/blogroll/"
+ },
+ {
+  "from": "/tag/blogroll/",
+  "to": "/t/blogroll/"
+ },
+ {
+  "from": "/category/knowledge/",
+  "to": "/t/knowledge/"
+ },
+ {
+  "from": "/tag/knowledge/",
+  "to": "/t/knowledge/"
+ },
+ {
+  "from": "/category/meta/",
+  "to": "/t/meta/"
+ },
+ {
+  "from": "/tag/meta/",
+  "to": "/t/meta/"
+ },
+ {
+  "from": "/category/wikipedia/",
+  "to": "/t/wikipedia/"
+ },
+ {
+  "from": "/tag/wikipedia/",
+  "to": "/t/wikipedia/"
+ },
+ {
+  "from": "/category/unfinished-draft/",
+  "to": "/t/unfinished-draft/"
+ },
+ {
+  "from": "/tag/unfinished-draft/",
+  "to": "/t/unfinished-draft/"
+ },
+ {
+  "from": "/category/seraphic/",
+  "to": "/t/seraphic/"
+ },
+ {
+  "from": "/tag/seraphic/",
+  "to": "/t/seraphic/"
+ },
+ {
+  "from": "/category/citation-needed/",
+  "to": "/t/citation-needed/"
+ },
+ {
+  "from": "/tag/citation-needed/",
+  "to": "/t/citation-needed/"
+ },
+ {
+  "from": "/category/gustatory/",
+  "to": "/t/gustatory/"
+ },
+ {
+  "from": "/tag/gustatory/",
+  "to": "/t/gustatory/"
+ },
+ {
+  "from": "/category/zyzzylvania/",
+  "to": "/t/zyzzylvania/"
+ },
+ {
+  "from": "/tag/zyzzylvania/",
+  "to": "/t/zyzzylvania/"
+ },
+ {
+  "from": "/category/ideonomy/",
+  "to": "/t/ideonomy/"
+ },
+ {
+  "from": "/tag/ideonomy/",
+  "to": "/t/ideonomy/"
+ },
+ {
+  "from": "/category/aasw/",
+  "to": "/t/aasw/"
+ },
+ {
+  "from": "/tag/aasw/",
+  "to": "/t/aasw/"
+ },
+ {
+  "from": "/category/noetic/",
+  "to": "/t/noetic/"
+ },
+ {
+  "from": "/tag/noetic/",
+  "to": "/t/noetic/"
+ },
+ {
+  "from": "/feed/",
+  "to": "/"
+ }
+]
