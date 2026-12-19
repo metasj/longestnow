@@ -30,12 +30,14 @@ Renaming a page is the Title field on its edit page.
     content/comments/<id>/            one file per comment: pending | approved | spam
     content/suggestions/<id>/         suggested edits, same queue; `butler:` marks whether an agent has processed one
     content/media/                    images, including page banners and side images
+    content/projects/<short>/         one project each, shown at /o/<short>/: index.md plus its files, published as they are
     data/                             service state: accounts, visit counts, change log, adopted-source copies, signing secret
 
     lib/core.js       folder -> index + cached fragments. No templates, no service.
     lib/ops.js        every change as a file operation: create, publish, rename, edit, adopt, comments, suggestions
     lib/render.js     native flavour: index + fragments -> pages. Replace this file to change renderer.
     lib/puzzles.js    five one-click strip puzzles and one question in words; sealed answers, passes
+    lib/projects.js   the showcase at /o/ and each project's landing page; see content/projects/_template/
     lib/anchors.js    ties a comment to the words it quotes, and marks them in the page
     lib/accounts.js   names, optional passwords, roles, the quiet points tally
     lib/service.js    routes: API calls, pages for members, static files
@@ -90,6 +92,21 @@ A markdown link that starts with / means the site root.
 Posts are numbered from 2001 in date order, standing pages from 4001. Every old address answers twice,
 as `/sj/<old path>` and `/<old path>`, each a redirect to `/e/<slug>/` or `/w/<slug>/`. A page saved under
 two addresses (its canonical link says which is real) is imported once and keeps the other as an old path.
+
+## Editing the live site: the Trowel and the Ledger
+
+The live site is static, so the service's sign-in and Edit pages do not exist there. The **Trowel** takes their place
+for the site's admin: open `/trowel/`, follow the link to make a GitHub fine-grained token (only this repository,
+Contents: read and write, 90 days), paste it, and sign in. From then on every page shows "Edit this page". Saving
+makes one commit to `main` that changes the page's markdown and appends a line to the **Ledger**, and the Pages build
+republishes the site a minute or two later. The token stays in that browser (this tab only, unless "Remember" is
+ticked) and is sent only to api.github.com. Titles and addresses are not changed there: use `tln rename`.
+Before editing locally after a Trowel edit, `git pull`.
+
+The Ledger, `content/ledger.jsonl`, is the changelog of page edits: one JSON line each, from every door (Trowel,
+local service, command line, agents, accepted suggestions), with time, page, file, kind, who, which door, a note,
+and lines added and removed. It is committed with the pages. It is not yet shown on Recent changes, which still
+reads `data/changes.jsonl` (publications, comments, imports). Names of features are in `docs/glossary.md`.
 
 ## Publishing
 

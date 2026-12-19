@@ -140,7 +140,8 @@ test('wiki pages are edited on the web by anyone with a name; the title is a fie
   const saved = await ann.form('/edit/w/mulch/', { base, title: 'Mulch', body, summary: 'added a line' });
   assert.deepStrictEqual([saved.status, saved.headers.get('location')], [303, '/w/mulch/']);
   assert.ok(s.html('w/mulch').includes('A line from Ann.'));
-  assert.match(s.html('changes'), /Mulch<\/a> <span class="ctx">edited by ann/);
+  assert.doesNotMatch(s.html('changes'), /edited by ann/, 'edits go to the Ledger, not to recent changes');
+  assert.match(read(s.dir, 'content/ledger.jsonl'), /"kind":"edit","by":"ann","via":"local"/);
   assert.strictEqual((await ann.form('/edit/w/mulch/', { base, title: 'Mulch', body: 'a stale write' })).status, 409, 'an edit against an old copy is refused');
 
   const renamed = await ann.form('/edit/w/mulch/', { title: 'Compost', body: body });
@@ -314,5 +315,9 @@ test('making a page and writing its first text is one entry in the change log, a
   assert.deepStrictEqual(entries(), ['new']);
   assert.match(await ann.text('/edit/w/a-fresh-note/'), /What changed/);
   await ann.form('/edit/w/a-fresh-note/', { body: 'Its second words.\n', summary: 'reworded' });
-  assert.deepStrictEqual(entries(), ['new', 'edit']);
+  // The edit goes to the Ledger, which is committed with the pages, and not to the recent-changes log.
+  assert.deepStrictEqual(entries(), ['new']);
+  const ledger = read(s.dir, 'content/ledger.jsonl').trim().split('\n').map(JSON.parse);
+  assert.deepStrictEqual(ledger.map(e => [e.kind, e.by, e.via, e.note, e.file, e.added, e.removed]),
+    [['edit', 'ann', 'local', 'reworded', 'content/garden/A fresh note.md', 1, 1]]);
 });

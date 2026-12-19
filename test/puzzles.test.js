@@ -60,3 +60,45 @@ test('the picture is a short strip, and the question in words is dealt only when
   assert.strictEqual(puzzles.judge(SECRET, { token: dealt.token, text: `  ${answer.toUpperCase()} ` }, 2000).verdict, 'ok');
   assert.strictEqual(puzzles.judge(SECRET, { token: dealt.token, x: 5, y: 5 }, 2000).verdict, 'invalid', 'a click does not answer a question in words');
 });
+
+test('every puzzle carries a difficulty from 1 to 5, and dealing covers a range of them', () => {
+  const seen = new Set();
+  for (const kind of [...Object.keys(puzzles.KINDS), 'word']) {
+    const levels = new Set();
+    for (let seed = 1; seed <= 200; seed++) {
+      const { level } = puzzles.sample(puzzles.seeded(seed), kind);
+      assert.ok(Number.isInteger(level) && level >= 1 && level <= 5, `${kind} seed ${seed}: level ${level}`);
+      levels.add(level); seen.add(level);
+    }
+    assert.ok(kind === 'saddle' || levels.size >= 2, `${kind} should not always be the same difficulty`);
+    assert.ok(puzzles.RUBRIC[kind], `${kind} has a line in the rubric`);
+  }
+  assert.deepStrictEqual([...seen].sort(), [1, 2, 3, 4, 5]);
+  const dealt = puzzles.deal(SECRET, { rnd: puzzles.seeded(9), kind: 'cube', now: 1000 });
+  assert.ok(Number.isInteger(dealt.level), 'the level travels with the dealt puzzle');
+});
+
+test('the question in words is asked three ways, each with exactly one right answer', () => {
+  const asked = new Set();
+  for (let seed = 1; seed <= 300; seed++) {
+    const q = puzzles.sample(puzzles.seeded(seed), 'word');
+    const list = q.ask.match(/^Of the words (.+?): /)[1].split(', ');
+    assert.ok(list.length === 3 || list.length === 4);
+    assert.ok(list.includes(q.text));
+    if (/begins with “(.)”/.test(q.ask)) {
+      asked.add('letter');
+      const letter = q.ask.match(/begins with “(.)”/)[1];
+      assert.deepStrictEqual(list.filter(w => w[0] === letter), [q.text]);
+    } else if (/in the alphabet/.test(q.ask)) {
+      asked.add('alphabet');
+      const sorted = list.slice().sort();
+      assert.strictEqual(q.text, /last/.test(q.ask) ? sorted.at(-1) : sorted[0]);
+    } else {
+      asked.add('position');
+    }
+  }
+  assert.deepStrictEqual([...asked].sort(), ['alphabet', 'letter', 'position']);
+  const dealt = new Set();
+  for (let i = 0; i < 6; i++) dealt.add(puzzles.deal(SECRET, { kind: 'word' }).ask.replace(/^Of the words .+?: /, '').split(' ').slice(0, 5).join(' '));
+  assert.ok(dealt.size >= 3, 'live dealing rotates among the ways of asking');
+});

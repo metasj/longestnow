@@ -219,6 +219,7 @@
       box.className = 'pz';
       box.innerHTML = dealt && dealt.svg ? dealt.svg : '';
       ask.textContent = dealt ? dealt.ask : 'No puzzle could be loaded.';
+      if (dealt && dealt.level) ask.appendChild(el('span', { 'class': 'level', title: 'Difficulty, from 1 to 5' }, ' (' + dealt.level + ')'));
       ring = el('span', { 'class': 'ring' }); mark = el('span', { 'class': 'mark' });
       box.appendChild(ring); box.appendChild(mark);
       form.answer.value = '';

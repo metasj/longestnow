@@ -1,0 +1,370 @@
+// The Trowel: the site admin's editor on the live, static site.
+//
+// GitHub Pages serves only files, so there is no service here to sign in to. Instead the admin signs
+// in once, at /trowel/, with a GitHub fine-grained token that can write to this site's repository.
+// The token stays in this browser and is sent only to api.github.com. Saving a page makes one commit
+// that changes the page's markdown and appends a line to the Ledger (content/ledger.jsonl); the usual
+// Pages build then republishes the site, about a minute later.
+//
+// Parts, named for the glossary (docs/glossary.md):
+//   Trowel key    the stored sign-in: token, GitHub login, repository
+//   Trowel desk   the page at /trowel/: sign in, open a page, edit, save
+//   Trowel mark   the "Edit this page" link and the sidebar note shown on every page once signed in
+//   Ledger line   the one-line record of an edit, the same shape lib/ledger.js writes locally
+(function () {
+  'use strict';
+  var SITE = new URL('../', document.currentScript.src);
+  var API = 'https://api.github.com';
+  var KEY = 'tln-trowel';
+  var LEDGER = 'content/ledger.jsonl';
+
+  // ---- the Trowel key: kept for this tab only, or on this device if the admin asks ----
+
+  function store(kind) { try { return window[kind]; } catch (e) { return null; } }
+  function loadKey() {
+    var raw = null;
+    ['sessionStorage', 'localStorage'].forEach(function (kind) { var s = store(kind); if (!raw && s) raw = s.getItem(KEY); });
+    try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function saveKey(key, remember) {
+    forgetKey();
+    var s = store(remember ? 'localStorage' : 'sessionStorage');
+    if (s) s.setItem(KEY, JSON.stringify(key));
+  }
+  function forgetKey() {
+    ['sessionStorage', 'localStorage'].forEach(function (kind) { var s = store(kind); if (s) s.removeItem(KEY); });
+  }
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    for (var name in attrs || {}) node.setAttribute(name, attrs[name]);
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+
+  // ---- GitHub, through its REST API ----
+
+  function gh(key, method, url, body) {
+    return fetch(API + url, {
+      method: method,
+      headers: { 'accept': 'application/vnd.github+json', 'authorization': 'Bearer ' + key.token, 'x-github-api-version': '2022-11-28', 'content-type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var json = null;
+        try { json = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) {
+          var err = new Error((json && json.message) || ('GitHub answered ' + res.status));
+          err.status = res.status;
+          throw err;
+        }
+        return json;
+      });
+    });
+  }
+
+  var encodePath = function (p) { return p.split('/').map(encodeURIComponent).join('/'); };
+  var fromBase64 = function (b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  };
+
+  // A file's text and blob sha at a commit, or null if it is not there. Large files come through the blob API.
+  function readFile(key, path, ref) {
+    return gh(key, 'GET', '/repos/' + key.repo + '/contents/' + encodePath(path) + '?ref=' + encodeURIComponent(ref)).then(function (file) {
+      if (file.content || !file.size) return { sha: file.sha, text: fromBase64(file.content || '') };
+      return gh(key, 'GET', '/repos/' + key.repo + '/git/blobs/' + file.sha).then(function (blob) { return { sha: file.sha, text: fromBase64(blob.content) }; });
+    }, function (err) { if (err.status === 404) return null; throw err; });
+  }
+
+  // One commit holding every file in `files` ({path: text}), on top of `head`. Refuses to move the branch backwards.
+  function commit(key, head, files, message) {
+    return gh(key, 'GET', '/repos/' + key.repo + '/git/commits/' + head).then(function (parent) {
+      var tree = Object.keys(files).map(function (path) { return { path: path, mode: '100644', type: 'blob', content: files[path] }; });
+      return gh(key, 'POST', '/repos/' + key.repo + '/git/trees', { base_tree: parent.tree.sha, tree: tree });
+    }).then(function (tree) {
+      return gh(key, 'POST', '/repos/' + key.repo + '/git/commits', { message: message, tree: tree.sha, parents: [head] });
+    }).then(function (made) {
+      return gh(key, 'PATCH', '/repos/' + key.repo + '/git/refs/heads/' + encodeURIComponent(key.branch), { sha: made.sha, force: false }).then(function () { return made; });
+    });
+  }
+
+  // ---- pages: header and body, the way the engine writes them ----
+
+  var HEADER = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/;
+  function split(text) {
+    var m = text.match(HEADER);
+    return m ? { header: m[1], body: text.slice(m[0].length) } : { header: '', body: text };
+  }
+  function field(header, name) {
+    var m = header.match(new RegExp('^' + name + ':[ \\t]*(.*)$', 'm'));
+    return m ? m[1].trim().replace(/^(['"])(.*)\1$/, '$2') : '';
+  }
+  function setField(header, name, value) {
+    var line = name + ': ' + value, re = new RegExp('^' + name + ':.*$', 'm');
+    return re.test(header) ? header.replace(re, line) : header.replace(/\s*$/, '') + '\n' + line;
+  }
+  var today = function () { return new Date().toISOString().slice(0, 10); };
+
+  // The same count lib/ledger.js makes: lines added and removed, as a bag of lines.
+  function lineCounts(before, after) {
+    var bag = Object.create(null), added = 0, removed = 0;
+    before.split('\n').forEach(function (l) { bag[l] = (bag[l] || 0) + 1; });
+    after.split('\n').forEach(function (l) { if (bag[l]) bag[l]--; else added++; });
+    for (var l in bag) removed += bag[l];
+    return { added: added, removed: removed };
+  }
+
+  // ---- the Trowel mark: on every page, once signed in ----
+
+  function mark(key) {
+    var accountBox = document.getElementById('account');
+    var post = document.querySelector('#main .post:not(.stream)[data-id]');
+    var desk = new URL('trowel/', SITE);
+    if (post) {
+      var head = document.querySelector('#main .head');
+      if (head && !head.querySelector('.trowel-edit')) {
+        var p = el('p', { 'class': 'trowel-edit' });
+        add(p, el('a', { href: desk.href + '?id=' + encodeURIComponent(post.dataset.id) }, 'Edit this page'));
+        head.appendChild(p);
+      }
+    }
+    // The engine's own "Edit" links point at the local service, which the live site does not have: send them here.
+    if (post) {
+      document.querySelectorAll('#main a[href*="edit/"]').forEach(function (a) {
+        if (/(^|\/)edit\//.test(a.getAttribute('href'))) a.href = desk.href + '?id=' + encodeURIComponent(post.dataset.id);
+      });
+    }
+    if (accountBox && !document.getElementById('trowel-box')) {
+      var box = el('div', { id: 'trowel-box', 'class': 'box' });
+      var line = el('p');
+      add(line, document.createTextNode('Admin: '), el('strong', {}, key.login), document.createTextNode(' · '), el('a', { href: desk.href }, 'Trowel'), document.createTextNode(' · '));
+      var out = el('a', { href: '#' }, 'Sign out');
+      out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
+      add(box, add(line, out));
+      accountBox.parentNode.insertBefore(box, accountBox.nextSibling);
+    }
+  }
+
+  // ---- the Trowel desk: /trowel/ ----
+
+  function deskPage(desk) {
+    var repo = desk.dataset.repo, branch = desk.dataset.branch || 'main';
+    var key = loadKey();
+    desk.textContent = '';
+    if (!key || key.repo !== repo) return signIn(desk, repo, branch);
+    var params = new URLSearchParams(location.search);
+    if (params.get('file') || params.get('id') || params.get('url')) return editor(desk, key, params);
+    home(desk, key);
+  }
+
+  function signIn(desk, repo, branch) {
+    var owner = repo.split('/')[0];
+    var template = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({
+      name: 'Trowel for ' + location.host, description: 'Edit pages of ' + location.host + ' from the browser',
+      target_name: owner, expires_in: '90', contents: 'write'
+    }).toString();
+    var form = el('form', { 'class': 'edit trowel-signin' });
+    var token = el('input', { type: 'password', name: 'token', autocomplete: 'off', spellcheck: 'false', placeholder: 'github_pat_…', required: '' });
+    var remember = el('input', { type: 'checkbox', name: 'remember' });
+    var status = el('p', { 'class': 'quiet', role: 'status' });
+    var steps = el('ol');
+    var first = el('li');
+    add(first, document.createTextNode('Make a key on GitHub: '), el('a', { href: template, target: '_blank', rel: 'noopener' }, 'open the token form, already filled in'),
+      document.createTextNode('. Under Repository access choose "Only select repositories" and pick ' + repo + '. Contents is already set to read and write; leave everything else as it is.'));
+    add(steps, first, el('li', {}, 'Copy the token GitHub shows you, once, and paste it here.'));
+    add(form, el('p', {}, 'Sign in as the site’s admin. Edits made here are saved as commits to ' + repo + ' and recorded in the Ledger; the site republishes itself a minute or so later.'), steps);
+    var label = el('label', {}, 'Token '); label.appendChild(token);
+    var keep = el('label', { 'class': 'inline' }); add(keep, remember, document.createTextNode(' Remember on this device (otherwise only until this tab closes)'));
+    add(form, label, el('p'), keep, el('p'), el('button', {}, 'Sign in'), status);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var key = { token: token.value.trim(), repo: repo, branch: branch };
+      status.textContent = 'Checking with GitHub…';
+      gh(key, 'GET', '/user').then(function (user) {
+        key.login = user.login;
+        return gh(key, 'GET', '/repos/' + repo);
+      }).then(function (info) {
+        if (!info.permissions || !info.permissions.push) throw new Error('this account cannot write to ' + repo);
+        saveKey(key, remember.checked);
+        deskPage(document.getElementById('trowel-desk'));
+      }).catch(function (err) { status.textContent = 'Not signed in: ' + err.message + '.'; });
+    });
+    add(desk, form, el('p', { 'class': 'quiet' }, 'The token is kept in this browser and sent only to api.github.com. Revoke it on GitHub at any time; signing out here forgets it.'));
+  }
+
+  function home(desk, key) {
+    var form = el('form', { 'class': 'edit' });
+    var which = el('input', { name: 'page', placeholder: 'An address such as /e/some-post/, or a page number', required: '' });
+    var status = el('p', { 'class': 'quiet', role: 'status' });
+    add(form, el('p', {}, 'Signed in as ' + key.login + ', writing to ' + key.repo + '. On any page, use “Edit this page” at the top; or name a page here.'));
+    var label = el('label', {}, 'Page '); label.appendChild(which);
+    add(form, label, el('p'), el('button', {}, 'Open'), status);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = which.value.trim(), q = new URLSearchParams();
+      if (/^\d+$/.test(v)) q.set('id', v);
+      else if (/^content\//.test(v)) q.set('file', v);
+      else q.set('url', v.replace(/^https?:\/\/[^/]+/, '').replace(/^\/+/, '').replace(/\/?$/, '/'));
+      location.search = q.toString();
+    });
+    var out = el('a', { href: '#' }, 'Sign out');
+    out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
+    var last = el('p'); last.appendChild(out);
+    add(desk, form, last);
+    ledgerList(desk, key);
+  }
+
+  // The latest lines of the Ledger, read from the repository (the Ledger is not published as a page yet).
+  function ledgerList(desk, key) {
+    var section = el('section', { 'class': 'trowel-ledger' });
+    add(section, el('h2', {}, 'The Ledger, latest first'));
+    var list = el('ul', { 'class': 'plain' });
+    section.appendChild(list);
+    desk.appendChild(section);
+    readFile(key, LEDGER, key.branch).then(function (file) {
+      var lines = file ? file.text.split('\n').filter(Boolean).reverse().slice(0, 20) : [];
+      if (!lines.length) list.appendChild(el('li', { 'class': 'quiet' }, 'No edits recorded yet.'));
+      lines.forEach(function (line) {
+        var e; try { e = JSON.parse(line); } catch (err) { return; }
+        var li = el('li');
+        add(li, el('a', { href: SITE.href + 'id/' + encodeURIComponent(e.id) + '/' }, e.title || e.id),
+          el('span', { 'class': 'ctx' }, ' ' + e.kind + ' by ' + e.by + ' via ' + e.via + ', ' + String(e.t).slice(0, 16).replace('T', ' ') +
+            (e.added != null ? ', +' + e.added + ' −' + e.removed : '') + (e.note ? ' (' + e.note + ')' : '')));
+        list.appendChild(li);
+      });
+    }).catch(function (err) { list.appendChild(el('li', { 'class': 'quiet' }, 'Could not read the Ledger: ' + err.message)); });
+  }
+
+  // Which file is this page? The site's own index knows, by number or address.
+  function locate(params) {
+    var file = params.get('file');
+    if (file) return Promise.resolve({ source: file, id: '', title: file, url: '' });
+    return fetch(new URL('site-index.json', SITE), { cache: 'no-store' }).then(function (res) { return res.json(); }).then(function (index) {
+      var id = params.get('id'), url = params.get('url');
+      var page = index.posts.find(function (p) { return id ? p.id === id : p.url === url; });
+      if (!page) throw new Error('no page on the published site matches that');
+      return page;
+    });
+  }
+
+  var SAFE_FILE = /^content\/(?!.*\.\.)[^\0]+\.md$/;
+
+  function editor(desk, key, params) {
+    var status = el('p', { 'class': 'quiet', role: 'status' }, 'Opening…');
+    desk.appendChild(status);
+    var page, opened;
+    locate(params).then(function (found) {
+      page = found;
+      if (!SAFE_FILE.test(page.source)) throw new Error('only markdown pages under content/ can be edited here');
+      return gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch));
+    }).then(function (ref) {
+      return readFile(key, page.source, ref.object.sha);
+    }).then(function (file) {
+      if (!file) throw new Error(page.source + ' is not in the repository');
+      opened = file;
+      desk.textContent = '';
+      draw();
+    }).catch(function (err) { status.textContent = 'Could not open the page: ' + err.message + '.'; });
+
+    function draw() {
+      var parts = split(opened.text);
+      var title = field(parts.header, 'title') || page.title;
+      var form = el('form', { 'class': 'edit trowel-editor' });
+      var body = el('textarea', { name: 'body', rows: '28', spellcheck: 'true' });
+      var lead = parts.body.match(/^\n*/)[0];   // blank lines after the header, kept as they were
+      body.value = parts.body.slice(lead.length);
+      var header = el('textarea', { name: 'header', rows: '8', spellcheck: 'false', 'class': 'trowel-header' });
+      header.value = parts.header;
+      var summary = el('input', { name: 'summary', maxlength: '120', placeholder: 'A few words for the Ledger' });
+      var saveStatus = el('p', { 'class': 'quiet', role: 'status' });
+      var back = page.url ? SITE.href + page.url : SITE.href;
+      var details = el('details');
+      add(details, el('summary', {}, 'Header (tags, description, paper, comments…)'), header,
+        el('p', { 'class': 'quiet' }, 'The number, title and address cannot be changed here: renaming rewrites links across the site, so use “tln rename” on the Mac.'));
+      var label = el('label', {}, 'What changed '); label.appendChild(summary);
+      var button = el('button', { type: 'submit' }, 'Save');
+      var cancel = el('a', { href: back }, 'Back to the page');
+      var buttons = el('p'); add(buttons, button, document.createTextNode(' '), cancel);
+      add(form, el('h2', {}, title), el('p', { 'class': 'quiet' }, page.source + ' in ' + key.repo + '. Saving commits to ' + key.branch + ' and republishes the site.'),
+        body, details, label, buttons, saveStatus,
+        el('p', { 'class': 'quiet' }, 'Links are written [[Page title]]. A heading that ends in {human} marks a section that LLM gardeners leave alone.'));
+      desk.appendChild(form);
+      body.focus();
+
+      var dirty = false;
+      form.addEventListener('input', function () { dirty = true; });
+      window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var newHeader = header.value.replace(/\r\n/g, '\n').replace(/\s+$/, '');
+        var newBody = body.value.replace(/\r\n/g, '\n');
+        if (!newBody.trim()) { saveStatus.textContent = 'An empty page cannot be saved.'; return; }
+        var guarded = ['id', 'title', 'slug'].filter(function (name) { return field(newHeader, name) !== field(parts.header, name); });
+        if (guarded.length) { saveStatus.textContent = 'The ' + guarded.join(' and ') + ' cannot be changed here.'; return; }
+        if (newBody.trim() === parts.body.trim() && newHeader === parts.header.replace(/\s+$/, '')) { saveStatus.textContent = 'Nothing has changed.'; return; }
+        if (!/\n$/.test(newBody)) newBody += '\n';
+        newBody = lead + newBody;
+        var text = '---\n' + setField(newHeader, 'updated', today()) + '\n---\n' + newBody;
+        var id = field(parts.header, 'id') || page.id;
+        var entry = { t: new Date().toISOString(), id: String(id), title: title, file: page.source, kind: 'edit', by: key.login, via: 'trowel' };
+        if (summary.value.trim()) entry.note = summary.value.trim().slice(0, 200);
+        var counts = lineCounts(parts.body, newBody);
+        entry.added = counts.added; entry.removed = counts.removed;
+        button.disabled = true;
+        saveStatus.textContent = 'Saving…';
+        save(text, entry, 0).then(function (made) {
+          dirty = false;
+          desk.textContent = '';
+          var done = el('div', { 'class': 'trowel-done' });
+          var links = el('p');
+          add(links, el('a', { href: back }, 'Back to the page'), document.createTextNode(' · '),
+            el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit'), document.createTextNode(' · '),
+            el('a', { href: 'https://github.com/' + key.repo + '/actions', target: '_blank', rel: 'noopener' }, 'The build'), document.createTextNode(' · '),
+            el('a', { href: SITE.href + 'trowel/' }, 'The desk'));
+          add(done, el('h2', {}, 'Saved'), el('p', {}, 'The edit to “' + title + '” is committed and written in the Ledger. The live page changes when the build finishes, usually within two minutes; until then it shows the old text.'), links);
+          desk.appendChild(done);
+        }, function (err) {
+          button.disabled = false;
+          saveStatus.textContent = 'Not saved: ' + err.message + (err.status === 403 || err.status === 404 ? ' (does the token have Contents: read and write on ' + key.repo + '?)' : '') + '.';
+        });
+      });
+    }
+
+    // Read the branch as it is now; refuse if the page moved on since it was opened; then commit page and Ledger together.
+    function save(text, entry, tries) {
+      var head;
+      return gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
+        head = ref.object.sha;
+        return Promise.all([readFile(key, page.source, head), readFile(key, LEDGER, head)]);
+      }).then(function (both) {
+        if (!both[0] || both[0].sha !== opened.sha) throw new Error('the page changed on GitHub since you opened it; copy your text, reload, and try again');
+        var ledger = both[1] ? both[1].text : '';
+        if (ledger && !/\n$/.test(ledger)) ledger += '\n';
+        var files = {};
+        files[page.source] = text;
+        files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
+        return commit(key, head, files, 'Trowel: edit ' + entry.title + (entry.note ? '\n\n' + entry.note : ''));
+      }).catch(function (err) {
+        // Someone else moved the branch between our read and our write: try once more from the new head.
+        if (err.status === 422 && tries < 2) return save(text, entry, tries + 1);
+        throw err;
+      });
+    }
+  }
+
+  // ---- start ----
+
+  var desk = document.getElementById('trowel-desk');
+  if (desk) deskPage(desk);
+  var key = loadKey();
+  if (key && key.token) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mark(key); });
+    else mark(key);
+  }
+})();

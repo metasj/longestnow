@@ -6,6 +6,8 @@ const { buildIndex, paths } = require('../lib/core');
 const { emit } = require('../lib/render');
 const puzzles = require('../lib/puzzles');
 const ops = require('../lib/ops');
+const search = require('../lib/search');
+const projects = require('../lib/projects');
 
 const HOME = path.join(__dirname, '..');
 const DIR = process.env.TLN_DIR || HOME;
@@ -27,12 +29,13 @@ function publishFolder(target, fill) {
 }
 
 // Things every copy of the site carries besides its pages.
-function extras(dir, folder) {
+function extras(dir, folder, opts = {}) {
+  projects.copyFiles(projects.load(dir, opts), folder);
   const media = path.join(paths(dir).content, 'media');
   if (fs.existsSync(media)) fs.cpSync(media, path.join(folder, 'media'), { recursive: true });
   // A handful of puzzles with their answers in the open, so the comment form can be tried where no service runs.
   const rnd = puzzles.seeded(2026);
-  const samples = ['odd', 'peak', 'saddle', 'cube', 'spark', 'spark', 'peak', 'cube', 'odd', 'word', 'word', 'word'].map(kind => puzzles.sample(rnd, kind));
+  const samples = ['odd', 'peak', 'saddle', 'cube', 'spark', 'spark', 'peak', 'cube', 'odd', 'saddle', 'word', 'word', 'word', 'word', 'word', 'word'].map(kind => puzzles.sample(rnd, kind));
   fs.writeFileSync(path.join(folder, 'assets', 'puzzles.json'), JSON.stringify(samples));
   // The note to agents travels with the site, at /agents.md.
   for (const base of [dir, HOME]) {
@@ -45,8 +48,12 @@ function extras(dir, folder) {
 function build(dir = DIR, out = OUT, opts = {}) {
   const started = Date.now();
   const result = buildIndex(dir, opts);
-  publishFolder(out, folder => { emit(result, folder, THEME); extras(dir, folder); });
-  publishFolder(previewOf(dir), folder => { emit(buildIndex(dir, { ...opts, drafts: true }), folder, THEME, { service: '../' }); extras(dir, folder); });
+  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir) }); extras(dir, folder); search.write(result, folder); });
+  publishFolder(previewOf(dir), folder => {
+    const preview = buildIndex(dir, { ...opts, drafts: true });
+    emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }) }); extras(dir, folder, { drafts: true });
+    search.write(preview, folder);
+  });
   if (!opts.quiet) {
     const s = result.stats;
     console.log(`built ${s.pages} pages (${s.rebuilt} rendered, ${s.cached} from cache), ${result.index.redirects.length} redirects, ${Date.now() - started} ms`);
@@ -108,7 +115,7 @@ const commands = {
   publish(flags, page) { ops.publish(DIR, page); build(); },
 
   rename(flags, page) {
-    const r = ops.rename(DIR, page, flags);
+    const r = ops.rename(DIR, page, { ...flags, via: 'cli' });
     console.log(`"${r.from.title}" is now "${r.to.title}" at /${r.to.slug}/; ${r.rewritten} link(s) rewritten`);
     build();
   },
@@ -125,7 +132,7 @@ const commands = {
   },
 
   write(flags, page, file) {
-    ops.saveBody(DIR, page, fs.readFileSync(file, 'utf8'), { by: flags.agent || 'cli', agent: !!flags.agent });
+    ops.saveBody(DIR, page, fs.readFileSync(file, 'utf8'), { by: flags.agent || 'cli', agent: !!flags.agent, via: flags.agent ? 'agent' : 'cli' });
     build();
   },
 

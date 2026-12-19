@@ -1,5 +1,7 @@
 {
   "title": "The Longest Now",
   "tagline": "Mulching the present to feed the future",
-  "about": 9002
+  "about": 9002,
+  "repo": "metasj/longestnow",
+  "branch": "main"
 }

@@ -21,6 +21,12 @@
   :root:not([data-theme='light']) #bg > div { filter: invert(1); }
 }
 
+/* Almanac: the logo's three colours come from the clock (theme/almanac.js, docs/glossary.md).
+   The build and the script set --ln-1l..--ln-3l and --ln-1d..--ln-3d; these pick the pair for the page's mode. */
+:root { --ln-1: var(--ln-1l); --ln-2: var(--ln-2l); --ln-3: var(--ln-3l); }
+:root[data-theme='dark'] { --ln-1: var(--ln-1d); --ln-2: var(--ln-2d); --ln-3: var(--ln-3d); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --ln-1: var(--ln-1d); --ln-2: var(--ln-2d); --ln-3: var(--ln-3d); } }
+
 /* ---- elements ---- */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -53,8 +59,8 @@ main { display: flex; flex-direction: column; min-width: 0; }
 .talk { order: 2; } .context { order: 3; }
 #sidebar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; line-height: 1.4; }
 #sidebar .logo { text-decoration: none; }
-#sidebar .monogram { display: inline-block; font-size: 24px; line-height: 1; font-weight: 600; letter-spacing: -0.06em; border: 2px solid var(--ink); padding: 0.1em 0.22em 0.16em; }
-#sidebar .site-title { margin-left: 0.5rem; font-variant-caps: small-caps; letter-spacing: 0.06em; font-size: 18px; font-weight: 600; }
+#sidebar .monogram { display: inline-block; font-size: 24px; line-height: 1; font-weight: 600; letter-spacing: -0.06em; border: 2px solid var(--ln-2, var(--ink)); padding: 0.1em 0.22em 0.16em; color: var(--ln-1, var(--ink)); transition: color 2s, border-color 2s; }
+#sidebar .site-title { margin-left: 0.5rem; font-variant-caps: small-caps; letter-spacing: 0.06em; font-size: 18px; font-weight: 600; color: var(--ln-3, var(--ink)); transition: color 2s; }
 #sidebar .tagline, #sidebar .proto { display: none; color: var(--quiet); font-style: italic; }
 #sidebar ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
 #sidebar li a { text-decoration: none; font-variant-caps: small-caps; letter-spacing: 0.08em; }
@@ -193,6 +199,7 @@ mark.anchored.lit, mark.anchored:target { background: var(--wash); border-bottom
 /* The puzzle: a short strip of picture, a ring that follows the pointer, one click. */
 .puzzle { margin: 0.6rem 0 0.8rem; }
 .puzzle .ask { margin: 0 0 0.3rem; font-style: italic; color: var(--quiet); min-height: 1.4em; }
+.puzzle .ask .level { font-size: 0.75em; font-style: normal; opacity: 0.8; }
 .pz { position: relative; width: 240px; max-width: 100%; aspect-ratio: 240 / 58; border: 1px solid var(--rule); cursor: crosshair; overflow: hidden; transition: border-color 0.3s; }
 .pz svg { display: block; width: 100%; height: 100%; transition: opacity 0.4s; }
 .pz .ring, .pz .mark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; pointer-events: none; }
@@ -244,3 +251,8 @@ mark.anchored.lit, mark.anchored:target { background: var(--wash); border-bottom
 
 @media (max-width: 700px) { .columns { display: block; } .post p { text-align: left; } html { font-size: 18px; } html[data-size='smaller'] { font-size: 16px; } html[data-size='larger'] { font-size: 20px; } }
 @media print { #sidebar, .context, #comment-form, #bg, #talk-toggle { display: none !important; } #page { display: block; max-width: 38rem; } }
+
+/* The Tally, in the sidebar */
+#tally .tally-total { margin: 0.2rem 0; }
+#tally .tally-flags { margin: 0.2rem 0; line-height: 1.6; }
+#tally .tally-flags span { white-space: nowrap; }

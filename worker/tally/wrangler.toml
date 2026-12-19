@@ -1,0 +1,18 @@
+# The Tally Worker. Deploy steps are in docs/tally.md.
+name = "tally"
+main = "tally.mjs"
+compatibility_date = "2026-12-01"
+
+# Pages allowed to add to the count. Any other origin may only read it.
+[vars]
+ORIGINS = "https://longestnow.org,https://www.longestnow.org,http://localhost:8080"
+
+# Fill in database_id from `npx wrangler d1 create tally`.
+[[d1_databases]]
+binding = "DB"
+database_name = "tally"
+database_id = "REPLACE-WITH-ID"
+
+# No request logs: Cloudflare would otherwise keep each request, address included, for a few days.
+[observability]
+enabled = false

@@ -1,0 +1,14 @@
+/* The Trowel: the admin's editor (theme/trowel.js). Shown only to a signed-in admin, and on /trowel/. */
+.trowel-edit { margin: 0.6rem 0 0; font-size: 0.8rem; font-variant-caps: all-small-caps; letter-spacing: 0.06em; }
+.trowel-edit a { text-decoration-color: var(--ink); }
+#trowel-box p { margin: 0; font-size: 0.8rem; }
+#trowel-desk form.edit { display: block; }
+#trowel-desk label { display: block; margin: 0.6rem 0; }
+#trowel-desk label.inline { display: inline; }
+#trowel-desk input:not([type]), #trowel-desk input[type='password'] { width: 100%; box-sizing: border-box; }
+#trowel-desk textarea { width: 100%; box-sizing: border-box; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.86rem; line-height: 1.5; }
+#trowel-desk details { margin: 0.8rem 0; }
+#trowel-desk details summary { cursor: pointer; color: var(--quiet); font-size: 0.86rem; }
+#trowel-desk .trowel-ledger { margin-top: 2rem; }
+#trowel-desk .trowel-ledger h2 { font-size: 1rem; }
+#trowel-desk .edit input[type='checkbox'] { display: inline; width: auto; }

@@ -76,7 +76,9 @@ test('rename keeps identity, redirects old addresses, rewrites links and renames
   assert.deepStrictEqual(page(index, 9007).backlinks.map(b => b.from), page(before, 9007).backlinks.map(b => b.from));
   assert.ok(read(dir, 'content/blog/Hello again.md').includes('[[Compost]]'));
   assert.ok(exists(dir, 'content/garden/Compost.md') && !exists(dir, 'content/garden/Mulch.md'));
-  assert.ok(index.changes.some(c => c.kind === 'rename' && String(c.id) === '9007'));
+  // Renames are recorded in the Ledger, not in recent changes.
+  assert.ok(!index.changes.some(c => c.kind === 'rename'));
+  assert.ok(require('../lib/ledger').read(dir).some(c => c.kind === 'rename' && c.id === '9007'));
 });
 
 test('rename twice keeps every former address; a taken address or title is refused', () => {
@@ -195,7 +197,7 @@ test('LLM edits: closed pages refuse, hand-kept sections must survive untouched,
   ops.saveBody(dir, 'Mulch', body.replace('Whatever does not yet belong', 'Tidied by a gardener. Whatever does not yet belong'), { by: 'bot', agent: true });
   const { index, fragments } = buildIndex(dir);
   assert.ok(fragments['9007'].includes('Tidied by a gardener'));
-  assert.ok(index.changes.some(c => c.kind === 'llm-edit' && c.by === 'bot'));
+  assert.ok(require('../lib/ledger').read(dir).some(c => c.kind === 'llm-edit' && c.by === 'bot' && c.via === 'agent'));
   ops.saveBody(dir, 'Mulch', 'A person may change anything.\n', { by: 'sj' });
   assert.throws(() => ops.saveBody(dir, 'Mulch', 'stale', { by: 'sj', base: 'not-the-current-hash' }), /changed since/);
 });
