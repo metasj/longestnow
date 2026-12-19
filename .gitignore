@@ -8,8 +8,8 @@ out.old/
 .preview.next/
 .preview.old/
 .cache/
-# The raw fetched archive stays private
-archive/
+# The raw fetched archive stays private (only at the top level: content/media/archive/ is the site's images)
+/archive/
 content/suggestions/
 node_modules/
 .env
