@@ -8,6 +8,8 @@ const puzzles = require('../lib/puzzles');
 const ops = require('../lib/ops');
 const search = require('../lib/search');
 const projects = require('../lib/projects');
+const barn = require('../lib/barn');
+const updates = require('../lib/updates');
 
 const HOME = path.join(__dirname, '..');
 const DIR = process.env.TLN_DIR || HOME;
@@ -31,6 +33,7 @@ function publishFolder(target, fill) {
 // Things every copy of the site carries besides its pages.
 function extras(dir, folder, opts = {}) {
   projects.copyFiles(projects.load(dir, opts), folder);
+  barn.copyFiles(barn.load(dir), folder);
   const media = path.join(paths(dir).content, 'media');
   if (fs.existsSync(media)) fs.cpSync(media, path.join(folder, 'media'), { recursive: true });
   // A handful of puzzles with their answers in the open, so the comment form can be tried where no service runs.
@@ -48,10 +51,10 @@ function extras(dir, folder, opts = {}) {
 function build(dir = DIR, out = OUT, opts = {}) {
   const started = Date.now();
   const result = buildIndex(dir, opts);
-  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir) }); extras(dir, folder); search.write(result, folder); });
+  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir) }); extras(dir, folder); search.write(result, folder); });
   publishFolder(previewOf(dir), folder => {
     const preview = buildIndex(dir, { ...opts, drafts: true });
-    emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }) }); extras(dir, folder, { drafts: true });
+    emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }), barn: barn.load(dir) }); extras(dir, folder, { drafts: true });
     search.write(preview, folder);
   });
   if (!opts.quiet) {
@@ -72,6 +75,8 @@ const USAGE = `usage:
   tln write <page> <file> --agent <name>             an LLM edit; hand-kept sections are enforced
   tln lock <folder> [--short name] [--password ...]  seal a private folder as a password-locked project
        [--title ...] [--out dir --base url]          a web folder (index.html): its sealed files elsewhere, e.g. R2
+  tln barn [folder]                                  carry the barn folder (default ../barn) into content/barn, then build
+  tln updates [--since 2026-12-18] [--until ...]     draft a site update for each day with commits a reader would notice
   tln user <name> [--roles admin,reviewer,author,editor] [--password ...]
 
   <page> may be a title, an address such as w/mulch, or a number.`;
@@ -148,6 +153,19 @@ const commands = {
       base: typeof flags.base === 'string' ? flags.base : undefined,
       out: typeof flags.out === 'string' ? flags.out : undefined,
     }).then(r => { console.log(`locked ${r.short} into ${path.relative(DIR, r.target)}${r.files ? ` (${r.files} files, ${Math.round(r.bytes / 1e6)} MB sealed into ${r.sealedDir})` : ''}; the password is kept in data/locks.json`); build(); });
+  },
+
+  // The Barn: mirror the keeper's barn folder into content/barn/ (lib/barn.js), then build.
+  barn(flags, from) {
+    const r = barn.sync(DIR, from ? path.resolve(from) : undefined);
+    console.log(`barn: ${r.files} files, ${r.copied} copied, ${r.removed} removed`);
+    for (const l of r.left) console.log(`  left behind: ${l.path} (${l.why})`);
+    build();
+  },
+
+  // Site updates: draft content/updates/<day>.md from the day's commits (lib/updates.js), for a person or agent to polish.
+  updates(flags) {
+    for (const d of updates.draft(DIR, { since: flags.since, until: flags.until })) console.log(`${d.written ? 'drafted' : 'kept   '} content/updates/${d.day}.md  (${d.commits} commit(s))`);
   },
 
   user(flags, name) {

@@ -36,6 +36,19 @@ Colour 1 is the **LN**, colour 2 the box around it, colour 3 **The Longest Now**
   the current reading.
 - **Status:** built 2026-12-19, not yet pushed.
 
+## Barn
+
+The open door for files (SJK, 2026-12-20; it was proposed as the Shed, at /web/). Whatever the keeper
+keeps in `~/Work/longestnow/barn/` is carried into `content/barn/` and published at `/barn/` as it
+came: HTML, images, PDFs and the rest as they are; markdown also set in the site's frame at
+`/barn/<path without .md>/`; a folder without `index.html` as a listing (name, size, date).
+`_private/`, dotfiles and files over 50 MB are left behind and named in the report.
+
+- **Where:** one script, `lib/barn.js` (carry in, load, publish), run as `node bin/tln.js barn [folder]`
+  or `node lib/barn.js [folder]`; the build calls it from `bin/tln.js` and `lib/render.js`; tests in
+  `test/fold.test.js`.
+- **Status:** built 2026-12-20, not yet pushed. Not yet in the Finder's index.
+
 ## Calendar
 
 The archive's list of years and months, each with its count of posts, one line apiece, with no rules
@@ -77,6 +90,14 @@ popups (about 280).
   `lib/render.js`. Fragment cache bumped (`FRAGMENT_VERSION`) so old cuts are rebuilt.
 - **Status:** built 2026-12-20, not yet pushed.
 
+## Cues
+
+A faint sound for a changed setting: a sparkle, a chime, or a distant roll of thunder, quiet enough
+that a reader may never notice it. Played past the Sound's volume, so it works with the Sound off.
+
+- **Where:** `Sensorium.cue(kind)` in `theme/sensorium.js`, made in `theme/sound.js`; off switch on `/exp/`.
+- **Status:** built 2026-12-20, not yet pushed.
+
 ## Curator
 
 The site's host, one key away on every page (`/` or Cmd-K): part reference librarian, part guide.
@@ -88,6 +109,21 @@ Ask, Annotate, Progress, Errands, Context protocol) are planned in its spec.
   `test/search.test.js`. Spec: `docs/curator.md`.
 - **Parts:** *Finder* (search panel, shipped); the rest as in the spec.
 - **Status:** Finder built 2026-12-19, not yet pushed.
+
+## Dials
+
+Theme | Columns | Text at the foot of the sidebar: one line of three small buttons, in three faint
+whites (`#ffffff`, `#fffcf0`, `#fff9f3`; darker equivalents in the dark theme). Each press moves to
+the next setting; pointing at one shows its current setting in a small popover below it.
+
+- **Where:** markup in `lib/render.js` (`.dials`), `cycler()` in `theme/site.js`, the Dials block at
+  the end of `theme/style.css` (`--dial-1..3`).
+- **Parts:**
+  - *Frisson*: the mark of a change: a glint on the button and a sound so faint most will miss it,
+    a few high sine bells (Theme, Text) or a far roll of thunder from low-passed brown noise
+    (Columns, and now and then the others). Web Audio, made on the spot, only after a press.
+    `localStorage['tln-quiet'] = '1'` silences it; reduced motion drops the glint.
+- **Status:** built 2026-12-20, not yet pushed.
 
 ## Exchange (/x/)
 
@@ -114,6 +150,41 @@ No address, cookie or browser string is kept.
   read them with `npx wrangler d1 execute tally --remote --command "SELECT * FROM feedback ORDER BY t DESC"`.
   With the local service they go to `data/feedback.jsonl`. Tests in `test/feedback.test.js`.
 - **Status:** built 2026-12-20, not yet pushed. Needs the new table and a Worker deploy.
+
+## Fold
+
+A page gathered into another as a section. The host page lists the old title in `aliases` as
+`"Old title#Section heading"`, and the old permanent number as `"9009#Section heading"`. Links by
+the old name, the old address (`/e/<old-slug>/`) and the old number (`/id/<n>/`) all open at that
+section, and the host's header says "Gathers in ..." with a link to each. First used for *How this
+new site works* (9002), which gathers *A name is enough*, *Comments, held and baked* and *Renaming
+is cheap*; their comments moved to `content/comments/9002/`.
+
+- **Where:** `splitAlias()`, the resolver and the redirects in `lib/core.js`; the header line in
+  `headOf()` in `lib/render.js`; tests in `test/fold.test.js`.
+- **Status:** built 2026-12-20, not yet pushed.
+
+## Glossary (the wiki page)
+
+The reader's glossary, `content/garden/Glossary.md` at `/w/glossary/`, linked from the sidebar: the
+same names as this file, in the site's own voice and without file paths. Keep the two in step when a
+name is added.
+
+## Friends
+
+The friends of the site: people and projects the old blog talked with, named or kept returning
+to, kept as a reading (and listening, watching, trying) list with each one's feed or changelog.
+
+- **Where:** `/w/friends-of-the-site/` (garden page, table rewritten between its markers),
+  `content/friends.json` (the list; one line per friend, `kind` read/listen/watch/test, optional
+  `feed` and `code`), `lib/friends.js` (feed reading and discovery, no dependencies),
+  `bin/friends.js`; tests in `test/friends.test.js`.
+- **Parts:**
+  - *Friends' feed*: `/w/friends-feed/`, the newest posts, releases and commits from the friends,
+    by day, three per friend, the last 120 days.
+  - *Weekly gathering*: `.github/workflows/friends.yml`, Mondays 14:17 UTC; commits only if
+    something changed, then runs the pages workflow.
+- **Status:** built 2026-12-20, not yet pushed; feeds are found on the first run with open web.
 
 ## Gatehouse
 
@@ -152,6 +223,17 @@ site's Recent changes for now, until those are designed (that page still reads `
     a log. Full diffs are in git.
 - **Status:** built 2026-12-19, not yet pushed.
 
+## Palettes
+
+Named trios of colour, after the logo's Fork, carried into the small places where colour is cheap to
+set: link underlines, selection, focus, Calendar counts, quotation rules, footnote numbers, tags, the
+scrollbar and the logo itself. Each such place is a **Role**. **Static** palettes: Inkwell, Rubric,
+Lichen, Tidepool, Ember, Plum. **Dynamic** ones: Almanac (the logo's clock), **Sundial** (the reader's
+hour), **Tide** (a 12 h 25 min swell), **Leaf** (each page its own tint, from its number).
+
+- **Where:** `/exp/color/`; `theme/palettes.js`, roles in `theme/sensorium.css`; spec `docs/sensorium.md`.
+- **Status:** built 2026-12-20, not yet pushed.
+
 ## Projects (/o/)
 
 The showcase of single projects at `/o/`, with one landing page per project at `/o/<short>/`:
@@ -178,6 +260,31 @@ is published as it is, so a project is updated by dropping files in.
   `status: draft` hides a project and anything else shows it.
 - **History:** 2026-12-19, SJK set out the stages and who sees each (future theory, not v1).
 
+## Sensorium
+
+The workboard for how it feels to be on the site, at `/exp/`: seven lanes (colour, sound, light and
+shadow, font, line and flow, serendipity, sociality), each experiment live, trying or idea. A reader's
+choices stay in their browser. Parts: **Light** (Sunlight, Lamplight), **Faces**, **Measure**,
+**Leading**, **Pretty**, **Wander**, **On this day**.
+
+- **Where:** `/exp/`; `lib/sensorium.js` (the lanes), `theme/sensorium.js`, `theme/exp.js`; spec `docs/sensorium.md`.
+- **Status:** built 2026-12-20, not yet pushed.
+
+## Site update
+
+An entry type on Recent changes (and the home page's Recent changes box): one line a day, when
+something about the site itself changed in a way a reader would notice, with links to the parts that
+changed and a "more ›" list. One file a day, `content/updates/<YYYY-MM-DD>.md`: header `date`,
+`summary` (markdown), `status` (draft hides it); body a short list.
+
+- **Where:** `loadUpdates()` in `lib/core.js` (index.updates), `changeStream()` in `lib/render.js`,
+  `lib/updates.js` (drafts from git), `node bin/tln.js updates [--since ...]`. Tests in `test/fold.test.js`.
+- **Drafting:** `tln updates` writes a `status: draft` file for each day with commits that touch what
+  readers see (theme, pages, garden, projects, Barn, comments; not tests, docs or posts), naming the
+  places each commit touched. A person or a small model then rewrites the summary and sets
+  `status: published`. It never overwrites an existing day.
+- **Status:** built 2026-12-20, with hand-written entries for 18-20 December; not yet pushed.
+
 ## Snug
 
 The site-wide spacing rule (SJK, 2026-12-20): use white space thoughtfully and sparingly, avoid
@@ -188,6 +295,15 @@ asides go in a hover (a title), not on the page.
 
 - **Where:** `theme/style.css` throughout; small markup changes in `lib/render.js`.
 - **Status:** built 2026-12-20, not yet pushed. New features should follow it.
+
+## Sound
+
+A background-sound generator, every sound synthesised in the browser (after myNoise and Moodist).
+Parts: **Layer** (Rain, Wind, Surf, Brook, Hearth, Crickets, Birds, Thunder, Bowl, Clock, Bed,
+Binaural), **Bed** (pink noise in ten **Bands**), **Scene**, **Drift**, **Sleep**, **Carry**, **Pop out**.
+
+- **Where:** `/exp/sound/`; `theme/sound.js`.
+- **Status:** built 2026-12-20, not yet pushed.
 
 ## Tally
 
@@ -231,40 +347,75 @@ Pages build republishes the site a minute or two later. No outside service beyon
 
 ---
 
+## Who's who
+
+The regulars of the old blog, read out of the archive: commenters who came back (merged across the
+names they used when one site joins them), single visitors with full names, people the posts named
+by link, and the smaller sites linked from three or more posts. Only what was public on the old
+pages; the archive never held commenters' email addresses.
+
+- **Where:** `/w/whos-who/` (garden page, lists rewritten between its markers), `bin/whos-who.js`
+  (`--json` prints the table). Spam is swept out by rule; hand notes go below the markers.
+- **Status:** built 2026-12-20, not yet pushed.
+
 ## Index of names
 
 | Name | Kind | Entry |
 |---|---|---|
 | Almanac | logo colours over time | Almanac |
+| Bands | the Bed's ten octave sliders | Sound |
+| Barn | files served at /barn/ as they came | Barn |
+| Bed | pink-noise layer | Sound |
 | byLetter, byPosition | word-puzzle patterns | Captcha puzzles |
 | Calendar | archive years and months with counts | Calendar |
 | Calendar band | faint wash on every third row | Calendar |
+| Carry | sound that follows from page to page | Sound |
 | Clip | word-break snippets | Clip |
 | cube, odd, peak, saddle, spark, word | puzzle kinds | Captcha puzzles |
+| Cues | faint sounds for changed settings | Cues |
 | Curator | site host and search | Curator |
 | Day sway | part of the Year wheel | Almanac |
+| Dials | Theme, Columns, Text buttons | Dials |
 | Difficulty rubric | puzzle levels 1 to 5 | Captcha puzzles |
+| Drift | levels that wander | Sound |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
+| Faces | the text's typeface choice | Sensorium |
 | Feedback | reader notes from the sidebar | Feedback |
+| Fold | a page gathered into another as a section | Fold |
 | Finder | the curator's search | Curator |
 | Fork | split-complement colours | Almanac |
+| Friends | reading list of friends, with feeds | Friends |
+| Friends' feed | weekly news from the friends | Friends |
+| Frisson | faint sound and glint on a Dial | Dials |
 | Gamut guard | keeps colours displayable | Almanac |
 | Gate caps | limits on the waiting queue | Gatehouse |
 | Gate pass | one-use pass from a solved puzzle | Gatehouse |
 | Gate queue | comments waiting, on the Trowel desk | Gatehouse |
 | Gatehouse | comments on the static site | Gatehouse |
+| Glossary | the wiki page of names | Glossary (the wiki page) |
+| Leading, Measure, Pretty | line and flow settings | Sensorium |
+| Leaf | each page its own tint | Palettes |
 | Ledger | changelog of page edits | Ledger |
 | Ledger line | one edit's record | Ledger |
+| Light | Sunlight and Lamplight | Sensorium |
 | Line count | added/removed lines | Ledger |
 | Lock | password-sealed project | Projects (/o/) |
 | Members gate | projects only for the signed in | Projects (/o/) |
 | Moon breath | logo chroma | Almanac |
+| On this day | posts from this date in other years | Sensorium |
 | Page guard | conflict and rename check | Trowel |
+| Palettes | named colour trios | Palettes |
 | Projects | showcase at /o/ | Projects (/o/) |
+| Role | a place a palette tints | Palettes |
+| Scene | a named sound mix | Sound |
+| Sensorium | the /exp/ workboard | Sensorium |
 | Service tally | the service's own counter | Tally |
+| Site update | daily note on Recent changes | Site update |
 | Snug | site-wide spacing rule | Snug |
+| Sound | background-sound generator | Sound |
 | Stage | a project's development stage | Projects (/o/) |
 | Stage gate | who sees a project at each stage | Projects (/o/) |
+| Sundial, Tide | dynamic palettes | Palettes |
 | Tally | visits and countries in the sidebar | Tally |
 | Tally box | the count in The site box | Tally |
 | Tally rule | what a page view adds | Tally |
@@ -273,4 +424,7 @@ Pages build republishes the site a minute or two later. No outside service beyon
 | Trowel desk | the /trowel/ page | Trowel |
 | Trowel key | stored admin sign-in | Trowel |
 | Trowel mark | edit link and admin line | Trowel |
+| Wander | a random door | Sensorium |
+| Weekly gathering | the friends workflow | Friends |
+| Who's who | regulars of the old blog | Who's who |
 | Year wheel | logo hue over the year | Almanac |

@@ -1,0 +1,269 @@
+{
+  "about": "Friends of the site: people and projects the old blog talked with, named, or kept returning to. Edit by hand; bin/friends.js fills the 'found' fields (feed, last update) and writes the Friends' feed page. 'kind' is read, listen, watch or test (code to try).",
+  "friends": [
+    {
+      "name": "Phoebe Ayers",
+      "site": "http://phoebeayers.info/phlog",
+      "kind": "read",
+      "why": "the most frequent voice in the comments, 2005–14"
+    },
+    {
+      "name": "Benjamin Mako Hill",
+      "site": "https://mako.cc/copyrighteous/",
+      "kind": "read",
+      "why": "commented as mako from 2006; Copyrighteous"
+    },
+    {
+      "name": "Jacob Rus",
+      "site": "http://jacobrus.com/",
+      "kind": "read",
+      "why": "nine comments, 2006–09"
+    },
+    {
+      "name": "Mike Linksvayer",
+      "site": "http://gondwanaland.com/mlog/",
+      "kind": "read",
+      "why": "commons and free culture, 2008–13"
+    },
+    {
+      "name": "Sage Ross",
+      "site": "http://ragesoss.com",
+      "kind": "read",
+      "why": "Wikimania and Wiki Education threads"
+    },
+    {
+      "name": "Willow Brugh",
+      "site": "http://blog.bl00cyb.org",
+      "kind": "read",
+      "why": "commented as willow, wb and bl00"
+    },
+    {
+      "name": "David Gerard",
+      "site": "http://newstechnica.com",
+      "kind": "read",
+      "why": "Citizendium and Aaron Swartz threads"
+    },
+    {
+      "name": "Eugene Eric Kim",
+      "site": "http://eekim.com/",
+      "kind": "read",
+      "why": "collaboration and the Boston Marathon post"
+    },
+    {
+      "name": "Bastien Guerry",
+      "site": "http://bzg.fr",
+      "kind": "read",
+      "why": "commented 2010–13"
+    },
+    {
+      "name": "Joseph Reagle",
+      "site": "http://reagle.org/joseph/blog/",
+      "kind": "read",
+      "why": "Good Faith Collaboration; linked and commented"
+    },
+    {
+      "name": "Ed Summers",
+      "site": "http://inkdroid.org",
+      "kind": "read",
+      "why": "commented; web archiving"
+    },
+    {
+      "name": "Tom Morris",
+      "site": "http://tommorris.org/",
+      "kind": "read",
+      "why": "commented"
+    },
+    {
+      "name": "Asheesh Laroia",
+      "site": "http://www.asheesh.org/",
+      "kind": "read",
+      "why": "commented"
+    },
+    {
+      "name": "Paul Vixie",
+      "site": "http://www.redbarn.org",
+      "kind": "read",
+      "why": "on the .org sale, 2019"
+    },
+    {
+      "name": "webchick",
+      "site": "http://webchick.org/",
+      "kind": "read",
+      "why": "commented 2009"
+    },
+    {
+      "name": "zdamien",
+      "site": "http://mindstalk.livejournal.com",
+      "kind": "read",
+      "why": "commented 2012–14"
+    },
+    {
+      "name": "Daf",
+      "site": "http://dgh.livejournal.com/",
+      "kind": "read",
+      "why": "commented 2009"
+    },
+    {
+      "name": "Chris Ball",
+      "site": "http://blog.printf.net/",
+      "kind": "read",
+      "why": "linked from three posts; OLPC"
+    },
+    {
+      "name": "Andrew Lih",
+      "site": "http://wetware.blogspot.com/",
+      "kind": "read",
+      "why": "named and linked"
+    },
+    {
+      "name": "Andy Carvin",
+      "site": "http://www.andycarvin.com",
+      "kind": "read",
+      "why": "named in three posts"
+    },
+    {
+      "name": "David Weinberger",
+      "site": "http://www.hyperorg.com/blogger/",
+      "kind": "read",
+      "why": "Joho the Blog; the most-linked small site"
+    },
+    {
+      "name": "Ethan Zuckerman",
+      "site": "http://www.ethanzuckerman.com/blog/",
+      "kind": "read",
+      "why": "commented, and linked from four posts"
+    },
+    {
+      "name": "James Grimmelmann",
+      "site": "http://laboratorium.net",
+      "kind": "read",
+      "why": "The Laboratorium; linked 2003–14"
+    },
+    {
+      "name": "Clay Shirky",
+      "site": "http://shirky.com",
+      "kind": "read",
+      "why": "Ontology is Overrated, and others"
+    },
+    {
+      "name": "Joi Ito",
+      "site": "http://joi.ito.com",
+      "kind": "read",
+      "why": "linked from five posts"
+    },
+    {
+      "name": "Lawrence Lessig",
+      "site": "http://lessig.tumblr.com",
+      "kind": "read",
+      "why": "guest blog, and the Aaron posts"
+    },
+    {
+      "name": "Mathias Schindler",
+      "site": "http://www.mathiasschindler.de/",
+      "kind": "read",
+      "why": "German Wikipedia on CD, lexika"
+    },
+    {
+      "name": "Velveteen Rabbi",
+      "site": "http://velveteenrabbi.blogs.com/blog/",
+      "kind": "read",
+      "why": "the Haggadah, and holy days"
+    },
+    {
+      "name": "Kyle Gann, PostClassic",
+      "site": "http://www.artsjournal.com/postclassic/",
+      "kind": "listen",
+      "why": "On minimalism; sand castles of knowledge"
+    },
+    {
+      "name": "Language Log",
+      "site": "http://languagelog.ldc.upenn.edu/nll/",
+      "kind": "read",
+      "why": "linked whenever words misbehaved"
+    },
+    {
+      "name": "Patrick Farley, Electric Sheep Comix",
+      "site": "http://www.electricsheepcomix.com/",
+      "kind": "read",
+      "why": "Apocamon, and the spiders"
+    },
+    {
+      "name": "Trevor Van Meter",
+      "site": "http://www.trevorvanmeter.com/",
+      "kind": "watch",
+      "why": "FlyGuy"
+    },
+    {
+      "name": "Robot Wisdom (Jorn Barger)",
+      "site": "http://www.robotwisdom.com/",
+      "kind": "read",
+      "why": "the first weblog, linked 2003–13"
+    },
+    {
+      "name": "Public.Resource.Org",
+      "site": "https://public.resource.org/",
+      "kind": "read",
+      "why": "Carl Malamud's public-domain law"
+    },
+    {
+      "name": "Internet Archive",
+      "site": "http://blog.archive.org/",
+      "kind": "read",
+      "why": "where Nemo's links pointed; the Wayback"
+    },
+    {
+      "name": "Creative Commons",
+      "site": "https://creativecommons.org/blog/",
+      "kind": "read",
+      "why": "linked from five posts"
+    },
+    {
+      "name": "Global Voices",
+      "site": "https://globalvoices.org/",
+      "kind": "read",
+      "why": "linked 2006–12"
+    },
+    {
+      "name": "Wikimedia Diff (the Wikimedia blog)",
+      "site": "https://diff.wikimedia.org/",
+      "kind": "read",
+      "why": "the movement's news, once blog.wikimedia.org"
+    },
+    {
+      "name": "Curator's Code",
+      "site": "http://www.curatorscode.org/",
+      "kind": "read",
+      "why": "ᔥ and ↬, used across the old posts"
+    },
+    {
+      "name": "Techdirt",
+      "site": "https://www.techdirt.com/",
+      "kind": "read",
+      "why": "SOPA and the .org sale"
+    },
+    {
+      "name": "OpenRefine",
+      "site": "https://openrefine.org/",
+      "code": "https://github.com/OpenRefine/OpenRefine",
+      "kind": "test",
+      "why": "linked as Refine, 2012",
+      "found": {
+        "checked": "2026-12-20",
+        "changelog": "https://github.com/OpenRefine/OpenRefine/commits.atom",
+        "codeLast": "2026-12-18T19:32:48.000Z",
+        "codeItems": [
+          {
+            "title": "Keep facet controls above the horizontal scrollbar (#8090)",
+            "link": "https://github.com/OpenRefine/OpenRefine/commit/be82451dd95d445615e57ecaae7c0ad5a6f572b9",
+            "date": "2026-12-10T18:32:32.000Z"
+          },
+          {
+            "title": "Added translation using Weblate (Croatian)",
+            "link": "https://github.com/OpenRefine/OpenRefine/commit/acd66bc568b1644b5b6bff06399fe5eaf64cf623",
+            "date": "2026-12-07T17:55:26.000Z"
+          }
+        ]
+      }
+    }
+  ]
+}

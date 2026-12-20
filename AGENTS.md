@@ -24,7 +24,7 @@ with `/` means the site root.
 
 - Prefer the files to the HTML. `out/site-index.json` lists every page with its title, address,
   links, backlinks and comment counts; it is the fastest way to find your way around.
-- Refer to a page by its title or its address (`/b/slug/` for posts, `/w/slug/` for notes).
+- Refer to a page by its title or its address (`/e/slug/` for posts, `/w/slug/` for notes).
   Each page also has a permanent number in its header (`id`); use it in tools, not in prose.
 - Quote sparingly and link to what you quote.
 

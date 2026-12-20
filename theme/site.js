@@ -43,26 +43,68 @@
       });
   }
 
-  // ---- theme and columns: each button cycles through its choices and remembers the last ----
+  // ---- the Dials: Theme | Columns | Text. Each cycles through its choices and remembers the last. ----
+  // The current setting shows in a small popover under the button (CSS, from data-value);
+  // a change is marked by a Frisson: a sound so faint that most will miss it.
 
   var LABELS = { auto: 'auto', light: 'light', dark: 'dark', 1: 'one', 3: 'three', smaller: 'smaller', larger: 'larger' };
 
   function cycler(buttonId, key, attribute, values, label, whenAuto) {
     var button = document.getElementById(buttonId), value = store.get(key) || 'auto';
+    if (!button) return function () {};
     if (values.indexOf(value) < 0) value = 'auto';
     function apply() {
       var use = value === 'auto' ? whenAuto() : value;
       if (use) root.setAttribute(attribute, use); else root.removeAttribute(attribute);
-      button.textContent = label + ': ' + (label === 'Text' && value === 'auto' ? 'normal' : LABELS[value]);
+      var shown = label === 'Text' && value === 'auto' ? 'normal' : LABELS[value];
+      button.textContent = label;
+      button.setAttribute('data-value', shown);
+      button.setAttribute('aria-label', label + ': ' + shown);
       settle();
     }
     button.addEventListener('click', function () {
       value = values[(values.indexOf(value) + 1) % values.length];
       store.set(key, value);
       apply();
+      frisson(button, label);
     });
     apply();
     return apply;
+  }
+
+  // Frisson: a shimmer of high bells or a far roll of thunder, at a whisper, only ever after a press.
+  // localStorage tln-quiet = 1 silences it.
+  var audio = null;
+  function frisson(button, label) {
+    button.classList.remove('glint'); void button.offsetWidth; button.classList.add('glint');
+    clearTimeout(button.glintTimer); button.glintTimer = setTimeout(function () { button.classList.remove('glint'); }, 1200);
+    if (store.get('tln-quiet') === '1') return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audio = audio || new Ctx();
+      if (audio.state === 'suspended') audio.resume();
+      var t = audio.currentTime + 0.01, out = audio.createGain();
+      out.gain.value = 0.9; out.connect(audio.destination);
+      if (label === 'Columns' || Math.random() < 0.25) thunder(audio, out, t); else sparkle(audio, out, t, label === 'Text' ? 1.5 : 1);
+    } catch (e) {}
+  }
+  function sparkle(ctx, out, t, lift) {
+    var notes = [2637, 3136, 3520, 3951, 4699];
+    for (var i = 0; i < 4; i++) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), at = t + i * 0.045 + Math.random() * 0.02;
+      o.type = 'sine'; o.frequency.value = notes[Math.floor(Math.random() * notes.length)] * lift;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.006, at + 0.004); g.gain.exponentialRampToValueAtTime(0.00001, at + 0.35);
+      o.connect(g); g.connect(out); o.start(at); o.stop(at + 0.4);
+    }
+  }
+  function thunder(ctx, out, t) {
+    var length = 1.6, buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * length), ctx.sampleRate), data = buffer.getChannelData(0), last = 0;
+    for (var i = 0; i < data.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; data[i] = last * 3.5; } // brown noise
+    var src = ctx.createBufferSource(), low = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buffer; low.type = 'lowpass'; low.frequency.value = 140;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.03, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    src.connect(low); low.connect(g); g.connect(out); src.start(t); src.stop(t + length);
   }
   cycler('theme-toggle', 'tln-theme', 'data-theme', ['auto', 'light', 'dark'], 'Theme', function () { return ''; });
   cycler('size-toggle', 'tln-size', 'data-size', ['auto', 'larger', 'smaller'], 'Text', function () { return ''; });

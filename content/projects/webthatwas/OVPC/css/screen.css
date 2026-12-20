@@ -1,0 +1,5 @@
+/* Master styles all Generic section on screen media */
+@import url("formattingMaster.css");
+@import url("formattingNavigation.css");
+@import url("layoutMaster.css");
+@import url("store.css");

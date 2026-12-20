@@ -1,0 +1,30 @@
+name: friends
+# Once a week, visit the friends of the site, gather their news into the Friends' feed page,
+# commit it if anything changed, and ask the pages workflow to publish.
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: friends
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node bin/friends.js
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add content/friends.json "content/garden/Friends of the site.md" "content/garden/Friends' feed.md"
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git -c user.name="friends-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Friends' feed: weekly gathering"
+          git push
+          gh workflow run pages.yml --ref main
