@@ -36,6 +36,16 @@ Colour 1 is the **LN**, colour 2 the box around it, colour 3 **The Longest Now**
   the current reading.
 - **Status:** built 2026-12-19, not yet pushed.
 
+## Calendar
+
+The archive's list of years and months, each with its count of posts, one line apiece, with no rules
+or extra space between months. In the side column of a year or month page only that year is open,
+so the list fits without scrolling; a click opens any other year. On `/archive/` every year is open,
+set in columns.
+
+- **Where:** `calendar()` in `lib/render.js`; styles under `.calendar` in `theme/style.css`.
+- **Status:** built 2026-12-20, not yet pushed.
+
 ## Captcha puzzles
 
 The small pictures a commenter answers with one click instead of a captcha: sparkline-shaped strips
@@ -54,6 +64,17 @@ a puzzle.
   3: the picture must be read; 4: a pattern must be inferred; 5: inference plus a small target or
   low contrast. Per-kind rules are in `RUBRIC` in `lib/puzzles.js`.
 - **Status:** live.
+
+## Clip
+
+How a snippet of text is shortened: cut at about the length wanted, always on a word break. A word
+the cut falls inside is finished, unless it is longer than 15 characters, in which case it is
+dropped. An ellipsis marks the cut. Used for backlink excerpts (about 220 characters) and link
+popups (about 280).
+
+- **Where:** `clip()` in `lib/core.js`, used by `excerptOf` there and the Backlinks box in
+  `lib/render.js`. Fragment cache bumped (`FRAGMENT_VERSION`) so old cuts are rebuilt.
+- **Status:** built 2026-12-20, not yet pushed.
 
 ## Curator
 
@@ -117,6 +138,16 @@ is published as it is, so a project is updated by dropping files in.
   `status: draft` hides a project and anything else shows it.
 - **History:** 2026-12-19, SJK set out the stages and who sees each (future theory, not v1).
 
+## Snug
+
+The site-wide spacing rule (SJK, 2026-12-20): use white space thoughtfully and sparingly, avoid
+lines that hold a single short item, and fit things on one screen where possible. Applied to
+headings, paragraphs, lists, side boxes, the archive stream, the sidebar and comments; short facts
+share a line (the home page's site counts, "Edit · Permanent link" in This page).
+
+- **Where:** `theme/style.css` throughout; small markup changes in `lib/render.js`.
+- **Status:** built 2026-12-20, not yet pushed. New features should follow it.
+
 ## Tally
 
 Visits to the site and the countries they come from, in a box in the sidebar of every page
@@ -133,8 +164,8 @@ for it. Readers with Global Privacy Control or Do Not Track on are not counted, 
     reply says, shared by both counters.
   - *Tally Worker*: a Cloudflare Worker with one D1 table, counting for the static site on GitHub Pages.
   - *Service tally*: the same counters kept by the site's own service in `data/tally.json`.
-- **Status:** built 2026-12-19, not yet pushed. The Worker is not deployed yet (needs a free
-  Cloudflare account; steps in `docs/tally.md`).
+- **Status:** built 2026-12-19, not yet pushed. Tally Worker deployed 2026-12-20 at
+  `https://tally.wwsjd.workers.dev/` (named in `site.json`); counting starts once the site is pushed.
 
 ## Trowel
 
@@ -165,6 +196,8 @@ Pages build republishes the site a minute or two later. No outside service beyon
 |---|---|---|
 | Almanac | logo colours over time | Almanac |
 | byLetter, byPosition | word-puzzle patterns | Captcha puzzles |
+| Calendar | archive years and months with counts | Calendar |
+| Clip | word-break snippets | Clip |
 | cube, odd, peak, saddle, spark, word | puzzle kinds | Captcha puzzles |
 | Curator | site host and search | Curator |
 | Day sway | part of the Year wheel | Almanac |
@@ -180,6 +213,7 @@ Pages build republishes the site a minute or two later. No outside service beyon
 | Page guard | conflict and rename check | Trowel |
 | Projects | showcase at /o/ | Projects (/o/) |
 | Service tally | the service's own counter | Tally |
+| Snug | site-wide spacing rule | Snug |
 | Stage | a project's development stage | Projects (/o/) |
 | Stage gate | who sees a project at each stage | Projects (/o/) |
 | Tally | visits and countries in the sidebar | Tally |

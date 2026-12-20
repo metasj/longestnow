@@ -44,6 +44,12 @@ The reply to `POST` (body `{"path", "visit", "count"}`) and to `GET /?path=` is:
 
 ## Deploying the Worker (once, about ten minutes)
 
+Deployed 2026-12-20 at `https://tally.wwsjd.workers.dev/`, which `site.json` names. The steps below
+are for a fresh deploy or a second copy.
+
+Cloudflare now prefers its newer `cf` command line (https://developers.cloudflare.com/cf/); the
+`wrangler` commands below still work, and `npx wrangler` says how to move to `cf` when it starts.
+
 1. Make a free Cloudflare account at dash.cloudflare.com. The domain can stay at Namecheap.
 2. In `worker/tally/`: `npx wrangler login`, then `npx wrangler d1 create tally`, and paste the
    `database_id` it prints into `wrangler.toml`.

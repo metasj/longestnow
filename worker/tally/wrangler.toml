@@ -11,7 +11,7 @@ ORIGINS = "https://longestnow.org,https://www.longestnow.org,http://localhost:80
 [[d1_databases]]
 binding = "DB"
 database_name = "tally"
-database_id = "REPLACE-WITH-ID"
+database_id = "3be0c31a-38d0-41d6-80d6-9ec24b88826a"
 
 # No request logs: Cloudflare would otherwise keep each request, address included, for a few days.
 [observability]
