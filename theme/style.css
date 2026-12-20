@@ -267,6 +267,23 @@ mark.anchored.lit, mark.anchored:target { background: var(--wash); border-bottom
 @media print { #sidebar, .context, #comment-form, #bg, #talk-toggle { display: none !important; } #page { display: block; max-width: 38rem; } }
 
 /* The Tally, in the sidebar */
-#tally .tally-total { margin: 0.2rem 0; }
-#tally .tally-flags { margin: 0.2rem 0; line-height: 1.6; }
-#tally .tally-flags span { white-space: nowrap; }
+.tally p { margin: 0.15rem 0; }
+.tally .tally-flags { line-height: 1.5; }
+.tally .tally-flags span { white-space: nowrap; }
+
+/* Calendar banding: the faintest wash behind every third year and every third month, to break up the long list. */
+.calendar details.cal-year.band > summary, .calendar li.band { background: rgba(0, 0, 0, 0.028); }
+:root[data-theme='dark'] .calendar details.cal-year.band > summary, :root[data-theme='dark'] .calendar li.band { background: rgba(255, 255, 255, 0.035); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .calendar details.cal-year.band > summary, :root:not([data-theme='light']) .calendar li.band { background: rgba(255, 255, 255, 0.035); } }
+
+/* Feedback: the small box that "Feedback welcome!" opens over the page. */
+#feedback { width: 22rem; max-width: 92vw; padding: 0.7rem 0.8rem 0.5rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); box-shadow: 4px 4px 0 var(--rule); font-size: 0.86rem; }
+#feedback::backdrop { background: rgba(0, 0, 0, 0.12); }
+#feedback form { margin: 0; }
+#feedback textarea { display: block; width: 100%; margin: 0 0 0.4rem; line-height: 1.4; }
+#feedback .row { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+#feedback .row button { font-size: 0.78rem; padding: 0.15rem 0.6rem; }
+#feedback .cancel { color: var(--quiet); border-color: var(--rule); }
+#feedback .status { color: var(--quiet); font-style: italic; font-size: 0.78rem; }
+#feedback .hp { position: absolute; left: -200vw; }
+#sidebar .proto a { color: var(--ink); font-style: normal; }

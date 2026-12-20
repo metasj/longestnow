@@ -41,7 +41,8 @@ Colour 1 is the **LN**, colour 2 the box around it, colour 3 **The Longest Now**
 The archive's list of years and months, each with its count of posts, one line apiece, with no rules
 or extra space between months. In the side column of a year or month page only that year is open,
 so the list fits without scrolling; a click opens any other year. On `/archive/` every year is open,
-set in columns.
+set in columns. Every third year, and every third month under a year, has the faintest wash behind
+it (*Calendar band*), to break up the long list.
 
 - **Where:** `calendar()` in `lib/render.js`; styles under `.calendar` in `theme/style.css`.
 - **Status:** built 2026-12-20, not yet pushed.
@@ -101,6 +102,19 @@ or are requested as gifts.
 - **Status:** designed and prototyped; not wired in. Waiting on the item list, stores, gift rules
   and the choice of address.
 
+## Feedback
+
+"Feedback welcome!" at the foot of the sidebar opens a small box over the page, without leaving it.
+A reader writes a note and sends it. Each note keeps the page's address, the time, and the name the
+reader gave when commenting in the same browsing session, if any (sessionStorage, this tab only).
+No address, cookie or browser string is kept.
+
+- **Where:** `theme/feedback.js` (the box), `lib/feedback.js` (checks a note). On the live site notes go
+  to the Tally Worker, `POST /feedback` (`worker/tally/feedback.mjs`), into the D1 table `feedback`;
+  read them with `npx wrangler d1 execute tally --remote --command "SELECT * FROM feedback ORDER BY t DESC"`.
+  With the local service they go to `data/feedback.jsonl`. Tests in `test/feedback.test.js`.
+- **Status:** built 2026-12-20, not yet pushed. Needs the new table and a Worker deploy.
+
 ## Ledger
 
 The changelog of page edits: one JSON line per edit, kept in `content/ledger.jsonl` and committed
@@ -143,23 +157,24 @@ is published as it is, so a project is updated by dropping files in.
 The site-wide spacing rule (SJK, 2026-12-20): use white space thoughtfully and sparingly, avoid
 lines that hold a single short item, and fit things on one screen where possible. Applied to
 headings, paragraphs, lists, side boxes, the archive stream, the sidebar and comments; short facts
-share a line (the home page's site counts, "Edit · Permanent link" in This page).
+share a line (the home page's site counts, "Edit · Permanent link" in This page). Explanations and
+asides go in a hover (a title), not on the page.
 
 - **Where:** `theme/style.css` throughout; small markup changes in `lib/render.js`.
 - **Status:** built 2026-12-20, not yet pushed. New features should follow it.
 
 ## Tally
 
-Visits to the site and the countries they come from, in a box in the sidebar of every page
-("6,812 visits from 74 countries", the top flags, page views in all and of this page). Counted
+Visits to the site and the countries they come from, in The site box in the right-hand column
+("6,812 visits from 74 countries", then the top flags; page views are in the hover). Counted
 without cookies; the reader's address is never read or kept, only the country Cloudflare looks up
 for it. Readers with Global Privacy Control or Do Not Track on are not counted, nor are robots.
 
-- **Where:** the `#tally` box in the sidebar; `theme/tally.js`, `lib/tally.js`, `worker/tally/`
+- **Where:** the `.tally` part of The site box; `theme/tally.js`, `lib/tally.js`, `worker/tally/`
   (`tally.mjs`, `schema.sql`, `wrangler.toml`), `POST /api/tally` on the service; `"tally"` in
   `site.json` names the Worker. Tests in `test/tally.test.js`. Spec and deploy steps: `docs/tally.md`.
 - **Parts:**
-  - *Tally box*: the sidebar box, filled by the page script; hidden until there is a count.
+  - *Tally box*: the line and flags in The site box, filled by the page script; hidden until there is a count.
   - *Tally rule*: the one rule for what a page view adds (views, visits, country, page) and what a
     reply says, shared by both counters.
   - *Tally Worker*: a Cloudflare Worker with one D1 table, counting for the static site on GitHub Pages.
@@ -197,12 +212,14 @@ Pages build republishes the site a minute or two later. No outside service beyon
 | Almanac | logo colours over time | Almanac |
 | byLetter, byPosition | word-puzzle patterns | Captcha puzzles |
 | Calendar | archive years and months with counts | Calendar |
+| Calendar band | faint wash on every third row | Calendar |
 | Clip | word-break snippets | Clip |
 | cube, odd, peak, saddle, spark, word | puzzle kinds | Captcha puzzles |
 | Curator | site host and search | Curator |
 | Day sway | part of the Year wheel | Almanac |
 | Difficulty rubric | puzzle levels 1 to 5 | Captcha puzzles |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
+| Feedback | reader notes from the sidebar | Feedback |
 | Finder | the curator's search | Curator |
 | Fork | split-complement colours | Almanac |
 | Gamut guard | keeps colours displayable | Almanac |
@@ -217,7 +234,7 @@ Pages build republishes the site a minute or two later. No outside service beyon
 | Stage | a project's development stage | Projects (/o/) |
 | Stage gate | who sees a project at each stage | Projects (/o/) |
 | Tally | visits and countries in the sidebar | Tally |
-| Tally box | the sidebar box | Tally |
+| Tally box | the count in The site box | Tally |
 | Tally rule | what a page view adds | Tally |
 | Tally Worker | counter for the static site | Tally |
 | Trowel | admin's in-browser editor | Trowel |

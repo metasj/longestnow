@@ -6,6 +6,7 @@
 // The country comes from Cloudflare's own lookup of the connecting address (request.cf.country).
 // The address itself is never read, stored or logged by this code. See docs/tally.md.
 import tally from '../../lib/tally.js';
+import { feedbackRoute } from './feedback.mjs';
 
 // The counters live in one D1 table: tally(k TEXT PRIMARY KEY, n INTEGER NOT NULL). See schema.sql.
 export function d1Store(db) {
@@ -35,6 +36,7 @@ export async function handle(request, env, store = d1Store(env.DB)) {
   const reply = (status, body) => new Response(JSON.stringify(body), { status, headers });
 
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...headers, 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type' } });
+  if (new URL(request.url).pathname === '/feedback') return feedbackRoute(request, env, reply, allowed(env, origin));
   if (request.method === 'GET') return reply(200, await tally.hit(store, { count: false, path: new URL(request.url).searchParams.get('path') }));
   if (request.method !== 'POST') return reply(405, { error: 'GET or POST' });
 

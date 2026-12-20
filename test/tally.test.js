@@ -85,12 +85,14 @@ test('the site’s own service keeps the same counters in data/tally.json', asyn
   assert.deepStrictEqual(JSON.parse(read(dir, 'data/tally.json')), { views: 2, 'p:/': 2, visits: 1, 'c:BR': 1 });
 });
 
-test('every page carries the Tally box and script; site.json says where the Worker is', () => {
+test('every page counts; the home page shows the Tally in The site box; site.json says where the Worker is', () => {
   const dir = site();
   make(dir);
   assert.ok(exists(dir, 'out/assets/tally.js'));
   let home = read(dir, 'out/index.html');
-  assert.ok(home.includes('<div id="tally" class="box" hidden></div>') && home.includes('assets/tally.js'));
+  assert.ok(home.includes('<div class="tally" hidden></div>') && home.includes('assets/tally.js'));
+  assert.ok(!home.includes('visits counted'), 'the old build-time count is gone');
+  assert.ok(read(dir, 'out/archive/index.html').includes('assets/tally.js'));
   assert.ok(!home.includes('data-tally'));
   const config = JSON.parse(read(dir, 'site.json'));
   fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ ...config, tally: 'https://tally.example.workers.dev/' }));

@@ -1,12 +1,13 @@
-// The Tally, in the sidebar: visits to the site and the countries they came from.
+// The Tally: visits to the site and the countries they came from, shown in The site box where a page has one
+// (every .tally element). Every page counts, whether or not it shows the Tally.
 // It counts once per page view, with no cookie. A browsing session's first page also counts as a visit;
 // sessionStorage remembers that for this tab only, and it is gone when the tab closes.
 // A reader who asks not to be tracked (Global Privacy Control or Do Not Track) sees the Tally but is not counted.
 (function () {
   'use strict';
   var root = document.documentElement;
-  var box = document.getElementById('tally');
-  if (!box || !window.fetch) return;
+  var boxes = document.querySelectorAll('.tally');
+  if (!window.fetch) return;
 
   var SITE = new URL('../', document.currentScript.src);
   var endpoint = root.dataset.tally
@@ -42,11 +43,12 @@
     return node;
   }
 
-  function show(t) {
-    if (!t || !t.views) return;
+  function fill(box, t) {
     var known = t.countries.filter(function (c) { return c[0] !== 'XX'; }).length;
     box.textContent = '';
-    box.appendChild(el('h2', {}, 'Tally'));
+    // The fine print lives in the hover, not on the page.
+    box.title = number(t.views) + ' page views in all' + (t.page ? ', ' + number(t.page) + ' of this page' : '')
+      + '. Counted without cookies; no addresses are kept.';
     box.appendChild(el('p', { 'class': 'tally-total' },
       number(t.visits) + ' visit' + (t.visits === 1 ? '' : 's') + ' from ' + number(known) + ' countr' + (known === 1 ? 'y' : 'ies')));
     var flags = el('p', { 'class': 'tally-flags' });
@@ -55,11 +57,14 @@
       flags.appendChild(span);
       flags.appendChild(document.createTextNode(' '));
     });
-    if (t.countries.length > 8) flags.appendChild(el('span', { 'class': 'ctx' }, 'and ' + (t.countries.length - 8) + ' more'));
+    if (t.countries.length > 8) flags.appendChild(el('span', { 'class': 'tally-more' }, 'and ' + (t.countries.length - 8) + ' more'));
     box.appendChild(flags);
-    box.appendChild(el('p', { 'class': 'ctx' },
-      number(t.views) + ' page views in all' + (t.page ? ', ' + number(t.page) + ' of this page' : '') + '. Counted without cookies; no addresses are kept.'));
     box.hidden = false;
+  }
+
+  function show(t) {
+    if (!t || !t.views) return;
+    for (var i = 0; i < boxes.length; i++) fill(boxes[i], t);
   }
 
   fetch(endpoint, {

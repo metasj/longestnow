@@ -1,8 +1,10 @@
 # The Tally
 
-Visits to the site and the countries they come from, shown in a box in the sidebar of every page:
+Visits to the site and the countries they come from, shown in The site box in the right-hand column
+(home page and Recent changes); every page counts. Page views and the privacy note are in its hover:
 
-> **Tally** · 6,812 visits from 74 countries · 🇺🇸 2,301 🇬🇧 611 🇩🇪 402 … · 19,040 page views in all, 37 of this page.
+> 6,812 visits from 74 countries
+> 🇺🇸 2,301 🇬🇧 611 🇩🇪 402 …
 
 ## What is counted, and what is not
 
@@ -24,8 +26,8 @@ the trade is deliberate.
 
 ## Parts
 
-- *Tally box*: `<div id="tally">` in the sidebar, filled by `theme/tally.js`; hidden until there is
-  something to show, and stays hidden wherever nothing counts.
+- *Tally box*: any `<div class="tally">` (today, in The site box), filled by `theme/tally.js`;
+  hidden until there is something to show. Moved out of the left sidebar 2026-12-20.
 - *Tally rule*: `lib/tally.js`, the one rule for what a hit adds (`additions`) and what a reply says
   (`summary`). Shared by both counters below.
 - *Tally Worker*: `worker/tally/`, a Cloudflare Worker with one D1 table, for the static site on

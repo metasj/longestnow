@@ -159,13 +159,11 @@
 
   function account() {
     accountBox.textContent = '';
-    if (!live) {
-      accountBox.appendChild(el('p', { 'class': 'quiet' }, 'Names, comments and editing need the site’s service, which is not running in this demonstration.'));
-      return;
-    }
+    // Without the service there is nothing to sign in to, so the box stays empty (the comment form says why, if asked).
+    if (!live) return;
     if (!me) {
-      var form = el('form'), status = el('p', { 'class': 'quiet' }, 'A name is enough to comment freely and to edit the wiki.');
-      var name = el('input', { name: 'name', placeholder: 'A name', autocomplete: 'username' });
+      var form = el('form'), status = el('p', { 'class': 'quiet' });
+      var name = el('input', { name: 'name', placeholder: 'A name', autocomplete: 'username', title: 'A name is enough to comment freely and to edit the wiki.' });
       var password = el('input', { name: 'password', placeholder: 'Password, if you have one', type: 'password', autocomplete: 'current-password' });
       form.appendChild(name); form.appendChild(password); form.appendChild(el('button', {}, 'Join or sign in')); form.appendChild(status);
       form.addEventListener('submit', function (e) {
@@ -208,7 +206,7 @@
     old.replaceWith(form); // a fresh copy carries no listeners from an earlier pass
 
     var puzzle = form.querySelector('.puzzle'), box = form.querySelector('.pz'), ask = form.querySelector('.ask'), typed = form.querySelector('.typed');
-    var send = form.querySelector('button[type=submit]'), result = form.querySelector('.result'), note = form.querySelector('.quiet'), on = form.querySelector('.on');
+    var send = form.querySelector('button[type=submit]'), result = form.querySelector('.result'), on = form.querySelector('.on');
     var current = null, pass = null, ring = null, mark = null, wantWords = false;
 
     function show(dealt) {
@@ -282,7 +280,7 @@
     showAnchor();
 
     form.querySelector('.who').hidden = puzzle.hidden = !!me;
-    if (me) { note.textContent = 'Signed in as ' + me.name + '. Select some words in the text first to comment on them in particular.'; send.disabled = false; }
+    if (me) { result.textContent = 'Signed in as ' + me.name + '.'; send.disabled = false; }
     else if (live) show(challenge);
     else fresh();
 
@@ -302,6 +300,7 @@
       e.preventDefault();
       var author = me ? me.name : form.author.value.trim(), body = form.body.value.trim();
       if (!author || !body) { result.textContent = 'A name and a comment are both needed.'; return; }
+      try { sessionStorage.setItem('tln-name', author); } catch (err) {}   // Feedback (theme/feedback.js) signs with it, this tab only
       if (!live) {
         shown(author, body, 'held for review, visible only to you');
         result.textContent = 'This is a demonstration with no service behind it, so nothing was stored.';
