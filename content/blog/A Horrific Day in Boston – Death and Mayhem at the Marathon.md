@@ -6,7 +6,6 @@ date: "2013-04-15"
 updated: "2013-04-16"
 tags: ["indescribable", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/15/a-horrific-day-in-boston-death-and-mayhem-at-the-marathon/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/15/a-horrific-day-in-boston-death-and-mayhem-at-the-marathon/"
 ---

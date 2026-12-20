@@ -6,7 +6,6 @@ date: "2011-02-06"
 updated: "2011-02-18"
 tags: ["Blogroll", "chain-gang", "international", "poetic justice", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/02/06/la-voz-del-mako/"
 source: "https://archive.blogs.harvard.edu/sj/2011/02/06/la-voz-del-mako/"
 ---

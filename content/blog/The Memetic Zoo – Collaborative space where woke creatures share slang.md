@@ -6,7 +6,6 @@ date: "2017-01-23"
 updated: "2017-03-09"
 tags: ["Glory, glory, glory", "noetic", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2017/01/23/memetic-zoo-collaborative-space-woke-creatures-share-slang/"
 source: "https://archive.blogs.harvard.edu/sj/2017/01/23/memetic-zoo-collaborative-space-woke-creatures-share-slang/"
 ---

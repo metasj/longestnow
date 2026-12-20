@@ -5,7 +5,6 @@ slug: "intent-is-little-interpretation-is-everything"
 date: "2005-10-04"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/04/intent-is-little-interpretation-is-everything/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/04/intent-is-little-interpretation-is-everything/"
 ---

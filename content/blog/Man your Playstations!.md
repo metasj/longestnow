@@ -5,7 +5,6 @@ slug: "man-your-playstations"
 date: "2003-05-27"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/27/man-your-playstations/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/27/man-your-playstations/"
 ---

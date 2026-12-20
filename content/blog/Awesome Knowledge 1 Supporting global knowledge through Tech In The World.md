@@ -5,7 +5,6 @@ slug: "awesome-knowledge-1-supporting-global-knowledge-through-tech-in-the-world
 date: "2012-12-23"
 tags: ["knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/23/awesome-knowledge-1-supporting-global-knowledge-through-tech-in-the-world/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/23/awesome-knowledge-1-supporting-global-knowledge-through-tech-in-the-world/"
 ---

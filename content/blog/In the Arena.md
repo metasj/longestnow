@@ -5,7 +5,6 @@ slug: "in-the-arena"
 date: "2003-05-13"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/13/in-the-arena/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/13/in-the-arena/"
 ---

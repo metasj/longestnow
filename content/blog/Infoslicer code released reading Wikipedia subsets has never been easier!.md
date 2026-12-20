@@ -5,7 +5,6 @@ slug: "infoslicer-code-released-reading-wikipedia-subsets-has-never-been-easier"
 date: "2009-02-12"
 updated: "2009-03-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/02/12/infoslicer-code-released-reading-wikipedia-subsets-has-never-been-easier/"
 source: "https://archive.blogs.harvard.edu/sj/2009/02/12/infoslicer-code-released-reading-wikipedia-subsets-has-never-been-easier/"
 ---

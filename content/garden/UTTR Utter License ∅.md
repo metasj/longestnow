@@ -7,7 +7,6 @@ updated: "2023-02-17"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/utter/"
 source: "https://archive.blogs.harvard.edu/sj/utter/"
 ---

@@ -5,7 +5,6 @@ slug: "boston-wiki-wednesday-2-tonight"
 date: "2006-04-05"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/05/boston-wiki-wednesday-2-tonight/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/05/boston-wiki-wednesday-2-tonight/"
 ---

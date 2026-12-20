@@ -5,7 +5,6 @@ slug: "britannica-compared-to-wp"
 date: "2004-03-24"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/24/britannica-compared-to-wp/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/24/britannica-compared-to-wp/"
 ---

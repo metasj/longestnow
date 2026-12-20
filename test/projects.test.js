@@ -50,6 +50,33 @@ test('projects get a showcase at /o/ and a landing page each, with their files b
   assert.ok(!exists(dir, 'out', 'o', 'bagel', 'index.md'));
   assert.ok(!exists(dir, 'out', 'o', 'leopard'));
   assert.ok(exists(dir, '.preview', 'o', 'leopard', 'index.html'), 'the preview shows drafts');
+  assert.match(read(dir, 'out', 'index.html'), /<li data-members-only hidden><a href="o\/">Projects</);
+  // Kept for members until site.json opens them: a note for others, no search engines, no listing.
+  assert.match(landing, /<html lang="en" data-members-only/);
+  assert.match(landing, /<meta name="robots" content="noindex">/);
+  assert.match(landing, /class="members-gate"/);
+  assert.ok(!exists(dir, 'out', 'o', 'projects.json'));
+  assert.ok(!JSON.parse(read(dir, 'out', 'search-index.json')).entries.some(e => String(e.u || '').startsWith('o/')), 'search leaves them out');
+});
+
+test('with "projects": "public" in site.json, projects are open to everyone', () => {
+  const dir = withProjects();
+  const site = JSON.parse(read(dir, 'site.json'));
+  fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ ...site, projects: 'public' }));
+  make(dir);
+  const landing = read(dir, 'out', 'o', 'bagel', 'index.html');
+  assert.doesNotMatch(landing, /<html lang="en" data-members-only|noindex|class="members-gate"/);
   assert.deepStrictEqual(JSON.parse(read(dir, 'out', 'o', 'projects.json')).map(p => p.short), ['bagel']);
-  assert.match(read(dir, 'out', 'index.html'), /href="o\/">Projects</);
+  assert.match(read(dir, 'out', 'index.html'), /<li data-members-only><a href="o\/">Projects</);
+});
+
+test('a project with an address of its own is served there, and not under /o/', () => {
+  const dir = withProjects();
+  const file = path.join(dir, 'content', 'projects', 'bagel', 'index.md');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('title: Bagel slicer', 'title: Bagel slicer\naddress: bagels/'));
+  make(dir);
+  assert.match(read(dir, 'out', 'bagels', 'index.html'), /<h1>Bagel slicer<\/h1>/);
+  assert.ok(exists(dir, 'out', 'bagels', 'demo', 'index.html'), 'its files move with it');
+  assert.ok(!exists(dir, 'out', 'o', 'bagel'));
+  assert.match(read(dir, 'out', 'o', 'index.html'), /href="\.\.\/bagels\/"/);
 });

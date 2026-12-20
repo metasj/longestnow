@@ -5,7 +5,6 @@ slug: "best-use-of-floating-head-ever"
 date: "2004-10-24"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/24/best-use-of-floating-head-ever/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/24/best-use-of-floating-head-ever/"
 ---

@@ -5,7 +5,6 @@ slug: "sustainability-camp-update"
 date: "2008-10-16"
 updated: "2008-10-17"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/16/sustainability-camp-update/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/16/sustainability-camp-update/"
 ---

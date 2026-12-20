@@ -6,7 +6,6 @@ date: "2012-03-14"
 updated: "2012-03-15"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/03/14/happy-pi-day-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/03/14/happy-pi-day-2/"
 ---

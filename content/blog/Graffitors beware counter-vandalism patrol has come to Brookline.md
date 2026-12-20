@@ -6,7 +6,6 @@ date: "2012-05-25"
 updated: "2012-05-26"
 tags: ["fly-by-wire", "indescribable", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/25/graffiti-beware-brookline-counter-vandalis/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/25/graffiti-beware-brookline-counter-vandalis/"
 ---

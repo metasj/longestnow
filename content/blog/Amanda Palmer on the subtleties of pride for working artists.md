@@ -5,7 +5,6 @@ slug: "amanda-palmer-on-the-subtleties-of-pride-for-working-artists"
 date: "2012-09-16"
 tags: ["gustatory", "meta", "poetic justice", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/16/amanda-palmer-on-the-subtleties-of-pride-for-working-artists/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/16/amanda-palmer-on-the-subtleties-of-pride-for-working-artists/"
 ---

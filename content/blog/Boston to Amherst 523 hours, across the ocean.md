@@ -6,7 +6,6 @@ date: "2012-12-16"
 updated: "2012-12-28"
 tags: ["indescribable", "international", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/16/boston-to-amherst-523-hours-across-the-ocean/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/16/boston-to-amherst-523-hours-across-the-ocean/"
 ---

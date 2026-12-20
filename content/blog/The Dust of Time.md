@@ -5,7 +5,6 @@ slug: "the-dust-of-time"
 date: "2004-12-11"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/11/the-dust-of-time/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/11/the-dust-of-time/"
 ---

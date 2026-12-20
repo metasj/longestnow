@@ -5,7 +5,6 @@ slug: "enlightening-thoughts-on-nonlocality-from-the-great-serge-haroche"
 date: "2012-11-05"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/05/enlightening-thoughts-on-nonlocality-from-the-great-serge-haroche/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/05/enlightening-thoughts-on-nonlocality-from-the-great-serge-haroche/"
 ---

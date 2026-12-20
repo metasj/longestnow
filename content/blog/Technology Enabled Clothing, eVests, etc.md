@@ -5,7 +5,6 @@ slug: "technology-enabled-clothing-evests-etc"
 date: "2004-11-02"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/02/technology-enabled-clothing-evests-etc/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/02/technology-enabled-clothing-evests-etc/"
 ---

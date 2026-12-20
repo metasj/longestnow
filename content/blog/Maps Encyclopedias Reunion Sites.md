@@ -6,7 +6,6 @@ date: "2004-11-22"
 updated: "2004-11-23"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/22/maps-encyclopedias-reunion-sites/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/22/maps-encyclopedias-reunion-sites/"
 ---

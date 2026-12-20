@@ -6,7 +6,6 @@ date: "2023-05-08"
 updated: "2023-05-09"
 tags: ["Glory, glory, glory", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2023/05/08/right-to-the-city-on-communities-over-mere-commodities/"
 source: "https://archive.blogs.harvard.edu/sj/2023/05/08/right-to-the-city-on-communities-over-mere-commodities/"
 ---

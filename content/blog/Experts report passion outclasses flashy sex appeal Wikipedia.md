@@ -5,7 +5,6 @@ slug: "experts-report-passion-outclasses-flashy-sex-appeal-wikipedia"
 date: "2004-10-04"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/04/experts-report-passion-outclasses-flashy-sex-appeal-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/04/experts-report-passion-outclasses-flashy-sex-appeal-wikipedia/"
 ---

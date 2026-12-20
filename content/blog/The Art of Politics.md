@@ -5,7 +5,6 @@ slug: "the-art-of-politics"
 date: "2004-03-02"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/02/the-art-of-politics/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/02/the-art-of-politics/"
 ---

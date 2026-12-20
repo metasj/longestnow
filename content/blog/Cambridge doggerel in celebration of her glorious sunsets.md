@@ -6,7 +6,6 @@ date: "2013-10-18"
 updated: "2013-10-19"
 tags: ["Aasw", "Glory, glory, glory", "indescribable", "meta", "Not so popular", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/10/18/cambridge-doggerel-in-celebration-of-her-glorious-sunsets/"
 source: "https://archive.blogs.harvard.edu/sj/2013/10/18/cambridge-doggerel-in-celebration-of-her-glorious-sunsets/"
 ---

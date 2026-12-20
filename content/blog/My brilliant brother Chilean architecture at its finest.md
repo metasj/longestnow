@@ -6,7 +6,6 @@ date: "2011-05-14"
 updated: "2011-07-09"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/05/14/my-brilliant-brother/"
 source: "https://archive.blogs.harvard.edu/sj/2011/05/14/my-brilliant-brother/"
 ---

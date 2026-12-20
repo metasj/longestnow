@@ -5,7 +5,6 @@ slug: "lectric-company"
 date: "2003-08-17"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/17/lectric-company/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/17/lectric-company/"
 ---

@@ -6,7 +6,6 @@ date: "2011-01-27"
 updated: "2011-04-16"
 tags: ["Blogroll", "Glory, glory, glory", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/01/27/synergy-epitome/"
 source: "https://archive.blogs.harvard.edu/sj/2011/01/27/synergy-epitome/"
 ---

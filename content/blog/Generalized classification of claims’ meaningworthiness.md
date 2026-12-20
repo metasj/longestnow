@@ -6,7 +6,6 @@ date: "2019-01-03"
 updated: "2021-03-12"
 tags: ["Blogroll", "chain-gang", "ideonomy", "knowledge", "meta", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2019/01/03/generalized-claim-meaning-worthiness/"
 source: "https://archive.blogs.harvard.edu/sj/2019/01/03/generalized-claim-meaning-worthiness/"
 ---

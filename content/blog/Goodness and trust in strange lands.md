@@ -5,7 +5,6 @@ slug: "goodness-and-trust-in-strange-lands"
 date: "2005-08-19"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/19/goodness-and-trust-in-strange-lands/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/19/goodness-and-trust-in-strange-lands/"
 ---

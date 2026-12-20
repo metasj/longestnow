@@ -6,7 +6,6 @@ date: "2006-08-24"
 updated: "2006-08-25"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/08/24/how-to-criticize-wikipedia-lesson-0/"
 source: "https://archive.blogs.harvard.edu/sj/2006/08/24/how-to-criticize-wikipedia-lesson-0/"
 ---

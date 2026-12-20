@@ -5,7 +5,6 @@ slug: "pi-diddy-on-love"
 date: "2010-03-14"
 updated: "2010-03-15"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/03/14/pi-diddy-on-love/"
 source: "https://archive.blogs.harvard.edu/sj/2010/03/14/pi-diddy-on-love/"
 ---

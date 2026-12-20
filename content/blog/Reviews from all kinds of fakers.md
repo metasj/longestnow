@@ -6,7 +6,6 @@ date: "2004-08-17"
 updated: "2004-08-18"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/08/17/reviews-from-all-kinds-of-fakers/"
 source: "https://archive.blogs.harvard.edu/sj/2004/08/17/reviews-from-all-kinds-of-fakers/"
 ---

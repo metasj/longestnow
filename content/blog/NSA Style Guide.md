@@ -5,7 +5,6 @@ slug: "nsa-style-guide"
 date: "2004-04-08"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/08/nsa-style-guide/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/08/nsa-style-guide/"
 ---

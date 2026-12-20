@@ -5,7 +5,6 @@ slug: "accelerating-change"
 date: "2004-11-07"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/07/accelerating-change/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/07/accelerating-change/"
 ---

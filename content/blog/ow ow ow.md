@@ -4,7 +4,6 @@ title: "ow ow ow"
 slug: "ow-ow-ow"
 date: "2011-11-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2011/11/01/ow-ow-ow/"
 source: "https://archive.blogs.harvard.edu/sj/2011/11/01/ow-ow-ow/"
 ---

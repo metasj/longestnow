@@ -6,7 +6,6 @@ date: "2009-05-27"
 updated: "2009-07-21"
 tags: ["chain-gang", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/05/27/wikipedia-now-incompatible-with-third-party-gfdl-text/"
 source: "https://archive.blogs.harvard.edu/sj/2009/05/27/wikipedia-now-incompatible-with-third-party-gfdl-text/"
 ---

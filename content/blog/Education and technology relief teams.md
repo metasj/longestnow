@@ -6,7 +6,6 @@ date: "2006-07-03"
 updated: "2006-07-04"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/07/03/education-and-technology-relief-teams/"
 source: "https://archive.blogs.harvard.edu/sj/2006/07/03/education-and-technology-relief-teams/"
 ---

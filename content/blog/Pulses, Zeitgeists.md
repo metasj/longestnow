@@ -6,7 +6,6 @@ date: "2006-02-17"
 updated: "2006-02-18"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/17/pulses-zeitgeists/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/17/pulses-zeitgeists/"
 ---

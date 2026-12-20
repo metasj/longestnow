@@ -5,7 +5,6 @@ slug: "reality-publishing"
 date: "2004-03-26"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/26/reality-publishing/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/26/reality-publishing/"
 ---

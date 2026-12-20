@@ -5,7 +5,6 @@ slug: "what-you-see-is-what-you-wiki"
 date: "2005-08-30"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/30/what-you-see-is-what-you-wiki/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/30/what-you-see-is-what-you-wiki/"
 ---

@@ -5,7 +5,6 @@ slug: "texas-dui-campaign-and-jacqui"
 date: "2004-03-16"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/16/texas-dui-campaign-and-jacqui/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/16/texas-dui-campaign-and-jacqui/"
 ---

@@ -5,7 +5,6 @@ slug: "clark-puts-off-announcement"
 date: "2003-08-29"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/29/clark-puts-off-announcement/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/29/clark-puts-off-announcement/"
 ---

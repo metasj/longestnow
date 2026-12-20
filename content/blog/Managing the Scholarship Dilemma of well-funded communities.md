@@ -6,7 +6,6 @@ date: "2012-04-21"
 updated: "2012-04-24"
 tags: ["international", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/21/managing-the-scholarship-dilemma-of-funded-communities/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/21/managing-the-scholarship-dilemma-of-funded-communities/"
 ---

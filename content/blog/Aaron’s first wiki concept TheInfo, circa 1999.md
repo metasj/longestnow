@@ -5,7 +5,6 @@ slug: "aarons-first-wiki-concept-theinfo-circa-1999"
 date: "2013-01-14"
 updated: "2013-01-15"
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/14/aarons-first-wiki-concept-theinfo-circa-1999/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/14/aarons-first-wiki-concept-theinfo-circa-1999/"
 ---

@@ -5,7 +5,6 @@ slug: "bill-melinda-gates-foundation-medical-challenge"
 date: "2003-05-24"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/24/bill-melinda-gates-foundation-medical-challenge/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/24/bill-melinda-gates-foundation-medical-challenge/"
 ---

@@ -6,7 +6,6 @@ date: "2009-07-29"
 updated: "2009-08-01"
 tags: ["chain-gang", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/29/what-it-means-to-be-a-wikipedian/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/29/what-it-means-to-be-a-wikipedian/"
 ---

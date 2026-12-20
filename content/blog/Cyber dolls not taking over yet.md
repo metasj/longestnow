@@ -5,7 +5,6 @@ slug: "cyber-dolls-not-taking-over-yet"
 date: "2005-02-09"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/09/cyber-dolls-not-taking-over-yet/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/09/cyber-dolls-not-taking-over-yet/"
 ---

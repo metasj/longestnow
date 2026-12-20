@@ -5,7 +5,6 @@ slug: "ucsd-med-school"
 date: "2004-11-09"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/09/ucsd-med-school/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/09/ucsd-med-school/"
 ---

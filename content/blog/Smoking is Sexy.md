@@ -5,7 +5,6 @@ slug: "smoking-is-sexy"
 date: "2003-06-03"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/03/smoking-is-sexy/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/03/smoking-is-sexy/"
 ---

@@ -5,7 +5,6 @@ slug: "feats-of-clay"
 date: "2005-01-21"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/21/feats-of-clay/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/21/feats-of-clay/"
 ---

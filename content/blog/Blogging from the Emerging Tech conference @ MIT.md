@@ -5,7 +5,6 @@ slug: "blogging-from-the-emerging-tech-conference-mit"
 date: "2005-09-28"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/28/blogging-from-the-emerging-tech-conference-mit/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/28/blogging-from-the-emerging-tech-conference-mit/"
 ---

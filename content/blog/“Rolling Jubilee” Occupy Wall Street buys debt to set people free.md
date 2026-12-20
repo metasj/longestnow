@@ -5,7 +5,6 @@ slug: "rolling-jubilee-occupy-wall-street-buys-debt-to-set-people-free"
 date: "2012-11-09"
 tags: ["chain-gang", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/09/rolling-jubilee-occupy-wall-street-buys-debt-to-set-people-free/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/09/rolling-jubilee-occupy-wall-street-buys-debt-to-set-people-free/"
 ---

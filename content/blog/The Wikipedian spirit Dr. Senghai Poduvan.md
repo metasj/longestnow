@@ -5,7 +5,6 @@ slug: "dr-senghai-poduvan-my-hero"
 date: "2011-12-10"
 tags: ["chain-gang", "Glory, glory, glory", "international", "meta", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/12/10/dr-senghai-poduvan-my-hero/"
 source: "https://archive.blogs.harvard.edu/sj/2011/12/10/dr-senghai-poduvan-my-hero/"
 ---

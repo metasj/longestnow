@@ -6,7 +6,6 @@ date: "2005-09-05"
 updated: "2005-09-06"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/05/you-didnt-know-what-when/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/05/you-didnt-know-what-when/"
 ---

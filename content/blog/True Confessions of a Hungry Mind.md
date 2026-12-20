@@ -5,7 +5,6 @@ slug: "true-confessions-of-a-hungry-mind"
 date: "2005-07-07"
 updated: "2007-07-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/07/true-confessions-of-a-hungry-mind/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/07/true-confessions-of-a-hungry-mind/"
 ---

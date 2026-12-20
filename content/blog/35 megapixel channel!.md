@@ -5,7 +5,6 @@ slug: "35-megapixel-channel"
 date: "2004-05-14"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/14/35-megapixel-channel/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/14/35-megapixel-channel/"
 ---

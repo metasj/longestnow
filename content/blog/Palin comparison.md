@@ -5,7 +5,6 @@ slug: "palin-comparison"
 date: "2008-09-30"
 updated: "2008-10-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/30/palin-comparison/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/30/palin-comparison/"
 ---

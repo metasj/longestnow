@@ -5,7 +5,6 @@ slug: "wikimedia-is-protected-as-a-host-italian-courts-rule"
 date: "2013-06-26"
 tags: ["Blogroll", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/06/26/wikimedia-is-protected-as-a-host-italian-courts-rule/"
 source: "https://archive.blogs.harvard.edu/sj/2013/06/26/wikimedia-is-protected-as-a-host-italian-courts-rule/"
 ---

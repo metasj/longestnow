@@ -5,7 +5,6 @@ slug: "grassroots-events-in-june"
 date: "2008-05-18"
 updated: "2008-05-19"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/05/18/grassroots-events-in-june/"
 source: "https://archive.blogs.harvard.edu/sj/2008/05/18/grassroots-events-in-june/"
 ---

@@ -5,7 +5,6 @@ slug: "darl-mcbride-to-chris-sontag"
 date: "2004-02-03"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/03/darl-mcbride-to-chris-sontag/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/03/darl-mcbride-to-chris-sontag/"
 ---

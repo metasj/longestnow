@@ -5,7 +5,6 @@ slug: "happy-new-year"
 date: "2008-09-30"
 updated: "2008-10-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/30/happy-new-year/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/30/happy-new-year/"
 ---

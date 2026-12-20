@@ -4,7 +4,6 @@ title: "Welcome to the non-profit web"
 slug: "welcome-to-the-non-profit-web"
 date: "2007-10-03"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/03/welcome-to-the-non-profit-web/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/03/welcome-to-the-non-profit-web/"
 ---

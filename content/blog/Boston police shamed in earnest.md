@@ -5,7 +5,6 @@ slug: "cambridge-police-shamed-in-earnest"
 date: "2009-08-01"
 tags: ["chain-gang", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/08/01/cambridge-police-shamed-in-earnest/"
 source: "https://archive.blogs.harvard.edu/sj/2009/08/01/cambridge-police-shamed-in-earnest/"
 ---

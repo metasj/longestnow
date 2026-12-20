@@ -6,7 +6,6 @@ date: "2021-09-30"
 updated: "2022-05-11"
 tags: ["chain-gang", "fly-by-wire", "knowledge", "meta", "poetic justice", "Rogue content editor", "zyzzylvania"]
 author: "sj"
-comments: "closed"
 wp_path: "/2021/09/30/journal-level-fraud-elsevier-fakes-peer-review-of-covid-click-bait/"
 source: "https://archive.blogs.harvard.edu/sj/2021/09/30/journal-level-fraud-elsevier-fakes-peer-review-of-covid-click-bait/"
 ---

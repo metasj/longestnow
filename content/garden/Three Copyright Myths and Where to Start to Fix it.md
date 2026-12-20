@@ -6,7 +6,6 @@ date: "2012-11-20"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/three-copyright-myths-and-where-to-start-to-fix-it/"
 source: "https://archive.blogs.harvard.edu/sj/three-copyright-myths-and-where-to-start-to-fix-it/"
 ---

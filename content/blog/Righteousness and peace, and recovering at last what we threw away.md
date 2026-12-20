@@ -4,7 +4,6 @@ title: "Righteousness and peace, and recovering at last what we threw away"
 slug: "righteousness-and-peace-and-recovering-at-last-what-we-threw-away"
 date: "2014-10-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2014/10/04/righteousness-and-peace-and-recovering-at-last-what-we-threw-away/"
 source: "https://archive.blogs.harvard.edu/sj/2014/10/04/righteousness-and-peace-and-recovering-at-last-what-we-threw-away/"
 ---

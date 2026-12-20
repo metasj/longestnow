@@ -5,7 +5,6 @@ slug: "putclub"
 date: "2006-04-11"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/11/putclub/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/11/putclub/"
 ---

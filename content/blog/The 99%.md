@@ -6,7 +6,6 @@ date: "2011-10-16"
 updated: "2011-10-17"
 tags: ["chain-gang", "international", "meta", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/10/16/the-99/"
 source: "https://archive.blogs.harvard.edu/sj/2011/10/16/the-99/"
 ---

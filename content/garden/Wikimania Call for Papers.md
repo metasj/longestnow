@@ -6,7 +6,6 @@ date: "2005-02-17"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/wikimania-call-for-papers/"
 source: "https://archive.blogs.harvard.edu/sj/wikimania-call-for-papers/"
 ---

@@ -6,7 +6,6 @@ date: "2013-01-01"
 updated: "2013-01-02"
 tags: ["chain-gang", "international", "knowledge", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/01/happy-public-domain-day/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/01/happy-public-domain-day/"
 ---

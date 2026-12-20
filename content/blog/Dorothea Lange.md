@@ -4,7 +4,6 @@ title: "Dorothea Lange"
 slug: "dorothea-lange"
 date: "2008-09-30"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/30/dorothea-lange/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/30/dorothea-lange/"
 ---

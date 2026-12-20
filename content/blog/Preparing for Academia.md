@@ -5,7 +5,6 @@ slug: "preparing-for-academia"
 date: "2003-08-20"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/20/preparing-for-academia/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/20/preparing-for-academia/"
 ---

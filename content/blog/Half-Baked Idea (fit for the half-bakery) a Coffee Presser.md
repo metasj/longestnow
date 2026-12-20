@@ -5,7 +5,6 @@ slug: "half-baked-idea-fit-for-the-half-bakery-a-coffee-presser"
 date: "2013-02-20"
 tags: ["ideonomy", "international", "knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/02/20/half-baked-idea-fit-for-the-half-bakery-a-coffee-presser/"
 source: "https://archive.blogs.harvard.edu/sj/2013/02/20/half-baked-idea-fit-for-the-half-bakery-a-coffee-presser/"
 ---

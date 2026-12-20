@@ -6,7 +6,6 @@ date: "2006-06-19"
 updated: "2006-06-20"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/06/19/biowiki/"
 source: "https://archive.blogs.harvard.edu/sj/2006/06/19/biowiki/"
 ---

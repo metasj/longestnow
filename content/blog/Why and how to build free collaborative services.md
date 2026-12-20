@@ -5,7 +5,6 @@ slug: "why-and-how-to-build-free-collaborative-services"
 date: "2012-04-20"
 tags: ["chain-gang", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/20/why-and-how-to-build-free-collaborative-services/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/20/why-and-how-to-build-free-collaborative-services/"
 ---

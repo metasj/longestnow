@@ -5,7 +5,6 @@ slug: "shipley-wil-shipley"
 date: "2006-11-03"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/03/shipley-wil-shipley/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/03/shipley-wil-shipley/"
 ---

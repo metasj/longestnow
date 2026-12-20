@@ -5,7 +5,6 @@ slug: "kaltura-video-remixed-for-all"
 date: "2007-12-09"
 tags: ["Glory, glory, glory", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/12/09/kaltura-video-remixed-for-all/"
 source: "https://archive.blogs.harvard.edu/sj/2007/12/09/kaltura-video-remixed-for-all/"
 ---

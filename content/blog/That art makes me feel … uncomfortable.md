@@ -6,7 +6,6 @@ date: "2012-12-03"
 updated: "2012-12-04"
 tags: ["%a la mod", "citation needed", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/03/that-art-makes-me-feel-uncomfortable/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/03/that-art-makes-me-feel-uncomfortable/"
 ---

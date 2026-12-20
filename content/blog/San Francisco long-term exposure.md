@@ -5,7 +5,6 @@ slug: "san-francisco-long-term-exposure"
 date: "2009-08-08"
 updated: "2009-08-23"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/08/08/san-francisco-long-term-exposure/"
 source: "https://archive.blogs.harvard.edu/sj/2009/08/08/san-francisco-long-term-exposure/"
 ---

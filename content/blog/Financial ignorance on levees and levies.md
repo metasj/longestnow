@@ -5,7 +5,6 @@ slug: "financial-ignorance-on-levees-and-levies"
 date: "2009-11-29"
 updated: "2009-12-06"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/11/29/financial-ignorance-on-levees-and-levies/"
 source: "https://archive.blogs.harvard.edu/sj/2009/11/29/financial-ignorance-on-levees-and-levies/"
 ---

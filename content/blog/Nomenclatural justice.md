@@ -6,7 +6,6 @@ date: "2007-03-18"
 updated: "2008-05-16"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/03/18/nomenclatural-justice/"
 source: "https://archive.blogs.harvard.edu/sj/2007/03/18/nomenclatural-justice/"
 ---

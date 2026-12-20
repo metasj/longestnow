@@ -5,7 +5,6 @@ slug: "blackout-wednesday-website-screenshots"
 date: "2012-01-18"
 tags: ["%a la mod", "Blogroll", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/18/blackout-wednesday-website-screenshots/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/18/blackout-wednesday-website-screenshots/"
 ---

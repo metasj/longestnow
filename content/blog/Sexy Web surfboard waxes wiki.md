@@ -6,7 +6,6 @@ date: "2005-03-21"
 updated: "2005-03-22"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/21/sexy-web-surfboard-waxes-wiki/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/21/sexy-web-surfboard-waxes-wiki/"
 ---

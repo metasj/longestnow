@@ -5,7 +5,6 @@ slug: "why-xo"
 date: "2008-11-13"
 updated: "2008-11-20"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/13/why-xo/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/13/why-xo/"
 ---

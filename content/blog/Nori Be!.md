@@ -6,7 +6,6 @@ date: "2012-05-07"
 updated: "2012-05-08"
 tags: ["Glory, glory, glory", "gustatory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/07/nori-be/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/07/nori-be/"
 ---

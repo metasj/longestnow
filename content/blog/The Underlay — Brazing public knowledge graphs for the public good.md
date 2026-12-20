@@ -5,7 +5,6 @@ slug: "the-underlay-brazing-public-knowledge-graphs-for-the-public-good"
 date: "2016-02-07"
 updated: "2018-06-25"
 author: "sj"
-comments: "closed"
 wp_path: "/2016/02/07/the-underlay-brazing-public-knowledge-graphs-for-the-public-good/"
 source: "https://archive.blogs.harvard.edu/sj/2016/02/07/the-underlay-brazing-public-knowledge-graphs-for-the-public-good/"
 ---

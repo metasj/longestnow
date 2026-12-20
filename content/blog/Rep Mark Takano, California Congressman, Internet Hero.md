@@ -6,7 +6,6 @@ date: "2013-07-12"
 updated: "2013-07-13"
 tags: ["Blogroll", "Glory, glory, glory", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/07/12/rep-mark-takano-california-congressman-internet-hero/"
 source: "https://archive.blogs.harvard.edu/sj/2013/07/12/rep-mark-takano-california-congressman-internet-hero/"
 ---

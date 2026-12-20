@@ -5,7 +5,6 @@ slug: "812"
 date: "2007-12-24"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/12/24/812/"
 source: "https://archive.blogs.harvard.edu/sj/2007/12/24/812/"
 ---

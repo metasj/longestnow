@@ -5,7 +5,6 @@ slug: "watergate-returns-in-earnest"
 date: "2004-01-22"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/22/watergate-returns-in-earnest/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/22/watergate-returns-in-earnest/"
 ---

@@ -2,3 +2,6 @@
 CREATE TABLE IF NOT EXISTS tally (k TEXT PRIMARY KEY, n INTEGER NOT NULL);
 -- Feedback from the sidebar link (lib/feedback.js): when, which page, any name given, and the note.
 CREATE TABLE IF NOT EXISTS feedback (t TEXT NOT NULL, page TEXT NOT NULL, name TEXT, text TEXT NOT NULL);
+-- The Gatehouse (worker/tally/gate.mjs): comments waiting for review, and used passes and missed puzzles.
+CREATE TABLE IF NOT EXISTS gate_pending (id TEXT PRIMARY KEY, post TEXT NOT NULL, page TEXT, author TEXT NOT NULL, body TEXT NOT NULL, anchor TEXT, t TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS gate_spent (k TEXT PRIMARY KEY, n INTEGER NOT NULL, t INTEGER NOT NULL);

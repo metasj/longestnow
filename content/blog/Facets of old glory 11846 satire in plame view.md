@@ -5,7 +5,6 @@ slug: "facets-of-old-glory-11846-satire-in-plame-view"
 date: "2005-07-14"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/14/facets-of-old-glory-11846-satire-in-plame-view/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/14/facets-of-old-glory-11846-satire-in-plame-view/"
 ---

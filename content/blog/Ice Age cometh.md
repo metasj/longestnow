@@ -4,7 +4,6 @@ title: "Ice Age cometh"
 slug: "ice-age-cometh"
 date: "2009-04-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/04/08/ice-age-cometh/"
 source: "https://archive.blogs.harvard.edu/sj/2009/04/08/ice-age-cometh/"
 ---

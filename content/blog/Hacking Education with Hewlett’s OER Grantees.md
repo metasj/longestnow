@@ -6,7 +6,6 @@ date: "2012-04-18"
 updated: "2012-04-19"
 tags: ["%a la mod", "international", "meta", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/18/hacking-education-with-hewletts-oer-grantees/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/18/hacking-education-with-hewletts-oer-grantees/"
 ---

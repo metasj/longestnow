@@ -5,7 +5,6 @@ slug: "new-fcc-progress-thanks-powell"
 date: "2004-02-03"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/03/new-fcc-progress-thanks-powell/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/03/new-fcc-progress-thanks-powell/"
 ---

@@ -5,7 +5,6 @@ slug: "best-childrens-book-ever"
 date: "2005-02-14"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/14/best-childrens-book-ever/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/14/best-childrens-book-ever/"
 ---

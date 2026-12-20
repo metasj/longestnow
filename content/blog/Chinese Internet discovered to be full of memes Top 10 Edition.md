@@ -5,7 +5,6 @@ slug: "chinese-internet-full-of-memes-top-ten-gv"
 date: "2012-12-09"
 tags: ["%a la mod", "chain-gang", "Glory, glory, glory", "international", "meta", "zyzzylvania"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/09/chinese-internet-full-of-memes-top-ten-gv/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/09/chinese-internet-full-of-memes-top-ten-gv/"
 ---

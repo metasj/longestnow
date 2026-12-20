@@ -5,7 +5,6 @@ slug: "breedster-a-new-outlet-for-channel-junkies"
 date: "2004-04-29"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/29/breedster-a-new-outlet-for-channel-junkies/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/29/breedster-a-new-outlet-for-channel-junkies/"
 ---

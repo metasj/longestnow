@@ -5,7 +5,6 @@ slug: "dismissal-of-detail"
 date: "2004-06-17"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/06/17/dismissal-of-detail/"
 source: "https://archive.blogs.harvard.edu/sj/2004/06/17/dismissal-of-detail/"
 ---

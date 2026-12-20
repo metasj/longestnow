@@ -5,7 +5,6 @@ slug: "a-good-laugh"
 date: "2009-05-07"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/05/07/a-good-laugh/"
 source: "https://archive.blogs.harvard.edu/sj/2009/05/07/a-good-laugh/"
 ---

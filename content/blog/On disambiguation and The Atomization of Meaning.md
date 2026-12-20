@@ -6,7 +6,6 @@ date: "2009-06-25"
 updated: "2012-03-14"
 tags: ["Glory, glory, glory", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/06/25/on-disambiguation-and-the-atomization-of-meaning/"
 source: "https://archive.blogs.harvard.edu/sj/2009/06/25/on-disambiguation-and-the-atomization-of-meaning/"
 ---

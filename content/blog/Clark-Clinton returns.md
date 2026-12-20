@@ -5,7 +5,6 @@ slug: "clark-clinton-returns"
 date: "2003-09-20"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/20/clark-clinton-returns/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/20/clark-clinton-returns/"
 ---

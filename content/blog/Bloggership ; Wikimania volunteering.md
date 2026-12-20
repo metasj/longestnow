@@ -5,7 +5,6 @@ slug: "bloggership-wikimania-volunteering"
 date: "2006-04-28"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/28/bloggership-wikimania-volunteering/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/28/bloggership-wikimania-volunteering/"
 ---

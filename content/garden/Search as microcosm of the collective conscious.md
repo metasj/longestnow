@@ -6,7 +6,6 @@ date: "2008-10-17"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/search-as-microcosm-of-the-collective-conscious/"
 source: "https://archive.blogs.harvard.edu/sj/search-as-microcosm-of-the-collective-conscious/"
 ---

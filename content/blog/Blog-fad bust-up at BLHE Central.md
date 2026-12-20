@@ -5,7 +5,6 @@ slug: "blog-fad-bust-up-at-blhe-central"
 date: "2003-05-10"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/10/blog-fad-bust-up-at-blhe-central/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/10/blog-fad-bust-up-at-blhe-central/"
 ---

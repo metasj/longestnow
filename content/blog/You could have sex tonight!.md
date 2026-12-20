@@ -6,7 +6,6 @@ date: "2004-02-11"
 updated: "2008-10-11"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/11/you-could-have-sex-tonight/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/11/you-could-have-sex-tonight/"
 ---

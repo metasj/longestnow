@@ -5,7 +5,6 @@ slug: "lead-discussions-about-sustainable-education"
 date: "2008-10-16"
 updated: "2011-03-16"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/16/lead-discussions-about-sustainable-education/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/16/lead-discussions-about-sustainable-education/"
 ---

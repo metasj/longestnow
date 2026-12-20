@@ -5,7 +5,6 @@ slug: "toolchain-updates"
 date: "2003-05-09"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/09/toolchain-updates/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/09/toolchain-updates/"
 ---

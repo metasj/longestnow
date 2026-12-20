@@ -6,7 +6,6 @@ date: "2008-03-26"
 updated: "2008-03-27"
 tags: ["fly-by-wire", "Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/03/26/story-jam-new-york-storytelling-for-all/"
 source: "https://archive.blogs.harvard.edu/sj/2008/03/26/story-jam-new-york-storytelling-for-all/"
 ---

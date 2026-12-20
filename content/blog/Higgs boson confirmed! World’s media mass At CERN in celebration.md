@@ -5,7 +5,6 @@ slug: "higgs-boson-confirmed-worlds-media-mass-at-cern-in-celebration"
 date: "2012-07-04"
 tags: ["%a la mod", "Blogroll", "chain-gang", "Glory, glory, glory", "indescribable", "international", "poetic justice", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/04/higgs-boson-confirmed-worlds-media-mass-at-cern-in-celebration/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/04/higgs-boson-confirmed-worlds-media-mass-at-cern-in-celebration/"
 ---

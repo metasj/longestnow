@@ -4,7 +4,6 @@ title: "Zeal is zeal is zeal"
 slug: "zeal-is-zeal-is-zeal"
 date: "2009-07-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/01/zeal-is-zeal-is-zeal/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/01/zeal-is-zeal-is-zeal/"
 ---

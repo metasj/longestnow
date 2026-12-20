@@ -5,7 +5,6 @@ slug: "end-homelessness-build-community-hospice-complexes"
 date: "2008-12-31"
 updated: "2009-01-05"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/12/31/end-homelessness-build-community-hospice-complexes/"
 source: "https://archive.blogs.harvard.edu/sj/2008/12/31/end-homelessness-build-community-hospice-complexes/"
 ---

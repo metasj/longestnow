@@ -5,7 +5,6 @@ slug: "sixth-sun-happiness-stephen-frys-note-to-future-civilization"
 date: "2012-12-21"
 tags: ["Glory, glory, glory", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/21/sixth-sun-happiness-stephen-frys-note-to-future-civilization/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/21/sixth-sun-happiness-stephen-frys-note-to-future-civilization/"
 ---

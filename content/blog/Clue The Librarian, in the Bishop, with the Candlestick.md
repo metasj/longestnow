@@ -5,7 +5,6 @@ slug: "clue-the-librarian-in-the-bishop-with-the-candlestick"
 date: "2005-06-03"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/03/clue-the-librarian-in-the-bishop-with-the-candlestick/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/03/clue-the-librarian-in-the-bishop-with-the-candlestick/"
 ---

@@ -5,7 +5,6 @@ slug: "george-washingtons-political-farewell-address-such-timely-advice"
 date: "2012-11-08"
 tags: ["%a la mod", "meta", "poetic justice", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/08/george-washingtons-political-farewell-address-such-timely-advice/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/08/george-washingtons-political-farewell-address-such-timely-advice/"
 ---

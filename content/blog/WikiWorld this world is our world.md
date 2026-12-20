@@ -5,7 +5,6 @@ slug: "wikiworld-this-world-is-our-world"
 date: "2007-01-24"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/01/24/wikiworld-this-world-is-our-world/"
 source: "https://archive.blogs.harvard.edu/sj/2007/01/24/wikiworld-this-world-is-our-world/"
 ---

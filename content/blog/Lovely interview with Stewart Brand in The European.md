@@ -6,7 +6,6 @@ date: "2011-06-06"
 updated: "2011-06-20"
 tags: ["fly-by-wire", "international", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/06/lovely-interview-with-stewart-brand-in-the-european/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/06/lovely-interview-with-stewart-brand-in-the-european/"
 ---

@@ -7,7 +7,6 @@ updated: "2004-02-09"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/primaryvotes/"
 source: "https://archive.blogs.harvard.edu/sj/primaryvotes/"
 ---

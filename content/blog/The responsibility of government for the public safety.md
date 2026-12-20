@@ -5,7 +5,6 @@ slug: "the-responsibility-of-government-for-the-public-safety"
 date: "2005-09-16"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/16/the-responsibility-of-government-for-the-public-safety/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/16/the-responsibility-of-government-for-the-public-safety/"
 ---

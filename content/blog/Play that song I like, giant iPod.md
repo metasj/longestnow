@@ -5,7 +5,6 @@ slug: "play-that-song-i-like-giant-ipod-play-it-now"
 date: "2012-09-16"
 tags: ["international", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/16/play-that-song-i-like-giant-ipod-play-it-now/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/16/play-that-song-i-like-giant-ipod-play-it-now/"
 ---

@@ -5,7 +5,6 @@ slug: "collectivist-anthologies"
 date: "2003-07-27"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/27/collectivist-anthologies/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/27/collectivist-anthologies/"
 ---

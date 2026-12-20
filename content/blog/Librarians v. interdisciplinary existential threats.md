@@ -6,7 +6,6 @@ date: "2012-06-22"
 updated: "2012-06-23"
 tags: ["Blogroll", "fly-by-wire", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/06/22/librarians-v-interdisciplinary-existential-threats/"
 source: "https://archive.blogs.harvard.edu/sj/2012/06/22/librarians-v-interdisciplinary-existential-threats/"
 ---

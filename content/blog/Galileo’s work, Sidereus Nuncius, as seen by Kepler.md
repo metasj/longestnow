@@ -5,7 +5,6 @@ slug: "galileos-work-sidereus-nuncius-as-seen-by-kepler"
 date: "2012-12-29"
 updated: "2023-06-30"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/29/galileos-work-sidereus-nuncius-as-seen-by-kepler/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/29/galileos-work-sidereus-nuncius-as-seen-by-kepler/"
 ---

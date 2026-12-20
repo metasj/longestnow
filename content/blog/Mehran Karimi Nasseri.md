@@ -6,7 +6,6 @@ date: "2004-07-07"
 updated: "2010-06-13"
 tags: ["indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/07/07/mehran-karimi-nasseri/"
 source: "https://archive.blogs.harvard.edu/sj/2004/07/07/mehran-karimi-nasseri/"
 ---

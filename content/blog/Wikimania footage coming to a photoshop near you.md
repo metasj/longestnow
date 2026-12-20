@@ -5,7 +5,6 @@ slug: "wikimania-footage-coming-to-a-photoshop-near-you"
 date: "2005-11-08"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/08/wikimania-footage-coming-to-a-photoshop-near-you/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/08/wikimania-footage-coming-to-a-photoshop-near-you/"
 ---

@@ -6,7 +6,6 @@ date: "2010-08-24"
 updated: "2010-08-27"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/24/patterns-of-effability/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/24/patterns-of-effability/"
 ---

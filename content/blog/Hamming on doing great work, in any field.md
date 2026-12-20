@@ -5,7 +5,6 @@ slug: "hamming-on-doing-great-work-in-any-field"
 date: "2010-07-19"
 tags: ["chain-gang", "Glory, glory, glory", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/07/19/hamming-on-doing-great-work-in-any-field/"
 source: "https://archive.blogs.harvard.edu/sj/2010/07/19/hamming-on-doing-great-work-in-any-field/"
 ---

@@ -6,7 +6,6 @@ date: "2011-01-08"
 updated: "2011-01-10"
 tags: ["Glory, glory, glory", "poetic justice", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/01/08/%ce%bb%e2%99%a5love/"
 source: "https://archive.blogs.harvard.edu/sj/2011/01/08/%ce%bb%e2%99%a5love/"
 ---

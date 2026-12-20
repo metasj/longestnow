@@ -5,7 +5,6 @@ slug: "wikipedia-meetup"
 date: "2004-11-21"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/21/wikipedia-meetup/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/21/wikipedia-meetup/"
 ---

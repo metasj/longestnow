@@ -5,7 +5,6 @@ slug: "persimmon-forecast-rita-locally-a-category-0"
 date: "2005-09-24"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/24/persimmon-forecast-rita-locally-a-category-0/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/24/persimmon-forecast-rita-locally-a-category-0/"
 ---

@@ -6,7 +6,6 @@ date: "2012-12-31"
 updated: "2013-01-01"
 tags: ["chain-gang", "international", "knowledge", "meta", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/31/better-knowledge-graphs-fit-for-star-trek-computers-coming-to-google/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/31/better-knowledge-graphs-fit-for-star-trek-computers-coming-to-google/"
 ---

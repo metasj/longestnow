@@ -5,7 +5,6 @@ slug: "wiki-media-madness"
 date: "2004-09-18"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/18/wiki-media-madness/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/18/wiki-media-madness/"
 ---

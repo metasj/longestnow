@@ -5,7 +5,6 @@ slug: "oclc-cake-and-100gbps-transfers"
 date: "2005-06-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/22/oclc-cake-and-100gbps-transfers/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/22/oclc-cake-and-100gbps-transfers/"
 ---

@@ -5,7 +5,6 @@ slug: "communicate-via-familiar"
 date: "2003-05-17"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/17/communicate-via-familiar/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/17/communicate-via-familiar/"
 ---

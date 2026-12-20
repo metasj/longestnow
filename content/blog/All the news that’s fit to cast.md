@@ -5,7 +5,6 @@ slug: "all-the-news-thats-fit-to-cast"
 date: "2005-04-21"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/21/all-the-news-thats-fit-to-cast/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/21/all-the-news-thats-fit-to-cast/"
 ---

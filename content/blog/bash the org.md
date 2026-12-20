@@ -5,7 +5,6 @@ slug: "bash-the-org"
 date: "2004-05-14"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/14/bash-the-org/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/14/bash-the-org/"
 ---

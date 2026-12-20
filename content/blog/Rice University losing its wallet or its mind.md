@@ -5,7 +5,6 @@ slug: "rice-university-losing-its-wallet-or-its-mind"
 date: "2010-09-14"
 tags: ["chain-gang", "fly-by-wire", "Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/09/14/rice-university-losing-its-wallet-or-its-mind/"
 source: "https://archive.blogs.harvard.edu/sj/2010/09/14/rice-university-losing-its-wallet-or-its-mind/"
 ---

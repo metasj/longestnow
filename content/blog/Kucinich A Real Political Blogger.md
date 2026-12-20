@@ -5,7 +5,6 @@ slug: "kucinich-a-real-political-blogger"
 date: "2003-08-17"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/17/kucinich-a-real-political-blogger/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/17/kucinich-a-real-political-blogger/"
 ---

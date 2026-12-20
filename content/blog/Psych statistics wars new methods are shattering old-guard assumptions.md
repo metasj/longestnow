@@ -5,7 +5,6 @@ slug: "psych-statistics-wars-new-methods-are-shattering-old-guard-assumptions"
 date: "2016-10-20"
 tags: ["%a la mod", "chain-gang", "citation needed", "Glory, glory, glory", "knowledge", "meta", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2016/10/20/psych-statistics-wars-new-methods-are-shattering-old-guard-assumptions/"
 source: "https://archive.blogs.harvard.edu/sj/2016/10/20/psych-statistics-wars-new-methods-are-shattering-old-guard-assumptions/"
 ---

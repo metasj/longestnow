@@ -5,7 +5,6 @@ slug: "si-bheag-si-mhor"
 date: "2005-03-05"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/05/si-bheag-si-mhor/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/05/si-bheag-si-mhor/"
 ---

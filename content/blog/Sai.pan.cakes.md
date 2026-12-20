@@ -6,7 +6,6 @@ date: "2012-05-13"
 updated: "2012-05-14"
 tags: ["Glory, glory, glory", "gustatory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/13/sai-pan-cakes/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/13/sai-pan-cakes/"
 ---

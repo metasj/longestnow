@@ -5,7 +5,6 @@ slug: "recently-ducks-cookie-lore-and-order"
 date: "2003-05-30"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/30/recently-ducks-cookie-lore-and-order/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/30/recently-ducks-cookie-lore-and-order/"
 ---

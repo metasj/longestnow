@@ -5,7 +5,6 @@ slug: "wikipedia-turns-10-next-month"
 date: "2010-12-23"
 tags: ["%a la mod", "Blogroll", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/12/23/wikipedia-turns-10-next-month/"
 source: "https://archive.blogs.harvard.edu/sj/2010/12/23/wikipedia-turns-10-next-month/"
 ---

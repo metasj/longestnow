@@ -5,7 +5,6 @@ slug: "simon-eisinger-on-herman-miller"
 date: "2010-10-02"
 tags: ["%a la mod", "Glory, glory, glory", "metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/10/02/simon-eisinger-on-herman-miller/"
 source: "https://archive.blogs.harvard.edu/sj/2010/10/02/simon-eisinger-on-herman-miller/"
 ---

@@ -6,7 +6,6 @@ date: "2013-01-12"
 updated: "2013-03-05"
 tags: ["Blogroll", "knowledge", "meta", "null", "Seraphic", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/12/aaron-swartz-of-rss-wiki-theinfo-open-library-reddit-demand-progress-fame-is-dead/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/12/aaron-swartz-of-rss-wiki-theinfo-open-library-reddit-demand-progress-fame-is-dead/"
 ---

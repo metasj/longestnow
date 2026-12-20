@@ -5,7 +5,6 @@ slug: "oh-shit"
 date: "2003-05-20"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/20/oh-shit/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/20/oh-shit/"
 ---

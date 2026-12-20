@@ -4,7 +4,6 @@ title: "xujinglei and amd"
 slug: "xujinglei-and-amd"
 date: "2007-10-10"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/10/xujinglei-and-amd/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/10/xujinglei-and-amd/"
 ---

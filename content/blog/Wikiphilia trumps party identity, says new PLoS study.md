@@ -5,7 +5,6 @@ slug: "wikiphilia-trumps-party-identity-says-new-plos-study"
 date: "2013-04-04"
 tags: ["knowledge", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/04/wikiphilia-trumps-party-identity-says-new-plos-study/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/04/wikiphilia-trumps-party-identity-says-new-plos-study/"
 ---

@@ -4,7 +4,6 @@ title: "Shirky ontologized"
 slug: "shirky-ontologized"
 date: "2008-02-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/02/28/shirky-ontologized/"
 source: "https://archive.blogs.harvard.edu/sj/2008/02/28/shirky-ontologized/"
 ---

@@ -5,7 +5,6 @@ slug: "zvi-boshernitzanboy-genius"
 date: "2007-03-31"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/03/31/zvi-boshernitzanboy-genius/"
 source: "https://archive.blogs.harvard.edu/sj/2007/03/31/zvi-boshernitzanboy-genius/"
 ---

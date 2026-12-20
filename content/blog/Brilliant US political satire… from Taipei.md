@@ -6,7 +6,6 @@ date: "2010-11-04"
 updated: "2010-11-14"
 tags: ["%a la mod", "fly-by-wire", "international", "metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/11/04/brilliant-us-political-satire-from-taipei/"
 source: "https://archive.blogs.harvard.edu/sj/2010/11/04/brilliant-us-political-satire-from-taipei/"
 ---

@@ -5,7 +5,6 @@ slug: "olpcs-new-xo-tablet-is-up-for-grabs-now-on-amazon"
 date: "2013-08-06"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/08/06/olpcs-new-xo-tablet-is-up-for-grabs-now-on-amazon/"
 source: "https://archive.blogs.harvard.edu/sj/2013/08/06/olpcs-new-xo-tablet-is-up-for-grabs-now-on-amazon/"
 ---

@@ -5,7 +5,6 @@ slug: "incapacity-in-times-of-crisis"
 date: "2005-09-22"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/22/incapacity-in-times-of-crisis/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/22/incapacity-in-times-of-crisis/"
 ---

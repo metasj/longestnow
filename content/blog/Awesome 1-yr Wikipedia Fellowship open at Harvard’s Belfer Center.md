@@ -5,7 +5,6 @@ slug: "awesome-1-yr-wikipedia-fellowship-at-harvard"
 date: "2012-04-26"
 tags: ["international", "meta", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/26/awesome-1-yr-wikipedia-fellowship-at-harvard/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/26/awesome-1-yr-wikipedia-fellowship-at-harvard/"
 ---

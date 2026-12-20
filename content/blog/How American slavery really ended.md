@@ -6,7 +6,6 @@ date: "2011-04-03"
 updated: "2011-04-04"
 tags: ["Glory, glory, glory", "indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/04/03/american-slavery-ends/"
 source: "https://archive.blogs.harvard.edu/sj/2011/04/03/american-slavery-ends/"
 ---

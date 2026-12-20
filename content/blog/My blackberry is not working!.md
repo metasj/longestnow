@@ -5,7 +5,6 @@ slug: "my-blackberry-is-not-working"
 date: "2011-01-05"
 tags: ["chain-gang", "fly-by-wire", "Glory, glory, glory", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/01/05/my-blackberry-is-not-working/"
 source: "https://archive.blogs.harvard.edu/sj/2011/01/05/my-blackberry-is-not-working/"
 ---

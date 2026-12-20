@@ -5,7 +5,6 @@ slug: "neap-tide"
 date: "2003-08-01"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/01/neap-tide/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/01/neap-tide/"
 ---

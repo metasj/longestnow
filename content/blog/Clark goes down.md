@@ -5,7 +5,6 @@ slug: "clark-goes-down"
 date: "2004-02-11"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/11/clark-goes-down/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/11/clark-goes-down/"
 ---

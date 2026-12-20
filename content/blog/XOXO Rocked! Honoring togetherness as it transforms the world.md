@@ -5,7 +5,6 @@ slug: "xoxo-honoring-togetherness"
 date: "2012-09-17"
 tags: ["%a la mod", "Blogroll", "chain-gang", "Glory, glory, glory", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/17/xoxo-honoring-togetherness/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/17/xoxo-honoring-togetherness/"
 ---

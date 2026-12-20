@@ -6,7 +6,6 @@ date: "2010-01-26"
 updated: "2010-02-11"
 tags: ["chain-gang", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/01/26/crisis-camp-street-cred/"
 source: "https://archive.blogs.harvard.edu/sj/2010/01/26/crisis-camp-street-cred/"
 ---

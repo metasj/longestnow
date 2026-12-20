@@ -6,7 +6,6 @@ date: "2016-06-12"
 updated: "2016-06-17"
 tags: ["international", "knowledge", "meta", "metrics", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2016/06/12/archiving-web-links-ideal-global-networks-of-caches-and-mirrors/"
 source: "https://archive.blogs.harvard.edu/sj/2016/06/12/archiving-web-links-ideal-global-networks-of-caches-and-mirrors/"
 ---

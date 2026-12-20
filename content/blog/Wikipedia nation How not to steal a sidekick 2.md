@@ -5,7 +5,6 @@ slug: "wikipedia-nation-how-not-to-steal-a-sidekick-2"
 date: "2006-06-19"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/06/19/wikipedia-nation-how-not-to-steal-a-sidekick-2/"
 source: "https://archive.blogs.harvard.edu/sj/2006/06/19/wikipedia-nation-how-not-to-steal-a-sidekick-2/"
 ---

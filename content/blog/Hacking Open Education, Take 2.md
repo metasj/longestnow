@@ -6,7 +6,6 @@ date: "2012-04-19"
 updated: "2012-04-25"
 tags: ["%a la mod", "chain-gang", "international", "meta", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/19/hacking-open-education-take-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/19/hacking-open-education-take-2/"
 ---

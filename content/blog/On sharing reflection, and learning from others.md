@@ -5,7 +5,6 @@ slug: "on-sharing-reflection-and-learning-from-others"
 date: "2012-01-26"
 updated: "2012-02-03"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/26/on-sharing-reflection-and-learning-from-others/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/26/on-sharing-reflection-and-learning-from-others/"
 ---

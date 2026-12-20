@@ -5,7 +5,6 @@ slug: "parenthetical-summarizations"
 date: "2004-08-04"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/08/04/parenthetical-summarizations/"
 source: "https://archive.blogs.harvard.edu/sj/2004/08/04/parenthetical-summarizations/"
 ---

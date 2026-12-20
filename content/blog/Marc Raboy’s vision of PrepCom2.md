@@ -5,7 +5,6 @@ slug: "marc-raboys-vision-of-prepcom2"
 date: "2005-03-15"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/15/marc-raboys-vision-of-prepcom2/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/15/marc-raboys-vision-of-prepcom2/"
 ---

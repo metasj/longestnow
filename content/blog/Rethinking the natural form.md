@@ -5,7 +5,6 @@ slug: "rethinking-the-natural-form"
 date: "2004-01-25"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/25/rethinking-the-natural-form/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/25/rethinking-the-natural-form/"
 ---

@@ -5,7 +5,6 @@ slug: "how-to-use-12m-bibliographic-records"
 date: "2012-04-26"
 tags: ["%a la mod", "citation needed"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/26/how-to-use-12m-bibliographic-records/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/26/how-to-use-12m-bibliographic-records/"
 ---

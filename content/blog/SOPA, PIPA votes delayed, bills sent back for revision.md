@@ -5,7 +5,6 @@ slug: "sopa-pipa-delayed-for-revision"
 date: "2012-01-20"
 tags: ["%a la mod", "meta", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/20/sopa-pipa-delayed-for-revision/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/20/sopa-pipa-delayed-for-revision/"
 ---

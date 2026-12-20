@@ -6,7 +6,6 @@ date: "2005-09-07"
 updated: "2005-09-08"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/07/people-finder-xml-spec-11/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/07/people-finder-xml-spec-11/"
 ---

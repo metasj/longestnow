@@ -6,7 +6,6 @@ date: "2005-03-04"
 updated: "2005-03-05"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/04/its-a-mapped-mapped-mapped-mapped-world/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/04/its-a-mapped-mapped-mapped-mapped-world/"
 ---

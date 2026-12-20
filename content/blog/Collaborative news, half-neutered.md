@@ -5,7 +5,6 @@ slug: "collaborative-news-half-neutered"
 date: "2004-10-25"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/25/collaborative-news-half-neutered/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/25/collaborative-news-half-neutered/"
 ---

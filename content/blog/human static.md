@@ -5,7 +5,6 @@ slug: "human-static"
 date: "2008-01-22"
 updated: "2008-01-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/01/22/human-static/"
 source: "https://archive.blogs.harvard.edu/sj/2008/01/22/human-static/"
 ---

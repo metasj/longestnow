@@ -6,7 +6,6 @@ date: "2012-05-16"
 updated: "2012-05-22"
 tags: ["Blogroll", "metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/16/happy-on-birthday-stats-edition/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/16/happy-on-birthday-stats-edition/"
 ---

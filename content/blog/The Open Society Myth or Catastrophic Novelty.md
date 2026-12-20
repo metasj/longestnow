@@ -5,7 +5,6 @@ slug: "the-open-society-myth-or-catastrophic-novelty"
 date: "2005-12-31"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/31/the-open-society-myth-or-catastrophic-novelty/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/31/the-open-society-myth-or-catastrophic-novelty/"
 ---

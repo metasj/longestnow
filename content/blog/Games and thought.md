@@ -4,7 +4,6 @@ title: "Games and thought"
 slug: "games-and-thought"
 date: "2007-09-27"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/09/27/games-and-thought/"
 source: "https://archive.blogs.harvard.edu/sj/2007/09/27/games-and-thought/"
 ---

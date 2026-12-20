@@ -6,7 +6,6 @@ date: "2004-07-21"
 updated: "2004-07-22"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/07/21/the-color-of-infinity/"
 source: "https://archive.blogs.harvard.edu/sj/2004/07/21/the-color-of-infinity/"
 ---

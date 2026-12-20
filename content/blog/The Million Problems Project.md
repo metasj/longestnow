@@ -4,7 +4,6 @@ title: "The Million Problems Project"
 slug: "the-million-problems-project"
 date: "2009-01-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/01/08/the-million-problems-project/"
 source: "https://archive.blogs.harvard.edu/sj/2009/01/08/the-million-problems-project/"
 ---

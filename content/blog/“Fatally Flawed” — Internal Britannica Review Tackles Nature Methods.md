@@ -6,7 +6,6 @@ date: "2006-03-23"
 updated: "2021-08-23"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/23/fatally-flawed-internal-britannica-review-tackles-nature-methods/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/23/fatally-flawed-internal-britannica-review-tackles-nature-methods/"
 ---

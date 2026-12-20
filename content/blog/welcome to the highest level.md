@@ -5,7 +5,6 @@ slug: "welcome-to-the-highest-level"
 date: "2004-05-27"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/27/welcome-to-the-highest-level/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/27/welcome-to-the-highest-level/"
 ---

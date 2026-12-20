@@ -6,7 +6,6 @@ date: "2018-03-25"
 updated: "2020-09-26"
 tags: ["chain-gang", "Glory, glory, glory", "noetic", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2018/03/25/in-eternal-rhyme-as-cyberiad-draws-nigh-a-tiny-lem-shrine/"
 source: "https://archive.blogs.harvard.edu/sj/2018/03/25/in-eternal-rhyme-as-cyberiad-draws-nigh-a-tiny-lem-shrine/"
 ---

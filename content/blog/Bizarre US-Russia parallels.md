@@ -5,7 +5,6 @@ slug: "bizarre-us-russia-parallels"
 date: "2003-11-11"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/11/bizarre-us-russia-parallels/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/11/bizarre-us-russia-parallels/"
 ---

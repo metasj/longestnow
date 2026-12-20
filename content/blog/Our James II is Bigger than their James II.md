@@ -5,7 +5,6 @@ slug: "our-james-ii-is-bigger-than-their-james-ii"
 date: "2004-12-19"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/19/our-james-ii-is-bigger-than-their-james-ii/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/19/our-james-ii-is-bigger-than-their-james-ii/"
 ---

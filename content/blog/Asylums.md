@@ -5,7 +5,6 @@ slug: "asylums"
 date: "2003-06-23"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/23/asylums/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/23/asylums/"
 ---

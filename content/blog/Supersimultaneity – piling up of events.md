@@ -6,7 +6,6 @@ date: "2004-06-29"
 updated: "2004-06-30"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/06/29/supersimultaneity-piling-up-of-events/"
 source: "https://archive.blogs.harvard.edu/sj/2004/06/29/supersimultaneity-piling-up-of-events/"
 ---

@@ -6,7 +6,6 @@ date: "2005-09-14"
 updated: "2005-09-15"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/14/directing-rage-locally-there-will-be-no-superdomes-in-our-city/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/14/directing-rage-locally-there-will-be-no-superdomes-in-our-city/"
 ---

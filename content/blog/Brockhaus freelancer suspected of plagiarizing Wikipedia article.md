@@ -5,7 +5,6 @@ slug: "brockhaus-freelancer-suspected-of-plagiarizing-wikipedia-article"
 date: "2005-05-08"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/08/brockhaus-freelancer-suspected-of-plagiarizing-wikipedia-article/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/08/brockhaus-freelancer-suspected-of-plagiarizing-wikipedia-article/"
 ---

@@ -275,7 +275,7 @@ function main() {
       id: p.id, title: p.title || p.slug, slug: p.slug, date: (p.date || '2003-01-01').slice(0, 10),
       updated: p.modified && p.modified > (p.date || '').slice(0, 10) ? p.modified : undefined,
       type: p.kind === 'post' ? undefined : 'note', tags, author: 'sj',
-      llm: p.kind === 'page' ? 'closed' : undefined, comments: 'closed',
+      llm: p.kind === 'page' ? 'closed' : undefined, comments: undefined,   // every page takes comments, held for review (SJK, 2026-12-20)
       wp_path: p.oldPaths.length === 1 ? p.oldPaths[0] : p.oldPaths,
       source: p.canonical,
     };

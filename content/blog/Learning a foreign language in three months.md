@@ -5,7 +5,6 @@ slug: "learning-a-foreign-language-in-three-months"
 date: "2011-09-08"
 updated: "2011-10-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2011/09/08/learning-a-foreign-language-in-three-months/"
 source: "https://archive.blogs.harvard.edu/sj/2011/09/08/learning-a-foreign-language-in-three-months/"
 ---

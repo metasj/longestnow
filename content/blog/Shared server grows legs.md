@@ -5,7 +5,6 @@ slug: "shared-server-grows-legs"
 date: "2003-08-03"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/03/shared-server-grows-legs/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/03/shared-server-grows-legs/"
 ---

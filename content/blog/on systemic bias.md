@@ -6,7 +6,6 @@ date: "2010-11-01"
 updated: "2010-11-12"
 tags: ["indescribable", "null", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/11/01/on-systemic-bias/"
 source: "https://archive.blogs.harvard.edu/sj/2010/11/01/on-systemic-bias/"
 ---

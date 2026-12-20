@@ -5,7 +5,6 @@ slug: "wikipedia-zero"
 date: "2012-04-28"
 tags: ["%a la mod", "international", "metrics", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/28/wikipedia-zero/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/28/wikipedia-zero/"
 ---

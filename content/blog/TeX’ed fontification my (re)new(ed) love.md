@@ -5,7 +5,6 @@ slug: "texed-fontification-my-renewed-love"
 date: "2004-02-28"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/28/texed-fontification-my-renewed-love/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/28/texed-fontification-my-renewed-love/"
 ---

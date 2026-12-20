@@ -5,7 +5,6 @@ slug: "language-constructs"
 date: "2003-05-26"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/26/language-constructs/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/26/language-constructs/"
 ---

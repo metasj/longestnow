@@ -6,7 +6,6 @@ date: "2005-07-24"
 updated: "2005-07-25"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/24/internationalize-your-night/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/24/internationalize-your-night/"
 ---

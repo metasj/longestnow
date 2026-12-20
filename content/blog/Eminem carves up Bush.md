@@ -5,7 +5,6 @@ slug: "eminem-carves-up-bush"
 date: "2004-10-30"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/30/eminem-carves-up-bush/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/30/eminem-carves-up-bush/"
 ---

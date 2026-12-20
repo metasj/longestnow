@@ -6,7 +6,6 @@ date: "2011-11-20"
 updated: "2013-03-30"
 tags: ["chain-gang", "international", "meta", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/11/20/us-paramilitary-police-context/"
 source: "https://archive.blogs.harvard.edu/sj/2011/11/20/us-paramilitary-police-context/"
 ---

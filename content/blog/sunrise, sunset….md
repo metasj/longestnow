@@ -6,7 +6,6 @@ date: "2003-08-19"
 updated: "2003-08-20"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/19/sunrise-sunset/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/19/sunrise-sunset/"
 ---

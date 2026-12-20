@@ -5,7 +5,6 @@ slug: "getting-attention"
 date: "2003-10-28"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/28/getting-attention/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/28/getting-attention/"
 ---

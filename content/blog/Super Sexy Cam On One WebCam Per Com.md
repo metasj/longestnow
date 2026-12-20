@@ -5,7 +5,6 @@ slug: "super-sexy-cam-on-one-webcam-per-com"
 date: "2006-10-20"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/10/20/super-sexy-cam-on-one-webcam-per-com/"
 source: "https://archive.blogs.harvard.edu/sj/2006/10/20/super-sexy-cam-on-one-webcam-per-com/"
 ---

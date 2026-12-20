@@ -5,7 +5,6 @@ slug: "just-brilliant"
 date: "2003-08-23"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/23/just-brilliant/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/23/just-brilliant/"
 ---

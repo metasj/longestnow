@@ -5,7 +5,6 @@ slug: "every-mortal-thing-now-flame-dwell-be-tell-tumble-sing-for-this-i-came"
 date: "2012-10-29"
 tags: ["Glory, glory, glory", "poetic justice", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/29/every-mortal-thing-now-flame-dwell-be-tell-tumble-sing-for-this-i-came/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/29/every-mortal-thing-now-flame-dwell-be-tell-tumble-sing-for-this-i-came/"
 ---

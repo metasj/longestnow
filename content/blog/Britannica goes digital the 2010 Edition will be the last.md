@@ -6,7 +6,6 @@ date: "2012-03-14"
 updated: "2021-08-24"
 tags: ["%a la mod", "fly-by-wire", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/03/14/britannica-goes-out-of-print/"
 source: "https://archive.blogs.harvard.edu/sj/2012/03/14/britannica-goes-out-of-print/"
 ---

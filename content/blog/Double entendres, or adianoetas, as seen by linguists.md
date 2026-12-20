@@ -5,7 +5,6 @@ slug: "double-entendres-or-adianoetas-as-seen-by-linguists"
 date: "2012-12-28"
 tags: ["chain-gang", "gustatory", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/28/double-entendres-or-adianoetas-as-seen-by-linguists/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/28/double-entendres-or-adianoetas-as-seen-by-linguists/"
 ---

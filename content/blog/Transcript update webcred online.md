@@ -5,7 +5,6 @@ slug: "transcript-update-webcred-online"
 date: "2005-01-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/24/transcript-update-webcred-online/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/24/transcript-update-webcred-online/"
 ---

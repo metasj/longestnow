@@ -5,7 +5,6 @@ slug: "it-gets-better-broyard-froth"
 date: "2012-09-21"
 tags: ["Blogroll", "chain-gang", "poetic justice", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/21/it-gets-better-broyard-froth/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/21/it-gets-better-broyard-froth/"
 ---

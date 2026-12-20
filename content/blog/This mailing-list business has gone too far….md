@@ -5,7 +5,6 @@ slug: "this-mailing-list-business-has-gone-too-far"
 date: "2006-01-25"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/01/25/this-mailing-list-business-has-gone-too-far/"
 source: "https://archive.blogs.harvard.edu/sj/2006/01/25/this-mailing-list-business-has-gone-too-far/"
 ---

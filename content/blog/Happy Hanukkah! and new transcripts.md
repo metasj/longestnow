@@ -5,7 +5,6 @@ slug: "happy-hanukkah-and-new-transcripts"
 date: "2004-12-08"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/08/happy-hanukkah-and-new-transcripts/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/08/happy-hanukkah-and-new-transcripts/"
 ---

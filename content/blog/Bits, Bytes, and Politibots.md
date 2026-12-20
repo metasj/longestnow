@@ -5,7 +5,6 @@ slug: "bits-bytes-and-politibots"
 date: "2004-12-10"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/10/bits-bytes-and-politibots/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/10/bits-bytes-and-politibots/"
 ---

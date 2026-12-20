@@ -5,7 +5,6 @@ slug: "travel-scholarships-for-wikimania"
 date: "2006-06-18"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/06/18/travel-scholarships-for-wikimania/"
 source: "https://archive.blogs.harvard.edu/sj/2006/06/18/travel-scholarships-for-wikimania/"
 ---

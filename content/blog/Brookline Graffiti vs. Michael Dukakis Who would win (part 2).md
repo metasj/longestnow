@@ -5,7 +5,6 @@ slug: "brookline-graffiti-vs-michael-dukakis-who-would-win-part-2"
 date: "2012-08-21"
 tags: ["chain-gang", "Glory, glory, glory", "indescribable", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/08/21/brookline-graffiti-vs-michael-dukakis-who-would-win-part-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/08/21/brookline-graffiti-vs-michael-dukakis-who-would-win-part-2/"
 ---

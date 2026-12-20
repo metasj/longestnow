@@ -6,7 +6,6 @@ date: "2011-12-20"
 updated: "2012-01-09"
 tags: ["%a la mod", "Glory, glory, glory", "international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/12/20/125gev-higgs-boson/"
 source: "https://archive.blogs.harvard.edu/sj/2011/12/20/125gev-higgs-boson/"
 ---

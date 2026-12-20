@@ -5,7 +5,6 @@ slug: "thorpes"
 date: "2005-10-30"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/30/thorpes/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/30/thorpes/"
 ---

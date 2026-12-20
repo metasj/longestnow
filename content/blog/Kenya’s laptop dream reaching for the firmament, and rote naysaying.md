@@ -6,7 +6,6 @@ date: "2013-07-13"
 updated: "2013-07-17"
 tags: ["Blogroll", "ideonomy", "international", "knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/07/13/kenyas-laptop-dream-reaching-for-the-firmament-and-rote-naysaying/"
 source: "https://archive.blogs.harvard.edu/sj/2013/07/13/kenyas-laptop-dream-reaching-for-the-firmament-and-rote-naysaying/"
 ---

@@ -4,7 +4,6 @@ title: "A Four-Poster Fling: Seattle fraternity party history"
 slug: "a-four-poster-fling-seattle-fraternity-party-history"
 date: "2012-10-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/08/a-four-poster-fling-seattle-fraternity-party-history/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/08/a-four-poster-fling-seattle-fraternity-party-history/"
 ---

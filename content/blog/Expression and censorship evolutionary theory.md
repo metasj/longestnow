@@ -5,7 +5,6 @@ slug: "expression-and-censorship-evolutionary-theory"
 date: "2005-12-27"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/27/expression-and-censorship-evolutionary-theory/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/27/expression-and-censorship-evolutionary-theory/"
 ---

@@ -5,7 +5,6 @@ slug: "on-love"
 date: "2007-02-25"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/02/25/on-love/"
 source: "https://archive.blogs.harvard.edu/sj/2007/02/25/on-love/"
 ---

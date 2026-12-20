@@ -6,7 +6,6 @@ date: "2003-05-19"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/googlish/"
 source: "https://archive.blogs.harvard.edu/sj/googlish/"
 ---

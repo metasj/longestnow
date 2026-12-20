@@ -5,7 +5,6 @@ slug: "oclc-catalog-copyright-debates-heat-up"
 date: "2008-11-16"
 updated: "2008-11-18"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/16/oclc-catalog-copyright-debates-heat-up/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/16/oclc-catalog-copyright-debates-heat-up/"
 ---

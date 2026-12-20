@@ -5,7 +5,6 @@ slug: "exploring-science-in-ten-hundred-words-or-less-and-similar-gems"
 date: "2013-01-29"
 tags: ["chain-gang", "citation needed", "indescribable", "knowledge", "meta", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/29/exploring-science-in-ten-hundred-words-or-less-and-similar-gems/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/29/exploring-science-in-ten-hundred-words-or-less-and-similar-gems/"
 ---

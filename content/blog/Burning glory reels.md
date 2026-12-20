@@ -5,7 +5,6 @@ slug: "burning-glory-reel"
 date: "2012-09-12"
 tags: ["Glory, glory, glory", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/12/burning-glory-reel/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/12/burning-glory-reel/"
 ---

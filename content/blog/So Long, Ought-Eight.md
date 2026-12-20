@@ -5,7 +5,6 @@ slug: "so-long-ought-eight"
 date: "2008-12-31"
 updated: "2009-01-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/12/31/so-long-ought-eight/"
 source: "https://archive.blogs.harvard.edu/sj/2008/12/31/so-long-ought-eight/"
 ---

@@ -5,7 +5,6 @@ slug: "recent-siamese-deaths-intentional-miscommunication"
 date: "2003-07-12"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/12/recent-siamese-deaths-intentional-miscommunication/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/12/recent-siamese-deaths-intentional-miscommunication/"
 ---

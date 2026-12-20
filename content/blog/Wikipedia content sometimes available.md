@@ -6,7 +6,6 @@ date: "2006-10-29"
 updated: "2006-10-30"
 tags: ["Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/10/29/wikipedia-content-sometimes-available/"
 source: "https://archive.blogs.harvard.edu/sj/2006/10/29/wikipedia-content-sometimes-available/"
 ---

@@ -5,7 +5,6 @@ slug: "daily-context-dpla"
 date: "2012-04-26"
 tags: ["chain-gang", "international", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/26/daily-context-dpla/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/26/daily-context-dpla/"
 ---

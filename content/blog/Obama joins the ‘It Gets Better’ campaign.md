@@ -5,7 +5,6 @@ slug: "obama-joins-the-it-gets-better-campaign"
 date: "2010-10-22"
 tags: ["Glory, glory, glory", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/10/22/obama-joins-the-it-gets-better-campaign/"
 source: "https://archive.blogs.harvard.edu/sj/2010/10/22/obama-joins-the-it-gets-better-campaign/"
 ---

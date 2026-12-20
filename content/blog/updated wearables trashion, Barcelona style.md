@@ -6,7 +6,6 @@ date: "2010-11-11"
 updated: "2010-11-12"
 tags: ["%a la mod", "Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/11/11/barcelona-trashion/"
 source: "https://archive.blogs.harvard.edu/sj/2010/11/11/barcelona-trashion/"
 ---

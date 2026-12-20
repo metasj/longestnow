@@ -5,7 +5,6 @@ slug: "donation-caps-and-the-two-candidate-plan"
 date: "2003-08-30"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/30/donation-caps-and-the-two-candidate-plan/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/30/donation-caps-and-the-two-candidate-plan/"
 ---

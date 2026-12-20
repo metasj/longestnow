@@ -5,7 +5,6 @@ slug: "news-vectors"
 date: "2004-06-08"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/06/08/news-vectors/"
 source: "https://archive.blogs.harvard.edu/sj/2004/06/08/news-vectors/"
 ---

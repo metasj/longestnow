@@ -5,7 +5,6 @@ slug: "area-woman-eschews-web-presence"
 date: "2005-12-17"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/17/area-woman-eschews-web-presence/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/17/area-woman-eschews-web-presence/"
 ---

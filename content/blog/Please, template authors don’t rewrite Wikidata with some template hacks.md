@@ -5,7 +5,6 @@ slug: "please-template-authors-dont-rewrite-wikidata-with-some-template-hacks"
 date: "2012-09-23"
 tags: ["wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/23/please-template-authors-dont-rewrite-wikidata-with-some-template-hacks/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/23/please-template-authors-dont-rewrite-wikidata-with-some-template-hacks/"
 ---

@@ -6,7 +6,6 @@ date: "2011-08-29"
 updated: "2011-08-30"
 tags: ["Blogroll", "metrics", "Not so popular", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/08/29/studying-patterns/"
 source: "https://archive.blogs.harvard.edu/sj/2011/08/29/studying-patterns/"
 ---

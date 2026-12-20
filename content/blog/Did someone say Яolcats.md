@@ -6,7 +6,6 @@ date: "2009-02-10"
 updated: "2009-03-01"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/02/10/did-someone-say-rolcats/"
 source: "https://archive.blogs.harvard.edu/sj/2009/02/10/did-someone-say-rolcats/"
 ---

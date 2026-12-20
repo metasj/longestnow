@@ -5,7 +5,6 @@ slug: "language-and-the-un"
 date: "2005-03-09"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/09/language-and-the-un/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/09/language-and-the-un/"
 ---

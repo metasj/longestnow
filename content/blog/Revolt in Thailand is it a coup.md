@@ -5,7 +5,6 @@ slug: "revolt-in-thailand-is-it-a-coup"
 date: "2006-09-19"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/09/19/revolt-in-thailand-is-it-a-coup/"
 source: "https://archive.blogs.harvard.edu/sj/2006/09/19/revolt-in-thailand-is-it-a-coup/"
 ---

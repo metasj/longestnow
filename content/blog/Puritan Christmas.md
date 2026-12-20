@@ -5,7 +5,6 @@ slug: "puritan-christmas"
 date: "2005-12-01"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/01/puritan-christmas/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/01/puritan-christmas/"
 ---

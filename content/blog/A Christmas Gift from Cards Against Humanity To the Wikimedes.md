@@ -5,7 +5,6 @@ slug: "a-christmas-gift-from-cards-against-humanity-to-the-wikimedes"
 date: "2012-12-18"
 tags: ["chain-gang", "citation needed", "gustatory", "poetic justice", "Seraphic", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/18/a-christmas-gift-from-cards-against-humanity-to-the-wikimedes/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/18/a-christmas-gift-from-cards-against-humanity-to-the-wikimedes/"
 ---

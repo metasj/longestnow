@@ -6,7 +6,6 @@ date: "2008-09-13"
 updated: "2008-09-18"
 tags: ["Glory, glory, glory", "indescribable", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/13/ike-strike/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/13/ike-strike/"
 ---

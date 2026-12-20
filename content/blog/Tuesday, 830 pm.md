@@ -5,7 +5,6 @@ slug: "tuesday-830-pm"
 date: "2005-04-20"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/20/tuesday-830-pm/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/20/tuesday-830-pm/"
 ---

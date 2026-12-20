@@ -5,7 +5,6 @@ slug: "on-children"
 date: "2007-03-01"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/03/01/on-children/"
 source: "https://archive.blogs.harvard.edu/sj/2007/03/01/on-children/"
 ---

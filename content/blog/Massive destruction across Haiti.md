@@ -4,7 +4,6 @@ title: "Massive destruction across Haiti"
 slug: "massive-destruction-across-haiti"
 date: "2010-01-14"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/01/14/massive-destruction-across-haiti/"
 source: "https://archive.blogs.harvard.edu/sj/2010/01/14/massive-destruction-across-haiti/"
 ---

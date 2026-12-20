@@ -5,7 +5,6 @@ slug: "thoughtbot-writes-letters-sharing-their-dreams-with-the-world-fresh-from-
 date: "2012-11-29"
 tags: ["chain-gang", "fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/29/thoughtbot-writes-letters-sharing-their-dreams-with-the-world-fresh-from-the-bot-cave/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/29/thoughtbot-writes-letters-sharing-their-dreams-with-the-world-fresh-from-the-bot-cave/"
 ---

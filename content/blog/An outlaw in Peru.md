@@ -5,7 +5,6 @@ slug: "an-outlaw-in-peru"
 date: "2008-11-22"
 updated: "2008-11-23"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/22/an-outlaw-in-peru/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/22/an-outlaw-in-peru/"
 ---

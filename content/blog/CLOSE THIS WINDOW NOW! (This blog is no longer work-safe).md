@@ -5,7 +5,6 @@ slug: "close-this-window-now-this-blog-is-no-longer-work-safe"
 date: "2004-03-26"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/26/close-this-window-now-this-blog-is-no-longer-work-safe/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/26/close-this-window-now-this-blog-is-no-longer-work-safe/"
 ---

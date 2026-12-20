@@ -5,7 +5,6 @@ slug: "finnish-delight"
 date: "2005-09-21"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/21/finnish-delight/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/21/finnish-delight/"
 ---

@@ -5,7 +5,6 @@ slug: "louis-c-k-says-direct-ticket-sales-online-trims-scalping-98"
 date: "2012-07-09"
 tags: ["metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/09/louis-c-k-says-direct-ticket-sales-online-trims-scalping-98/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/09/louis-c-k-says-direct-ticket-sales-online-trims-scalping-98/"
 ---

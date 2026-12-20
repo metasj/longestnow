@@ -5,7 +5,6 @@ slug: "dean-locks-in"
 date: "2003-08-24"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/24/dean-locks-in/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/24/dean-locks-in/"
 ---

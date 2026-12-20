@@ -6,7 +6,6 @@ date: "2013-01-06"
 updated: "2013-01-07"
 tags: ["%a la mod", "chain-gang", "international", "knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/06/public-domain-day-canadian-style-faulkner-hesse-cummings-bohr/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/06/public-domain-day-canadian-style-faulkner-hesse-cummings-bohr/"
 ---

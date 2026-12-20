@@ -6,7 +6,6 @@ date: "2003-11-19"
 updated: "2003-11-20"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/19/responsibility-authority-and-delegation/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/19/responsibility-authority-and-delegation/"
 ---

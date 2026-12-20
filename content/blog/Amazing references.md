@@ -5,7 +5,6 @@ slug: "amazing-references"
 date: "2004-02-02"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/02/amazing-references/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/02/amazing-references/"
 ---

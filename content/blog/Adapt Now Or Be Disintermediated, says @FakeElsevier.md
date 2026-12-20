@@ -5,7 +5,6 @@ slug: "adapt-now-or-be-disintermediated-says-fakeelsevier"
 date: "2012-05-31"
 tags: ["Blogroll", "chain-gang", "fly-by-wire", "international", "poetic justice", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/31/adapt-now-or-be-disintermediated-says-fakeelsevier/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/31/adapt-now-or-be-disintermediated-says-fakeelsevier/"
 ---

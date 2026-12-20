@@ -4,7 +4,6 @@ title: "Physics Jamming"
 slug: "physics-jamming"
 date: "2008-08-30"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/08/30/physics-jamming/"
 source: "https://archive.blogs.harvard.edu/sj/2008/08/30/physics-jamming/"
 ---

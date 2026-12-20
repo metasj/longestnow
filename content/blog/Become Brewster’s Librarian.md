@@ -5,7 +5,6 @@ slug: "become-brewsters-librarian"
 date: "2006-01-29"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/01/29/become-brewsters-librarian/"
 source: "https://archive.blogs.harvard.edu/sj/2006/01/29/become-brewsters-librarian/"
 ---

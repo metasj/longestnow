@@ -5,7 +5,6 @@ slug: "beautiful-concepts"
 date: "2003-10-26"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/26/beautiful-concepts/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/26/beautiful-concepts/"
 ---

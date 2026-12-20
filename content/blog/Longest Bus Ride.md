@@ -5,7 +5,6 @@ slug: "longest-bus-ride"
 date: "2003-12-06"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/12/06/longest-bus-ride/"
 source: "https://archive.blogs.harvard.edu/sj/2003/12/06/longest-bus-ride/"
 ---

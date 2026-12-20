@@ -5,7 +5,6 @@ slug: "mirror-mirror-on-the-wall"
 date: "2005-01-10"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/10/mirror-mirror-on-the-wall/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/10/mirror-mirror-on-the-wall/"
 ---

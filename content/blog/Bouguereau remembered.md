@@ -6,7 +6,6 @@ date: "2007-07-07"
 updated: "2007-07-08"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/07/07/bouguereau-remembered/"
 source: "https://archive.blogs.harvard.edu/sj/2007/07/07/bouguereau-remembered/"
 ---

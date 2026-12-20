@@ -5,7 +5,6 @@ slug: "etc-and-user-centered-tools"
 date: "2005-09-29"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/29/etc-and-user-centered-tools/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/29/etc-and-user-centered-tools/"
 ---

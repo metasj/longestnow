@@ -5,7 +5,6 @@ slug: "krispy-kreme-medford"
 date: "2003-06-23"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/23/krispy-kreme-medford/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/23/krispy-kreme-medford/"
 ---

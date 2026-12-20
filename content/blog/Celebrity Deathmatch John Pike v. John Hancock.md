@@ -6,7 +6,6 @@ date: "2011-11-20"
 updated: "2011-11-21"
 tags: ["%a la mod", "fly-by-wire", "Not so popular", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/11/20/celebrity-deathmatch-john-pike-v-john-hancock/"
 source: "https://archive.blogs.harvard.edu/sj/2011/11/20/celebrity-deathmatch-john-pike-v-john-hancock/"
 ---

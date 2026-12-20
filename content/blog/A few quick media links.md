@@ -5,7 +5,6 @@ slug: "a-few-quick-media-links"
 date: "2005-08-09"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/09/a-few-quick-media-links/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/09/a-few-quick-media-links/"
 ---

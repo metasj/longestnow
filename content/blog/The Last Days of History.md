@@ -5,7 +5,6 @@ slug: "the-last-days-of-history"
 date: "2004-11-29"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/29/the-last-days-of-history/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/29/the-last-days-of-history/"
 ---

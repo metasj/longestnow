@@ -5,7 +5,6 @@ slug: "translators-joys-global-voices-amplify-the-declaration-of-internet-freedo
 date: "2012-08-18"
 tags: ["Blogroll", "chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/08/18/translators-joys-global-voices-amplify-the-declaration-of-internet-freedom/"
 source: "https://archive.blogs.harvard.edu/sj/2012/08/18/translators-joys-global-voices-amplify-the-declaration-of-internet-freedom/"
 ---

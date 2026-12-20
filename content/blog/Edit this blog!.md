@@ -5,7 +5,6 @@ slug: "edit-this-blog"
 date: "2004-11-24"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/24/edit-this-blog/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/24/edit-this-blog/"
 ---

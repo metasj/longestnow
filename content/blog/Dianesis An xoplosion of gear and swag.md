@@ -5,7 +5,6 @@ slug: "dianesis-an-xoplosion-of-gear-and-swag"
 date: "2008-04-01"
 tags: ["chain-gang", "indescribable", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/04/01/dianesis-an-xoplosion-of-gear-and-swag/"
 source: "https://archive.blogs.harvard.edu/sj/2008/04/01/dianesis-an-xoplosion-of-gear-and-swag/"
 ---

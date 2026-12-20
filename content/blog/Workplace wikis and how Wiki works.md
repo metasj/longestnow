@@ -5,7 +5,6 @@ slug: "workplace-wikis-and-how-wiki-works"
 date: "2008-09-29"
 updated: "2008-10-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/29/workplace-wikis-and-how-wiki-works/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/29/workplace-wikis-and-how-wiki-works/"
 ---

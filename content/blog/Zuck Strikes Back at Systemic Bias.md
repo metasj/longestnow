@@ -5,7 +5,6 @@ slug: "zuck-strikes-back-at-systemic-bias"
 date: "2010-07-15"
 tags: ["indescribable", "international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/07/15/zuck-strikes-back-at-systemic-bias/"
 source: "https://archive.blogs.harvard.edu/sj/2010/07/15/zuck-strikes-back-at-systemic-bias/"
 ---

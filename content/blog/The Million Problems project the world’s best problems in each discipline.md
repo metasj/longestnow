@@ -5,7 +5,6 @@ slug: "million-problems-project"
 date: "2012-11-22"
 tags: ["international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/22/million-problems-project/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/22/million-problems-project/"
 ---

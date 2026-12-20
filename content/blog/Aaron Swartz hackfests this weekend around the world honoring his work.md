@@ -6,7 +6,6 @@ date: "2013-11-08"
 updated: "2013-11-13"
 tags: ["Aasw", "Glory, glory, glory", "international", "knowledge", "meta", "metrics", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/11/08/aaron-swartz-hackfests-this-weekend-around-the-world/"
 source: "https://archive.blogs.harvard.edu/sj/2013/11/08/aaron-swartz-hackfests-this-weekend-around-the-world/"
 ---

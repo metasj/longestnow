@@ -5,7 +5,6 @@ slug: "kerrys-delight"
 date: "2004-01-21"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/21/kerrys-delight/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/21/kerrys-delight/"
 ---

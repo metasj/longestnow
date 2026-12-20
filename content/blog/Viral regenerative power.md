@@ -5,7 +5,6 @@ slug: "viral-regenerative-power"
 date: "2005-09-15"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/15/viral-regenerative-power/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/15/viral-regenerative-power/"
 ---

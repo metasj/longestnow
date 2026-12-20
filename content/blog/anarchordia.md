@@ -5,7 +5,6 @@ slug: "anarchordia"
 date: "2006-03-12"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/12/anarchordia/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/12/anarchordia/"
 ---

@@ -5,7 +5,6 @@ slug: "fun-at-the-presses-cornell-slash-fantasies"
 date: "2004-12-04"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/04/fun-at-the-presses-cornell-slash-fantasies/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/04/fun-at-the-presses-cornell-slash-fantasies/"
 ---

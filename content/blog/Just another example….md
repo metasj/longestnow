@@ -5,7 +5,6 @@ slug: "just-another-example"
 date: "2004-03-07"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/07/just-another-example/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/07/just-another-example/"
 ---

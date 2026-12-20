@@ -6,7 +6,6 @@ date: "2011-07-08"
 updated: "2011-07-09"
 tags: ["%a la mod", "Glory, glory, glory", "indescribable", "international", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/07/08/black-macaque-pack-attack/"
 source: "https://archive.blogs.harvard.edu/sj/2011/07/08/black-macaque-pack-attack/"
 ---

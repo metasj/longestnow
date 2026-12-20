@@ -6,7 +6,6 @@ date: "2013-08-03"
 updated: "2023-07-01"
 tags: ["fly-by-wire", "gustatory", "unfinished draft"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/08/03/electricity-and-the-body-electric-robot-counterpoint/"
 source: "https://archive.blogs.harvard.edu/sj/2013/08/03/electricity-and-the-body-electric-robot-counterpoint/"
 ---

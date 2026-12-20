@@ -6,7 +6,6 @@ date: "2004-02-21"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/beauty/"
 source: "https://archive.blogs.harvard.edu/sj/beauty/"
 ---

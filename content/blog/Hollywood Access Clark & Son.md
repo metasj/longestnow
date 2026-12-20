@@ -5,7 +5,6 @@ slug: "hollywood-access-clark-son"
 date: "2003-10-06"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/06/hollywood-access-clark-son/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/06/hollywood-access-clark-son/"
 ---

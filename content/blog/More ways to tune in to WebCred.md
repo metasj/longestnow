@@ -6,7 +6,6 @@ date: "2005-01-20"
 updated: "2005-01-21"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/20/more-ways-to-tune-in-to-webcred/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/20/more-ways-to-tune-in-to-webcred/"
 ---

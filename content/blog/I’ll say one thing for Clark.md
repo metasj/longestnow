@@ -5,7 +5,6 @@ slug: "ill-say-one-thing-for-clark"
 date: "2003-06-20"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/20/ill-say-one-thing-for-clark/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/20/ill-say-one-thing-for-clark/"
 ---

@@ -5,7 +5,6 @@ slug: "xxx40"
 date: "2004-11-17"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/17/xxx40/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/17/xxx40/"
 ---

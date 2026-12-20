@@ -6,7 +6,6 @@ date: "2013-04-23"
 updated: "2013-04-24"
 tags: ["Glory, glory, glory", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/23/pope-francis-is-now-q450675-in-wikidata/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/23/pope-francis-is-now-q450675-in-wikidata/"
 ---

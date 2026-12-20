@@ -5,7 +5,6 @@ slug: "electronic-rodents-of-unusual-size"
 date: "2003-06-22"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/22/electronic-rodents-of-unusual-size/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/22/electronic-rodents-of-unusual-size/"
 ---

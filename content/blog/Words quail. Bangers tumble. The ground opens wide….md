@@ -6,7 +6,6 @@ date: "2010-09-09"
 updated: "2010-09-11"
 tags: ["%a la mod", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/09/09/words-quail-bangers-tumble/"
 source: "https://archive.blogs.harvard.edu/sj/2010/09/09/words-quail-bangers-tumble/"
 ---

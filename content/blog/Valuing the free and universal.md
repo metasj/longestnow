@@ -4,7 +4,6 @@ title: "Valuing the free and universal"
 slug: "valuing-the-free-and-universal"
 date: "2010-02-25"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/02/25/valuing-the-free-and-universal/"
 source: "https://archive.blogs.harvard.edu/sj/2010/02/25/valuing-the-free-and-universal/"
 ---

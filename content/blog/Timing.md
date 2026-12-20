@@ -5,7 +5,6 @@ slug: "timing"
 date: "2004-01-21"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/21/timing/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/21/timing/"
 ---

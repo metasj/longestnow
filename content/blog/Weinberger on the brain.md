@@ -5,7 +5,6 @@ slug: "weinberger-on-the-brain"
 date: "2005-09-14"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/14/weinberger-on-the-brain/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/14/weinberger-on-the-brain/"
 ---

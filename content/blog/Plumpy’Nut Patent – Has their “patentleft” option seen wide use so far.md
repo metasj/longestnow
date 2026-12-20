@@ -6,7 +6,6 @@ date: "2013-07-15"
 updated: "2013-07-21"
 tags: ["citation needed", "ideonomy", "knowledge", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/07/15/plumpynut-patent-has-their-patentleft-option-seen-wide-use-so-far/"
 source: "https://archive.blogs.harvard.edu/sj/2013/07/15/plumpynut-patent-has-their-patentleft-option-seen-wide-use-so-far/"
 ---

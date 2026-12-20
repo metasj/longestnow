@@ -6,7 +6,6 @@ date: "2014-01-23"
 updated: "2014-01-24"
 tags: ["Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/01/23/ty-burr-examines-the-aaron-swartz-biopic-in-sundance-context/"
 source: "https://archive.blogs.harvard.edu/sj/2014/01/23/ty-burr-examines-the-aaron-swartz-biopic-in-sundance-context/"
 ---

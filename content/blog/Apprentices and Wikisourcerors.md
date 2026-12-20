@@ -5,7 +5,6 @@ slug: "apprentices-and-wikisourcerors"
 date: "2009-08-06"
 updated: "2009-08-20"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/08/06/apprentices-and-wikisourcerors/"
 source: "https://archive.blogs.harvard.edu/sj/2009/08/06/apprentices-and-wikisourcerors/"
 ---

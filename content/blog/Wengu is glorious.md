@@ -5,7 +5,6 @@ slug: "wengu-is-glorious"
 date: "2010-08-06"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/06/wengu-is-glorious/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/06/wengu-is-glorious/"
 ---

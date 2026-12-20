@@ -6,7 +6,6 @@ date: "2009-05-04"
 updated: "2009-07-21"
 tags: ["chain-gang", "metrics", "null", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/05/04/wikipedia-researchers-wanted/"
 source: "https://archive.blogs.harvard.edu/sj/2009/05/04/wikipedia-researchers-wanted/"
 ---

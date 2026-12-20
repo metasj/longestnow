@@ -5,7 +5,6 @@ slug: "bananaphone"
 date: "2005-03-02"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/02/bananaphone/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/02/bananaphone/"
 ---

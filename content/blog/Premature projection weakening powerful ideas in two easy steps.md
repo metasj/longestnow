@@ -4,7 +4,6 @@ title: "Premature projection: weakening powerful ideas in two easy steps"
 slug: "premature-projection-weakening-powerful-ideas-in-two-easy-steps"
 date: "2008-10-05"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/05/premature-projection-weakening-powerful-ideas-in-two-easy-steps/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/05/premature-projection-weakening-powerful-ideas-in-two-easy-steps/"
 ---

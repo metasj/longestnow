@@ -5,7 +5,6 @@ slug: "gline-simmons-duffin-snarxi"
 date: "2012-10-30"
 tags: ["meta", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/30/gline-simmons-duffin-snarxi/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/30/gline-simmons-duffin-snarxi/"
 ---

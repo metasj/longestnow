@@ -6,7 +6,6 @@ date: "2013-01-12"
 updated: "2013-01-13"
 tags: ["Blogroll", "chain-gang", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/12/remembering-aaron/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/12/remembering-aaron/"
 ---

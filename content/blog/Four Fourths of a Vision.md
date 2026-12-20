@@ -5,7 +5,6 @@ slug: "four-fourths-of-a-vision"
 date: "2003-07-04"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/04/four-fourths-of-a-vision/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/04/four-fourths-of-a-vision/"
 ---

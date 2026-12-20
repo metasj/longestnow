@@ -5,7 +5,6 @@ slug: "jamming-jam-on-like-jameanit"
 date: "2005-09-01"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/01/jamming-jam-on-like-jameanit/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/01/jamming-jam-on-like-jameanit/"
 ---

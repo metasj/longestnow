@@ -5,7 +5,6 @@ slug: "state-of-the-world"
 date: "2003-05-20"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/20/state-of-the-world/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/20/state-of-the-world/"
 ---

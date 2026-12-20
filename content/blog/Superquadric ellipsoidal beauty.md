@@ -5,7 +5,6 @@ slug: "superquadric-ellipsoidal-beauty"
 date: "2005-10-14"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/14/superquadric-ellipsoidal-beauty/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/14/superquadric-ellipsoidal-beauty/"
 ---

@@ -5,7 +5,6 @@ slug: "delegates-count"
 date: "2004-01-24"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/24/delegates-count/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/24/delegates-count/"
 ---

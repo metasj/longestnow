@@ -5,7 +5,6 @@ slug: "objectivist-c"
 date: "2012-05-23"
 tags: ["Blogroll", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/23/objectivist-c/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/23/objectivist-c/"
 ---

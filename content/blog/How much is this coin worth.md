@@ -5,7 +5,6 @@ slug: "how-much-is-this-coin-worth"
 date: "2006-02-13"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/13/how-much-is-this-coin-worth/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/13/how-much-is-this-coin-worth/"
 ---

@@ -6,7 +6,6 @@ date: "2016-05-19"
 updated: "2016-10-21"
 tags: ["fly-by-wire", "Not so popular", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2016/05/19/cop-dines-with-homeless-mother-of-four-gets-kudos-her-plight-is-ignored/"
 source: "https://archive.blogs.harvard.edu/sj/2016/05/19/cop-dines-with-homeless-mother-of-four-gets-kudos-her-plight-is-ignored/"
 ---

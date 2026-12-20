@@ -4,7 +4,6 @@ title: "Making volunteering abroad useful"
 slug: "making-volunteering-abroad-useful"
 date: "2010-02-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/02/28/making-volunteering-abroad-useful/"
 source: "https://archive.blogs.harvard.edu/sj/2010/02/28/making-volunteering-abroad-useful/"
 ---

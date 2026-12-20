@@ -5,7 +5,6 @@ slug: "nasa-the-bigger-they-are-ouch"
 date: "2003-09-15"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/15/nasa-the-bigger-they-are-ouch/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/15/nasa-the-bigger-they-are-ouch/"
 ---

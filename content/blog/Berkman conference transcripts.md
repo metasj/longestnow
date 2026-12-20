@@ -5,7 +5,6 @@ slug: "berkman-conference-transcripts"
 date: "2004-12-11"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/11/berkman-conference-transcripts/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/11/berkman-conference-transcripts/"
 ---

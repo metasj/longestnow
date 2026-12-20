@@ -5,7 +5,6 @@ slug: "the-wadi-al-batin"
 date: "2004-07-01"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/07/01/the-wadi-al-batin/"
 source: "https://archive.blogs.harvard.edu/sj/2004/07/01/the-wadi-al-batin/"
 ---

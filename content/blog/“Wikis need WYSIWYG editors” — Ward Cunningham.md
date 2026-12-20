@@ -6,7 +6,6 @@ date: "2005-08-01"
 updated: "2005-08-02"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/01/wikis-need-wysiwyg-editors-ward-cunningham/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/01/wikis-need-wysiwyg-editors-ward-cunningham/"
 ---

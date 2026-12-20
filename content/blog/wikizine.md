@@ -4,7 +4,6 @@ title: "wikizine"
 slug: "wikizine"
 date: "2009-06-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/06/04/wikizine/"
 source: "https://archive.blogs.harvard.edu/sj/2009/06/04/wikizine/"
 ---

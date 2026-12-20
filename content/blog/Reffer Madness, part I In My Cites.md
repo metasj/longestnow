@@ -4,7 +4,6 @@ title: "Reffer Madness, part I : In My Cites"
 slug: "reffer-madness-part-i-in-my-cites"
 date: "2008-10-06"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/06/reffer-madness-part-i-in-my-cites/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/06/reffer-madness-part-i-in-my-cites/"
 ---

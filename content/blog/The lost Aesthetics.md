@@ -5,7 +5,6 @@ slug: "the-lost-aesthetics"
 date: "2005-03-19"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/19/the-lost-aesthetics/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/19/the-lost-aesthetics/"
 ---

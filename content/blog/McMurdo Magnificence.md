@@ -4,7 +4,6 @@ title: "McMurdo Magnificence"
 slug: "mcmurdo-magnificence"
 date: "2007-12-10"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/12/10/mcmurdo-magnificence/"
 source: "https://archive.blogs.harvard.edu/sj/2007/12/10/mcmurdo-magnificence/"
 ---

@@ -6,7 +6,6 @@ date: "2023-06-30"
 updated: "2023-07-01"
 tags: ["citation needed", "fly-by-wire", "indescribable", "meta", "Not so popular", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2023/06/30/blogs-harvard-wrapped-an-ecosystem-snapshot-as-the-lights-go-out/"
 source: "https://archive.blogs.harvard.edu/sj/2023/06/30/blogs-harvard-wrapped-an-ecosystem-snapshot-as-the-lights-go-out/"
 ---

@@ -5,7 +5,6 @@ slug: "political-spanish"
 date: "2003-09-06"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/06/political-spanish/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/06/political-spanish/"
 ---

@@ -4,7 +4,6 @@ title: "Different strokes"
 slug: "different-strokes"
 date: "2009-03-19"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/03/19/different-strokes/"
 source: "https://archive.blogs.harvard.edu/sj/2009/03/19/different-strokes/"
 ---

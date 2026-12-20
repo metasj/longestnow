@@ -6,7 +6,6 @@ date: "2005-01-21"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/webcred-attendees/"
 source: "https://archive.blogs.harvard.edu/sj/webcred-attendees/"
 ---

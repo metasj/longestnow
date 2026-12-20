@@ -5,7 +5,6 @@ slug: "g1g1-jumps-the-sharbbbb-atlantic"
 date: "2008-11-15"
 updated: "2011-01-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/15/g1g1-jumps-the-sharbbbb-atlantic/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/15/g1g1-jumps-the-sharbbbb-atlantic/"
 ---

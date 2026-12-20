@@ -5,7 +5,6 @@ slug: "drone-operator-5000-feet-is-the-best-documentary"
 date: "2012-12-08"
 tags: ["indescribable", "international", "null", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/08/drone-operator-5000-feet-is-the-best-documentary/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/08/drone-operator-5000-feet-is-the-best-documentary/"
 ---

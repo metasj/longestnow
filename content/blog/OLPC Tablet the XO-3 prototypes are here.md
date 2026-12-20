@@ -6,7 +6,6 @@ date: "2012-01-09"
 updated: "2012-01-11"
 tags: ["%a la mod", "Glory, glory, glory", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/09/olpc-tablet-xo-3-prototypes/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/09/olpc-tablet-xo-3-prototypes/"
 ---

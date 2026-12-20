@@ -6,7 +6,6 @@ date: "2003-06-21"
 updated: "2003-06-22"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/21/the-clinton-clark-ticket-or-is-it-clark-clinton/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/21/the-clinton-clark-ticket-or-is-it-clark-clinton/"
 ---

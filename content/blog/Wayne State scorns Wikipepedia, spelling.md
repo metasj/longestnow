@@ -6,7 +6,6 @@ date: "2005-03-07"
 updated: "2005-03-08"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/07/wayne-state-scorns-wikipepedia-spelling/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/07/wayne-state-scorns-wikipepedia-spelling/"
 ---

@@ -6,7 +6,6 @@ date: "2011-02-03"
 updated: "2011-02-06"
 tags: ["%a la mod", "fly-by-wire", "null", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/02/03/random-hacks-of-kindness/"
 source: "https://archive.blogs.harvard.edu/sj/2011/02/03/random-hacks-of-kindness/"
 ---

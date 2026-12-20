@@ -6,7 +6,6 @@ date: "2003-05-27"
 updated: "2003-05-28"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/27/safety-in-numbers/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/27/safety-in-numbers/"
 ---

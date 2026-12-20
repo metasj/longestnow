@@ -6,7 +6,6 @@ date: "2012-01-18"
 updated: "2012-01-20"
 tags: ["Blogroll", "international", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/18/12000-comments-1-post/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/18/12000-comments-1-post/"
 ---

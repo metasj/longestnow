@@ -5,7 +5,6 @@ slug: "bloogle"
 date: "2004-09-28"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/28/bloogle/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/28/bloogle/"
 ---

@@ -5,7 +5,6 @@ slug: "naming-familiarizing-the-unknown"
 date: "2012-02-17"
 tags: ["%a la mod", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/02/17/naming-familiarizing-the-unknown/"
 source: "https://archive.blogs.harvard.edu/sj/2012/02/17/naming-familiarizing-the-unknown/"
 ---

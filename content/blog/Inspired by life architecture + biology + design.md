@@ -6,7 +6,6 @@ date: "2012-04-24"
 updated: "2012-04-25"
 tags: ["Glory, glory, glory", "international", "poetic justice", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/24/inspired-by-life-architecture-biology-design/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/24/inspired-by-life-architecture-biology-design/"
 ---

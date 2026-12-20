@@ -5,7 +5,6 @@ slug: "security-blankets-fallbacks"
 date: "2003-05-19"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/19/security-blankets-fallbacks/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/19/security-blankets-fallbacks/"
 ---

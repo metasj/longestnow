@@ -5,7 +5,6 @@ slug: "introducing-afghans-to-wikipedia"
 date: "2011-06-12"
 tags: ["Glory, glory, glory", "international", "metrics", "poetic justice", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/12/introducing-afghans-to-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/12/introducing-afghans-to-wikipedia/"
 ---

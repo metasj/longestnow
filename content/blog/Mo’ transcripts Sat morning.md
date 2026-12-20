@@ -5,7 +5,6 @@ slug: "mo-transcripts-sat-morning"
 date: "2005-01-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/22/mo-transcripts-sat-morning/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/22/mo-transcripts-sat-morning/"
 ---

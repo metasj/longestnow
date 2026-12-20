@@ -5,7 +5,6 @@ slug: "y-worlds-at-last-a-fellow-pattern-seeking-collaborative"
 date: "2012-07-10"
 tags: ["Glory, glory, glory", "meta", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/10/y-worlds-at-last-a-fellow-pattern-seeking-collaborative/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/10/y-worlds-at-last-a-fellow-pattern-seeking-collaborative/"
 ---

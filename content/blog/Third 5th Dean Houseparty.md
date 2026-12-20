@@ -5,7 +5,6 @@ slug: "third-5th-dean-houseparty"
 date: "2003-07-08"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/08/third-5th-dean-houseparty/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/08/third-5th-dean-houseparty/"
 ---

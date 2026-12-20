@@ -5,7 +5,6 @@ slug: "mega-1-up"
 date: "2005-07-10"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/10/mega-1-up/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/10/mega-1-up/"
 ---

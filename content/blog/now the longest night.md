@@ -5,7 +5,6 @@ slug: "now-the-longest-night"
 date: "2005-04-09"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/09/now-the-longest-night/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/09/now-the-longest-night/"
 ---

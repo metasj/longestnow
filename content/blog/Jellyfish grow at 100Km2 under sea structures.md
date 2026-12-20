@@ -5,7 +5,6 @@ slug: "jellyfish-grow-at-100km2-under-sea-structures"
 date: "2012-11-06"
 updated: "2012-11-07"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/06/jellyfish-grow-at-100km2-under-sea-structures/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/06/jellyfish-grow-at-100km2-under-sea-structures/"
 ---

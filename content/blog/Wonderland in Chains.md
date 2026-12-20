@@ -6,7 +6,6 @@ date: "2004-02-20"
 updated: "2004-02-21"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/20/wonderland-in-chains/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/20/wonderland-in-chains/"
 ---

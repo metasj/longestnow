@@ -5,7 +5,6 @@ slug: "this-superamerican-life"
 date: "2003-05-13"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/13/this-superamerican-life/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/13/this-superamerican-life/"
 ---

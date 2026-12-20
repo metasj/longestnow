@@ -5,7 +5,6 @@ slug: "study-superstructure-forecast-the-future"
 date: "2008-10-09"
 updated: "2008-10-10"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/09/study-superstructure-forecast-the-future/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/09/study-superstructure-forecast-the-future/"
 ---

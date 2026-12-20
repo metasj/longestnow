@@ -4,7 +4,6 @@ title: "Where’s Wolvie?"
 slug: "943"
 date: "2009-04-19"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/04/19/943/"
 source: "https://archive.blogs.harvard.edu/sj/2009/04/19/943/"
 ---

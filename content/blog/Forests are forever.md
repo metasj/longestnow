@@ -5,7 +5,6 @@ slug: "forests-are-forever"
 date: "2005-05-26"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/26/forests-are-forever/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/26/forests-are-forever/"
 ---

@@ -5,7 +5,6 @@ slug: "things-i-have-stolen"
 date: "2009-03-01"
 updated: "2011-01-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/03/01/things-i-have-stolen/"
 source: "https://archive.blogs.harvard.edu/sj/2009/03/01/things-i-have-stolen/"
 ---

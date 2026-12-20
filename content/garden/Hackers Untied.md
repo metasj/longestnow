@@ -6,7 +6,6 @@ date: "2003-05-20"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/puzzlehacking/"
 source: "https://archive.blogs.harvard.edu/sj/puzzlehacking/"
 ---

@@ -6,7 +6,6 @@ date: "2013-10-30"
 updated: "2013-11-03"
 tags: ["Glory, glory, glory", "indescribable", "poetic justice", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/10/30/wikipedia-the-movie-the-maddest-thing-ive-seen-in-some-time/"
 source: "https://archive.blogs.harvard.edu/sj/2013/10/30/wikipedia-the-movie-the-maddest-thing-ive-seen-in-some-time/"
 ---

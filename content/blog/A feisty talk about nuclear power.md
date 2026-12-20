@@ -5,7 +5,6 @@ slug: "a-feisty-talk-about-nuclear-power"
 date: "2005-09-28"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/28/a-feisty-talk-about-nuclear-power/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/28/a-feisty-talk-about-nuclear-power/"
 ---

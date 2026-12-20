@@ -4,7 +4,6 @@ title: "Rick Rowley @ the RNC"
 slug: "rick-rowley-the-rnc"
 date: "2008-10-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/01/rick-rowley-the-rnc/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/01/rick-rowley-the-rnc/"
 ---

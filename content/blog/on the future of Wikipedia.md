@@ -6,7 +6,6 @@ date: "2009-07-22"
 updated: "2009-07-30"
 tags: ["international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/22/on-the-future-of-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/22/on-the-future-of-wikipedia/"
 ---

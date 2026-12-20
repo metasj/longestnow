@@ -5,7 +5,6 @@ slug: "daaaaavos-2"
 date: "2005-01-30"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/30/daaaaavos-2/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/30/daaaaavos-2/"
 ---

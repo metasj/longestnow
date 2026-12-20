@@ -5,7 +5,6 @@ slug: "death-and-interfaces"
 date: "2006-11-29"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/29/death-and-interfaces/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/29/death-and-interfaces/"
 ---

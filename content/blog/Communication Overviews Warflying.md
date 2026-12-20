@@ -5,7 +5,6 @@ slug: "communication-overviews-warflying"
 date: "2003-08-03"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/03/communication-overviews-warflying/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/03/communication-overviews-warflying/"
 ---

@@ -4,7 +4,6 @@ title: "Happy Pi Day!"
 slug: "happy-pi-day"
 date: "2009-03-14"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/03/14/happy-pi-day/"
 source: "https://archive.blogs.harvard.edu/sj/2009/03/14/happy-pi-day/"
 ---

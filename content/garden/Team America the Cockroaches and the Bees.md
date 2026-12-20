@@ -6,7 +6,6 @@ date: "2004-10-29"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/teamamerica/"
 source: "https://archive.blogs.harvard.edu/sj/teamamerica/"
 ---

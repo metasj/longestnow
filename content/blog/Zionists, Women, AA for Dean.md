@@ -5,7 +5,6 @@ slug: "zionists-women-aa-for-dean"
 date: "2003-09-22"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/22/zionists-women-aa-for-dean/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/22/zionists-women-aa-for-dean/"
 ---

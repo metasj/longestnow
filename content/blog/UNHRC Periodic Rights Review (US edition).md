@@ -6,7 +6,6 @@ date: "2012-06-27"
 updated: "2012-10-13"
 tags: ["indescribable", "international", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/06/27/unhrc-periodic-rights-review-us-edition/"
 source: "https://archive.blogs.harvard.edu/sj/2012/06/27/unhrc-periodic-rights-review-us-edition/"
 ---

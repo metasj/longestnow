@@ -5,7 +5,6 @@ slug: "web-30-the-future-of-the-web-is-intertextual"
 date: "2013-03-28"
 tags: ["citation needed", "Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/03/28/web-30-the-future-of-the-web-is-intertextual/"
 source: "https://archive.blogs.harvard.edu/sj/2013/03/28/web-30-the-future-of-the-web-is-intertextual/"
 ---

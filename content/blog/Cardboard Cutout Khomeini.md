@@ -5,7 +5,6 @@ slug: "cardboard-khomeini"
 date: "2012-04-25"
 tags: ["Rogue content editor", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/25/cardboard-khomeini/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/25/cardboard-khomeini/"
 ---

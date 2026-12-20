@@ -5,7 +5,6 @@ slug: "o-o"
 date: "2009-02-19"
 updated: "2009-02-26"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/02/19/o-o/"
 source: "https://archive.blogs.harvard.edu/sj/2009/02/19/o-o/"
 ---

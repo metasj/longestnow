@@ -4,7 +4,6 @@ title: "Government transparency gets real"
 slug: "government-transparency-gets-real"
 date: "2009-06-30"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/06/30/government-transparency-gets-real/"
 source: "https://archive.blogs.harvard.edu/sj/2009/06/30/government-transparency-gets-real/"
 ---

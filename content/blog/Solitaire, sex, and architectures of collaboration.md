@@ -4,7 +4,6 @@ title: "Solitaire, sex, and architectures of collaboration"
 slug: "solitaire-sex-and-architectures-of-collaboration"
 date: "2008-10-19"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/19/solitaire-sex-and-architectures-of-collaboration/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/19/solitaire-sex-and-architectures-of-collaboration/"
 ---

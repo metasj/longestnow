@@ -5,7 +5,6 @@ slug: "passion-pure"
 date: "2004-03-07"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/07/passion-pure/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/07/passion-pure/"
 ---

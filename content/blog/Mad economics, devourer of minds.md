@@ -4,7 +4,6 @@ title: "Mad economics, devourer of minds"
 slug: "mad-economics-devourer-of-minds"
 date: "2008-12-21"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/12/21/mad-economics-devourer-of-minds/"
 source: "https://archive.blogs.harvard.edu/sj/2008/12/21/mad-economics-devourer-of-minds/"
 ---

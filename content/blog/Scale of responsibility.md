@@ -4,7 +4,6 @@ title: "Scale of responsibility"
 slug: "scale-of-responsibility"
 date: "2008-10-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/01/scale-of-responsibility/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/01/scale-of-responsibility/"
 ---

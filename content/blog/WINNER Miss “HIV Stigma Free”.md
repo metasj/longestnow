@@ -5,7 +5,6 @@ slug: "winner-miss-hiv-stigma-free"
 date: "2003-09-08"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/08/winner-miss-hiv-stigma-free/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/08/winner-miss-hiv-stigma-free/"
 ---

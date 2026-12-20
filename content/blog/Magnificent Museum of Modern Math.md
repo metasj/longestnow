@@ -5,7 +5,6 @@ slug: "magnificent-math-museum"
 date: "2011-07-03"
 tags: ["%a la mod", "chain-gang", "Glory, glory, glory", "metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/07/03/magnificent-math-museum/"
 source: "https://archive.blogs.harvard.edu/sj/2011/07/03/magnificent-math-museum/"
 ---

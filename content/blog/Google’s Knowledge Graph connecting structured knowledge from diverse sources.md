@@ -5,7 +5,6 @@ slug: "graphing-the-worlds-objects-knowledge-graph"
 date: "2012-05-22"
 tags: ["citation needed", "Glory, glory, glory", "metrics", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/22/graphing-the-worlds-objects-knowledge-graph/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/22/graphing-the-worlds-objects-knowledge-graph/"
 ---

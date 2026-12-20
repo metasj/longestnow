@@ -5,7 +5,6 @@ slug: "stopping-sopapipa-blackout-wednesday-2"
 date: "2012-01-18"
 tags: ["%a la mod", "Glory, glory, glory", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/18/stopping-sopapipa-blackout-wednesday-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/18/stopping-sopapipa-blackout-wednesday-2/"
 ---

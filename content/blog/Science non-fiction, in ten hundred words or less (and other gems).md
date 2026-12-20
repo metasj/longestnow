@@ -6,7 +6,6 @@ date: "2013-01-29"
 updated: "2023-06-30"
 tags: ["%a la mod", "Glory, glory, glory", "knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/29/science-non-fiction-in-ten-hundred-words-or-less-and-other-gems/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/29/science-non-fiction-in-ten-hundred-words-or-less-and-other-gems/"
 ---

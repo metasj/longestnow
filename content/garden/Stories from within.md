@@ -6,7 +6,6 @@ date: "2003-06-01"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: ["/stories-from-within/", "/stories/"]
 source: "https://archive.blogs.harvard.edu/sj/stories-from-within/"
 ---

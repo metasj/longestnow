@@ -5,7 +5,6 @@ slug: "clinton-prepares-to-run"
 date: "2003-10-04"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/04/clinton-prepares-to-run/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/04/clinton-prepares-to-run/"
 ---

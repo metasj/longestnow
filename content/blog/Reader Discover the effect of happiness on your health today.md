@@ -6,7 +6,6 @@ date: "2015-11-25"
 updated: "2015-11-26"
 tags: ["%a la mod", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2015/11/25/reader-discover-the-effect-of-happiness-on-your-health-today/"
 source: "https://archive.blogs.harvard.edu/sj/2015/11/25/reader-discover-the-effect-of-happiness-on-your-health-today/"
 ---

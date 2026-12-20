@@ -4,7 +4,6 @@ title: "Relying on non-specific reputation can be deadly"
 slug: "relying-on-non-specific-reputation-can-be-deadly"
 date: "2009-07-02"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/02/relying-on-non-specific-reputation-can-be-deadly/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/02/relying-on-non-specific-reputation-can-be-deadly/"
 ---

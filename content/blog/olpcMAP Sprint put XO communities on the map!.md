@@ -6,7 +6,6 @@ date: "2010-12-24"
 updated: "2011-01-27"
 tags: ["chain-gang", "international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/12/24/olpcmap-sprint/"
 source: "https://archive.blogs.harvard.edu/sj/2010/12/24/olpcmap-sprint/"
 ---

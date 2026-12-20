@@ -5,7 +5,6 @@ slug: "google-earthiness"
 date: "2010-08-24"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/24/google-earthiness/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/24/google-earthiness/"
 ---

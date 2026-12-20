@@ -6,7 +6,6 @@ date: "2013-03-13"
 updated: "2013-03-14"
 tags: ["Blogroll", "chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/03/13/sin-identidad-tumbling-one-mans-favorite-writers-of-color/"
 source: "https://archive.blogs.harvard.edu/sj/2013/03/13/sin-identidad-tumbling-one-mans-favorite-writers-of-color/"
 ---

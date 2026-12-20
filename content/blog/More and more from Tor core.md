@@ -5,7 +5,6 @@ slug: "more-and-more-from-tor-core"
 date: "2005-06-05"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/05/more-and-more-from-tor-core/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/05/more-and-more-from-tor-core/"
 ---

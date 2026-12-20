@@ -5,7 +5,6 @@ slug: "waxing-moon-waning-moore"
 date: "2004-05-07"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/07/waxing-moon-waning-moore/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/07/waxing-moon-waning-moore/"
 ---

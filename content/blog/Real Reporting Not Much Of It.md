@@ -5,7 +5,6 @@ slug: "real-reporting-not-much-of-it"
 date: "2003-11-23"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/23/real-reporting-not-much-of-it/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/23/real-reporting-not-much-of-it/"
 ---

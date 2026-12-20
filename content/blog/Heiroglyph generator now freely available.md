@@ -5,7 +5,6 @@ slug: "heiroglyph-generator-now-freely-available"
 date: "2004-03-25"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/25/heiroglyph-generator-now-freely-available/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/25/heiroglyph-generator-now-freely-available/"
 ---

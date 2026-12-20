@@ -5,7 +5,6 @@ slug: "lincoln-pond-is-streaming-down"
 date: "2005-07-15"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/15/lincoln-pond-is-streaming-down/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/15/lincoln-pond-is-streaming-down/"
 ---

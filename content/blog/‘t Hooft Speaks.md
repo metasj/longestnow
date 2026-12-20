@@ -5,7 +5,6 @@ slug: "t-hooft-speaks"
 date: "2003-12-05"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/12/05/t-hooft-speaks/"
 source: "https://archive.blogs.harvard.edu/sj/2003/12/05/t-hooft-speaks/"
 ---

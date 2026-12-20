@@ -5,7 +5,6 @@ slug: "red-scare"
 date: "2005-11-08"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/08/red-scare/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/08/red-scare/"
 ---

@@ -6,7 +6,6 @@ date: "2003-08-12"
 updated: "2003-08-13"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/12/findlaw-is-amazing/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/12/findlaw-is-amazing/"
 ---

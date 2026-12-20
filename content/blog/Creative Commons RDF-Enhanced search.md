@@ -5,7 +5,6 @@ slug: "creative-commons-rdf-enhanced-search"
 date: "2004-03-23"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/23/creative-commons-rdf-enhanced-search/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/23/creative-commons-rdf-enhanced-search/"
 ---

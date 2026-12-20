@@ -6,7 +6,6 @@ date: "2012-05-28"
 updated: "2012-05-29"
 tags: ["Glory, glory, glory", "international", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/28/es-werde-lichtstrom-germany-runs-on-solar-for-2-full-hours/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/28/es-werde-lichtstrom-germany-runs-on-solar-for-2-full-hours/"
 ---

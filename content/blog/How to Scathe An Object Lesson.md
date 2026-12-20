@@ -5,7 +5,6 @@ slug: "how-to-scathe-an-object-lesson"
 date: "2003-11-11"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/11/how-to-scathe-an-object-lesson/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/11/how-to-scathe-an-object-lesson/"
 ---

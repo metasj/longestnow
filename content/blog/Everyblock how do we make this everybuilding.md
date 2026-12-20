@@ -5,7 +5,6 @@ slug: "everyblock-making-it-0real"
 date: "2011-05-29"
 tags: ["%a la mod", "chain-gang", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/05/29/everyblock-making-it-0real/"
 source: "https://archive.blogs.harvard.edu/sj/2011/05/29/everyblock-making-it-0real/"
 ---

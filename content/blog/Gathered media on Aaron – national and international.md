@@ -5,7 +5,6 @@ slug: "gathered-media-on-aaron-national-and-international"
 date: "2013-01-13"
 tags: ["Blogroll"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/13/gathered-media-on-aaron-national-and-international/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/13/gathered-media-on-aaron-national-and-international/"
 ---

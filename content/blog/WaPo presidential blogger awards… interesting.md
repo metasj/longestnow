@@ -5,7 +5,6 @@ slug: "wapo-presidential-blogger-awards-interesting"
 date: "2004-11-04"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/04/wapo-presidential-blogger-awards-interesting/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/04/wapo-presidential-blogger-awards-interesting/"
 ---

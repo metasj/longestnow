@@ -5,7 +5,6 @@ slug: "raw-ought-norms-as-frames-for-life-and-thought"
 date: "2019-08-22"
 updated: "2020-06-24"
 author: "sj"
-comments: "closed"
 wp_path: "/2019/08/22/raw-ought-norms-as-frames-for-life-and-thought/"
 source: "https://archive.blogs.harvard.edu/sj/2019/08/22/raw-ought-norms-as-frames-for-life-and-thought/"
 ---

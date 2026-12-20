@@ -6,7 +6,6 @@ date: "2011-02-06"
 updated: "2023-06-30"
 tags: ["%a la mod", "unfinished draft"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/02/06/estimation-problems-and-answers/"
 source: "https://archive.blogs.harvard.edu/sj/2011/02/06/estimation-problems-and-answers/"
 ---

@@ -5,7 +5,6 @@ slug: "we-loves-the-wonks-we-do"
 date: "2004-02-11"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/11/we-loves-the-wonks-we-do/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/11/we-loves-the-wonks-we-do/"
 ---

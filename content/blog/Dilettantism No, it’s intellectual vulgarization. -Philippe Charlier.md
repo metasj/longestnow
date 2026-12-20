@@ -5,7 +5,6 @@ slug: "dilettantism-no-its-intellectual-vulgarization"
 date: "2012-07-08"
 tags: ["citation needed", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/08/dilettantism-no-its-intellectual-vulgarization/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/08/dilettantism-no-its-intellectual-vulgarization/"
 ---

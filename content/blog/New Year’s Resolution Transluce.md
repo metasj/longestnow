@@ -6,7 +6,6 @@ date: "2012-01-01"
 updated: "2012-01-11"
 tags: ["%a la mod", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/01/new-years-resolution-transluce/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/01/new-years-resolution-transluce/"
 ---

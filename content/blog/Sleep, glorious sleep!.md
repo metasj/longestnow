@@ -5,7 +5,6 @@ slug: "fun-with-associative-arrays"
 date: "2009-02-25"
 updated: "2009-02-26"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/02/25/fun-with-associative-arrays/"
 source: "https://archive.blogs.harvard.edu/sj/2009/02/25/fun-with-associative-arrays/"
 ---

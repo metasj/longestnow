@@ -6,7 +6,6 @@ date: "2012-12-09"
 updated: "2013-03-09"
 tags: ["Glory, glory, glory", "ideonomy"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/09/new-research-venture-curiositate-research-agitates-for-change/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/09/new-research-venture-curiositate-research-agitates-for-change/"
 ---

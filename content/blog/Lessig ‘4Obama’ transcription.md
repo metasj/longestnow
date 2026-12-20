@@ -5,7 +5,6 @@ slug: "lessig-4obama-transcription"
 date: "2008-02-05"
 tags: ["Blogroll", "chain-gang", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/02/05/lessig-4obama-transcription/"
 source: "https://archive.blogs.harvard.edu/sj/2008/02/05/lessig-4obama-transcription/"
 ---

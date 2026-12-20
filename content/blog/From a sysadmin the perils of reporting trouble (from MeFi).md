@@ -5,7 +5,6 @@ slug: "from-a-sysadmin-the-perils-of-reporting-trouble-from-mefi"
 date: "2013-01-13"
 tags: ["chain-gang", "meta", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/13/from-a-sysadmin-the-perils-of-reporting-trouble-from-mefi/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/13/from-a-sysadmin-the-perils-of-reporting-trouble-from-mefi/"
 ---

@@ -5,7 +5,6 @@ slug: "brother-blue"
 date: "2004-04-08"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/08/brother-blue/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/08/brother-blue/"
 ---

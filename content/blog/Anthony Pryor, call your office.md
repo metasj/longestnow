@@ -5,7 +5,6 @@ slug: "tony-pryor-call-your-office"
 date: "2008-04-01"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/04/01/tony-pryor-call-your-office/"
 source: "https://archive.blogs.harvard.edu/sj/2008/04/01/tony-pryor-call-your-office/"
 ---

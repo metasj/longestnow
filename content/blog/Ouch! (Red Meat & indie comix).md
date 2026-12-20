@@ -5,7 +5,6 @@ slug: "ouch-red-meat-indie-comix"
 date: "2009-02-01"
 updated: "2009-02-02"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/02/01/ouch-red-meat-indie-comix/"
 source: "https://archive.blogs.harvard.edu/sj/2009/02/01/ouch-red-meat-indie-comix/"
 ---

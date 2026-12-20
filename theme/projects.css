@@ -40,3 +40,12 @@ a.pbtn:hover { background: var(--ink); color: var(--bg); }
 .pgallery figure { margin: 0; }
 .pgallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--rule); display: block; }
 .pgallery figcaption { font-size: 0.74rem; color: var(--quiet); margin-top: 0.25rem; line-height: 1.3; }
+
+/* ---- kept for members: others see a short note instead of the page (lib/projects.js) ---- */
+.members-gate { display: none; }
+html[data-members-only]:not(.signed-in) .members-gate { display: block; grid-column: 3; text-align: center; }
+html[data-members-only]:not(.signed-in) #main > :not(.members-gate) { display: none; }
+
+/* ---- a locked project's password box (theme/lock.js) ---- */
+.lock { text-align: center; margin: 2rem 0; }
+.lock form { display: inline-flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; justify-content: center; }

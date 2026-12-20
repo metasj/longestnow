@@ -5,7 +5,6 @@ slug: "architecturale-chiles-stunning-exhibit-venice-biennale"
 date: "2012-12-17"
 tags: ["Glory, glory, glory", "international", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/17/architecturale-chiles-stunning-exhibit-venice-biennale/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/17/architecturale-chiles-stunning-exhibit-venice-biennale/"
 ---

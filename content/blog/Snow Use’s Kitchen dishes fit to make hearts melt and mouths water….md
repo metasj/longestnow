@@ -5,7 +5,6 @@ slug: "snow-uses-kitchen-dishes-fit-to-make-hearts-melt-and-mouths-water"
 date: "2014-04-14"
 tags: ["Glory, glory, glory", "gustatory", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/04/14/snow-uses-kitchen-dishes-fit-to-make-hearts-melt-and-mouths-water/"
 source: "https://archive.blogs.harvard.edu/sj/2014/04/14/snow-uses-kitchen-dishes-fit-to-make-hearts-melt-and-mouths-water/"
 ---

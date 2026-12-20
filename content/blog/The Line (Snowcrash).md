@@ -5,7 +5,6 @@ slug: "the-line-snowcrash"
 date: "2006-01-13"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/01/13/the-line-snowcrash/"
 source: "https://archive.blogs.harvard.edu/sj/2006/01/13/the-line-snowcrash/"
 ---

@@ -5,7 +5,6 @@ slug: "perseverance-integrity-and-a-pinch-of-tact"
 date: "2010-07-24"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/07/24/perseverance-integrity-and-a-pinch-of-tact/"
 source: "https://archive.blogs.harvard.edu/sj/2010/07/24/perseverance-integrity-and-a-pinch-of-tact/"
 ---

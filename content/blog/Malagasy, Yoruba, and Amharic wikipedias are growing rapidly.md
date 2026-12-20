@@ -5,7 +5,6 @@ slug: "malagasy-yoruba-and-amharic-wikipedias-are-growing-rapidly"
 date: "2012-04-29"
 tags: ["Blogroll", "international", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/29/malagasy-yoruba-and-amharic-wikipedias-are-growing-rapidly/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/29/malagasy-yoruba-and-amharic-wikipedias-are-growing-rapidly/"
 ---

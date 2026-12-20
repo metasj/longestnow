@@ -6,6 +6,7 @@
 
   var SITE = new URL('../', document.currentScript.src);          // the site's root, wherever it is hosted
   var SERVICE = new URL(root.dataset.service || '.', SITE);       // where the service answers (the drafts preview sits one level down)
+  var GATE = root.dataset.gate ? new URL(root.dataset.gate, SITE) : null; // the Gatehouse: comments on the static site, without the service
   var here = new URL(location.href.split('#')[0]);
   var framed = false;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
@@ -13,7 +14,7 @@
   var main = document.getElementById('main');
   var popup = document.getElementById('popup');
   var accountBox = document.getElementById('account');
-  var popupData = {}, me = null, live = false, challenge = null, samples = null;
+  var popupData = {}, me = null, live = false, gate = false, challenge = null, samples = null;
   var pageLayout = root.dataset.pageLayout || '';
 
   var store = {
@@ -28,8 +29,12 @@
     return node;
   }
 
-  function call(name, body) {
-    return fetch(new URL('api/' + name, SERVICE), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) })
+  function call(name, body) { return post(new URL('api/' + name, SERVICE), body); }
+  // Comments go to the service when it runs, and otherwise to the Gatehouse, which holds them for the admin.
+  function talk(name, body) { return live ? call(name, body) : post(new URL(name, GATE), body); }
+
+  function post(url, body) {
+    return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) })
       .then(function (res) {
         return res.json().then(function (json) {
           if (!res.ok) throw new Error(json.error || 'not accepted');
@@ -148,7 +153,12 @@
     var post = main.querySelector('.post:not(.stream)');
     return call('visit', { id: countVisit && post ? post.dataset.id : '' }).then(
       function (reply) { live = true; me = reply.user; challenge = reply.challenge; },
-      function () { live = false; });
+      function () {
+        live = false;
+        // No service: on a page that takes comments, ask the Gatehouse for a puzzle. If it does not answer, the form stays a demonstration.
+        if (!GATE || !main.querySelector('#comment-form')) return;
+        return talk('challenge', {}).then(function (reply) { gate = true; challenge = reply.challenge; }, function () { gate = false; });
+      });
   }
 
   function loadSamples() {
@@ -224,7 +234,7 @@
       send.disabled = true;
     }
     function fresh() {
-      if (live) return call('challenge', { kind: wantWords ? 'word' : '' }).then(function (reply) { show(reply.challenge); }, function () { show(null); });
+      if (live || gate) return talk('challenge', { kind: wantWords ? 'word' : '' }).then(function (reply) { show(reply.challenge); }, function () { show(null); });
       return loadSamples().then(function (list) {
         var fitting = list.filter(function (item) { return (item.kind === 'word') === wantWords; });
         show(fitting[Math.floor(Math.random() * fitting.length)]);
@@ -239,12 +249,12 @@
     // One answer, either a click at (x, y) on the picture or a typed word.
     function answer(given) {
       if (pass || !current) return;
-      if (!live) {
+      if (!live && !gate) {
         var right = current.kind === 'word' ? given.text.trim().toLowerCase() === current.text : Math.hypot(given.x - current.x, given.y - current.y) <= current.r;
         return right ? solved('demo') : missed(null);
       }
       given.token = current.token;
-      call('puzzle', given).then(
+      talk('puzzle', given).then(
         function (reply) { if (reply.pass) solved(reply.pass); else missed(reply.challenge); },
         function () { missed(null); });
     }
@@ -281,7 +291,7 @@
 
     form.querySelector('.who').hidden = puzzle.hidden = !!me;
     if (me) { result.textContent = 'Signed in as ' + me.name + '.'; send.disabled = false; }
-    else if (live) show(challenge);
+    else if (live || gate) show(challenge);
     else fresh();
 
     function shown(author, body, label) {
@@ -301,13 +311,13 @@
       var author = me ? me.name : form.author.value.trim(), body = form.body.value.trim();
       if (!author || !body) { result.textContent = 'A name and a comment are both needed.'; return; }
       try { sessionStorage.setItem('tln-name', author); } catch (err) {}   // Feedback (theme/feedback.js) signs with it, this tab only
-      if (!live) {
+      if (!live && !gate) {
         shown(author, body, 'held for review, visible only to you');
         result.textContent = 'This is a demonstration with no service behind it, so nothing was stored.';
         fresh();
         return;
       }
-      call('comment', { post: form.dataset.post, author: author, body: body, website: form.website.value, pass: pass, anchor: pendingAnchor }).then(
+      talk('comment', { post: form.dataset.post, page: location.pathname, author: author, body: body, website: form.website.value, pass: pass, anchor: pendingAnchor }).then(
         function (reply) {
           var published = reply.status === 'published';
           shown(author, body, published ? 'published' : 'held for review, visible only to you');

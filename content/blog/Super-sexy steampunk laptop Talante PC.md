@@ -6,7 +6,6 @@ date: "2007-01-22"
 updated: "2010-02-15"
 tags: ["Glory, glory, glory", "indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/01/22/super-sexy-laptop/"
 source: "https://archive.blogs.harvard.edu/sj/2007/01/22/super-sexy-laptop/"
 ---

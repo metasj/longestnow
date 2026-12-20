@@ -6,7 +6,6 @@ date: "2013-10-10"
 updated: "2013-10-11"
 tags: ["wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/10/10/women-wield-wiki-ada-lovelaceathon-returns-next-week/"
 source: "https://archive.blogs.harvard.edu/sj/2013/10/10/women-wield-wiki-ada-lovelaceathon-returns-next-week/"
 ---

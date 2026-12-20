@@ -5,7 +5,6 @@ slug: "amazing-wto-blog"
 date: "2005-12-19"
 tags: ["Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/19/amazing-wto-blog/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/19/amazing-wto-blog/"
 ---

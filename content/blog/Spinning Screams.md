@@ -6,7 +6,6 @@ date: "2004-01-25"
 updated: "2004-01-26"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/25/spinning-screams/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/25/spinning-screams/"
 ---

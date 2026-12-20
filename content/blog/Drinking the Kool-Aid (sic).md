@@ -6,7 +6,6 @@ date: "2010-08-10"
 updated: "2010-08-18"
 tags: ["%a la mod", "chain-gang", "poetic justice", "Too weird for fiction", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/10/drinking-the-kool-aid/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/10/drinking-the-kool-aid/"
 ---

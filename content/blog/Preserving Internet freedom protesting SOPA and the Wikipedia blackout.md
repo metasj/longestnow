@@ -5,7 +5,6 @@ slug: "preserving-internet-freedom-protesting-sopa-and-the-wikipedia-blackout"
 date: "2012-01-18"
 tags: ["international", "Not so popular", "popular demand", "Rogue content editor", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/18/preserving-internet-freedom-protesting-sopa-and-the-wikipedia-blackout/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/18/preserving-internet-freedom-protesting-sopa-and-the-wikipedia-blackout/"
 ---

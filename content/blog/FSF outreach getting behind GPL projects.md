@@ -5,7 +5,6 @@ slug: "fsf-outreach-getting-behind-gpl-projects"
 date: "2007-01-23"
 tags: ["Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/01/23/fsf-outreach-getting-behind-gpl-projects/"
 source: "https://archive.blogs.harvard.edu/sj/2007/01/23/fsf-outreach-getting-behind-gpl-projects/"
 ---

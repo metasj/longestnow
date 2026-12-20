@@ -5,7 +5,6 @@ slug: "a-memo-from-the-mit-president"
 date: "2013-01-13"
 tags: ["%a la mod", "Glory, glory, glory", "meta", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/13/a-memo-from-the-mit-president/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/13/a-memo-from-the-mit-president/"
 ---

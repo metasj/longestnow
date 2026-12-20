@@ -5,7 +5,6 @@ slug: "faces-of-change"
 date: "2006-11-08"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/08/faces-of-change/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/08/faces-of-change/"
 ---

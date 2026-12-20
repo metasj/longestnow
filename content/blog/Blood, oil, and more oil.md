@@ -5,7 +5,6 @@ slug: "blood-oil-and-more-oil"
 date: "2003-08-24"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/24/blood-oil-and-more-oil/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/24/blood-oil-and-more-oil/"
 ---

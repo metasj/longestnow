@@ -5,7 +5,6 @@ slug: "is-the-iraq-story-being-told"
 date: "2006-04-05"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/05/is-the-iraq-story-being-told/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/05/is-the-iraq-story-being-told/"
 ---

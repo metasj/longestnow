@@ -6,7 +6,6 @@ date: "2012-01-18"
 updated: "2013-03-30"
 tags: ["%a la mod", "chain-gang", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/18/sopa-pipa-wrapup-3-congressional-edition/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/18/sopa-pipa-wrapup-3-congressional-edition/"
 ---

@@ -5,7 +5,6 @@ slug: "global-voices-some-statistics"
 date: "2006-12-16"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/12/16/global-voices-some-statistics/"
 source: "https://archive.blogs.harvard.edu/sj/2006/12/16/global-voices-some-statistics/"
 ---

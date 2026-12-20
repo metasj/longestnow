@@ -5,7 +5,6 @@ slug: "hdd-d-for-death"
 date: "2005-11-25"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/25/hdd-d-for-death/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/25/hdd-d-for-death/"
 ---

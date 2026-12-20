@@ -5,7 +5,6 @@ slug: "tricksters-time-in-suborbit"
 date: "2004-07-15"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/07/15/tricksters-time-in-suborbit/"
 source: "https://archive.blogs.harvard.edu/sj/2004/07/15/tricksters-time-in-suborbit/"
 ---

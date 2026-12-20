@@ -5,7 +5,6 @@ slug: "wikijunior-update"
 date: "2007-10-26"
 tags: ["chain-gang", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/26/wikijunior-update/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/26/wikijunior-update/"
 ---

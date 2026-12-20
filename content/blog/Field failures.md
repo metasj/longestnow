@@ -5,7 +5,6 @@ slug: "field-failures"
 date: "2008-10-04"
 updated: "2008-10-05"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/04/field-failures/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/04/field-failures/"
 ---

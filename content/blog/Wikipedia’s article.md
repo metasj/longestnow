@@ -5,7 +5,6 @@ slug: "wikipedias-article"
 date: "2005-02-06"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/06/wikipedias-article/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/06/wikipedias-article/"
 ---

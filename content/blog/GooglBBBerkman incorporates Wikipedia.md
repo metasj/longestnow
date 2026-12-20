@@ -6,7 +6,6 @@ date: "2005-03-08"
 updated: "2005-03-09"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/08/googlbbberkman-incorporates-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/08/googlbbberkman-incorporates-wikipedia/"
 ---

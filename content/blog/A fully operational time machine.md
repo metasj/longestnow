@@ -5,7 +5,6 @@ slug: "time-machine"
 date: "2011-07-26"
 tags: ["indescribable", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/07/26/time-machine/"
 source: "https://archive.blogs.harvard.edu/sj/2011/07/26/time-machine/"
 ---

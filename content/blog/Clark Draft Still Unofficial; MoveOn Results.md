@@ -6,7 +6,6 @@ date: "2003-07-04"
 updated: "2003-07-05"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/04/clark-draft-still-unofficial-moveon-results/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/04/clark-draft-still-unofficial-moveon-results/"
 ---

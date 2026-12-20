@@ -6,7 +6,6 @@ date: "2008-02-23"
 updated: "2008-02-24"
 tags: ["Glory, glory, glory", "indescribable", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/02/23/824/"
 source: "https://archive.blogs.harvard.edu/sj/2008/02/23/824/"
 ---

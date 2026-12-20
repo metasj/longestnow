@@ -6,7 +6,6 @@ date: "2005-04-07"
 updated: "2005-04-08"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/07/yahoo-is-suavely-first-to-the-punch/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/07/yahoo-is-suavely-first-to-the-punch/"
 ---

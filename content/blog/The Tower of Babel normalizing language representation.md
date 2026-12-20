@@ -5,7 +5,6 @@ slug: "language-representation"
 date: "2009-08-23"
 tags: ["chain-gang", "international", "popular demand", "SJ", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/08/23/language-representation/"
 source: "https://archive.blogs.harvard.edu/sj/2009/08/23/language-representation/"
 ---

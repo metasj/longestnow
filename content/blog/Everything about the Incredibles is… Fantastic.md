@@ -5,7 +5,6 @@ slug: "everything-about-the-incredibles-is-fantastic"
 date: "2004-11-21"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/21/everything-about-the-incredibles-is-fantastic/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/21/everything-about-the-incredibles-is-fantastic/"
 ---

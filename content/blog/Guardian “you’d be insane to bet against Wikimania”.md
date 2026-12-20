@@ -5,7 +5,6 @@ slug: "guardian-youd-be-insane-to-bet-against-wikimania"
 date: "2004-10-26"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/26/guardian-youd-be-insane-to-bet-against-wikimania/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/26/guardian-youd-be-insane-to-bet-against-wikimania/"
 ---

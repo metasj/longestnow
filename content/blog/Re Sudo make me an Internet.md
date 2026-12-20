@@ -5,7 +5,6 @@ slug: "sudo-make-me-a-free-internet-2"
 date: "2012-07-04"
 tags: ["chain-gang", "poetic justice", "popular demand", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/04/sudo-make-me-a-free-internet-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/04/sudo-make-me-a-free-internet-2/"
 ---

@@ -7,7 +7,6 @@ updated: "2013-10-09"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/presence-of-mind/"
 source: "https://archive.blogs.harvard.edu/sj/presence-of-mind/"
 ---

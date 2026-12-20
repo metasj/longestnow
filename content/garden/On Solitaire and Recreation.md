@@ -7,7 +7,6 @@ updated: "2008-02-24"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/on-solitaire-and-recreation/"
 source: "https://archive.blogs.harvard.edu/sj/on-solitaire-and-recreation/"
 ---

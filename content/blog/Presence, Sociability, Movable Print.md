@@ -5,7 +5,6 @@ slug: "presence-sociability-movable-print"
 date: "2003-05-14"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/14/presence-sociability-movable-print/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/14/presence-sociability-movable-print/"
 ---

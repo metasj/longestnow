@@ -5,7 +5,6 @@ slug: "communal-projects-worth-watching"
 date: "2008-12-11"
 updated: "2008-12-21"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/12/11/communal-projects-worth-watching/"
 source: "https://archive.blogs.harvard.edu/sj/2008/12/11/communal-projects-worth-watching/"
 ---

@@ -6,7 +6,6 @@ date: "2011-04-04"
 updated: "2011-05-02"
 tags: ["%a la mod", "chain-gang", "fly-by-wire", "Glory, glory, glory", "international", "popular demand", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/04/04/bff-you-make-me-lol/"
 source: "https://archive.blogs.harvard.edu/sj/2011/04/04/bff-you-make-me-lol/"
 ---

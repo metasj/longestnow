@@ -5,7 +5,6 @@ slug: "ex-post-standards-of-librarianship"
 date: "2004-09-18"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/18/ex-post-standards-of-librarianship/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/18/ex-post-standards-of-librarianship/"
 ---

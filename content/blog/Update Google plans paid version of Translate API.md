@@ -5,7 +5,6 @@ slug: "google-plans-a-paid-version-of-translate-api"
 date: "2011-06-04"
 tags: ["%a la mod", "chain-gang", "fly-by-wire", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/04/google-plans-a-paid-version-of-translate-api/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/04/google-plans-a-paid-version-of-translate-api/"
 ---

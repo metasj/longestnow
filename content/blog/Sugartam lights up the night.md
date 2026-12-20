@@ -5,7 +5,6 @@ slug: "sugartam-lights-up-the-night"
 date: "2006-11-10"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/10/sugartam-lights-up-the-night/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/10/sugartam-lights-up-the-night/"
 ---

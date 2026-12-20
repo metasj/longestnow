@@ -5,7 +5,6 @@ slug: "sco-prepares-for-delisting-from-nasdaq"
 date: "2005-02-17"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/17/sco-prepares-for-delisting-from-nasdaq/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/17/sco-prepares-for-delisting-from-nasdaq/"
 ---

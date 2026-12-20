@@ -6,7 +6,6 @@ date: "2011-04-15"
 updated: "2011-04-16"
 tags: ["international", "metrics", "poetic justice", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/04/15/wikimedia-commons-happy-10-millionth/"
 source: "https://archive.blogs.harvard.edu/sj/2011/04/15/wikimedia-commons-happy-10-millionth/"
 ---

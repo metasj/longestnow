@@ -5,7 +5,6 @@ slug: "a-little-breakneck"
 date: "2003-05-31"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/31/a-little-breakneck/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/31/a-little-breakneck/"
 ---

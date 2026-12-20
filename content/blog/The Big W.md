@@ -6,7 +6,6 @@ date: "2003-08-22"
 updated: "2003-08-23"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/22/the-big-w/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/22/the-big-w/"
 ---

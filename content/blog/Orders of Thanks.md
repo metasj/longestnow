@@ -5,7 +5,6 @@ slug: "orders-of-thanks"
 date: "2003-11-20"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/20/orders-of-thanks/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/20/orders-of-thanks/"
 ---

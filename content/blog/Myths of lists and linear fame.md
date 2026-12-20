@@ -5,7 +5,6 @@ slug: "myths-of-lists-and-linear-fame"
 date: "2006-08-25"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/08/25/myths-of-lists-and-linear-fame/"
 source: "https://archive.blogs.harvard.edu/sj/2006/08/25/myths-of-lists-and-linear-fame/"
 ---

@@ -5,7 +5,6 @@ slug: "spyware-privacy-and-the-commons-of-popularity"
 date: "2004-10-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/24/spyware-privacy-and-the-commons-of-popularity/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/24/spyware-privacy-and-the-commons-of-popularity/"
 ---

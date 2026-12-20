@@ -6,7 +6,6 @@ date: "2006-05-11"
 updated: "2008-02-24"
 tags: ["indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/05/11/representing-a-diversity-of-perspectives-across-language-divides/"
 source: "https://archive.blogs.harvard.edu/sj/2006/05/11/representing-a-diversity-of-perspectives-across-language-divides/"
 ---

@@ -6,7 +6,6 @@ date: "2005-10-27"
 updated: "2005-10-28"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/27/thursnotes/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/27/thursnotes/"
 ---

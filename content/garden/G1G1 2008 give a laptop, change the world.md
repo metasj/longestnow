@@ -7,7 +7,6 @@ updated: "2009-01-02"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/g1g1-2008-give-a-laptop-change-the-world/"
 source: "https://archive.blogs.harvard.edu/sj/g1g1-2008-give-a-laptop-change-the-world/"
 ---

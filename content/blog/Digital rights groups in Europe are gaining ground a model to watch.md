@@ -5,7 +5,6 @@ slug: "digital-rights-groups-in-europe-are-gaining-ground-a-model-to-watch"
 date: "2014-04-04"
 tags: ["Blogroll", "chain-gang", "international", "knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/04/04/digital-rights-groups-in-europe-are-gaining-ground-a-model-to-watch/"
 source: "https://archive.blogs.harvard.edu/sj/2014/04/04/digital-rights-groups-in-europe-are-gaining-ground-a-model-to-watch/"
 ---

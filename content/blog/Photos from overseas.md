@@ -4,7 +4,6 @@ title: "Photos from overseas"
 slug: "photos-from-overseas"
 date: "2008-10-12"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/12/photos-from-overseas/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/12/photos-from-overseas/"
 ---

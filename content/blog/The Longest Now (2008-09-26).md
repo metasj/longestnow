@@ -5,7 +5,6 @@ slug: "861"
 date: "2008-09-26"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/26/861/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/26/861/"
 ---

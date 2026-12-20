@@ -5,7 +5,6 @@ slug: "1-million-what"
 date: "2006-03-04"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/04/1-million-what/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/04/1-million-what/"
 ---

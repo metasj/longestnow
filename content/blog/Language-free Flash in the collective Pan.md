@@ -5,7 +5,6 @@ slug: "language-free-flash-in-the-collective-pan"
 date: "2005-03-02"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/02/language-free-flash-in-the-collective-pan/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/02/language-free-flash-in-the-collective-pan/"
 ---

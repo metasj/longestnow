@@ -5,7 +5,6 @@ slug: "published-in-the-washington-post"
 date: "2004-09-18"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/18/published-in-the-washington-post/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/18/published-in-the-washington-post/"
 ---

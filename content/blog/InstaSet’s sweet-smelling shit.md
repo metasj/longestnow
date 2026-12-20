@@ -5,7 +5,6 @@ slug: "instasets-sweet-smelling-shit"
 date: "2005-03-25"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/25/instasets-sweet-smelling-shit/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/25/instasets-sweet-smelling-shit/"
 ---

@@ -6,7 +6,6 @@ date: "2003-09-06"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/bilingual-debates/"
 source: "https://archive.blogs.harvard.edu/sj/bilingual-debates/"
 ---

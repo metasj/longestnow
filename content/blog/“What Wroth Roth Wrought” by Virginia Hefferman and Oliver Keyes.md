@@ -6,7 +6,6 @@ date: "2012-09-15"
 updated: "2012-09-16"
 tags: ["international", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/15/what-wroth-roth-wrought-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/15/what-wroth-roth-wrought-2/"
 ---

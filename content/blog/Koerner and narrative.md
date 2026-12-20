@@ -6,7 +6,6 @@ date: "2008-10-05"
 updated: "2023-06-30"
 tags: ["knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/05/koerner-and-narrative/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/05/koerner-and-narrative/"
 ---

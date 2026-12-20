@@ -6,7 +6,6 @@ date: "2013-01-05"
 updated: "2013-01-06"
 tags: ["%a la mod", "Glory, glory, glory", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/05/my-new-idea-is-like-a-star-wars-convention-from-my-dearest-friend/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/05/my-new-idea-is-like-a-star-wars-convention-from-my-dearest-friend/"
 ---

@@ -5,7 +5,6 @@ slug: "soul-tonic"
 date: "2010-12-14"
 tags: ["%a la mod", "indescribable", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/12/14/soul-tonic/"
 source: "https://archive.blogs.harvard.edu/sj/2010/12/14/soul-tonic/"
 ---

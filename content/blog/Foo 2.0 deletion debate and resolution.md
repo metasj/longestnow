@@ -5,7 +5,6 @@ slug: "foo-20-deletion-debate-and-resolution"
 date: "2006-09-01"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/09/01/foo-20-deletion-debate-and-resolution/"
 source: "https://archive.blogs.harvard.edu/sj/2006/09/01/foo-20-deletion-debate-and-resolution/"
 ---

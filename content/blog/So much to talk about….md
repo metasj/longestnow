@@ -5,7 +5,6 @@ slug: "so-much-to-talk-about"
 date: "2004-04-28"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/28/so-much-to-talk-about/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/28/so-much-to-talk-about/"
 ---

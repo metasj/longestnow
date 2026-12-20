@@ -7,7 +7,6 @@ updated: "2018-11-21"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/barking/"
 source: "https://archive.blogs.harvard.edu/sj/barking/"
 ---

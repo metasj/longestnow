@@ -6,7 +6,6 @@ date: "2010-04-02"
 updated: "2010-04-20"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/04/02/linguistic-diversions/"
 source: "https://archive.blogs.harvard.edu/sj/2010/04/02/linguistic-diversions/"
 ---

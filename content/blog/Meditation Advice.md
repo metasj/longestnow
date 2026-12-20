@@ -5,7 +5,6 @@ slug: "meditation-advice"
 date: "2003-09-09"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/09/meditation-advice/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/09/meditation-advice/"
 ---

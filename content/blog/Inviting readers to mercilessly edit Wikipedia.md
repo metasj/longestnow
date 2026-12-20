@@ -5,7 +5,6 @@ slug: "inviting-readers-to-mercilessly-edit-wikipedia"
 date: "2012-12-21"
 tags: ["Glory, glory, glory", "Not so popular", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/21/inviting-readers-to-mercilessly-edit-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/21/inviting-readers-to-mercilessly-edit-wikipedia/"
 ---

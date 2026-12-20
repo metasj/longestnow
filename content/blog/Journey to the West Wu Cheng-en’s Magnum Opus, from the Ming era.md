@@ -5,7 +5,6 @@ slug: "journey-to-the-west-an-eastern-magnum-opus"
 date: "2018-12-09"
 updated: "2019-01-02"
 author: "sj"
-comments: "closed"
 wp_path: "/2018/12/09/journey-to-the-west-an-eastern-magnum-opus/"
 source: "https://archive.blogs.harvard.edu/sj/2018/12/09/journey-to-the-west-an-eastern-magnum-opus/"
 ---

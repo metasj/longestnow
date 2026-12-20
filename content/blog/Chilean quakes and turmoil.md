@@ -4,7 +4,6 @@ title: "Chilean quakes and turmoil"
 slug: "chilean-quakes-and-turmoil"
 date: "2010-03-03"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/03/03/chilean-quakes-and-turmoil/"
 source: "https://archive.blogs.harvard.edu/sj/2010/03/03/chilean-quakes-and-turmoil/"
 ---

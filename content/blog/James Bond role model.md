@@ -5,7 +5,6 @@ slug: "james-bond-role-model"
 date: "2003-10-17"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/17/james-bond-role-model/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/17/james-bond-role-model/"
 ---

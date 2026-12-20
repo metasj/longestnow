@@ -5,7 +5,6 @@ slug: "lack-of-versioning-texts-on-cd"
 date: "2004-11-22"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/22/lack-of-versioning-texts-on-cd/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/22/lack-of-versioning-texts-on-cd/"
 ---

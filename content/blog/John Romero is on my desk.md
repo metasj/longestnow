@@ -5,7 +5,6 @@ slug: "john-romero-is-on-my-desk"
 date: "2004-09-21"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/21/john-romero-is-on-my-desk/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/21/john-romero-is-on-my-desk/"
 ---

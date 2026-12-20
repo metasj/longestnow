@@ -6,7 +6,6 @@ date: "2009-07-07"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: ["/2009/07/07/sjmail-email-that-anyone-can-respond-to/", "/sj/", "/2009/07/07/sjmail-email-that-anyone-can-respond-to/"]
 source: "https://archive.blogs.harvard.edu/sj/2009/07/07/sjmail-email-that-anyone-can-respond-to/"
 ---

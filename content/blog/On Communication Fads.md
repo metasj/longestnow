@@ -5,7 +5,6 @@ slug: "on-communication-fads"
 date: "2003-05-09"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/09/on-communication-fads/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/09/on-communication-fads/"
 ---

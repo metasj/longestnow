@@ -5,7 +5,6 @@ slug: "new-orleans-before-and-after-days-0-through-5"
 date: "2005-09-11"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/11/new-orleans-before-and-after-days-0-through-5/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/11/new-orleans-before-and-after-days-0-through-5/"
 ---

@@ -5,7 +5,6 @@ slug: "how-to-fix-patents-thoughts-from-judge-posner-this-week-on-how-and-why-no
 date: "2012-07-13"
 tags: ["metrics", "Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/13/how-to-fix-patents-thoughts-from-judge-posner-this-week-on-how-and-why-now/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/13/how-to-fix-patents-thoughts-from-judge-posner-this-week-on-how-and-why-now/"
 ---

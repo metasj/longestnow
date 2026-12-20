@@ -5,7 +5,6 @@ slug: "direct-brain-stimulation-by-monitor-pulses"
 date: "2003-06-19"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/19/direct-brain-stimulation-by-monitor-pulses/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/19/direct-brain-stimulation-by-monitor-pulses/"
 ---

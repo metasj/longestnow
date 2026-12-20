@@ -6,7 +6,6 @@ date: "2008-09-07"
 updated: "2008-09-08"
 tags: ["chain-gang", "null", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/07/lackaff-on-the-enormity-of-15c-mesoamerican-destruction/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/07/lackaff-on-the-enormity-of-15c-mesoamerican-destruction/"
 ---

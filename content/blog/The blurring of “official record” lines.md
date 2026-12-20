@@ -5,7 +5,6 @@ slug: "the-blurring-of-official-record-lines"
 date: "2005-12-30"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/30/the-blurring-of-official-record-lines/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/30/the-blurring-of-official-record-lines/"
 ---

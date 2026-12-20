@@ -5,7 +5,6 @@ slug: "team-america-v-the-pit-of-jalalla"
 date: "2004-10-29"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/29/team-america-v-the-pit-of-jalalla/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/29/team-america-v-the-pit-of-jalalla/"
 ---

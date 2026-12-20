@@ -5,7 +5,6 @@ slug: "how-i-became-a-wikipedian"
 date: "2008-10-08"
 tags: ["%a la mod", "Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/08/how-i-became-a-wikipedian/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/08/how-i-became-a-wikipedian/"
 ---

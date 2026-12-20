@@ -5,7 +5,6 @@ slug: "clark-campaign-goes-crazy"
 date: "2003-09-20"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/20/clark-campaign-goes-crazy/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/20/clark-campaign-goes-crazy/"
 ---

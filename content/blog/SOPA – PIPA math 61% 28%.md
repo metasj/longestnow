@@ -6,7 +6,6 @@ date: "2012-01-19"
 updated: "2012-01-20"
 tags: ["chain-gang", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/19/sopa-pipa-math-61-28/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/19/sopa-pipa-math-61-28/"
 ---

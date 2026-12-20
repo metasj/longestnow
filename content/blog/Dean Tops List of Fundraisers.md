@@ -5,7 +5,6 @@ slug: "dean-tops-list-of-fundraisers"
 date: "2003-07-02"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/02/dean-tops-list-of-fundraisers/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/02/dean-tops-list-of-fundraisers/"
 ---

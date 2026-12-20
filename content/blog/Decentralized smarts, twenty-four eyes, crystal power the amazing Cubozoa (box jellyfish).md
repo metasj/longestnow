@@ -6,7 +6,6 @@ date: "2012-04-23"
 updated: "2012-04-25"
 tags: ["citation needed", "Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/23/smarts-eyes-crystals-amazing-cubozoa/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/23/smarts-eyes-crystals-amazing-cubozoa/"
 ---

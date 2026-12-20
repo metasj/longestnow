@@ -5,7 +5,6 @@ slug: "africans-and-railroad-porters-4-clark"
 date: "2003-09-27"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/27/africans-and-railroad-porters-4-clark/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/27/africans-and-railroad-porters-4-clark/"
 ---

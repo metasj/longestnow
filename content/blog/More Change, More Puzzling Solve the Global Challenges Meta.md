@@ -4,7 +4,6 @@ title: "More Change, More Puzzling : Solve the Global Challenges Meta"
 slug: "global-challenges-meta"
 date: "2009-01-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/01/08/global-challenges-meta/"
 source: "https://archive.blogs.harvard.edu/sj/2009/01/08/global-challenges-meta/"
 ---

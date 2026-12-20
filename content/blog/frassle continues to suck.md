@@ -6,7 +6,6 @@ date: "2004-09-07"
 updated: "2004-09-08"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/07/frassle-continues-to-suck/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/07/frassle-continues-to-suck/"
 ---

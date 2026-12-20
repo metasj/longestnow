@@ -5,7 +5,6 @@ slug: "readying-the-shovel-an-operetta-in-two-parts"
 date: "2009-02-26"
 updated: "2009-02-27"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/02/26/readying-the-shovel-an-operetta-in-two-parts/"
 source: "https://archive.blogs.harvard.edu/sj/2009/02/26/readying-the-shovel-an-operetta-in-two-parts/"
 ---

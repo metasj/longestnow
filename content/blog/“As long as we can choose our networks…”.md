@@ -5,7 +5,6 @@ slug: "as-long-as-we-can-choose-our-networks"
 date: "2005-09-15"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/15/as-long-as-we-can-choose-our-networks/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/15/as-long-as-we-can-choose-our-networks/"
 ---

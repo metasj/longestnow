@@ -5,7 +5,6 @@ slug: "funeral-chicago-memorials-and-protests-around-the-country"
 date: "2013-01-13"
 tags: ["poetic justice", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/13/funeral-chicago-memorials-and-protests-around-the-country/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/13/funeral-chicago-memorials-and-protests-around-the-country/"
 ---

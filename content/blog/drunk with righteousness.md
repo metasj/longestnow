@@ -4,7 +4,6 @@ title: "drunk with righteousness"
 slug: "drunk-with-righteousness"
 date: "2009-04-25"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/04/25/drunk-with-righteousness/"
 source: "https://archive.blogs.harvard.edu/sj/2009/04/25/drunk-with-righteousness/"
 ---

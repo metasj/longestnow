@@ -6,7 +6,6 @@ date: "2012-12-15"
 updated: "2023-06-30"
 tags: ["citation needed", "unfinished draft", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/15/public-domain-day-2013-a-moment-for-celebration/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/15/public-domain-day-2013-a-moment-for-celebration/"
 ---

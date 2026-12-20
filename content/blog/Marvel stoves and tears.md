@@ -5,7 +5,6 @@ slug: "marvel-stoves-and-tears"
 date: "2005-12-21"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/21/marvel-stoves-and-tears/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/21/marvel-stoves-and-tears/"
 ---

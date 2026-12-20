@@ -5,7 +5,6 @@ slug: "peter-sunde-pleas-pardon-the-swedish-people-from-court-corruption"
 date: "2012-07-10"
 tags: ["chain-gang", "fly-by-wire", "international", "Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/10/peter-sunde-pleas-pardon-the-swedish-people-from-court-corruption/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/10/peter-sunde-pleas-pardon-the-swedish-people-from-court-corruption/"
 ---

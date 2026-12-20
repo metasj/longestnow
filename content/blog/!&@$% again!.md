@@ -5,7 +5,6 @@ slug: "again"
 date: "2010-02-12"
 updated: "2010-02-13"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/02/12/again/"
 source: "https://archive.blogs.harvard.edu/sj/2010/02/12/again/"
 ---

@@ -5,7 +5,6 @@ slug: "to-snub-you-must-find-someone-who-can-be-made-to-feel-inferior"
 date: "2013-10-19"
 tags: ["citation needed", "Glory, glory, glory", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/10/19/to-snub-you-must-find-someone-who-can-be-made-to-feel-inferior/"
 source: "https://archive.blogs.harvard.edu/sj/2013/10/19/to-snub-you-must-find-someone-who-can-be-made-to-feel-inferior/"
 ---

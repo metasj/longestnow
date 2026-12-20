@@ -5,7 +5,6 @@ slug: "waray-waray-wikipedia"
 date: "2010-03-06"
 tags: ["international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/03/06/waray-waray-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2010/03/06/waray-waray-wikipedia/"
 ---

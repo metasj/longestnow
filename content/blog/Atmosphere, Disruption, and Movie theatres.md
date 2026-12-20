@@ -5,7 +5,6 @@ slug: "atmosphere-disruption-and-movie-theatres"
 date: "2005-06-09"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/09/atmosphere-disruption-and-movie-theatres/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/09/atmosphere-disruption-and-movie-theatres/"
 ---

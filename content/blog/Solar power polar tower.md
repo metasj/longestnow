@@ -5,7 +5,6 @@ slug: "solar-power-polar-tower"
 date: "2003-08-24"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/24/solar-power-polar-tower/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/24/solar-power-polar-tower/"
 ---

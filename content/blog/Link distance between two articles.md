@@ -5,7 +5,6 @@ slug: "link-distance-between-two-articles"
 date: "2004-10-15"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/15/link-distance-between-two-articles/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/15/link-distance-between-two-articles/"
 ---

@@ -5,7 +5,6 @@ slug: "big-data-maven-on-knowledge-topology-9-insightful-posts"
 date: "2013-03-30"
 tags: ["Glory, glory, glory", "ideonomy", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/03/30/big-data-maven-on-knowledge-topology-9-insightful-posts/"
 source: "https://archive.blogs.harvard.edu/sj/2013/03/30/big-data-maven-on-knowledge-topology-9-insightful-posts/"
 ---

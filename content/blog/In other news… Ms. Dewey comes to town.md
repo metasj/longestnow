@@ -5,7 +5,6 @@ slug: "in-other-news-ms-dewey-comes-to-town"
 date: "2006-10-30"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/10/30/in-other-news-ms-dewey-comes-to-town/"
 source: "https://archive.blogs.harvard.edu/sj/2006/10/30/in-other-news-ms-dewey-comes-to-town/"
 ---

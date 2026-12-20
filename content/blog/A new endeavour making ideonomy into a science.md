@@ -6,7 +6,6 @@ date: "2013-02-20"
 updated: "2023-07-01"
 tags: ["Glory, glory, glory", "Rogue content editor", "Seraphic", "unfinished draft"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/02/20/a-new-endeavour-making-ideonomy-into-a-science/"
 source: "https://archive.blogs.harvard.edu/sj/2013/02/20/a-new-endeavour-making-ideonomy-into-a-science/"
 ---

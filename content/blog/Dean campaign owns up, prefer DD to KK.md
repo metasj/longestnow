@@ -6,7 +6,6 @@ date: "2003-09-26"
 updated: "2003-09-27"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/26/dean-campaign-owns-up-prefer-dd-to-kk/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/26/dean-campaign-owns-up-prefer-dd-to-kk/"
 ---

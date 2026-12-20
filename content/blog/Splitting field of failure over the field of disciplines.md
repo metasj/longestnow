@@ -6,7 +6,6 @@ date: "2008-02-28"
 updated: "2008-02-29"
 tags: ["indescribable", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/02/28/splitting-field-of-failure-over-the-field-of-disciplines/"
 source: "https://archive.blogs.harvard.edu/sj/2008/02/28/splitting-field-of-failure-over-the-field-of-disciplines/"
 ---

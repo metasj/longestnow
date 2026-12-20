@@ -5,7 +5,6 @@ slug: "clush-clusty-clustering"
 date: "2004-10-09"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/09/clush-clusty-clustering/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/09/clush-clusty-clustering/"
 ---

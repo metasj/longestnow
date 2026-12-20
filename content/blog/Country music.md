@@ -6,7 +6,6 @@ date: "2008-05-18"
 updated: "2008-05-19"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/05/18/839/"
 source: "https://archive.blogs.harvard.edu/sj/2008/05/18/839/"
 ---

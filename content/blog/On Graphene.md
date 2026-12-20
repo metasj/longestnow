@@ -6,7 +6,6 @@ date: "2010-12-26"
 updated: "2010-12-27"
 tags: ["chain-gang", "Glory, glory, glory", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/12/26/on-graphene/"
 source: "https://archive.blogs.harvard.edu/sj/2010/12/26/on-graphene/"
 ---

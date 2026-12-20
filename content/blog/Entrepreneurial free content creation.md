@@ -5,7 +5,6 @@ slug: "entrepreneurial-free-content-creation"
 date: "2007-03-02"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/03/02/entrepreneurial-free-content-creation/"
 source: "https://archive.blogs.harvard.edu/sj/2007/03/02/entrepreneurial-free-content-creation/"
 ---

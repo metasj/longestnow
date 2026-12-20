@@ -5,7 +5,6 @@ slug: "laugh-riots"
 date: "2005-05-01"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/01/laugh-riots/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/01/laugh-riots/"
 ---

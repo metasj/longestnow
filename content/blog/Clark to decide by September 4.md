@@ -5,7 +5,6 @@ slug: "clark-to-decide-by-september-4"
 date: "2003-08-24"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/24/clark-to-decide-by-september-4/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/24/clark-to-decide-by-september-4/"
 ---

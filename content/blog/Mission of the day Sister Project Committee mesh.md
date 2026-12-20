@@ -5,7 +5,6 @@ slug: "daily-mission-refactoring-sister-project-committee"
 date: "2012-04-26"
 tags: ["international", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/26/daily-mission-refactoring-sister-project-committee/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/26/daily-mission-refactoring-sister-project-committee/"
 ---

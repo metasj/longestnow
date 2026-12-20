@@ -5,7 +5,6 @@ slug: "cia-open-source-notification-system"
 date: "2004-03-29"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/29/cia-open-source-notification-system/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/29/cia-open-source-notification-system/"
 ---

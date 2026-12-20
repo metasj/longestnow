@@ -5,7 +5,6 @@ slug: "hao-wu-imprisoned-hey"
 date: "2006-03-28"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/28/hao-wu-imprisoned-hey/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/28/hao-wu-imprisoned-hey/"
 ---

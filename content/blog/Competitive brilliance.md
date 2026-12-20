@@ -5,7 +5,6 @@ slug: "competetive-brilliance"
 date: "2008-01-04"
 updated: "2008-01-05"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/01/04/competetive-brilliance/"
 source: "https://archive.blogs.harvard.edu/sj/2008/01/04/competetive-brilliance/"
 ---

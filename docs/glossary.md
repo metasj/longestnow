@@ -115,6 +115,26 @@ No address, cookie or browser string is kept.
   With the local service they go to `data/feedback.jsonl`. Tests in `test/feedback.test.js`.
 - **Status:** built 2026-12-20, not yet pushed. Needs the new table and a Worker deploy.
 
+## Gatehouse
+
+Readers' comments on the live, static site. GitHub Pages cannot take a comment, so the Gatehouse
+routes on the Tally Worker do: the reader solves a puzzle, sends the comment, and it waits in D1. The
+admin reads the queue on the Trowel desk, edits if need be, and approves; the Trowel commits the
+comment as a file under `content/comments/`, with a Ledger line, and the next build bakes it into the
+page. Nothing a stranger sends is public before that, and no reader's address is read or kept.
+
+- **Where:** `lib/gate.js` (rules shared with the local service), `worker/tally/gate.mjs` (the
+  routes), the `gate_pending` and `gate_spent` tables in `worker/tally/schema.sql`, the comment form
+  in `theme/site.js`, the queue in `theme/trowel.js`; `"gate"` in `site.json`. Tests in
+  `test/gate.test.js`. Spec and deploy steps: `docs/gate.md`.
+- **Parts:**
+  - *Gate pass*: the one-use pass a solved puzzle earns; a comment must carry one.
+  - *Gate queue*: comments waiting, and Feedback notes, on `/trowel/` for anyone whose GitHub key can
+    push to the repository. Moderated down the list with one key each (`a`, `x`, `e`), then one Apply
+    makes one commit for the whole batch.
+  - *Gate caps*: at most 200 comments waiting, 20 on any one page; past that the form says to try later.
+- **Status:** built 2026-12-20, not yet deployed (needs `GATE_SECRET` and the two new tables).
+
 ## Ledger
 
 The changelog of page edits: one JSON line per edit, kept in `content/ledger.jsonl` and committed
@@ -147,6 +167,12 @@ is published as it is, so a project is updated by dropping files in.
   - *Stage gate*: who may see a project, from its stage and the reader's standing score *s*. Stubs:
     the admin only. Start: contributors (s > 100). C, B and A: members (s > 10). Good and featured:
     everyone, and only these are listed on `/o/` for the public. Spec in `docs/projects.md`.
+  - *Members gate*: projects are shown only to those signed in; others see a short note, and the
+    pages are kept out of search and search engines. Hides, does not protect. `"projects": "public"`
+    in `site.json` lifts it. Since 2026-12-20.
+  - *Lock*: a project sealed behind a password by `tln lock` from a private folder, opened in the
+    reader's browser. `lib/lock.js`, `theme/lock.js`. A web folder is sealed file by file and served
+    by a service worker (`theme/lock-sw.js`); its sealed files may live on Cloudflare R2. Since 2026-12-20.
 - **Status:** built 2026-12-19, not yet pushed. Eight stubs: *bagel*, *leopard*, *publicai*, *wcp*,
   *waikiki*, *wikiusa*, *ideonomy*, *silk*. *Stage* and *Stage gate* are planned, not for v1: today
   `status: draft` hides a project and anything else shows it.
@@ -223,9 +249,15 @@ Pages build republishes the site a minute or two later. No outside service beyon
 | Finder | the curator's search | Curator |
 | Fork | split-complement colours | Almanac |
 | Gamut guard | keeps colours displayable | Almanac |
+| Gate caps | limits on the waiting queue | Gatehouse |
+| Gate pass | one-use pass from a solved puzzle | Gatehouse |
+| Gate queue | comments waiting, on the Trowel desk | Gatehouse |
+| Gatehouse | comments on the static site | Gatehouse |
 | Ledger | changelog of page edits | Ledger |
 | Ledger line | one edit's record | Ledger |
 | Line count | added/removed lines | Ledger |
+| Lock | password-sealed project | Projects (/o/) |
+| Members gate | projects only for the signed in | Projects (/o/) |
 | Moon breath | logo chroma | Almanac |
 | Page guard | conflict and rename check | Trowel |
 | Projects | showcase at /o/ | Projects (/o/) |

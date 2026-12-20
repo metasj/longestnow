@@ -5,7 +5,6 @@ slug: "real-time-transcription-interpretation"
 date: "2005-01-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/24/real-time-transcription-interpretation/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/24/real-time-transcription-interpretation/"
 ---

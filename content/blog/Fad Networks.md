@@ -5,7 +5,6 @@ slug: "fad-networks"
 date: "2003-05-08"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/08/fad-networks/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/08/fad-networks/"
 ---

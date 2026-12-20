@@ -5,7 +5,6 @@ slug: "olpc-how-to-repair-an-xo-before-soccer-practice"
 date: "2007-08-15"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/08/15/olpc-how-to-repair-an-xo-before-soccer-practice/"
 source: "https://archive.blogs.harvard.edu/sj/2007/08/15/olpc-how-to-repair-an-xo-before-soccer-practice/"
 ---

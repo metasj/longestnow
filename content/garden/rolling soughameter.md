@@ -6,7 +6,6 @@ date: "2009-04-23"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/rolling-soughameter/"
 source: "https://archive.blogs.harvard.edu/sj/rolling-soughameter/"
 ---

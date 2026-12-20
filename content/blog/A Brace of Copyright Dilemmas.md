@@ -5,7 +5,6 @@ slug: "a-brace-of-copyright-dilemmas"
 date: "2010-04-20"
 tags: ["%a la mod", "chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/04/20/a-brace-of-copyright-dilemmas/"
 source: "https://archive.blogs.harvard.edu/sj/2010/04/20/a-brace-of-copyright-dilemmas/"
 ---

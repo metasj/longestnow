@@ -5,7 +5,6 @@ slug: "googlicious-wikipedal-fun"
 date: "2005-02-12"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/12/googlicious-wikipedal-fun/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/12/googlicious-wikipedal-fun/"
 ---

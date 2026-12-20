@@ -5,7 +5,6 @@ slug: "mozillas-drummers-drumbeat-barcelona"
 date: "2010-08-12"
 tags: ["chain-gang", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/12/mozillas-drummers-drumbeat-barcelona/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/12/mozillas-drummers-drumbeat-barcelona/"
 ---

@@ -6,7 +6,6 @@ date: "2006-11-20"
 updated: "2006-11-21"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/20/two-gems-from-the-bee/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/20/two-gems-from-the-bee/"
 ---

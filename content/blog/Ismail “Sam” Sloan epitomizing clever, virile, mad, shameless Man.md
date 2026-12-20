@@ -5,7 +5,6 @@ slug: "ismail-sam-sloan-epitomizing-clever-virile-mad-shameless-man"
 date: "2005-03-11"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/11/ismail-sam-sloan-epitomizing-clever-virile-mad-shameless-man/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/11/ismail-sam-sloan-epitomizing-clever-virile-mad-shameless-man/"
 ---

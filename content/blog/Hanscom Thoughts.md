@@ -5,7 +5,6 @@ slug: "hanscom-thoughts"
 date: "2003-06-27"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/27/hanscom-thoughts/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/27/hanscom-thoughts/"
 ---

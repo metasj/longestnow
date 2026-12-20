@@ -6,7 +6,6 @@ date: "2013-07-22"
 updated: "2013-08-15"
 tags: ["Aasw", "Blogroll", "fly-by-wire", "Not so popular", "null", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/07/22/ripeness-being-all-snowdens-secret-and-the-webs-new-nihilism/"
 source: "https://archive.blogs.harvard.edu/sj/2013/07/22/ripeness-being-all-snowdens-secret-and-the-webs-new-nihilism/"
 ---

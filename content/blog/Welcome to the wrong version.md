@@ -6,7 +6,6 @@ date: "2005-11-24"
 updated: "2005-11-25"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/24/welcome-to-the-wrong-version/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/24/welcome-to-the-wrong-version/"
 ---

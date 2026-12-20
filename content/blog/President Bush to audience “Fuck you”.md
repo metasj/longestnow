@@ -5,7 +5,6 @@ slug: "president-bush-to-audience-fuck-you"
 date: "2004-10-28"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/28/president-bush-to-audience-fuck-you/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/28/president-bush-to-audience-fuck-you/"
 ---

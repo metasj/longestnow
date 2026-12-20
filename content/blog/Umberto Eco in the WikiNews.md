@@ -5,7 +5,6 @@ slug: "umberto-eco-in-the-wikinews"
 date: "2010-08-04"
 tags: ["international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/04/umberto-eco-in-the-wikinews/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/04/umberto-eco-in-the-wikinews/"
 ---

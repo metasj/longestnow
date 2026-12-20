@@ -5,7 +5,6 @@ slug: "olpc-developers-program"
 date: "2006-10-30"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/10/30/olpc-developers-program/"
 source: "https://archive.blogs.harvard.edu/sj/2006/10/30/olpc-developers-program/"
 ---

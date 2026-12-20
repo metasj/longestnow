@@ -6,7 +6,6 @@ date: "2011-06-15"
 updated: "2011-06-16"
 tags: ["Blogroll", "chain-gang", "Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/15/blikstein-auf-stein-constructionist-brilliance/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/15/blikstein-auf-stein-constructionist-brilliance/"
 ---

@@ -5,7 +5,6 @@ slug: "hussein-in-custody"
 date: "2003-12-14"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/12/14/hussein-in-custody/"
 source: "https://archive.blogs.harvard.edu/sj/2003/12/14/hussein-in-custody/"
 ---

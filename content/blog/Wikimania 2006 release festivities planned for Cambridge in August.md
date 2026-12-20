@@ -6,7 +6,6 @@ date: "2006-05-23"
 updated: "2006-05-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/05/23/wikimania-2006-release-festivities-planned-for-cambridge-in-august/"
 source: "https://archive.blogs.harvard.edu/sj/2006/05/23/wikimania-2006-release-festivities-planned-for-cambridge-in-august/"
 ---

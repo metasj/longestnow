@@ -6,7 +6,6 @@ date: "2005-02-19"
 updated: "2005-02-20"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/19/interlude-by-the-curliecues-reaping-the-sown/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/19/interlude-by-the-curliecues-reaping-the-sown/"
 ---

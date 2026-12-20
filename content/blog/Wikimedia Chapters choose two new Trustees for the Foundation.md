@@ -6,7 +6,6 @@ date: "2012-05-20"
 updated: "2012-05-22"
 tags: ["chain-gang", "international", "meta", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/20/new-wikimedia-trustees-selected-by-chapters/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/20/new-wikimedia-trustees-selected-by-chapters/"
 ---

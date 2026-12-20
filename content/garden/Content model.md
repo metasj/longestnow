@@ -5,7 +5,6 @@ date: '2026-11-02'
 updated: '2026-11-24'
 tags:
   - design
-comments: closed
 ---
 Every page is one markdown file with a short header. The title and nearly everything else in it may change, and only a number, which nobody need look at, stays fixed.
 

@@ -5,7 +5,6 @@ slug: "my-karmas-rubbing-off-on-boston"
 date: "2005-10-22"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/22/my-karmas-rubbing-off-on-boston/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/22/my-karmas-rubbing-off-on-boston/"
 ---

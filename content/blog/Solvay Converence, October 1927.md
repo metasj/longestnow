@@ -5,7 +5,6 @@ slug: "solvay-converence-october-1927"
 date: "2005-06-23"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/23/solvay-converence-october-1927/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/23/solvay-converence-october-1927/"
 ---

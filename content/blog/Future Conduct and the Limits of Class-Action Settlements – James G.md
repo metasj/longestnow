@@ -5,7 +5,6 @@ slug: "future-conduct-and-the-limits-of-class-action-settlements-james-g"
 date: "2013-05-20"
 tags: ["chain-gang", "Glory, glory, glory", "metrics", "poetic justice", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/05/20/future-conduct-and-the-limits-of-class-action-settlements-james-g/"
 source: "https://archive.blogs.harvard.edu/sj/2013/05/20/future-conduct-and-the-limits-of-class-action-settlements-james-g/"
 ---

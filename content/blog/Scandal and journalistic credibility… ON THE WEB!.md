@@ -5,7 +5,6 @@ slug: "scandal-and-journalistic-credibility-on-the-web"
 date: "2005-01-21"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/21/scandal-and-journalistic-credibility-on-the-web/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/21/scandal-and-journalistic-credibility-on-the-web/"
 ---

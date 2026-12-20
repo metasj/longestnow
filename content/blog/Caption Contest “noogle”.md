@@ -5,7 +5,6 @@ slug: "caption-contest-noogle"
 date: "2003-05-12"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/12/caption-contest-noogle/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/12/caption-contest-noogle/"
 ---

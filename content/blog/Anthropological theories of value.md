@@ -5,7 +5,6 @@ slug: "anthropological-theories-of-value"
 date: "2004-02-22"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/22/anthropological-theories-of-value/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/22/anthropological-theories-of-value/"
 ---

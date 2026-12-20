@@ -6,7 +6,6 @@ date: "2012-10-11"
 updated: "2012-11-20"
 tags: ["%a la mod", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/11/if-you-are-afraid/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/11/if-you-are-afraid/"
 ---

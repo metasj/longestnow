@@ -5,7 +5,6 @@ slug: "car-racing-ex-con-meets-orphaned-insomniac-they-fight-crime"
 date: "2012-05-27"
 tags: ["Blogroll", "indescribable", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/27/car-racing-ex-con-meets-orphaned-insomniac-they-fight-crime/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/27/car-racing-ex-con-meets-orphaned-insomniac-they-fight-crime/"
 ---

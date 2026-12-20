@@ -5,7 +5,6 @@ slug: "all-about-wesley-clark"
 date: "2003-10-17"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/17/all-about-wesley-clark/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/17/all-about-wesley-clark/"
 ---

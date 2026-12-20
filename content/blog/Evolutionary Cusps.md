@@ -5,7 +5,6 @@ slug: "evolutionary-cusps"
 date: "2003-05-08"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/08/evolutionary-cusps/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/08/evolutionary-cusps/"
 ---

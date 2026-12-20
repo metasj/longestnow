@@ -5,7 +5,6 @@ slug: "censorship-wars-in-china"
 date: "2010-01-13"
 updated: "2010-01-14"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/01/13/censorship-wars-in-china/"
 source: "https://archive.blogs.harvard.edu/sj/2010/01/13/censorship-wars-in-china/"
 ---

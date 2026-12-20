@@ -5,7 +5,6 @@ slug: "the-age-of-magical-machines"
 date: "2003-06-05"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/05/the-age-of-magical-machines/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/05/the-age-of-magical-machines/"
 ---

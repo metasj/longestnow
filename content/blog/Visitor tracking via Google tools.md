@@ -5,7 +5,6 @@ slug: "visitor-tracking-via-google-tools"
 date: "2004-11-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/24/visitor-tracking-via-google-tools/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/24/visitor-tracking-via-google-tools/"
 ---

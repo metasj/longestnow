@@ -6,7 +6,6 @@ date: "2004-04-04"
 updated: "2004-04-05"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/04/freenode-is/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/04/freenode-is/"
 ---

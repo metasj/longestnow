@@ -5,7 +5,6 @@ slug: "wikicities-joi-jlevine-wikia-mark-ii"
 date: "2006-03-28"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/28/wikicities-joi-jlevine-wikia-mark-ii/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/28/wikicities-joi-jlevine-wikia-mark-ii/"
 ---

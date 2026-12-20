@@ -5,7 +5,6 @@ slug: "wikimania-2006-coming-to-boston"
 date: "2005-10-02"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/02/wikimania-2006-coming-to-boston/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/02/wikimania-2006-coming-to-boston/"
 ---

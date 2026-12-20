@@ -5,7 +5,6 @@ slug: "meteoric"
 date: "2012-05-03"
 tags: ["%a la mod", "chain-gang", "Glory, glory, glory", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/03/meteoric/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/03/meteoric/"
 ---

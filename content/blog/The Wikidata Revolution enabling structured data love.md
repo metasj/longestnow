@@ -5,7 +5,6 @@ slug: "3530"
 date: "2013-04-24"
 tags: ["international", "knowledge", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/24/3530/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/24/3530/"
 ---

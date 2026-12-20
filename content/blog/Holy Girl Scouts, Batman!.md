@@ -5,7 +5,6 @@ slug: "holy-girl-scouts-batman"
 date: "2003-09-11"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/11/holy-girl-scouts-batman/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/11/holy-girl-scouts-batman/"
 ---

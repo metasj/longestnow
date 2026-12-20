@@ -5,7 +5,6 @@ slug: "unhrc-periodic-rights-review-us-edition-part-2"
 date: "2012-10-13"
 tags: ["international", "metrics", "poetic justice", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/13/unhrc-periodic-rights-review-us-edition-part-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/13/unhrc-periodic-rights-review-us-edition-part-2/"
 ---

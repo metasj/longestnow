@@ -4,7 +4,6 @@ title: "Philip M. Parker statistical outlook 2008-2015 OLPC usage"
 slug: "philip-m-parker-statistical-outlook-2008-2015-olpc-usage"
 date: "2008-02-20"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/02/20/philip-m-parker-statistical-outlook-2008-2015-olpc-usage/"
 source: "https://archive.blogs.harvard.edu/sj/2008/02/20/philip-m-parker-statistical-outlook-2008-2015-olpc-usage/"
 ---

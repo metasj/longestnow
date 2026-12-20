@@ -6,7 +6,6 @@ date: "2005-02-24"
 updated: "2005-02-25"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/24/more-transcript-notes/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/24/more-transcript-notes/"
 ---

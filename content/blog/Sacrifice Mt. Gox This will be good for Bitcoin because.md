@@ -5,7 +5,6 @@ slug: "sacrifice-mt-gox-this-will-be-good-for-bitcoin-because"
 date: "2014-02-25"
 tags: ["%a la mod", "chain-gang", "fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/02/25/sacrifice-mt-gox-this-will-be-good-for-bitcoin-because/"
 source: "https://archive.blogs.harvard.edu/sj/2014/02/25/sacrifice-mt-gox-this-will-be-good-for-bitcoin-because/"
 ---

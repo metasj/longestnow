@@ -5,7 +5,6 @@ slug: "dean-meetup-tonight"
 date: "2003-09-03"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/03/dean-meetup-tonight/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/03/dean-meetup-tonight/"
 ---

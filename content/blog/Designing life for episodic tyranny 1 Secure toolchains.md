@@ -6,7 +6,6 @@ date: "2016-11-11"
 updated: "2016-12-13"
 tags: ["Aasw", "Blogroll", "chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2016/11/11/designing-life-for-episodic-tyranny-1-secure-toolchains/"
 source: "https://archive.blogs.harvard.edu/sj/2016/11/11/designing-life-for-episodic-tyranny-1-secure-toolchains/"
 ---

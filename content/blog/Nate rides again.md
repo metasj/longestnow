@@ -5,7 +5,6 @@ slug: "nate-rides-again"
 date: "2003-09-20"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/20/nate-rides-again/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/20/nate-rides-again/"
 ---

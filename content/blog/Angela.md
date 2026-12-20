@@ -5,7 +5,6 @@ slug: "angela"
 date: "2005-06-03"
 tags: ["SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/03/angela/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/03/angela/"
 ---

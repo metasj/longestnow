@@ -6,7 +6,6 @@ date: "2010-06-29"
 updated: "2010-07-14"
 tags: ["indescribable", "international", "poetic justice", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/06/29/young-imam/"
 source: "https://archive.blogs.harvard.edu/sj/2010/06/29/young-imam/"
 ---

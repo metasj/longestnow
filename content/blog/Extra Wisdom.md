@@ -5,7 +5,6 @@ slug: "extra-wisdom"
 date: "2003-05-23"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/23/extra-wisdom/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/23/extra-wisdom/"
 ---

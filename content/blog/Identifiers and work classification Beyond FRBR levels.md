@@ -4,7 +4,6 @@ title: "Identifiers and work classification: Beyond FRBR levels"
 slug: "identifiers-and-work-classification-beyond-frbr-levels"
 date: "2012-06-26"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/06/26/identifiers-and-work-classification-beyond-frbr-levels/"
 source: "https://archive.blogs.harvard.edu/sj/2012/06/26/identifiers-and-work-classification-beyond-frbr-levels/"
 ---

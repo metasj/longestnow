@@ -5,7 +5,6 @@ slug: "getting-the-word-out"
 date: "2003-11-16"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/16/getting-the-word-out/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/16/getting-the-word-out/"
 ---

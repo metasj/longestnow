@@ -6,7 +6,6 @@ date: "2008-05-08"
 updated: "2008-06-09"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/05/08/out-of-the-darkness-of-ignorance/"
 source: "https://archive.blogs.harvard.edu/sj/2008/05/08/out-of-the-darkness-of-ignorance/"
 ---

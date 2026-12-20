@@ -6,7 +6,6 @@ date: "2013-06-30"
 updated: "2023-07-01"
 tags: ["Blogroll", "citation needed", "unfinished draft"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/06/30/miscellaneous-patterns-link-dump-sunday-from-summer-workshops/"
 source: "https://archive.blogs.harvard.edu/sj/2013/06/30/miscellaneous-patterns-link-dump-sunday-from-summer-workshops/"
 ---

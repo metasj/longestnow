@@ -5,7 +5,6 @@ slug: "my-kind-of-emperor"
 date: "2004-02-24"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/24/my-kind-of-emperor/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/24/my-kind-of-emperor/"
 ---

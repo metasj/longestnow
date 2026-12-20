@@ -2,10 +2,15 @@
 name = "tally"
 main = "tally.mjs"
 compatibility_date = "2026-12-01"
+# The Gatehouse uses the puzzles' Node crypto (lib/puzzles.js).
+compatibility_flags = ["nodejs_compat"]
 
 # Pages allowed to add to the count. Any other origin may only read it.
 [vars]
 ORIGINS = "https://longestnow.org,https://www.longestnow.org,http://localhost:8080"
+# The Gatehouse: reviewers are those whose GitHub key can push here. Its secret is set apart, never in this file:
+#   npx wrangler secret put GATE_SECRET
+REPO = "metasj/longestnow"
 
 # Fill in database_id from `npx wrangler d1 create tally`.
 [[d1_databases]]

@@ -6,7 +6,6 @@ date: "2005-11-19"
 updated: "2005-11-20"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/19/panos-puts-it-well/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/19/panos-puts-it-well/"
 ---

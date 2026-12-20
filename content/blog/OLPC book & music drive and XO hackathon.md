@@ -5,7 +5,6 @@ slug: "olpc-bookdrive-and-hackathon"
 date: "2008-02-14"
 updated: "2008-02-16"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/02/14/olpc-bookdrive-and-hackathon/"
 source: "https://archive.blogs.harvard.edu/sj/2008/02/14/olpc-bookdrive-and-hackathon/"
 ---

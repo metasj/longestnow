@@ -5,7 +5,6 @@ slug: "zittrain-apotheosis-2"
 date: "2006-11-10"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/10/zittrain-apotheosis-2/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/10/zittrain-apotheosis-2/"
 ---

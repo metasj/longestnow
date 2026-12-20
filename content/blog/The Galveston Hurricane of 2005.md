@@ -5,7 +5,6 @@ slug: "the-galveston-hurricane-of-2005"
 date: "2005-09-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/22/the-galveston-hurricane-of-2005/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/22/the-galveston-hurricane-of-2005/"
 ---

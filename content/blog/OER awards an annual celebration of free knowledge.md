@@ -6,7 +6,6 @@ date: "2012-04-30"
 updated: "2012-05-02"
 tags: ["Glory, glory, glory", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/30/oer-awards-celebration-of-free-knowledge/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/30/oer-awards-celebration-of-free-knowledge/"
 ---

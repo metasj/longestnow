@@ -6,7 +6,6 @@ date: "2005-02-07"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/feedback-loops/"
 source: "https://archive.blogs.harvard.edu/sj/feedback-loops/"
 ---

@@ -5,7 +5,6 @@ slug: "new-berkman-conference-on-credibility"
 date: "2005-01-20"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/20/new-berkman-conference-on-credibility/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/20/new-berkman-conference-on-credibility/"
 ---

@@ -7,7 +7,6 @@ updated: "2010-05-05"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/the-desire-to-understand/"
 source: "https://archive.blogs.harvard.edu/sj/the-desire-to-understand/"
 ---

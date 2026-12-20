@@ -28,6 +28,54 @@ is published as it is at `/o/<short>/<file>`, so a project is updated by droppin
 Code: `lib/projects.js`, `theme/projects.css`; tests in `test/projects.test.js`. The build writes
 `out/o/projects.json` for search.
 
+## Who sees projects now
+
+Since 20 December 2026 projects are kept for those signed in (today, the admin, through the Trowel).
+For everyone else the Projects link is hidden, every page under `/o/` shows only a short note, and the
+pages are left out of search and marked `noindex`. This hides; it does not protect: the repository is
+public and the files are at their addresses. `"projects": "public"` in `site.json` opens them to all.
+
+## Locked projects
+
+A project can sit behind a password, which works on GitHub Pages where `.htaccess` does not. Its
+source stays outside the public repository, in a folder of the admin's own (such as
+`~/Work/longestnow/projects/<short>/`, holding `index.md` and its pictures). Then, on the Mac:
+
+    node bin/tln.js lock ~/Work/longestnow/projects/<short> --password '...'
+
+That renders the folder to one page, folds the pictures in, and seals it with AES-256-GCM under a key
+drawn from the password (PBKDF2-SHA256, 600,000 rounds). Only `content/projects/<short>/index.md`
+(the title and `locked: true`) and `locked.json` (the sealed page) enter the repository. Readers type
+the password on the page and it opens in their browser; it is never sent anywhere. A locked page is
+open to anyone with the password, signed in or not, and is never indexed.
+
+- **To edit:** change the private folder, run the same command again (the password is remembered in
+  `data/locks.json`, which never leaves the Mac), then commit and push.
+- **To change the password:** run it with a new `--password`. Anyone with the old one is locked out.
+- **To hide the title too:** put `public_title: A locked project` in the private `index.md`.
+
+### A whole web folder
+
+A folder with an `index.html` and no `index.md` is locked as a site of its own: every file is sealed
+by itself under a name that says nothing, with a sealed manifest of paths. When a reader's password
+opens the manifest, a service worker (`theme/lock-sw.js`, installed at `/o/<short>/lock-sw.js`) serves
+`/o/<short>/site/...` by fetching each sealed file and opening it in the browser, sound ranges
+included. "Lock it again on this device" on the password page forgets the key.
+
+Large sites keep their sealed files out of the repository, on a public Cloudflare R2 bucket (they are
+unreadable without the password). For Last Chance to See (`~/Work/last-chance/web`, 712 MB):
+
+    npx wrangler r2 bucket create longestnow-locked
+    npx wrangler r2 bucket dev-url enable longestnow-locked      # prints https://pub-….r2.dev
+    npx wrangler r2 bucket cors set longestnow-locked --file docs/r2-cors.json
+    node bin/tln.js lock ~/Work/last-chance/web --short last-chance --password '…' \
+      --out ~/Work/longestnow/sealed/last-chance --base https://pub-….r2.dev/last-chance/
+    bin/r2-upload.sh ~/Work/longestnow/sealed/last-chance longestnow-locked/last-chance
+
+Then commit and push as usual: only `content/projects/last-chance/` (the title and the sealed
+manifest) enters the repository. To edit, change the folder, lock again, and upload again; every
+file gets a new name each time, so old uploads can be cleared from the bucket.
+
 ## Stages and who sees them (planned, not for v1)
 
 From SJK, 2026-12-19. Each project has a **stage**, on Wikipedia's quality ladder, and the stage

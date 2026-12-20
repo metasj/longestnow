@@ -5,7 +5,6 @@ slug: "metawiki-wikicite-and-worldcat"
 date: "2005-06-22"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/22/metawiki-wikicite-and-worldcat/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/22/metawiki-wikicite-and-worldcat/"
 ---

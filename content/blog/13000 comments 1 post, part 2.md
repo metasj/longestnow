@@ -6,7 +6,6 @@ date: "2012-01-21"
 updated: "2012-01-27"
 tags: ["%a la mod", "Blogroll", "international", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/21/13000-comments-1-post-part-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/21/13000-comments-1-post-part-2/"
 ---

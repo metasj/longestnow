@@ -5,7 +5,6 @@ slug: "completely-unbelievable-news"
 date: "2005-07-10"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/10/completely-unbelievable-news/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/10/completely-unbelievable-news/"
 ---

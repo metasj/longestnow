@@ -4,7 +4,6 @@ title: "Mars bedrock “John Klein” shows signs of possible life, honors my co
 slug: "mars-bedrock-john-klein-shows-signs-of-possible-life-honors-my-cousin"
 date: "2013-06-25"
 author: "sj"
-comments: "closed"
 wp_path: "/2013/06/25/mars-bedrock-john-klein-shows-signs-of-possible-life-honors-my-cousin/"
 source: "https://archive.blogs.harvard.edu/sj/2013/06/25/mars-bedrock-john-klein-shows-signs-of-possible-life-honors-my-cousin/"
 ---

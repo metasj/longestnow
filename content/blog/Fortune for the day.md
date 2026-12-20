@@ -5,7 +5,6 @@ slug: "fortune-for-the-day"
 date: "2004-02-26"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/26/fortune-for-the-day/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/26/fortune-for-the-day/"
 ---

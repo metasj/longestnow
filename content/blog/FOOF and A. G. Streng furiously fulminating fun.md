@@ -5,7 +5,6 @@ slug: "foof-and-a-g-streng-furiously-fulminating-fun"
 date: "2012-11-02"
 tags: ["Not so popular", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/02/foof-and-a-g-streng-furiously-fulminating-fun/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/02/foof-and-a-g-streng-furiously-fulminating-fun/"
 ---

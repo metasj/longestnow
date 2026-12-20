@@ -5,7 +5,6 @@ slug: "long-term-challenges-in-education"
 date: "2009-09-02"
 tags: ["chain-gang", "international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/09/02/long-term-challenges-in-education/"
 source: "https://archive.blogs.harvard.edu/sj/2009/09/02/long-term-challenges-in-education/"
 ---

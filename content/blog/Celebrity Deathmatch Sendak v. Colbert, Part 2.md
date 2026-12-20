@@ -6,7 +6,6 @@ date: "2012-01-28"
 updated: "2015-10-29"
 tags: ["%a la mod", "Blogroll", "chain-gang", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/28/celebrity-deathmatch-sendak-v-colbert-part-2/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/28/celebrity-deathmatch-sendak-v-colbert-part-2/"
 ---

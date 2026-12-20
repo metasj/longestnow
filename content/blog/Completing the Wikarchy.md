@@ -5,7 +5,6 @@ slug: "completing-the-wikarchy"
 date: "2004-12-18"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/18/completing-the-wikarchy/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/18/completing-the-wikarchy/"
 ---

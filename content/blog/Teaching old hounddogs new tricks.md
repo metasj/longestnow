@@ -6,7 +6,6 @@ date: "2003-06-13"
 updated: "2003-06-14"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/13/teaching-old-hounddogs-new-tricks/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/13/teaching-old-hounddogs-new-tricks/"
 ---

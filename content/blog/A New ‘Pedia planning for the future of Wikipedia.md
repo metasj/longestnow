@@ -6,7 +6,6 @@ date: "2013-08-10"
 updated: "2013-08-13"
 tags: ["citation needed", "Glory, glory, glory", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/08/10/a-new-pedia-planning-for-the-future-of-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2013/08/10/a-new-pedia-planning-for-the-future-of-wikipedia/"
 ---

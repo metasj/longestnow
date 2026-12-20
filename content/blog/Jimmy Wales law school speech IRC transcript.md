@@ -5,7 +5,6 @@ slug: "jimmy-wales-law-school-speech-irc-transcript"
 date: "2005-04-25"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/25/jimmy-wales-law-school-speech-irc-transcript/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/25/jimmy-wales-law-school-speech-irc-transcript/"
 ---

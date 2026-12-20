@@ -6,7 +6,6 @@ date: "2008-09-18"
 updated: "2008-09-19"
 tags: ["chain-gang", "fly-by-wire", "international", "metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/18/a-little-light-market-music/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/18/a-little-light-market-music/"
 ---

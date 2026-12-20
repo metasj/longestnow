@@ -6,7 +6,6 @@ date: "2012-07-02"
 updated: "2012-07-03"
 tags: ["Blogroll", "gustatory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/02/sudo-make-me-a-free-internet/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/02/sudo-make-me-a-free-internet/"
 ---

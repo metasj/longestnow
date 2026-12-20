@@ -5,7 +5,6 @@ slug: "steel-blogger-challenge"
 date: "2012-04-19"
 tags: ["Blogroll", "chain-gang", "citation needed"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/19/steel-blogger-challenge/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/19/steel-blogger-challenge/"
 ---

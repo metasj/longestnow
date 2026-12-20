@@ -6,7 +6,6 @@ date: "2012-09-07"
 updated: "2012-09-15"
 tags: ["wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/07/open-letter-war-philip-roth-hopes-an-op-ed-will-serve-as-a-cite/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/07/open-letter-war-philip-roth-hopes-an-op-ed-will-serve-as-a-cite/"
 ---

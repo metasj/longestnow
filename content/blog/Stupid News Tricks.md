@@ -6,7 +6,6 @@ date: "2005-07-27"
 updated: "2005-07-28"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/27/stupid-news-tricks/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/27/stupid-news-tricks/"
 ---

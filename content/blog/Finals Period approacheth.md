@@ -5,7 +5,6 @@ slug: "finals-period-approacheth"
 date: "2005-01-13"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/13/finals-period-approacheth/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/13/finals-period-approacheth/"
 ---

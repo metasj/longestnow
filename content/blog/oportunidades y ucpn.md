@@ -5,7 +5,6 @@ slug: "oportunidades-y-ucpn"
 date: "2007-10-10"
 updated: "2007-10-11"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/10/oportunidades-y-ucpn/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/10/oportunidades-y-ucpn/"
 ---

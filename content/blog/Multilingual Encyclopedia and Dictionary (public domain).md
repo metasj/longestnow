@@ -5,7 +5,6 @@ slug: "multilingual-encyclopedia-and-dictionary-public-domain"
 date: "2004-01-28"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/28/multilingual-encyclopedia-and-dictionary-public-domain/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/28/multilingual-encyclopedia-and-dictionary-public-domain/"
 ---

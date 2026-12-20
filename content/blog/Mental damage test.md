@@ -5,7 +5,6 @@ slug: "mental-damage-test"
 date: "2005-05-09"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/09/mental-damage-test/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/09/mental-damage-test/"
 ---

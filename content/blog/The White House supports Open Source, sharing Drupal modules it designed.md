@@ -5,7 +5,6 @@ slug: "white-house-blog-supports-open-source"
 date: "2012-12-05"
 tags: ["%a la mod", "international", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/05/white-house-blog-supports-open-source/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/05/white-house-blog-supports-open-source/"
 ---

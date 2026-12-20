@@ -4,7 +4,6 @@ title: "The power of elegant prose"
 slug: "salvation-by-elegant-prose"
 date: "2008-10-05"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/05/salvation-by-elegant-prose/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/05/salvation-by-elegant-prose/"
 ---

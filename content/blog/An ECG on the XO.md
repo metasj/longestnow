@@ -5,7 +5,6 @@ slug: "an-ecg-on-the-xo"
 date: "2008-03-27"
 updated: "2008-03-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/03/27/an-ecg-on-the-xo/"
 source: "https://archive.blogs.harvard.edu/sj/2008/03/27/an-ecg-on-the-xo/"
 ---

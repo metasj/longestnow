@@ -5,7 +5,6 @@ slug: "sweet-things-are-made-of-these-kpaqs"
 date: "2004-11-04"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/04/sweet-things-are-made-of-these-kpaqs/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/04/sweet-things-are-made-of-these-kpaqs/"
 ---

@@ -5,7 +5,6 @@ slug: "manypedia-what-wp-is-best-at"
 date: "2006-02-17"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/17/manypedia-what-wp-is-best-at/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/17/manypedia-what-wp-is-best-at/"
 ---

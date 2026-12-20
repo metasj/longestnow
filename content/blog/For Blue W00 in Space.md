@@ -6,7 +6,6 @@ date: "2012-11-30"
 updated: "2012-12-28"
 tags: ["fly-by-wire", "Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/30/for-blue-w00-in-space/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/30/for-blue-w00-in-space/"
 ---

@@ -5,7 +5,6 @@ slug: "using-wikimedia-commons-in-a-fast-paced-world"
 date: "2010-01-10"
 updated: "2010-07-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/01/10/using-wikimedia-commons-in-a-fast-paced-world/"
 source: "https://archive.blogs.harvard.edu/sj/2010/01/10/using-wikimedia-commons-in-a-fast-paced-world/"
 ---

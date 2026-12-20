@@ -5,7 +5,6 @@ slug: "fascinating-wp-slambook-online"
 date: "2005-12-16"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/16/fascinating-wp-slambook-online/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/16/fascinating-wp-slambook-online/"
 ---

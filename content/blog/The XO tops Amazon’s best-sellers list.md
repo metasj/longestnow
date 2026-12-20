@@ -4,7 +4,6 @@ title: "The XO tops Amazon’s best-sellers list"
 slug: "the-xo-tops-amazons-best-sellers-list"
 date: "2008-11-20"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/20/the-xo-tops-amazons-best-sellers-list/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/20/the-xo-tops-amazons-best-sellers-list/"
 ---

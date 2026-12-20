@@ -5,7 +5,6 @@ slug: "tmbg-mike-doughty-riffs-tonight"
 date: "2003-05-22"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/22/tmbg-mike-doughty-riffs-tonight/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/22/tmbg-mike-doughty-riffs-tonight/"
 ---

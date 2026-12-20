@@ -6,7 +6,6 @@ date: "2013-01-14"
 updated: "2013-01-15"
 tags: ["Aasw", "indescribable", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/14/westboro-baptists-face-off-with-anonymous-at-aarons-service/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/14/westboro-baptists-face-off-with-anonymous-at-aarons-service/"
 ---

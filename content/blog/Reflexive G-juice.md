@@ -5,7 +5,6 @@ slug: "reflexive-g-juice"
 date: "2005-03-17"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/17/reflexive-g-juice/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/17/reflexive-g-juice/"
 ---

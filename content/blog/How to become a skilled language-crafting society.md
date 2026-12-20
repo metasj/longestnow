@@ -6,7 +6,6 @@ date: "2010-12-24"
 updated: "2010-12-26"
 tags: ["Blogroll", "Glory, glory, glory", "international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/12/24/how-to-become-a-language-crafter/"
 source: "https://archive.blogs.harvard.edu/sj/2010/12/24/how-to-become-a-language-crafter/"
 ---

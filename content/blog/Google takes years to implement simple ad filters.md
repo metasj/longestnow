@@ -6,7 +6,6 @@ date: "2005-04-08"
 updated: "2005-04-09"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/08/google-takes-years-to-implement-simple-ad-filters/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/08/google-takes-years-to-implement-simple-ad-filters/"
 ---

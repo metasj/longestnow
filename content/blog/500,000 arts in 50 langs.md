@@ -5,7 +5,6 @@ slug: "500000-arts-in-50-langs"
 date: "2004-03-07"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/07/500000-arts-in-50-langs/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/07/500000-arts-in-50-langs/"
 ---

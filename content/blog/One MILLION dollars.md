@@ -6,7 +6,6 @@ date: "2004-09-19"
 updated: "2004-09-20"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/19/one-million-dollars/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/19/one-million-dollars/"
 ---

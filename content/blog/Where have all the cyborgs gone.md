@@ -5,7 +5,6 @@ slug: "where-have-all-the-cyborgs-gone"
 date: "2004-05-02"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/02/where-have-all-the-cyborgs-gone/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/02/where-have-all-the-cyborgs-gone/"
 ---

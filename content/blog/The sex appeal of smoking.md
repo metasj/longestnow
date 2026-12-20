@@ -5,7 +5,6 @@ slug: "the-sex-appeal-of-smoking"
 date: "2005-03-12"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/12/the-sex-appeal-of-smoking/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/12/the-sex-appeal-of-smoking/"
 ---

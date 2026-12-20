@@ -5,7 +5,6 @@ slug: "gfdl-places-rita-directly-over-central-houston"
 date: "2005-09-22"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/22/gfdl-places-rita-directly-over-central-houston/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/22/gfdl-places-rita-directly-over-central-houston/"
 ---

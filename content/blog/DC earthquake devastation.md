@@ -6,7 +6,6 @@ date: "2011-08-23"
 updated: "2011-10-28"
 tags: ["%a la mod", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/08/23/dc-earthquake-devastation/"
 source: "https://archive.blogs.harvard.edu/sj/2011/08/23/dc-earthquake-devastation/"
 ---

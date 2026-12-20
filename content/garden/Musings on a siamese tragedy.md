@@ -6,7 +6,6 @@ date: "2003-07-12"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/siamese/"
 source: "https://archive.blogs.harvard.edu/sj/siamese/"
 ---

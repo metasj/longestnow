@@ -5,7 +5,6 @@ slug: "work-expands-to-fill-the-space-provided"
 date: "2012-04-03"
 tags: ["%a la mod", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/03/work-expands-to-fill-the-space-provided/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/03/work-expands-to-fill-the-space-provided/"
 ---

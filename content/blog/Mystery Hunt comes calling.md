@@ -5,7 +5,6 @@ slug: "mystery-hunt-comes-calling"
 date: "2004-01-07"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/07/mystery-hunt-comes-calling/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/07/mystery-hunt-comes-calling/"
 ---

@@ -5,7 +5,6 @@ slug: "wikipedia-hits-500k"
 date: "2005-03-18"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/18/wikipedia-hits-500k/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/18/wikipedia-hits-500k/"
 ---

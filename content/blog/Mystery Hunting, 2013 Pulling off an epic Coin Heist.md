@@ -6,7 +6,6 @@ date: "2013-01-25"
 updated: "2013-02-20"
 tags: ["Aasw", "chain-gang", "indescribable", "knowledge", "meta", "zyzzylvania"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/25/mystery-hunting-2013-pulling-off-an-epic-coin-heist/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/25/mystery-hunting-2013-pulling-off-an-epic-coin-heist/"
 ---

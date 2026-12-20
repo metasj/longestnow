@@ -5,7 +5,6 @@ slug: "bookmarks-et-al"
 date: "2003-11-22"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/22/bookmarks-et-al/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/22/bookmarks-et-al/"
 ---

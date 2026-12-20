@@ -4,7 +4,6 @@ title: "On sleeping the good sleep"
 slug: "on-sleeping-the-good-sleep"
 date: "2008-09-25"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/25/on-sleeping-the-good-sleep/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/25/on-sleeping-the-good-sleep/"
 ---

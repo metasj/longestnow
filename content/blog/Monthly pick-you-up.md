@@ -5,7 +5,6 @@ slug: "monthly-pick-you-up"
 date: "2005-12-21"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/21/monthly-pick-you-up/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/21/monthly-pick-you-up/"
 ---

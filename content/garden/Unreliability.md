@@ -7,7 +7,6 @@ updated: "2009-04-26"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/unreliability/"
 source: "https://archive.blogs.harvard.edu/sj/unreliability/"
 ---

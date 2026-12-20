@@ -5,7 +5,6 @@ slug: "librarianesque-content"
 date: "2004-03-11"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/11/librarianesque-content/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/11/librarianesque-content/"
 ---

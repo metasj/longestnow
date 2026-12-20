@@ -5,7 +5,6 @@ slug: "boston-to-host-wikimania-2006-after-close-contest"
 date: "2005-10-24"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/24/boston-to-host-wikimania-2006-after-close-contest/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/24/boston-to-host-wikimania-2006-after-close-contest/"
 ---

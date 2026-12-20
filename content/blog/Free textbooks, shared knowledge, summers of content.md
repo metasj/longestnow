@@ -5,7 +5,6 @@ slug: "free-textbooks-shared-knowledge-summers-of-content"
 date: "2008-09-29"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/29/free-textbooks-shared-knowledge-summers-of-content/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/29/free-textbooks-shared-knowledge-summers-of-content/"
 ---

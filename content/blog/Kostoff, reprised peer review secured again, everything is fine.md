@@ -6,7 +6,6 @@ date: "2022-05-11"
 updated: "2023-07-01"
 tags: ["chain-gang", "citation needed", "metrics", "poetic justice", "unfinished draft"]
 author: "sj"
-comments: "closed"
 wp_path: "/2022/05/11/kostoff-reprised-peer-review-secured-again-everything-is-fine/"
 source: "https://archive.blogs.harvard.edu/sj/2022/05/11/kostoff-reprised-peer-review-secured-again-everything-is-fine/"
 ---

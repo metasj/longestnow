@@ -5,7 +5,6 @@ slug: "babbage-on-aaron-in-this-weeks-economist-with-love-and-regret"
 date: "2013-01-15"
 tags: ["Aasw", "poetic justice", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/15/babbage-on-aaron-in-this-weeks-economist-with-love-and-regret/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/15/babbage-on-aaron-in-this-weeks-economist-with-love-and-regret/"
 ---

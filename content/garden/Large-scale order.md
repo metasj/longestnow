@@ -6,7 +6,6 @@ date: "2005-01-30"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: ["/order/", "/Order/"]
 source: "https://archive.blogs.harvard.edu/sj/order/"
 ---

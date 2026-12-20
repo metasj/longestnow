@@ -5,7 +5,6 @@ slug: "kol-taken-over-by-environmentalists"
 date: "2004-08-10"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/08/10/kol-taken-over-by-environmentalists/"
 source: "https://archive.blogs.harvard.edu/sj/2004/08/10/kol-taken-over-by-environmentalists/"
 ---

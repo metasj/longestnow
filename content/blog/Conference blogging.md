@@ -5,7 +5,6 @@ slug: "conference-blogging"
 date: "2005-01-21"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/21/conference-blogging/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/21/conference-blogging/"
 ---

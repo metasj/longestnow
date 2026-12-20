@@ -6,7 +6,6 @@ date: "2004-11-30"
 updated: "2004-12-01"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/30/mediawiki-gets-reviewed/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/30/mediawiki-gets-reviewed/"
 ---

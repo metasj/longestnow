@@ -6,7 +6,6 @@ date: "2013-12-10"
 updated: "2013-12-20"
 tags: ["Blogroll", "Glory, glory, glory", "international", "poetic justice", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/12/10/pope-francis-wont-stop-being-awesome-please-enjoy-these-sweet-papal-memes/"
 source: "https://archive.blogs.harvard.edu/sj/2013/12/10/pope-francis-wont-stop-being-awesome-please-enjoy-these-sweet-papal-memes/"
 ---

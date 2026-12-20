@@ -5,7 +5,6 @@ slug: "primary-sources-matter-how-to-teach-journalists"
 date: "2012-03-14"
 tags: ["%a la mod", "Blogroll", "citation needed", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/03/14/primary-sources-matter-how-to-teach-journalists/"
 source: "https://archive.blogs.harvard.edu/sj/2012/03/14/primary-sources-matter-how-to-teach-journalists/"
 ---

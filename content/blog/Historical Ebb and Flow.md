@@ -5,7 +5,6 @@ slug: "historical-ebb-and-flow"
 date: "2003-08-01"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/01/historical-ebb-and-flow/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/01/historical-ebb-and-flow/"
 ---

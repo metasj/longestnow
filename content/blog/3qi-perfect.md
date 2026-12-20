@@ -4,7 +4,6 @@ title: "3qi-perfect"
 slug: "3qi-perfect"
 date: "2009-05-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/05/29/3qi-perfect/"
 source: "https://archive.blogs.harvard.edu/sj/2009/05/29/3qi-perfect/"
 ---

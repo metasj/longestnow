@@ -5,7 +5,6 @@ slug: "spitting-on-the-dead-too-good-for-them"
 date: "2005-09-05"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/05/spitting-on-the-dead-too-good-for-them/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/05/spitting-on-the-dead-too-good-for-them/"
 ---

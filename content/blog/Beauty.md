@@ -5,7 +5,6 @@ slug: "beauty"
 date: "2003-06-07"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/07/beauty/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/07/beauty/"
 ---

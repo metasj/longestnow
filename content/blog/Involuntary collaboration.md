@@ -5,7 +5,6 @@ slug: "involuntary-collaboration"
 date: "2011-03-20"
 tags: ["Blogroll", "indescribable", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/03/20/involuntary-collaboration/"
 source: "https://archive.blogs.harvard.edu/sj/2011/03/20/involuntary-collaboration/"
 ---

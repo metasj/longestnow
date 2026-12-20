@@ -6,7 +6,6 @@ date: "2003-05-16"
 updated: "2003-05-17"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/16/inscrutable-legends/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/16/inscrutable-legends/"
 ---

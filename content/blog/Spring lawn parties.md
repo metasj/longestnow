@@ -5,7 +5,6 @@ slug: "spring-lawn-parties"
 date: "2004-05-17"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/17/spring-lawn-parties/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/17/spring-lawn-parties/"
 ---

@@ -5,7 +5,6 @@ slug: "meeting-redux"
 date: "2005-10-07"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/07/meeting-redux/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/07/meeting-redux/"
 ---

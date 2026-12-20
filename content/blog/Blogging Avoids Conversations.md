@@ -5,7 +5,6 @@ slug: "blogging-avoids-conversations"
 date: "2003-05-19"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/19/blogging-avoids-conversations/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/19/blogging-avoids-conversations/"
 ---

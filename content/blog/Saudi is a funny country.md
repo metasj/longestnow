@@ -5,7 +5,6 @@ slug: "saudi-is-a-funny-country"
 date: "2004-02-28"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/28/saudi-is-a-funny-country/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/28/saudi-is-a-funny-country/"
 ---

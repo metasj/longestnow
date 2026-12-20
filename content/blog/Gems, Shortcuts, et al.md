@@ -6,7 +6,6 @@ date: "2003-05-09"
 updated: "2003-05-10"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: ["/2003/05/09/gems-shortcuts-et-al/", "/gems/"]
 source: "https://archive.blogs.harvard.edu/sj/2003/05/09/gems-shortcuts-et-al/"
 ---

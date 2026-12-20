@@ -5,7 +5,6 @@ slug: "tr35-self-images-and-naming-names"
 date: "2005-09-28"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/28/tr35-self-images-and-naming-names/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/28/tr35-self-images-and-naming-names/"
 ---

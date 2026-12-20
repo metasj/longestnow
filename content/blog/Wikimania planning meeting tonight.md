@@ -5,7 +5,6 @@ slug: "wikimania-planning-meeting-tonight"
 date: "2005-10-06"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/06/wikimania-planning-meeting-tonight/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/06/wikimania-planning-meeting-tonight/"
 ---

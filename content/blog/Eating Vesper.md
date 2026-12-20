@@ -5,7 +5,6 @@ slug: "eating-vesper"
 date: "2004-12-26"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/26/eating-vesper/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/26/eating-vesper/"
 ---

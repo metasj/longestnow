@@ -5,7 +5,6 @@ slug: "polish-encyclopedia-on-wp"
 date: "2005-08-18"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/18/polish-encyclopedia-on-wp/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/18/polish-encyclopedia-on-wp/"
 ---

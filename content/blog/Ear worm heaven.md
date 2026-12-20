@@ -5,7 +5,6 @@ slug: "ear-worm-heaven"
 date: "2009-03-17"
 updated: "2009-03-18"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/03/17/ear-worm-heaven/"
 source: "https://archive.blogs.harvard.edu/sj/2009/03/17/ear-worm-heaven/"
 ---

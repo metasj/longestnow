@@ -7,7 +7,6 @@ updated: "2012-06-26"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/about-2/"
 source: "https://archive.blogs.harvard.edu/sj/about-2/"
 ---

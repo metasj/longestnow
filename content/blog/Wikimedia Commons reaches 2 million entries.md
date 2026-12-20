@@ -5,7 +5,6 @@ slug: "wikimedia-commons-reaches-2-million-entries"
 date: "2007-10-16"
 updated: "2007-10-26"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/16/wikimedia-commons-reaches-2-million-entries/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/16/wikimedia-commons-reaches-2-million-entries/"
 ---

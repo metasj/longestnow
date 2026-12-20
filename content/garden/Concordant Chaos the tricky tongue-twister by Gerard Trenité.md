@@ -7,7 +7,6 @@ updated: "2022-03-08"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/concordant-chaos/"
 source: "https://archive.blogs.harvard.edu/sj/concordant-chaos/"
 ---

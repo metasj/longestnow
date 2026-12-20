@@ -5,7 +5,6 @@ slug: "right-on-schedule-its-national-preparedness-month"
 date: "2005-09-02"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/02/right-on-schedule-its-national-preparedness-month/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/02/right-on-schedule-its-national-preparedness-month/"
 ---

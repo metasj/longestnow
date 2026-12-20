@@ -5,7 +5,6 @@ slug: "central-parks-glory-days"
 date: "2005-02-18"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/18/central-parks-glory-days/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/18/central-parks-glory-days/"
 ---

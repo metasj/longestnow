@@ -5,7 +5,6 @@ slug: "scoping-human-knowledge"
 date: "2010-03-14"
 updated: "2010-04-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/03/14/scoping-human-knowledge/"
 source: "https://archive.blogs.harvard.edu/sj/2010/03/14/scoping-human-knowledge/"
 ---

@@ -5,7 +5,6 @@ slug: "download-size-exponentiation"
 date: "2005-10-28"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/28/download-size-exponentiation/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/28/download-size-exponentiation/"
 ---

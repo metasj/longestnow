@@ -5,7 +5,6 @@ slug: "24-hour-awesome-circus-brunch-bar-free-for-everybody"
 date: "2012-05-24"
 tags: ["chain-gang", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/24/24-hour-awesome-circus-brunch-bar-free-for-everybody/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/24/24-hour-awesome-circus-brunch-bar-free-for-everybody/"
 ---

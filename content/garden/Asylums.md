@@ -6,7 +6,6 @@ date: "2003-07-02"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/asylum/"
 source: "https://archive.blogs.harvard.edu/sj/asylum/"
 ---

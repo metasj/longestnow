@@ -5,7 +5,6 @@ slug: "forces-of-nature-entertainment-fun-and-vice"
 date: "2005-12-31"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/31/forces-of-nature-entertainment-fun-and-vice/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/31/forces-of-nature-entertainment-fun-and-vice/"
 ---

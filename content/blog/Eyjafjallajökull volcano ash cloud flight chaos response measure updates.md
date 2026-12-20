@@ -5,7 +5,6 @@ slug: "eyjafjallajokull-volcano-ash-cloud-flight-chaos-response-measure-updates"
 date: "2010-04-19"
 updated: "2010-04-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/04/19/eyjafjallajokull-volcano-ash-cloud-flight-chaos-response-measure-updates/"
 source: "https://archive.blogs.harvard.edu/sj/2010/04/19/eyjafjallajokull-volcano-ash-cloud-flight-chaos-response-measure-updates/"
 ---

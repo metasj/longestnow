@@ -7,7 +7,6 @@ updated: "2011-09-04"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/leviticussing/"
 source: "https://archive.blogs.harvard.edu/sj/leviticussing/"
 ---

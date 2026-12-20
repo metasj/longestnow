@@ -5,7 +5,6 @@ slug: "how-to-hold-really-big-fundraisers"
 date: "2005-10-27"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/27/how-to-hold-really-big-fundraisers/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/27/how-to-hold-really-big-fundraisers/"
 ---

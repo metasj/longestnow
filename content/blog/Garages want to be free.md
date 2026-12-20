@@ -6,7 +6,6 @@ date: "2003-09-06"
 updated: "2003-09-07"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/06/garages-want-to-be-free/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/06/garages-want-to-be-free/"
 ---

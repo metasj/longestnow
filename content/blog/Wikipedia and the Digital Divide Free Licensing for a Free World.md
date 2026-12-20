@@ -5,7 +5,6 @@ slug: "wikipedia-and-the-digital-divide-free-licensing-for-a-free-world"
 date: "2005-04-20"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/20/wikipedia-and-the-digital-divide-free-licensing-for-a-free-world/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/20/wikipedia-and-the-digital-divide-free-licensing-for-a-free-world/"
 ---

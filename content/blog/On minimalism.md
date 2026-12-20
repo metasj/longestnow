@@ -4,7 +4,6 @@ title: "On minimalism"
 slug: "on-minimalism"
 date: "2007-05-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/05/08/on-minimalism/"
 source: "https://archive.blogs.harvard.edu/sj/2007/05/08/on-minimalism/"
 ---

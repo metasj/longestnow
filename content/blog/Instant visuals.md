@@ -5,7 +5,6 @@ slug: "instant-visuals"
 date: "2011-11-17"
 updated: "2012-01-18"
 author: "sj"
-comments: "closed"
 wp_path: "/2011/11/17/instant-visuals/"
 source: "https://archive.blogs.harvard.edu/sj/2011/11/17/instant-visuals/"
 ---

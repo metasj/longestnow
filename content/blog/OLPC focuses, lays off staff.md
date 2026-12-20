@@ -5,7 +5,6 @@ slug: "olpc-focuses-lays-off-staff"
 date: "2009-01-07"
 updated: "2009-01-09"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/01/07/olpc-focuses-lays-off-staff/"
 source: "https://archive.blogs.harvard.edu/sj/2009/01/07/olpc-focuses-lays-off-staff/"
 ---

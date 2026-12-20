@@ -5,7 +5,6 @@ slug: "julie-klein-unbearably-hot-soprano"
 date: "2005-05-09"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/09/julie-klein-unbearably-hot-soprano/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/09/julie-klein-unbearably-hot-soprano/"
 ---

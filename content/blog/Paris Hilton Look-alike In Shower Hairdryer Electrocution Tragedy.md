@@ -6,7 +6,6 @@ date: "2008-08-30"
 updated: "2008-10-01"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/08/30/paris-hilton-look-alike-in-shower-hairdryer-electrocution-tragedy/"
 source: "https://archive.blogs.harvard.edu/sj/2008/08/30/paris-hilton-look-alike-in-shower-hairdryer-electrocution-tragedy/"
 ---

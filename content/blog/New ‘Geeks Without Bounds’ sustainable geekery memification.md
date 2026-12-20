@@ -5,7 +5,6 @@ slug: "new-geeks-without-bounds-memification"
 date: "2012-07-25"
 tags: ["international", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/25/new-geeks-without-bounds-memification/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/25/new-geeks-without-bounds-memification/"
 ---

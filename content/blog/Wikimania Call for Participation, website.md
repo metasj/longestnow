@@ -5,7 +5,6 @@ slug: "wikimania-call-for-participation-website"
 date: "2006-04-13"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/13/wikimania-call-for-participation-website/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/13/wikimania-call-for-participation-website/"
 ---

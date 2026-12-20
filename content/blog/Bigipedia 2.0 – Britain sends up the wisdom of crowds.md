@@ -5,7 +5,6 @@ slug: "bigipedia-2-0-comedic-bliss"
 date: "2012-10-31"
 tags: ["citation needed", "international", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/31/bigipedia-2-0-comedic-bliss/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/31/bigipedia-2-0-comedic-bliss/"
 ---

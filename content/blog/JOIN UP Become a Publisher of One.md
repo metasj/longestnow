@@ -6,7 +6,6 @@ date: "2003-05-10"
 updated: "2003-05-11"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/10/join-up-become-a-publisher-of-one/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/10/join-up-become-a-publisher-of-one/"
 ---

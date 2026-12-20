@@ -5,7 +5,6 @@ slug: "one-more-for-michael-c-preserved-forever-more-when-i-feel-like-it"
 date: "2012-11-29"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/29/one-more-for-michael-c-preserved-forever-more-when-i-feel-like-it/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/29/one-more-for-michael-c-preserved-forever-more-when-i-feel-like-it/"
 ---

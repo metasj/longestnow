@@ -6,7 +6,6 @@ date: "2005-08-01"
 updated: "2005-08-02"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/01/htmlarea-and-early-wikimania-excitement/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/01/htmlarea-and-early-wikimania-excitement/"
 ---

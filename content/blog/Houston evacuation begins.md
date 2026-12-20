@@ -6,7 +6,6 @@ date: "2005-09-21"
 updated: "2005-09-22"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/21/houston-evacuation-begins/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/21/houston-evacuation-begins/"
 ---

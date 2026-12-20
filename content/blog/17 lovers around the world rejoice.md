@@ -5,7 +5,6 @@ slug: "17-lovers-around-the-world-rejoice"
 date: "2006-01-30"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/01/30/17-lovers-around-the-world-rejoice/"
 source: "https://archive.blogs.harvard.edu/sj/2006/01/30/17-lovers-around-the-world-rejoice/"
 ---

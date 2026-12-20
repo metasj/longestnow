@@ -5,7 +5,6 @@ slug: "alex-howard-scans-digital-bills-of-rights-says-use-the-original"
 date: "2012-07-16"
 tags: ["meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/16/alex-howard-scans-digital-bills-of-rights-says-use-the-original/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/16/alex-howard-scans-digital-bills-of-rights-says-use-the-original/"
 ---

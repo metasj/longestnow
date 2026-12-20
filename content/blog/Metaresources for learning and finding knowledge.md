@@ -6,7 +6,6 @@ date: "2012-04-29"
 updated: "2023-06-30"
 tags: ["unfinished draft"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/29/metaresources-for-learning-and-finding-knowledge/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/29/metaresources-for-learning-and-finding-knowledge/"
 ---

@@ -6,7 +6,6 @@ date: "2011-04-03"
 updated: "2011-04-04"
 tags: ["chain-gang", "Glory, glory, glory", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/04/03/bbf-2011/"
 source: "https://archive.blogs.harvard.edu/sj/2011/04/03/bbf-2011/"
 ---

@@ -4,7 +4,6 @@ title: "New solution for the info-lustig"
 slug: "new-solution-for-the-info-lustig"
 date: "2010-02-11"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/02/11/new-solution-for-the-info-lustig/"
 source: "https://archive.blogs.harvard.edu/sj/2010/02/11/new-solution-for-the-info-lustig/"
 ---

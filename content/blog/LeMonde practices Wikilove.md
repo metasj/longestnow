@@ -5,7 +5,6 @@ slug: "lemonde-practices-wikilove"
 date: "2005-09-02"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/02/lemonde-practices-wikilove/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/02/lemonde-practices-wikilove/"
 ---

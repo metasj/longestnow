@@ -5,7 +5,6 @@ slug: "talking-up"
 date: "2005-09-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/24/talking-up/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/24/talking-up/"
 ---

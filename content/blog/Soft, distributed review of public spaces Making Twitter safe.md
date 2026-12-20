@@ -5,7 +5,6 @@ slug: "soft-distributed-review-of-public-spaces-making-twitter-safe"
 date: "2014-10-27"
 tags: ["%a la mod", "ideonomy", "knowledge", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/10/27/soft-distributed-review-of-public-spaces-making-twitter-safe/"
 source: "https://archive.blogs.harvard.edu/sj/2014/10/27/soft-distributed-review-of-public-spaces-making-twitter-safe/"
 ---

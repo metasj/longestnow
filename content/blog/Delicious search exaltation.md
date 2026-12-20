@@ -5,7 +5,6 @@ slug: "delicious-search-exaltation"
 date: "2004-12-24"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/24/delicious-search-exaltation/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/24/delicious-search-exaltation/"
 ---

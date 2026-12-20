@@ -6,7 +6,6 @@ date: "2009-08-14"
 updated: "2009-08-23"
 tags: ["international", "metrics", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/08/14/wikimedia-elections-thank-you-and-next-steps/"
 source: "https://archive.blogs.harvard.edu/sj/2009/08/14/wikimedia-elections-thank-you-and-next-steps/"
 ---

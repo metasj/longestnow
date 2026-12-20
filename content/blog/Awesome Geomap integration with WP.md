@@ -5,7 +5,6 @@ slug: "awesome-geomap-integration-with-wp"
 date: "2005-10-18"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/18/awesome-geomap-integration-with-wp/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/18/awesome-geomap-integration-with-wp/"
 ---

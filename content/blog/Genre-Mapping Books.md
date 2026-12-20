@@ -5,7 +5,6 @@ slug: "genre-mapping-books"
 date: "2012-03-24"
 tags: ["indescribable", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/03/24/genre-mapping-books/"
 source: "https://archive.blogs.harvard.edu/sj/2012/03/24/genre-mapping-books/"
 ---

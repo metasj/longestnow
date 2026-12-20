@@ -5,7 +5,6 @@ slug: "a-platform-and-a-request"
 date: "2009-07-30"
 updated: "2009-08-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/30/a-platform-and-a-request/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/30/a-platform-and-a-request/"
 ---

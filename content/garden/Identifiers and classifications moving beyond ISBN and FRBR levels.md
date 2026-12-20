@@ -6,7 +6,6 @@ date: "2009-03-06"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/identifiers-and-classifications/"
 source: "https://archive.blogs.harvard.edu/sj/identifiers-and-classifications/"
 ---

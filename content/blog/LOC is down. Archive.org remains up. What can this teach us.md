@@ -6,7 +6,6 @@ date: "2013-10-01"
 updated: "2013-10-03"
 tags: ["popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/10/01/loc-is-down-archive-org-remains-up-what-can-this-teach-us/"
 source: "https://archive.blogs.harvard.edu/sj/2013/10/01/loc-is-down-archive-org-remains-up-what-can-this-teach-us/"
 ---

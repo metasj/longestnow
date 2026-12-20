@@ -4,7 +4,6 @@ title: "Mystery of mysteries…"
 slug: "mystery-of-mysteries"
 date: "2008-01-18"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/01/18/mystery-of-mysteries/"
 source: "https://archive.blogs.harvard.edu/sj/2008/01/18/mystery-of-mysteries/"
 ---

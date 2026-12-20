@@ -6,7 +6,6 @@ date: "2005-08-31"
 updated: "2005-09-01"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/31/blog-day/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/31/blog-day/"
 ---

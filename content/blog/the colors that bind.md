@@ -4,7 +4,6 @@ title: "the colors that bind"
 slug: "the-colors-that-bind"
 date: "2007-12-09"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/12/09/the-colors-that-bind/"
 source: "https://archive.blogs.harvard.edu/sj/2007/12/09/the-colors-that-bind/"
 ---

@@ -4,7 +4,6 @@ title: "OLPC updates its hardware roadmap"
 slug: "olpc-updates-its-hardware-roadmap"
 date: "2010-05-27"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/05/27/olpc-updates-its-hardware-roadmap/"
 source: "https://archive.blogs.harvard.edu/sj/2010/05/27/olpc-updates-its-hardware-roadmap/"
 ---

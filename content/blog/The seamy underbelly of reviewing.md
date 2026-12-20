@@ -6,7 +6,6 @@ date: "2004-08-14"
 updated: "2004-08-15"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/08/14/the-seamy-underbelly-of-reviewing/"
 source: "https://archive.blogs.harvard.edu/sj/2004/08/14/the-seamy-underbelly-of-reviewing/"
 ---

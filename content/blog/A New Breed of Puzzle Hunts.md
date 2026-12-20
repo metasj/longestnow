@@ -5,7 +5,6 @@ slug: "a-new-breed-of-puzzle-hunts"
 date: "2003-08-01"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/01/a-new-breed-of-puzzle-hunts/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/01/a-new-breed-of-puzzle-hunts/"
 ---

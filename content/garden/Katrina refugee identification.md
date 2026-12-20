@@ -6,7 +6,6 @@ date: "2005-09-02"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/katrina-refugee-identification/"
 source: "https://archive.blogs.harvard.edu/sj/katrina-refugee-identification/"
 ---

@@ -5,7 +5,6 @@ slug: "on-peering-p2p-food-privacy-and-shatnes-testing"
 date: "2005-12-30"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/30/on-peering-p2p-food-privacy-and-shatnes-testing/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/30/on-peering-p2p-food-privacy-and-shatnes-testing/"
 ---

@@ -5,7 +5,6 @@ slug: "problems-with-getting-too-high"
 date: "2004-04-30"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/30/problems-with-getting-too-high/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/30/problems-with-getting-too-high/"
 ---

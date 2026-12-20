@@ -4,7 +4,6 @@ title: "Still steamy: where is the 99 Euro laptop today?"
 slug: "still-steamy-where-is-the-99-euro-laptop-today"
 date: "2010-04-20"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/04/20/still-steamy-where-is-the-99-euro-laptop-today/"
 source: "https://archive.blogs.harvard.edu/sj/2010/04/20/still-steamy-where-is-the-99-euro-laptop-today/"
 ---

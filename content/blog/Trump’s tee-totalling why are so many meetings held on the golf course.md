@@ -6,7 +6,6 @@ date: "2019-12-01"
 updated: "2019-12-02"
 tags: ["%a la mod", "chain-gang", "citation needed", "fly-by-wire", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2019/12/01/tee-totalling-trumps-golf-habit/"
 source: "https://archive.blogs.harvard.edu/sj/2019/12/01/tee-totalling-trumps-golf-habit/"
 ---

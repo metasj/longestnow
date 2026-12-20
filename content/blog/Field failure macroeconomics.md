@@ -5,7 +5,6 @@ slug: "field-failure-macroeconomics"
 date: "2008-10-04"
 updated: "2008-10-05"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/04/field-failure-macroeconomics/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/04/field-failure-macroeconomics/"
 ---

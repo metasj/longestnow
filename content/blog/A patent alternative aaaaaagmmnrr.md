@@ -5,7 +5,6 @@ slug: "a-patent-alternative"
 date: "2011-01-29"
 tags: ["chain-gang", "Glory, glory, glory", "indescribable", "international", "metrics", "poetic justice", "Too weird for fiction", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/01/29/a-patent-alternative/"
 source: "https://archive.blogs.harvard.edu/sj/2011/01/29/a-patent-alternative/"
 ---

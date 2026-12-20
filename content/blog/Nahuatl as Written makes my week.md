@@ -5,7 +5,6 @@ slug: "nahuatl-as-written-makes-my-week"
 date: "2005-03-27"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/27/nahuatl-as-written-makes-my-week/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/27/nahuatl-as-written-makes-my-week/"
 ---

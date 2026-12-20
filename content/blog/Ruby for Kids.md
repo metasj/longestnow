@@ -5,7 +5,6 @@ slug: "ruby-for-kids"
 date: "2012-03-19"
 tags: ["chain-gang", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/03/19/ruby-for-kids/"
 source: "https://archive.blogs.harvard.edu/sj/2012/03/19/ruby-for-kids/"
 ---

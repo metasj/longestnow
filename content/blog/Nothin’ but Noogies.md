@@ -5,7 +5,6 @@ slug: "nothin-but-noogies"
 date: "2008-01-03"
 updated: "2008-01-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/01/03/nothin-but-noogies/"
 source: "https://archive.blogs.harvard.edu/sj/2008/01/03/nothin-but-noogies/"
 ---

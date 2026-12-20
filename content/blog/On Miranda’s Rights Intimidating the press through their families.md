@@ -5,7 +5,6 @@ slug: "on-mirandas-rights-intimidating-the-press-through-their-families"
 date: "2013-08-21"
 tags: ["Rogue content editor", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/08/21/on-mirandas-rights-intimidating-the-press-through-their-families/"
 source: "https://archive.blogs.harvard.edu/sj/2013/08/21/on-mirandas-rights-intimidating-the-press-through-their-families/"
 ---

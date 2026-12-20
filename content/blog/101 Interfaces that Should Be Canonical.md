@@ -5,7 +5,6 @@ slug: "101-interfaces-that-should-be-canonical"
 date: "2005-09-01"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/01/101-interfaces-that-should-be-canonical/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/01/101-interfaces-that-should-be-canonical/"
 ---

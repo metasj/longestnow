@@ -5,7 +5,6 @@ slug: "more-on-the-passion"
 date: "2003-08-27"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/27/more-on-the-passion/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/27/more-on-the-passion/"
 ---

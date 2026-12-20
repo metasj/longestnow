@@ -6,7 +6,6 @@ date: "2007-01-22"
 updated: "2007-01-23"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/01/22/glorious-vista/"
 source: "https://archive.blogs.harvard.edu/sj/2007/01/22/glorious-vista/"
 ---

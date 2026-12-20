@@ -6,7 +6,6 @@ date: "2011-06-04"
 updated: "2023-06-30"
 tags: ["international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/04/the-russian-general-math-chestnut/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/04/the-russian-general-math-chestnut/"
 ---

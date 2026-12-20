@@ -4,7 +4,6 @@ title: "Pronunciation"
 slug: "pronunciation"
 date: "2008-11-14"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/14/pronunciation/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/14/pronunciation/"
 ---

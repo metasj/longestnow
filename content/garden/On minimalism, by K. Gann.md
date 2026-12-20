@@ -7,7 +7,6 @@ updated: "2009-04-20"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/on-minimalism-by-k-gann/"
 source: "https://archive.blogs.harvard.edu/sj/on-minimalism-by-k-gann/"
 ---

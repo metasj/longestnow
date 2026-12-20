@@ -6,7 +6,6 @@ date: "2005-05-10"
 updated: "2005-05-11"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/10/eggshell-memory/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/10/eggshell-memory/"
 ---

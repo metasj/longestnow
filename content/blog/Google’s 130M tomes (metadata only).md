@@ -6,7 +6,6 @@ date: "2010-08-05"
 updated: "2010-08-06"
 tags: ["international", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/05/google-130m-tomes/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/05/google-130m-tomes/"
 ---

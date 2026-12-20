@@ -6,7 +6,6 @@ date: "2013-04-20"
 updated: "2023-07-01"
 tags: ["fly-by-wire", "sjStories"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/20/hello-ostello-bello/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/20/hello-ostello-bello/"
 ---

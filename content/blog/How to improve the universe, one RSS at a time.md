@@ -5,7 +5,6 @@ slug: "how-to-improve-the-universe-one-rss-at-a-time"
 date: "2006-03-14"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/14/how-to-improve-the-universe-one-rss-at-a-time/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/14/how-to-improve-the-universe-one-rss-at-a-time/"
 ---

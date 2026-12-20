@@ -5,7 +5,6 @@ slug: "amarok-kde-linuxtag-httpamarokkdeorg"
 date: "2005-06-27"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/27/amarok-kde-linuxtag-httpamarokkdeorg/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/27/amarok-kde-linuxtag-httpamarokkdeorg/"
 ---

@@ -5,7 +5,6 @@ slug: "big-gov-providing-basic-comm-chans-oh-my"
 date: "2005-02-18"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/18/big-gov-providing-basic-comm-chans-oh-my/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/18/big-gov-providing-basic-comm-chans-oh-my/"
 ---

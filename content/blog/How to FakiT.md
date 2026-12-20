@@ -5,7 +5,6 @@ slug: "how-to-fakit"
 date: "2006-09-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/09/22/how-to-fakit/"
 source: "https://archive.blogs.harvard.edu/sj/2006/09/22/how-to-fakit/"
 ---

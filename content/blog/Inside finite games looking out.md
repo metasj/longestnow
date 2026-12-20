@@ -5,7 +5,6 @@ slug: "inside-finite-games-looking-out"
 date: "2006-01-02"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/01/02/inside-finite-games-looking-out/"
 source: "https://archive.blogs.harvard.edu/sj/2006/01/02/inside-finite-games-looking-out/"
 ---

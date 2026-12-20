@@ -6,7 +6,6 @@ date: "2005-07-21"
 updated: "2005-07-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/21/wikimania-2005-programme-nearing-completion/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/21/wikimania-2005-programme-nearing-completion/"
 ---

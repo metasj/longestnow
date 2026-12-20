@@ -5,7 +5,6 @@ slug: "grimm-gems-and-a-mermaid-parade"
 date: "2003-06-22"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/22/grimm-gems-and-a-mermaid-parade/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/22/grimm-gems-and-a-mermaid-parade/"
 ---

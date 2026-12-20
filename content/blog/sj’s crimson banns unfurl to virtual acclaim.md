@@ -5,7 +5,6 @@ slug: "sjs-crimson-banns-unfurl-to-virtual-acclaim"
 date: "2003-03-30"
 tags: ["sjStories"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/03/30/sjs-crimson-banns-unfurl-to-virtual-acclaim/"
 source: "https://archive.blogs.harvard.edu/sj/2003/03/30/sjs-crimson-banns-unfurl-to-virtual-acclaim/"
 ---

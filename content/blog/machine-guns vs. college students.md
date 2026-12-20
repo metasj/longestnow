@@ -6,7 +6,6 @@ date: "2007-09-25"
 updated: "2007-09-26"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/09/25/machine-guns-vs-college-students/"
 source: "https://archive.blogs.harvard.edu/sj/2007/09/25/machine-guns-vs-college-students/"
 ---

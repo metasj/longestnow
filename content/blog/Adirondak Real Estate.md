@@ -5,7 +5,6 @@ slug: "adirondak-real-estate"
 date: "2004-07-16"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/07/16/adirondak-real-estate/"
 source: "https://archive.blogs.harvard.edu/sj/2004/07/16/adirondak-real-estate/"
 ---

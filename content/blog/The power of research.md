@@ -4,7 +4,6 @@ title: "The power of research"
 slug: "the-power-of-research"
 date: "2008-10-12"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/12/the-power-of-research/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/12/the-power-of-research/"
 ---

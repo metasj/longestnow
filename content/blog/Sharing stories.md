@@ -5,7 +5,6 @@ slug: "sharing-stories"
 date: "2005-05-05"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/05/sharing-stories/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/05/sharing-stories/"
 ---

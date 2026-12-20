@@ -5,7 +5,6 @@ slug: "wikipedia-dvd-hits-top-2-on-amazon-best-sellers-list"
 date: "2005-04-01"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/01/wikipedia-dvd-hits-top-2-on-amazon-best-sellers-list/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/01/wikipedia-dvd-hits-top-2-on-amazon-best-sellers-list/"
 ---

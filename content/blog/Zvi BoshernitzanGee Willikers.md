@@ -4,7 +4,6 @@ title: "Zvi Boshernitzan:Gee Willikers"
 slug: "zvi-boshernitzangee-willikers"
 date: "2007-07-14"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/07/14/zvi-boshernitzangee-willikers/"
 source: "https://archive.blogs.harvard.edu/sj/2007/07/14/zvi-boshernitzangee-willikers/"
 ---

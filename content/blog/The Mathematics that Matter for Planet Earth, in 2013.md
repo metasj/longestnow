@@ -5,7 +5,6 @@ slug: "the-mathematics-that-matter-for-planet-earth-in-2013"
 date: "2012-07-18"
 tags: ["international", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/18/the-mathematics-that-matter-for-planet-earth-in-2013/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/18/the-mathematics-that-matter-for-planet-earth-in-2013/"
 ---

@@ -6,7 +6,6 @@ date: "2006-06-07"
 updated: "2006-06-08"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/06/07/pulp-decameron/"
 source: "https://archive.blogs.harvard.edu/sj/2006/06/07/pulp-decameron/"
 ---

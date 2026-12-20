@@ -5,7 +5,6 @@ slug: "dont-quit-your-day-job-work-nights"
 date: "2005-03-12"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/12/dont-quit-your-day-job-work-nights/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/12/dont-quit-your-day-job-work-nights/"
 ---

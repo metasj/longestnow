@@ -6,7 +6,6 @@ date: "2005-09-15"
 updated: "2005-09-16"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/15/arlington-wiki/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/15/arlington-wiki/"
 ---

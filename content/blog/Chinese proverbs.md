@@ -6,7 +6,6 @@ date: "2004-03-09"
 updated: "2008-10-17"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/09/chinese-proverbs/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/09/chinese-proverbs/"
 ---

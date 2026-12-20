@@ -5,7 +5,6 @@ slug: "video-of-wikipedia-smackdown"
 date: "2004-10-09"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/09/video-of-wikipedia-smackdown/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/09/video-of-wikipedia-smackdown/"
 ---

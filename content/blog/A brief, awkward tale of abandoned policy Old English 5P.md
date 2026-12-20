@@ -6,7 +6,6 @@ date: "2012-06-21"
 updated: "2012-06-22"
 tags: ["citation needed", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/06/21/a-brief-awkward-tale-of-abandoned-policy-old-english-5p/"
 source: "https://archive.blogs.harvard.edu/sj/2012/06/21/a-brief-awkward-tale-of-abandoned-policy-old-english-5p/"
 ---

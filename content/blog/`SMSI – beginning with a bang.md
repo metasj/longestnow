@@ -5,7 +5,6 @@ slug: "smsi-beginning-with-a-bang"
 date: "2005-11-16"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/16/smsi-beginning-with-a-bang/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/16/smsi-beginning-with-a-bang/"
 ---

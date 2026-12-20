@@ -6,7 +6,6 @@ date: "2004-11-04"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/ipaq/"
 source: "https://archive.blogs.harvard.edu/sj/ipaq/"
 ---

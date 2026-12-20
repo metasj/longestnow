@@ -6,7 +6,6 @@ date: "2013-09-13"
 updated: "2013-09-14"
 tags: ["chain-gang", "fly-by-wire", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/09/13/desert-canticle/"
 source: "https://archive.blogs.harvard.edu/sj/2013/09/13/desert-canticle/"
 ---

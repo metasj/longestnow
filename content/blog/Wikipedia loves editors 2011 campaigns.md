@@ -6,7 +6,6 @@ date: "2011-02-05"
 updated: "2011-02-06"
 tags: ["chain-gang", "fly-by-wire", "Glory, glory, glory", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/02/05/wikipedia-loves-editors/"
 source: "https://archive.blogs.harvard.edu/sj/2011/02/05/wikipedia-loves-editors/"
 ---

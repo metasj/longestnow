@@ -5,7 +5,6 @@ slug: "touched-by-the-tentacly-toolchain-tornado"
 date: "2005-08-30"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/30/touched-by-the-tentacly-toolchain-tornado/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/30/touched-by-the-tentacly-toolchain-tornado/"
 ---

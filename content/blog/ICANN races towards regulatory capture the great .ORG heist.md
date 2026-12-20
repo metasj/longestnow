@@ -6,7 +6,6 @@ date: "2019-11-23"
 updated: "2019-12-04"
 tags: ["chain-gang", "fly-by-wire", "international", "Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2019/11/23/a-tale-of-icann-and-regulatory-capture-the-dot-org-heist/"
 source: "https://archive.blogs.harvard.edu/sj/2019/11/23/a-tale-of-icann-and-regulatory-capture-the-dot-org-heist/"
 ---

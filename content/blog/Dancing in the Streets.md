@@ -6,7 +6,6 @@ date: "2003-06-21"
 updated: "2003-06-22"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/21/dancing-in-the-streets/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/21/dancing-in-the-streets/"
 ---

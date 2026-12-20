@@ -6,7 +6,6 @@ date: "2011-07-24"
 updated: "2021-03-08"
 tags: ["%a la mod", "fly-by-wire", "international", "popular demand", "Rogue content editor", "Too weird for fiction", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/07/24/aaron-swartz-v-united-states/"
 source: "https://archive.blogs.harvard.edu/sj/2011/07/24/aaron-swartz-v-united-states/"
 ---

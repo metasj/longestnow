@@ -5,7 +5,6 @@ slug: "kk-frenzy-spreads-to-arlington-town-committee"
 date: "2003-06-26"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/26/kk-frenzy-spreads-to-arlington-town-committee/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/26/kk-frenzy-spreads-to-arlington-town-committee/"
 ---

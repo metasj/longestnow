@@ -6,7 +6,6 @@ date: "2013-04-23"
 updated: "2023-07-01"
 tags: ["international", "Not so popular", "Rogue content editor", "SJ", "unfinished draft", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/23/budgets-plans-soul-startling-angst/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/23/budgets-plans-soul-startling-angst/"
 ---

@@ -5,7 +5,6 @@ slug: "touching-the-void"
 date: "2004-11-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/22/touching-the-void/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/22/touching-the-void/"
 ---

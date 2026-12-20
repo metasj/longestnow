@@ -5,7 +5,6 @@ slug: "aduni-course-study-groups"
 date: "2003-07-08"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/08/aduni-course-study-groups/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/08/aduni-course-study-groups/"
 ---

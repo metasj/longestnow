@@ -5,7 +5,6 @@ slug: "the-wonderful-world-of-wikis"
 date: "2005-06-23"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/23/the-wonderful-world-of-wikis/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/23/the-wonderful-world-of-wikis/"
 ---

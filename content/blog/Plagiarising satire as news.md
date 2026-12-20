@@ -6,7 +6,6 @@ date: "2011-02-27"
 updated: "2011-03-11"
 tags: ["fly-by-wire", "international", "metrics", "Not so popular", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/02/27/plagiarising-satire-as-news/"
 source: "https://archive.blogs.harvard.edu/sj/2011/02/27/plagiarising-satire-as-news/"
 ---

@@ -5,7 +5,6 @@ slug: "motd"
 date: "2003-06-06"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/06/motd/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/06/motd/"
 ---

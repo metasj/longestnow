@@ -6,7 +6,6 @@ date: "2011-05-28"
 updated: "2011-08-25"
 tags: ["chain-gang", "international", "Not so popular", "null", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/05/28/google-to-cancel-translate-api/"
 source: "https://archive.blogs.harvard.edu/sj/2011/05/28/google-to-cancel-translate-api/"
 ---

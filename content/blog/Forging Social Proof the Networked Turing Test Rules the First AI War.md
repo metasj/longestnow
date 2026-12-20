@@ -6,7 +6,6 @@ date: "2020-09-25"
 updated: "2020-10-12"
 tags: ["citation needed", "fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2020/09/25/forging-social-proof-networked-turing-test-ai/"
 source: "https://archive.blogs.harvard.edu/sj/2020/09/25/forging-social-proof-networked-turing-test-ai/"
 ---

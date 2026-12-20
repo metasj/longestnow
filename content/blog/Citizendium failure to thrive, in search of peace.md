@@ -6,7 +6,6 @@ date: "2010-07-23"
 updated: "2010-07-29"
 tags: ["chain-gang", "fly-by-wire", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/07/23/citizendium-update/"
 source: "https://archive.blogs.harvard.edu/sj/2010/07/23/citizendium-update/"
 ---

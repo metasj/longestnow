@@ -7,7 +7,6 @@ updated: "2018-12-09"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/i-am-a-dynamic-figure/"
 source: "https://archive.blogs.harvard.edu/sj/i-am-a-dynamic-figure/"
 ---

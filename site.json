@@ -4,5 +4,6 @@
   "about": 9002,
   "repo": "metasj/longestnow",
   "branch": "main",
-  "tally": "https://tally.wwsjd.workers.dev/"
+  "tally": "https://tally.wwsjd.workers.dev/",
+  "gate": "https://tally.wwsjd.workers.dev/gate/"
 }

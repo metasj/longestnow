@@ -6,7 +6,6 @@ date: "2012-05-30"
 updated: "2012-06-26"
 tags: ["indescribable", "international", "Not so popular", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/30/awkward-deadpan-rant-china-reviews-human-rights-within-the-us/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/30/awkward-deadpan-rant-china-reviews-human-rights-within-the-us/"
 ---

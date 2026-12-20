@@ -6,7 +6,6 @@ date: "2006-04-06"
 updated: "2006-04-07"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/06/amazing-aliens/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/06/amazing-aliens/"
 ---

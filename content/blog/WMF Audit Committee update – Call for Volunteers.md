@@ -6,7 +6,6 @@ date: "2015-06-05"
 updated: "2015-06-10"
 tags: ["wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2015/06/05/wmf-audit-committee-update-call-for-volunteers/"
 source: "https://archive.blogs.harvard.edu/sj/2015/06/05/wmf-audit-committee-update-call-for-volunteers/"
 ---

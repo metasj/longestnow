@@ -5,7 +5,6 @@ slug: "fraud-in-modern-voting-cas-recall"
 date: "2003-08-14"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/14/fraud-in-modern-voting-cas-recall/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/14/fraud-in-modern-voting-cas-recall/"
 ---

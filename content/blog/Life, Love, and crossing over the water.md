@@ -5,7 +5,6 @@ slug: "life-love-and-crossing-over-the-water"
 date: "2004-12-24"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/24/life-love-and-crossing-over-the-water/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/24/life-love-and-crossing-over-the-water/"
 ---

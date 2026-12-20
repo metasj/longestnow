@@ -4,7 +4,6 @@ title: "The One-volume Wikipedia : Timely and handy"
 slug: "the-one-volume-wikipedia-timely-and-handy"
 date: "2008-10-10"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/10/the-one-volume-wikipedia-timely-and-handy/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/10/the-one-volume-wikipedia-timely-and-handy/"
 ---

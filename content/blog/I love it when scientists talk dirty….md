@@ -5,7 +5,6 @@ slug: "i-love-it-when-scientists-talk-dirty"
 date: "2011-01-07"
 tags: ["Blogroll", "chain-gang", "indescribable", "international", "metrics", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/01/07/i-love-it-when-scientists-talk-dirty/"
 source: "https://archive.blogs.harvard.edu/sj/2011/01/07/i-love-it-when-scientists-talk-dirty/"
 ---

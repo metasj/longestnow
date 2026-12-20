@@ -5,7 +5,6 @@ slug: "jihadist-rants-uncensored-and-in-english"
 date: "2004-11-28"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/28/jihadist-rants-uncensored-and-in-english/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/28/jihadist-rants-uncensored-and-in-english/"
 ---

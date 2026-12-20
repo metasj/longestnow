@@ -5,7 +5,6 @@ slug: "socrates-jones-wow-there-are-no-limits-on-the-extent-of-smiting"
 date: "2013-08-22"
 tags: ["chain-gang", "Glory, glory, glory", "knowledge", "metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/08/22/socrates-jones-wow-there-are-no-limits-on-the-extent-of-smiting/"
 source: "https://archive.blogs.harvard.edu/sj/2013/08/22/socrates-jones-wow-there-are-no-limits-on-the-extent-of-smiting/"
 ---

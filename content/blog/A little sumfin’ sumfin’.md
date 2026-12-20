@@ -5,7 +5,6 @@ slug: "a-little-sumfin-sumfin"
 date: "2005-07-14"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/14/a-little-sumfin-sumfin/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/14/a-little-sumfin-sumfin/"
 ---

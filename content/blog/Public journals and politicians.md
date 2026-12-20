@@ -5,7 +5,6 @@ slug: "public-journals-and-politicians"
 date: "2003-08-01"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/01/public-journals-and-politicians/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/01/public-journals-and-politicians/"
 ---

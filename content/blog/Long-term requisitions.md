@@ -5,7 +5,6 @@ slug: "long-term-requisitions"
 date: "2005-12-16"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/16/long-term-requisitions/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/16/long-term-requisitions/"
 ---

@@ -4,7 +4,6 @@ title: "Dan Ariely on Classroom Ethics 101: Socialized Cheating"
 slug: "dan-ariely-on-classroom-ethics-101-socialized-cheating"
 date: "2012-11-15"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/15/dan-ariely-on-classroom-ethics-101-socialized-cheating/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/15/dan-ariely-on-classroom-ethics-101-socialized-cheating/"
 ---

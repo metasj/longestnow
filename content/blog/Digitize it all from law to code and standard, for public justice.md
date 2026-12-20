@@ -6,7 +6,6 @@ date: "2012-08-09"
 updated: "2013-03-30"
 tags: ["citation needed", "international", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/08/09/digitize-it-all-from-law-to-code-and-standard-for-public-justice/"
 source: "https://archive.blogs.harvard.edu/sj/2012/08/09/digitize-it-all-from-law-to-code-and-standard-for-public-justice/"
 ---

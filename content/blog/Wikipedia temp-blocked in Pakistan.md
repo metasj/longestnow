@@ -5,7 +5,6 @@ slug: "wikipedia-temp-blocked-in-pakistan"
 date: "2006-03-31"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/31/wikipedia-temp-blocked-in-pakistan/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/31/wikipedia-temp-blocked-in-pakistan/"
 ---

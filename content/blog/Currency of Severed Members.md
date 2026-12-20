@@ -5,7 +5,6 @@ slug: "currency-of-severed-members"
 date: "2004-02-26"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/26/currency-of-severed-members/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/26/currency-of-severed-members/"
 ---

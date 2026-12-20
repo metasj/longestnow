@@ -5,7 +5,6 @@ slug: "mapping-global-communities"
 date: "2011-01-27"
 tags: ["fly-by-wire", "Glory, glory, glory", "international", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/01/27/mapping-global-communities/"
 source: "https://archive.blogs.harvard.edu/sj/2011/01/27/mapping-global-communities/"
 ---

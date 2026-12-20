@@ -6,7 +6,6 @@ date: "2013-02-08"
 updated: "2013-02-16"
 tags: ["fly-by-wire", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/02/08/public-service-ad-theoldreader-perfects-a-google-reader-clone/"
 source: "https://archive.blogs.harvard.edu/sj/2013/02/08/public-service-ad-theoldreader-perfects-a-google-reader-clone/"
 ---

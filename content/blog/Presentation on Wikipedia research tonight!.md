@@ -5,7 +5,6 @@ slug: "presentation-on-wikipedia-research-tonight"
 date: "2006-02-13"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/13/presentation-on-wikipedia-research-tonight/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/13/presentation-on-wikipedia-research-tonight/"
 ---

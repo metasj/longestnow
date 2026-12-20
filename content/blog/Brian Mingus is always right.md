@@ -5,7 +5,6 @@ slug: "brian-mingus-is-always-right"
 date: "2006-02-14"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/14/brian-mingus-is-always-right/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/14/brian-mingus-is-always-right/"
 ---

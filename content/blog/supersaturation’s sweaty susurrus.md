@@ -4,7 +4,6 @@ title: "supersaturation’s sweaty susurrus"
 slug: "supersaturations-sweaty-susurrus"
 date: "2007-10-10"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/10/supersaturations-sweaty-susurrus/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/10/supersaturations-sweaty-susurrus/"
 ---

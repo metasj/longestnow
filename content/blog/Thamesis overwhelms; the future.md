@@ -5,7 +5,6 @@ slug: "thamesis-overwhelms-the-future"
 date: "2007-10-14"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/14/thamesis-overwhelms-the-future/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/14/thamesis-overwhelms-the-future/"
 ---

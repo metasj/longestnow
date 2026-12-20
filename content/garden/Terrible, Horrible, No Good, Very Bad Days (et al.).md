@@ -7,7 +7,6 @@ updated: "2007-07-14"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/terrible-horrible-no-good-very-bad-days-et-al/"
 source: "https://archive.blogs.harvard.edu/sj/terrible-horrible-no-good-very-bad-days-et-al/"
 ---

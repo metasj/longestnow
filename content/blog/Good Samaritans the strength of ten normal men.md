@@ -5,7 +5,6 @@ slug: "good-samaritans-the-strength-of-ten-normal-men"
 date: "2005-12-07"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/07/good-samaritans-the-strength-of-ten-normal-men/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/07/good-samaritans-the-strength-of-ten-normal-men/"
 ---

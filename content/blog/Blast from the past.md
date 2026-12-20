@@ -5,7 +5,6 @@ slug: "blast-from-the-past"
 date: "2005-05-12"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/12/blast-from-the-past/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/12/blast-from-the-past/"
 ---

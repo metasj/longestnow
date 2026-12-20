@@ -6,7 +6,6 @@ date: "2012-05-20"
 updated: "2012-06-26"
 tags: ["%a la mod", "international", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/20/g8-joys/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/20/g8-joys/"
 ---

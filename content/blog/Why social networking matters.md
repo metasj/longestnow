@@ -6,7 +6,6 @@ date: "2006-10-27"
 updated: "2008-02-24"
 tags: ["%a la mod", "chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/10/27/why-social-networking-matters/"
 source: "https://archive.blogs.harvard.edu/sj/2006/10/27/why-social-networking-matters/"
 ---

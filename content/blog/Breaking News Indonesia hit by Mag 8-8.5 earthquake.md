@@ -5,7 +5,6 @@ slug: "breaking-news-indonesia-hit-by-mag-8-85-earthquake"
 date: "2005-03-28"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/28/breaking-news-indonesia-hit-by-mag-8-85-earthquake/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/28/breaking-news-indonesia-hit-by-mag-8-85-earthquake/"
 ---

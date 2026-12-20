@@ -5,7 +5,6 @@ slug: "were-all-in-charge-of-the-slush-pile"
 date: "2010-10-22"
 tags: ["chain-gang", "indescribable", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/10/22/were-all-in-charge-of-the-slush-pile/"
 source: "https://archive.blogs.harvard.edu/sj/2010/10/22/were-all-in-charge-of-the-slush-pile/"
 ---

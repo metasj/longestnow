@@ -6,7 +6,6 @@ date: "2006-03-09"
 updated: "2006-03-10"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/09/wikiwednesday-boston-report-better-late-than-sober/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/09/wikiwednesday-boston-report-better-late-than-sober/"
 ---

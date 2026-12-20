@@ -4,7 +4,6 @@ title: "Ferreñafe in living colores"
 slug: "ferrenafe-in-living-colores"
 date: "2008-07-02"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/07/02/ferrenafe-in-living-colores/"
 source: "https://archive.blogs.harvard.edu/sj/2008/07/02/ferrenafe-in-living-colores/"
 ---

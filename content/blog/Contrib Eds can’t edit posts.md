@@ -5,7 +5,6 @@ slug: "contrib-eds-cant-edit-posts"
 date: "2004-11-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/24/contrib-eds-cant-edit-posts/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/24/contrib-eds-cant-edit-posts/"
 ---

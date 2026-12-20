@@ -5,7 +5,6 @@ slug: "clinton-and-janeane-garofalo-2"
 date: "2006-02-19"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/19/clinton-and-janeane-garofalo-2/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/19/clinton-and-janeane-garofalo-2/"
 ---

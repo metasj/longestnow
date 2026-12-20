@@ -6,7 +6,6 @@ date: "2009-08-20"
 updated: "2009-08-23"
 tags: ["popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/08/20/ict4dev-and-three-legged-stools/"
 source: "https://archive.blogs.harvard.edu/sj/2009/08/20/ict4dev-and-three-legged-stools/"
 ---

@@ -5,7 +5,6 @@ slug: "german-primers-online-last-wikiplug-for-a-while"
 date: "2004-03-24"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/03/24/german-primers-online-last-wikiplug-for-a-while/"
 source: "https://archive.blogs.harvard.edu/sj/2004/03/24/german-primers-online-last-wikiplug-for-a-while/"
 ---

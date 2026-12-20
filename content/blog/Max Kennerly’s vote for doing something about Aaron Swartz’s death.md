@@ -6,7 +6,6 @@ date: "2013-01-24"
 updated: "2013-01-29"
 tags: ["knowledge", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/24/max-kennerlys-vote-for-doing-something-about-aaron-swartzs-death/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/24/max-kennerlys-vote-for-doing-something-about-aaron-swartzs-death/"
 ---

@@ -5,7 +5,6 @@ slug: "simmons-update"
 date: "2006-02-14"
 tags: ["Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/14/simmons-update/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/14/simmons-update/"
 ---

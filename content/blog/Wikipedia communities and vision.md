@@ -6,7 +6,6 @@ date: "2008-10-06"
 updated: "2023-06-30"
 tags: ["meta", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/06/wikipedia-communities-and-vision/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/06/wikipedia-communities-and-vision/"
 ---

@@ -4,7 +4,6 @@ title: "The Longest Now"
 slug: "819"
 date: "2008-01-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/01/29/819/"
 source: "https://archive.blogs.harvard.edu/sj/2008/01/29/819/"
 ---

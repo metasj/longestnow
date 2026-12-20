@@ -5,7 +5,6 @@ slug: "advanced-communications-breakdowns"
 date: "2003-09-11"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/11/advanced-communications-breakdowns/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/11/advanced-communications-breakdowns/"
 ---

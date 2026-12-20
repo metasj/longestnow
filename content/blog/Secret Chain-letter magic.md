@@ -6,7 +6,6 @@ date: "2004-12-06"
 updated: "2004-12-07"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/06/secret-chain-letter-magic/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/06/secret-chain-letter-magic/"
 ---

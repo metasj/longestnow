@@ -6,7 +6,6 @@ date: "2003-10-20"
 updated: "2003-10-21"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/20/college-reforms-advising-career-academic-spiritual-other/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/20/college-reforms-advising-career-academic-spiritual-other/"
 ---

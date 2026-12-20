@@ -5,7 +5,6 @@ slug: "penultimate-papacy"
 date: "2005-04-19"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/19/penultimate-papacy/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/19/penultimate-papacy/"
 ---

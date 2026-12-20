@@ -5,7 +5,6 @@ slug: "brilliant-apollo-moonshot-anniversary-reenactment-website"
 date: "2009-07-18"
 updated: "2009-07-19"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/18/brilliant-apollo-moonshot-anniversary-reenactment-website/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/18/brilliant-apollo-moonshot-anniversary-reenactment-website/"
 ---

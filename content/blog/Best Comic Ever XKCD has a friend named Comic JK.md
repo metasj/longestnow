@@ -4,7 +4,6 @@ title: "Best Comic Ever? XKCD has a friend named Comic JK"
 slug: "best-comic-ever-xkcd-has-a-friend-named-comic-jk"
 date: "2012-11-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/28/best-comic-ever-xkcd-has-a-friend-named-comic-jk/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/28/best-comic-ever-xkcd-has-a-friend-named-comic-jk/"
 ---

@@ -6,7 +6,6 @@ date: "2009-07-26"
 updated: "2009-07-30"
 tags: ["international", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/26/offline-reading-and-editing-of-the-worlds-knowledge/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/26/offline-reading-and-editing-of-the-worlds-knowledge/"
 ---

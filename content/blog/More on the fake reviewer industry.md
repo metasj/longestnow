@@ -5,7 +5,6 @@ slug: "more-on-the-fake-reviewer-industry"
 date: "2004-08-16"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/08/16/more-on-the-fake-reviewer-industry/"
 source: "https://archive.blogs.harvard.edu/sj/2004/08/16/more-on-the-fake-reviewer-industry/"
 ---

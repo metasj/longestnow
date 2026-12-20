@@ -5,7 +5,6 @@ slug: "rl-easter-egg-happy-v-day"
 date: "2006-02-26"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/26/rl-easter-egg-happy-v-day/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/26/rl-easter-egg-happy-v-day/"
 ---

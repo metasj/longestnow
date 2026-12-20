@@ -6,7 +6,6 @@ date: "2003-08-08"
 updated: "2003-08-09"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/08/syslist/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/08/syslist/"
 ---

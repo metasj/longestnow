@@ -6,7 +6,6 @@ date: "2011-03-22"
 updated: "2011-03-23"
 tags: ["%a la mod", "fly-by-wire", "Glory, glory, glory", "indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/03/22/competitive-chess-boxing/"
 source: "https://archive.blogs.harvard.edu/sj/2011/03/22/competitive-chess-boxing/"
 ---

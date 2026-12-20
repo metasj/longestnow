@@ -6,7 +6,6 @@ date: "2010-12-16"
 updated: "2010-12-17"
 tags: ["indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/12/16/why-to-eat-at-home/"
 source: "https://archive.blogs.harvard.edu/sj/2010/12/16/why-to-eat-at-home/"
 ---

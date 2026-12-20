@@ -5,7 +5,6 @@ slug: "despite-flaws-users-hope-for-dominance-of-wiktionary-mediawiki"
 date: "2004-10-26"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/26/despite-flaws-users-hope-for-dominance-of-wiktionary-mediawiki/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/26/despite-flaws-users-hope-for-dominance-of-wiktionary-mediawiki/"
 ---

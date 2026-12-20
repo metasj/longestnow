@@ -6,7 +6,6 @@ date: "2005-02-27"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/on-transcription-the-joys-and-sorrows-of/"
 source: "https://archive.blogs.harvard.edu/sj/on-transcription-the-joys-and-sorrows-of/"
 ---

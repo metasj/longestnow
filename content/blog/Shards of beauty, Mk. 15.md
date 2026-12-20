@@ -5,7 +5,6 @@ slug: "shards-of-beauty-mk-15"
 date: "2009-07-31"
 updated: "2009-08-06"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/31/shards-of-beauty-mk-15/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/31/shards-of-beauty-mk-15/"
 ---

@@ -5,7 +5,6 @@ slug: "la-times-learns-about-wiki-vandalism"
 date: "2005-06-25"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/25/la-times-learns-about-wiki-vandalism/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/25/la-times-learns-about-wiki-vandalism/"
 ---

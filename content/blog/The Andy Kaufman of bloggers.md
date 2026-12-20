@@ -6,7 +6,6 @@ date: "2010-10-13"
 updated: "2012-06-26"
 tags: ["indescribable", "Not so popular", "Too weird for fiction", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/10/13/the-andy-kaufman-of-bloggers/"
 source: "https://archive.blogs.harvard.edu/sj/2010/10/13/the-andy-kaufman-of-bloggers/"
 ---

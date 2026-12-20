@@ -5,7 +5,6 @@ slug: "reporting"
 date: "2006-08-25"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/08/25/reporting/"
 source: "https://archive.blogs.harvard.edu/sj/2006/08/25/reporting/"
 ---

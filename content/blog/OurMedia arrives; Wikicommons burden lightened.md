@@ -5,7 +5,6 @@ slug: "ourmedia-arrives-wikicommons-burden-lightened"
 date: "2005-03-22"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/22/ourmedia-arrives-wikicommons-burden-lightened/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/22/ourmedia-arrives-wikicommons-burden-lightened/"
 ---

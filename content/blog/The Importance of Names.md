@@ -5,7 +5,6 @@ slug: "the-importance-of-names"
 date: "2003-06-22"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/22/the-importance-of-names/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/22/the-importance-of-names/"
 ---

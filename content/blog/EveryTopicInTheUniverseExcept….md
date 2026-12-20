@@ -6,7 +6,6 @@ date: "2008-12-28"
 updated: "2009-01-01"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/12/28/everytopicintheuniverseexceptignorancecom/"
 source: "https://archive.blogs.harvard.edu/sj/2008/12/28/everytopicintheuniverseexceptignorancecom/"
 ---

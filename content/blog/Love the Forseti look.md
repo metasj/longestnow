@@ -5,7 +5,6 @@ slug: "love-the-forseti-look"
 date: "2004-05-29"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/29/love-the-forseti-look/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/29/love-the-forseti-look/"
 ---

@@ -5,7 +5,6 @@ slug: "hold-onto-your-seats"
 date: "2005-10-18"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/18/hold-onto-your-seats/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/18/hold-onto-your-seats/"
 ---

@@ -6,7 +6,6 @@ date: "2012-12-12"
 updated: "2012-12-15"
 tags: ["%a la mod", "fly-by-wire", "Glory, glory, glory", "Seraphic", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/12/wikipedia-gets-visual-editor-in-time-for-christmas/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/12/wikipedia-gets-visual-editor-in-time-for-christmas/"
 ---

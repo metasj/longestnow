@@ -5,7 +5,6 @@ slug: "recursive-metafunctions-polypolice"
 date: "2012-11-02"
 tags: ["Blogroll", "chain-gang", "citation needed", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/02/recursive-metafunctions-polypolice/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/02/recursive-metafunctions-polypolice/"
 ---

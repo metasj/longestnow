@@ -6,7 +6,6 @@ date: "2004-02-08"
 updated: "2004-02-09"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/08/primary-vote-counting-in-seattle/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/08/primary-vote-counting-in-seattle/"
 ---

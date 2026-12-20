@@ -5,7 +5,6 @@ slug: "building-bridges"
 date: "2005-02-14"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/14/building-bridges/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/14/building-bridges/"
 ---

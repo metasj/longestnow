@@ -4,7 +4,6 @@ title: "Quick design idea: iPad split keyboard"
 slug: "quick-design-idea-ipad-split-keyboard"
 date: "2010-05-17"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/05/17/quick-design-idea-ipad-split-keyboard/"
 source: "https://archive.blogs.harvard.edu/sj/2010/05/17/quick-design-idea-ipad-split-keyboard/"
 ---

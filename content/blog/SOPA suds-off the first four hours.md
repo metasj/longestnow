@@ -5,7 +5,6 @@ slug: "sopa-suds-off-the-first-four-hours"
 date: "2012-01-18"
 tags: ["chain-gang", "indescribable", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/18/sopa-suds-off-the-first-four-hours/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/18/sopa-suds-off-the-first-four-hours/"
 ---

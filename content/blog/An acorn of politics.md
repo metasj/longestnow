@@ -4,7 +4,6 @@ title: "An acorn of politics"
 slug: "an-acorn-of-politics"
 date: "2008-10-15"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/15/an-acorn-of-politics/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/15/an-acorn-of-politics/"
 ---

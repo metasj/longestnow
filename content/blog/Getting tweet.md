@@ -4,7 +4,6 @@ title: "Getting tweet"
 slug: "getting-tweet"
 date: "2009-07-19"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/19/getting-tweet/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/19/getting-tweet/"
 ---

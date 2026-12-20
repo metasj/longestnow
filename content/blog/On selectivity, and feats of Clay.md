@@ -5,7 +5,6 @@ slug: "on-selectivity-and-feats-of-clay"
 date: "2005-06-11"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/06/11/on-selectivity-and-feats-of-clay/"
 source: "https://archive.blogs.harvard.edu/sj/2005/06/11/on-selectivity-and-feats-of-clay/"
 ---

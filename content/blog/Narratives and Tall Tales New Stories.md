@@ -5,7 +5,6 @@ slug: "narratives-and-tall-tales-new-stories"
 date: "2003-05-31"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/31/narratives-and-tall-tales-new-stories/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/31/narratives-and-tall-tales-new-stories/"
 ---

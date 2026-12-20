@@ -6,7 +6,6 @@ date: "2003-08-17"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: ["/2004-candidates/", "/2004-Candidates/"]
 source: "https://archive.blogs.harvard.edu/sj/2004-candidates/"
 ---

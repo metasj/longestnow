@@ -5,7 +5,6 @@ slug: "squid-giants"
 date: "2005-10-02"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/02/squid-giants/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/02/squid-giants/"
 ---

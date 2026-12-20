@@ -5,7 +5,6 @@ slug: "the-bounty-of-summer"
 date: "2005-07-14"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/14/the-bounty-of-summer/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/14/the-bounty-of-summer/"
 ---

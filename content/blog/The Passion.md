@@ -5,7 +5,6 @@ slug: "the-passion"
 date: "2003-08-10"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/10/the-passion/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/10/the-passion/"
 ---

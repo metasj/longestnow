@@ -5,7 +5,6 @@ slug: "repurposing-online-thought"
 date: "2003-05-16"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/16/repurposing-online-thought/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/16/repurposing-online-thought/"
 ---

@@ -5,7 +5,6 @@ slug: "directmedia-purchases-digital-rights-to-10000-photos"
 date: "2005-04-26"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/26/directmedia-purchases-digital-rights-to-10000-photos/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/26/directmedia-purchases-digital-rights-to-10000-photos/"
 ---

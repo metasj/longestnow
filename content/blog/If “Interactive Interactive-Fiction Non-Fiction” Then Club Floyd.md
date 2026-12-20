@@ -5,7 +5,6 @@ slug: "if-interactive-interactive-fiction-non-fiction-then-club-floyd"
 date: "2012-07-05"
 tags: ["Blogroll", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/05/if-interactive-interactive-fiction-non-fiction-then-club-floyd/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/05/if-interactive-interactive-fiction-non-fiction-then-club-floyd/"
 ---

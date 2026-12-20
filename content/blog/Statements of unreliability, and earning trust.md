@@ -5,7 +5,6 @@ slug: "statements-of-unreliability-and-earning-trust"
 date: "2005-08-26"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/26/statements-of-unreliability-and-earning-trust/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/26/statements-of-unreliability-and-earning-trust/"
 ---

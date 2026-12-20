@@ -5,7 +5,6 @@ slug: "on-abstinence"
 date: "2005-07-17"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/17/on-abstinence/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/17/on-abstinence/"
 ---

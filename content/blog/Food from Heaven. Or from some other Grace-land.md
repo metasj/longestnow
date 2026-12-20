@@ -5,7 +5,6 @@ slug: "food-from-heaven-or-from-some-other-grace-land"
 date: "2008-11-15"
 updated: "2008-11-16"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/15/food-from-heaven-or-from-some-other-grace-land/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/15/food-from-heaven-or-from-some-other-grace-land/"
 ---

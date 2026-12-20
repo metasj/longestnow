@@ -5,7 +5,6 @@ slug: "berkman-center-homepage-bites-the-dust"
 date: "2004-12-21"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/21/berkman-center-homepage-bites-the-dust/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/21/berkman-center-homepage-bites-the-dust/"
 ---

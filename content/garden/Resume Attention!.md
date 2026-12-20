@@ -6,7 +6,6 @@ date: "2003-06-07"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/resume-attention/"
 source: "https://archive.blogs.harvard.edu/sj/resume-attention/"
 ---

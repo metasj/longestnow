@@ -6,7 +6,6 @@ date: "2018-07-25"
 updated: "2019-01-03"
 tags: ["chain-gang", "citation needed", "Glory, glory, glory", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2018/07/25/anonymizing-data-on-the-users-of-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2018/07/25/anonymizing-data-on-the-users-of-wikipedia/"
 ---

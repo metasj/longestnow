@@ -6,7 +6,6 @@ date: "2003-05-15"
 updated: "2003-05-16"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/15/questions/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/15/questions/"
 ---

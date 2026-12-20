@@ -6,7 +6,6 @@ date: "2020-05-02"
 updated: "2020-09-01"
 tags: ["chain-gang", "international", "Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2020/05/02/out-with-a-whimper-the-org-heist-averted-and-its-aftermath/"
 source: "https://archive.blogs.harvard.edu/sj/2020/05/02/out-with-a-whimper-the-org-heist-averted-and-its-aftermath/"
 ---

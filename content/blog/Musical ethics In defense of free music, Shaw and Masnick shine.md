@@ -5,7 +5,6 @@ slug: "musical-ethics-in-defense-of-free-music-shaw-and-masnick-shine"
 date: "2012-06-28"
 tags: ["Glory, glory, glory", "international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/06/28/musical-ethics-in-defense-of-free-music-shaw-and-masnick-shine/"
 source: "https://archive.blogs.harvard.edu/sj/2012/06/28/musical-ethics-in-defense-of-free-music-shaw-and-masnick-shine/"
 ---

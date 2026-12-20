@@ -5,7 +5,6 @@ slug: "dreaming-in-purple-links"
 date: "2009-03-06"
 updated: "2012-12-27"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/03/06/dreaming-in-purple-links/"
 source: "https://archive.blogs.harvard.edu/sj/2009/03/06/dreaming-in-purple-links/"
 ---

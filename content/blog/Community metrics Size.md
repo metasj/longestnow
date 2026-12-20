@@ -5,7 +5,6 @@ slug: "community-metrics-size"
 date: "2005-12-07"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/07/community-metrics-size/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/07/community-metrics-size/"
 ---

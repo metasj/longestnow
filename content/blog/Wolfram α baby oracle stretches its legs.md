@@ -5,7 +5,6 @@ slug: "wolfram-alpha-baby-oracle"
 date: "2009-05-08"
 updated: "2009-05-27"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/05/08/wolfram-alpha-baby-oracle/"
 source: "https://archive.blogs.harvard.edu/sj/2009/05/08/wolfram-alpha-baby-oracle/"
 ---

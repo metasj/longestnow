@@ -6,7 +6,6 @@ date: "2012-05-19"
 updated: "2012-05-20"
 tags: ["chain-gang", "international", "meta", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/19/the-chaos-update/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/19/the-chaos-update/"
 ---

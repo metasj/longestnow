@@ -5,7 +5,6 @@ slug: "how-to-criticize-wikipedia-lesson-1-constructive-criticism"
 date: "2006-09-13"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/09/13/how-to-criticize-wikipedia-lesson-1-constructive-criticism/"
 source: "https://archive.blogs.harvard.edu/sj/2006/09/13/how-to-criticize-wikipedia-lesson-1-constructive-criticism/"
 ---

@@ -5,7 +5,6 @@ slug: "things-you-never-knew-existed"
 date: "2005-04-12"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/12/things-you-never-knew-existed/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/12/things-you-never-knew-existed/"
 ---

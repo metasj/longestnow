@@ -6,7 +6,6 @@ date: "2012-01-26"
 updated: "2015-10-29"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/26/celebrity-deathmatch-sendak-v-colbert/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/26/celebrity-deathmatch-sendak-v-colbert/"
 ---

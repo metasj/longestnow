@@ -5,7 +5,6 @@ slug: "duolingo-double-your-pleasure"
 date: "2012-05-08"
 tags: ["Blogroll", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/08/duolingo-double-your-pleasure/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/08/duolingo-double-your-pleasure/"
 ---

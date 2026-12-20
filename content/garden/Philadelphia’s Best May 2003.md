@@ -7,7 +7,6 @@ updated: "2003-05-12"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/phillyindy/"
 source: "https://archive.blogs.harvard.edu/sj/phillyindy/"
 ---

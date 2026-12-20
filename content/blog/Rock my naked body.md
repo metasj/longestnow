@@ -5,7 +5,6 @@ slug: "rock-my-naked-body"
 date: "2004-02-03"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/03/rock-my-naked-body/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/03/rock-my-naked-body/"
 ---

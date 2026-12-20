@@ -5,7 +5,6 @@ slug: "berlin-scratchpad"
 date: "2004-12-30"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/30/berlin-scratchpad/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/30/berlin-scratchpad/"
 ---

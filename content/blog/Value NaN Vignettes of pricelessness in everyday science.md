@@ -5,7 +5,6 @@ slug: "value-nan-vignettes-of-pricelessness-in-everyday-science"
 date: "2013-01-31"
 updated: "2013-02-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/31/value-nan-vignettes-of-pricelessness-in-everyday-science/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/31/value-nan-vignettes-of-pricelessness-in-everyday-science/"
 ---

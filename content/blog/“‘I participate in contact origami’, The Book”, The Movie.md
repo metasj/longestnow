@@ -6,7 +6,6 @@ date: "2017-03-09"
 updated: "2017-05-20"
 tags: ["fly-by-wire", "Glory, glory, glory", "indescribable", "noetic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2017/03/09/i-participate-in-contact-origami-the-book-the-movie/"
 source: "https://archive.blogs.harvard.edu/sj/2017/03/09/i-participate-in-contact-origami-the-book-the-movie/"
 ---

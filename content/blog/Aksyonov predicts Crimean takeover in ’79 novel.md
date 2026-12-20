@@ -5,7 +5,6 @@ slug: "aksyonov-predicts-crimean-takeover-in-79-novel"
 date: "2014-03-05"
 tags: ["indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/03/05/aksyonov-predicts-crimean-takeover-in-79-novel/"
 source: "https://archive.blogs.harvard.edu/sj/2014/03/05/aksyonov-predicts-crimean-takeover-in-79-novel/"
 ---

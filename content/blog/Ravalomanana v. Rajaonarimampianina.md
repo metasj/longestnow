@@ -4,7 +4,6 @@ title: "Ravalomanana v. Rajaonarimampianina"
 slug: "ravalomanana-v-rajaonarimampianina"
 date: "2013-12-21"
 author: "sj"
-comments: "closed"
 wp_path: "/2013/12/21/ravalomanana-v-rajaonarimampianina/"
 source: "https://archive.blogs.harvard.edu/sj/2013/12/21/ravalomanana-v-rajaonarimampianina/"
 ---

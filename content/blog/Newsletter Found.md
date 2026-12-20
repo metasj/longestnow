@@ -5,7 +5,6 @@ slug: "newsletter-found"
 date: "2004-09-22"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/22/newsletter-found/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/22/newsletter-found/"
 ---

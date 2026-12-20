@@ -5,7 +5,6 @@ slug: "ets-phone-in"
 date: "2005-11-25"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/25/ets-phone-in/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/25/ets-phone-in/"
 ---

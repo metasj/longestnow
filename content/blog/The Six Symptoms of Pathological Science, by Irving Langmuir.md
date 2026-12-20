@@ -5,7 +5,6 @@ slug: "pathological-science-or-wish-fulfilment-by-irving-langmuir"
 date: "2012-11-13"
 tags: ["%a la mod", "gustatory", "metrics", "poetic justice", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/13/pathological-science-or-wish-fulfilment-by-irving-langmuir/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/13/pathological-science-or-wish-fulfilment-by-irving-langmuir/"
 ---

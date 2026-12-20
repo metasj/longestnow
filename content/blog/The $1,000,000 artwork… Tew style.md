@@ -5,7 +5,6 @@ slug: "the-1000000-artwork-tew-style"
 date: "2006-02-11"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/11/the-1000000-artwork-tew-style/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/11/the-1000000-artwork-tew-style/"
 ---

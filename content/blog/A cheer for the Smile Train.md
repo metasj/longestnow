@@ -5,7 +5,6 @@ slug: "a-cheerfor-the-smile-train"
 date: "2010-12-24"
 tags: ["chain-gang", "international", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/12/24/a-cheerfor-the-smile-train/"
 source: "https://archive.blogs.harvard.edu/sj/2010/12/24/a-cheerfor-the-smile-train/"
 ---

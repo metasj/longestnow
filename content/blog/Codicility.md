@@ -6,7 +6,6 @@ date: "2009-07-25"
 updated: "2009-07-30"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/25/codicility/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/25/codicility/"
 ---

@@ -5,7 +5,6 @@ slug: "the-radioactive-boy-scout"
 date: "2004-05-05"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/05/the-radioactive-boy-scout/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/05/the-radioactive-boy-scout/"
 ---

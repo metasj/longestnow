@@ -4,7 +4,6 @@ title: "to see a pillow about a thought-experiment"
 slug: "to-see-a-pillow-about-a-thought-experiment"
 date: "2008-04-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/04/04/to-see-a-pillow-about-a-thought-experiment/"
 source: "https://archive.blogs.harvard.edu/sj/2008/04/04/to-see-a-pillow-about-a-thought-experiment/"
 ---

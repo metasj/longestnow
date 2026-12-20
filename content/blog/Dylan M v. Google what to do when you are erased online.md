@@ -6,7 +6,6 @@ date: "2011-07-25"
 updated: "2011-07-26"
 tags: ["%a la mod", "chain-gang", "fly-by-wire", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/07/25/what-to-do-when-you-are-erased/"
 source: "https://archive.blogs.harvard.edu/sj/2011/07/25/what-to-do-when-you-are-erased/"
 ---

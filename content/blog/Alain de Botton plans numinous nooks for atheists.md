@@ -6,7 +6,6 @@ date: "2012-01-26"
 updated: "2012-01-27"
 tags: ["Glory, glory, glory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/26/alain-de-botton-numinous-atheist-temples/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/26/alain-de-botton-numinous-atheist-temples/"
 ---

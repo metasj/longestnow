@@ -6,7 +6,6 @@ date: "2004-12-17"
 updated: "2004-12-18"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/12/17/unite-voices-of-the-world/"
 source: "https://archive.blogs.harvard.edu/sj/2004/12/17/unite-voices-of-the-world/"
 ---

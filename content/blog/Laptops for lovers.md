@@ -5,7 +5,6 @@ slug: "laptops-for-lovers"
 date: "2007-09-24"
 updated: "2007-09-25"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/09/24/laptops-for-lovers/"
 source: "https://archive.blogs.harvard.edu/sj/2007/09/24/laptops-for-lovers/"
 ---

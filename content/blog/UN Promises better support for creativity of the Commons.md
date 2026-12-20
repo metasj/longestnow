@@ -5,7 +5,6 @@ slug: "un-promises-better-support-for-creativity-of-the-commons"
 date: "2004-10-23"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/23/un-promises-better-support-for-creativity-of-the-commons/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/23/un-promises-better-support-for-creativity-of-the-commons/"
 ---

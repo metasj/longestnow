@@ -5,7 +5,6 @@ slug: "poetry-emerging-one-word-at-a-time"
 date: "2006-11-01"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/01/poetry-emerging-one-word-at-a-time/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/01/poetry-emerging-one-word-at-a-time/"
 ---

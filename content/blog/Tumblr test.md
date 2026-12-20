@@ -5,7 +5,6 @@ slug: "tumblr-test"
 date: "2010-09-13"
 tags: ["Blogroll", "indescribable", "metrics", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/09/13/tumblr-test/"
 source: "https://archive.blogs.harvard.edu/sj/2010/09/13/tumblr-test/"
 ---

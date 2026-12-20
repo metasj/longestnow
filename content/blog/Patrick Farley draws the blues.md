@@ -5,7 +5,6 @@ slug: "patrick-farley-draws-the-blues"
 date: "2009-08-04"
 updated: "2009-08-06"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/08/04/patrick-farley-draws-the-blues/"
 source: "https://archive.blogs.harvard.edu/sj/2009/08/04/patrick-farley-draws-the-blues/"
 ---

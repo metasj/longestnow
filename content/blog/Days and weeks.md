@@ -5,7 +5,6 @@ slug: "days-and-weeks"
 date: "2005-02-25"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/25/days-and-weeks/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/25/days-and-weeks/"
 ---

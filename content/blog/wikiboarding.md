@@ -6,7 +6,6 @@ date: "2009-07-20"
 updated: "2009-08-23"
 tags: ["SJ", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: ["/2009/07/20/wikiboarding/", "/2009/07/20/im-running-for-the-wikimedia-board/"]
 source: "https://archive.blogs.harvard.edu/sj/2009/07/20/wikiboarding/"
 ---

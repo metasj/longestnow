@@ -6,7 +6,6 @@ date: "2012-02-24"
 updated: "2012-02-28"
 tags: ["international", "meta", "metrics", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/02/24/on-building-a-global-network-and-collaborative-fundraising/"
 source: "https://archive.blogs.harvard.edu/sj/2012/02/24/on-building-a-global-network-and-collaborative-fundraising/"
 ---

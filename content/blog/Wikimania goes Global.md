@@ -5,7 +5,6 @@ slug: "wikimania-goes-global"
 date: "2005-03-29"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/29/wikimania-goes-global/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/29/wikimania-goes-global/"
 ---

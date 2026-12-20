@@ -5,7 +5,6 @@ slug: "todays-subject-is-nudity"
 date: "2003-06-07"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/07/todays-subject-is-nudity/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/07/todays-subject-is-nudity/"
 ---

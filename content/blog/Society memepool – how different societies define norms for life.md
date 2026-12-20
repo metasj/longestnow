@@ -5,7 +5,6 @@ slug: "society-memepool-how-different-societies-define-norms-for-life"
 date: "2012-09-13"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/13/society-memepool-how-different-societies-define-norms-for-life/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/13/society-memepool-how-different-societies-define-norms-for-life/"
 ---

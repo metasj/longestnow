@@ -5,7 +5,6 @@ slug: "feeling-lucky-jew-bumping-a-spite-site-from-the-g-spot"
 date: "2004-04-01"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/01/feeling-lucky-jew-bumping-a-spite-site-from-the-g-spot/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/01/feeling-lucky-jew-bumping-a-spite-site-from-the-g-spot/"
 ---

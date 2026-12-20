@@ -5,7 +5,6 @@ slug: "google-hacked"
 date: "2005-01-30"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/30/google-hacked/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/30/google-hacked/"
 ---

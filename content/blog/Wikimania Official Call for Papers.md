@@ -5,7 +5,6 @@ slug: "wikimania-official-call-for-papers"
 date: "2005-03-16"
 tags: ["international", "Wikimania", "fauxonomy"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/16/wikimania-official-call-for-papers/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/16/wikimania-official-call-for-papers/"
 ---

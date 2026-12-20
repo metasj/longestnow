@@ -5,7 +5,6 @@ slug: "awesome-flawed-overview-of-strouhal-number"
 date: "2003-11-23"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/23/awesome-flawed-overview-of-strouhal-number/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/23/awesome-flawed-overview-of-strouhal-number/"
 ---

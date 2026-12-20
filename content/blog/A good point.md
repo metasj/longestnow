@@ -5,7 +5,6 @@ slug: "a-good-point"
 date: "2006-10-27"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/10/27/a-good-point/"
 source: "https://archive.blogs.harvard.edu/sj/2006/10/27/a-good-point/"
 ---

@@ -5,7 +5,6 @@ slug: "annotation-hacks-hypothesis-xxx-begins-to-converge"
 date: "2013-03-28"
 tags: ["international", "knowledge", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/03/28/annotation-hacks-hypothesis-xxx-begins-to-converge/"
 source: "https://archive.blogs.harvard.edu/sj/2013/03/28/annotation-hacks-hypothesis-xxx-begins-to-converge/"
 ---

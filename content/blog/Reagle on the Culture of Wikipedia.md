@@ -5,7 +5,6 @@ slug: "reagle-on-the-culture-of-wikipedia"
 date: "2010-09-23"
 tags: ["international", "metrics", "poetic justice", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/09/23/reagle-on-the-culture-of-wikipedia/"
 source: "https://archive.blogs.harvard.edu/sj/2010/09/23/reagle-on-the-culture-of-wikipedia/"
 ---

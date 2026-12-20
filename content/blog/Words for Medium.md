@@ -5,7 +5,6 @@ slug: "words-for-medium"
 date: "2004-09-18"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/18/words-for-medium/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/18/words-for-medium/"
 ---

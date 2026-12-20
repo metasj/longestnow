@@ -5,7 +5,6 @@ slug: "an-active-citizenry-channels-between-government-and-individuals"
 date: "2003-06-15"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/15/an-active-citizenry-channels-between-government-and-individuals/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/15/an-active-citizenry-channels-between-government-and-individuals/"
 ---

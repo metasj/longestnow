@@ -6,7 +6,6 @@ date: "2003-06-07"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/lifearc/"
 source: "https://archive.blogs.harvard.edu/sj/lifearc/"
 ---

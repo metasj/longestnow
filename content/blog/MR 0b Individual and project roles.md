@@ -5,7 +5,6 @@ slug: "movement-roles-0b"
 date: "2011-06-07"
 tags: ["chain-gang", "international", "metrics", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/07/movement-roles-0b/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/07/movement-roles-0b/"
 ---

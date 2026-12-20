@@ -5,7 +5,6 @@ slug: "learning-freedom-and-the-web"
 date: "2012-05-02"
 tags: ["meta", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/02/learning-freedom-and-the-web/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/02/learning-freedom-and-the-web/"
 ---

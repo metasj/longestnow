@@ -6,7 +6,6 @@ date: "2012-11-15"
 updated: "2012-11-16"
 tags: ["fly-by-wire", "gustatory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/15/olpc-in-ethiopia-testing-child-literacy/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/15/olpc-in-ethiopia-testing-child-literacy/"
 ---

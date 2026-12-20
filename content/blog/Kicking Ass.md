@@ -5,7 +5,6 @@ slug: "kicking-ass"
 date: "2003-09-20"
 tags: ["null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/20/kicking-ass/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/20/kicking-ass/"
 ---

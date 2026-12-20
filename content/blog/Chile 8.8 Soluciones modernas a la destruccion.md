@@ -5,7 +5,6 @@ slug: "chile-8-8"
 date: "2010-07-31"
 tags: ["chain-gang", "Glory, glory, glory", "international", "metrics", "popular demand", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/07/31/chile-8-8/"
 source: "https://archive.blogs.harvard.edu/sj/2010/07/31/chile-8-8/"
 ---

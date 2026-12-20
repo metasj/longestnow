@@ -5,7 +5,6 @@ slug: "one-mans-salvation-from-persistent-madness-to-reasoned-satirist"
 date: "2013-02-09"
 tags: ["indescribable", "meta", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/02/09/one-mans-salvation-from-persistent-madness-to-reasoned-satirist/"
 source: "https://archive.blogs.harvard.edu/sj/2013/02/09/one-mans-salvation-from-persistent-madness-to-reasoned-satirist/"
 ---

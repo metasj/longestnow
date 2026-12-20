@@ -6,7 +6,6 @@ date: "2023-04-20"
 updated: "2023-06-30"
 tags: ["chain-gang", "noetic", "Seraphic", "zyzzylvania"]
 author: "sj"
-comments: "closed"
 wp_path: "/2023/04/20/elementary-creature-cards-a-funny-game-of-math-and-logic/"
 source: "https://archive.blogs.harvard.edu/sj/2023/04/20/elementary-creature-cards-a-funny-game-of-math-and-logic/"
 ---

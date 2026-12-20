@@ -4,7 +4,6 @@ title: "Photoxoot"
 slug: "photoxoot"
 date: "2008-03-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/03/04/photoxoot/"
 source: "https://archive.blogs.harvard.edu/sj/2008/03/04/photoxoot/"
 ---

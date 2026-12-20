@@ -5,7 +5,6 @@ slug: "ebs-2-track-mind-a-blast-from-the-past"
 date: "2004-10-26"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/26/ebs-2-track-mind-a-blast-from-the-past/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/26/ebs-2-track-mind-a-blast-from-the-past/"
 ---

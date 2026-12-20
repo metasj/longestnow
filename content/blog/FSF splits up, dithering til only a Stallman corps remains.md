@@ -6,7 +6,6 @@ date: "2021-04-01"
 updated: "2021-09-28"
 tags: ["%a la mod", "chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2021/04/01/fsf-splits-up-dithering-til-only-a-stallman-corps-remains/"
 source: "https://archive.blogs.harvard.edu/sj/2021/04/01/fsf-splits-up-dithering-til-only-a-stallman-corps-remains/"
 ---

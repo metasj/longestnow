@@ -5,7 +5,6 @@ slug: "what-contributing-editors-have-access-to"
 date: "2004-11-24"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/11/24/what-contributing-editors-have-access-to/"
 source: "https://archive.blogs.harvard.edu/sj/2004/11/24/what-contributing-editors-have-access-to/"
 ---

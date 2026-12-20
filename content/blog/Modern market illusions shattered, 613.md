@@ -5,7 +5,6 @@ slug: "modern-market-illusions-shattered-613"
 date: "2004-01-09"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/09/modern-market-illusions-shattered-613/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/09/modern-market-illusions-shattered-613/"
 ---

@@ -5,7 +5,6 @@ slug: "how-wikipedia-works"
 date: "2008-09-19"
 updated: "2011-01-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/19/how-wikipedia-works/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/19/how-wikipedia-works/"
 ---

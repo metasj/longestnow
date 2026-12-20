@@ -5,7 +5,6 @@ slug: "on-wind-farms-in-school-districts"
 date: "2003-10-20"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/20/on-wind-farms-in-school-districts/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/20/on-wind-farms-in-school-districts/"
 ---

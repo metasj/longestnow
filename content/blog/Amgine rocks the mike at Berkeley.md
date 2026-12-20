@@ -5,7 +5,6 @@ slug: "amgine-rocks-the-mike-at-berkeley"
 date: "2005-05-27"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/27/amgine-rocks-the-mike-at-berkeley/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/27/amgine-rocks-the-mike-at-berkeley/"
 ---

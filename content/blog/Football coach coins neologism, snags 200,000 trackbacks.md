@@ -5,7 +5,6 @@ slug: "football-coach-coins-neologism-snags-200000-trackbacks"
 date: "2006-01-16"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/01/16/football-coach-coins-neologism-snags-200000-trackbacks/"
 source: "https://archive.blogs.harvard.edu/sj/2006/01/16/football-coach-coins-neologism-snags-200000-trackbacks/"
 ---

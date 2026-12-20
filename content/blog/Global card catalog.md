@@ -6,7 +6,6 @@ date: "2005-02-12"
 updated: "2005-02-13"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/12/global-card-catalog/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/12/global-card-catalog/"
 ---

@@ -5,7 +5,6 @@ slug: "a-free-market-fix-for-the-copyright-racket-virginia-postrel"
 date: "2012-12-06"
 tags: ["chain-gang", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/12/06/a-free-market-fix-for-the-copyright-racket-virginia-postrel/"
 source: "https://archive.blogs.harvard.edu/sj/2012/12/06/a-free-market-fix-for-the-copyright-racket-virginia-postrel/"
 ---

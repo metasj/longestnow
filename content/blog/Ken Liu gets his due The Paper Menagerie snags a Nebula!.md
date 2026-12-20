@@ -5,7 +5,6 @@ slug: "ken-liu-gets-his-due-the-paper-menagerie-snags-a-nebula"
 date: "2012-05-20"
 tags: ["%a la mod", "Glory, glory, glory", "poetic justice", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/20/ken-liu-gets-his-due-the-paper-menagerie-snags-a-nebula/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/20/ken-liu-gets-his-due-the-paper-menagerie-snags-a-nebula/"
 ---

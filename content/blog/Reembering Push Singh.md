@@ -6,7 +6,6 @@ date: "2006-03-09"
 updated: "2006-03-10"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/09/reembering-push-singh/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/09/reembering-push-singh/"
 ---

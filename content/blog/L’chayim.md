@@ -4,7 +4,6 @@ title: "L’chayim"
 slug: "lchayim"
 date: "2009-12-06"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/12/06/lchayim/"
 source: "https://archive.blogs.harvard.edu/sj/2009/12/06/lchayim/"
 ---

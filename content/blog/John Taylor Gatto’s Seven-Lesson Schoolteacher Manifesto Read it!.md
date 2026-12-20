@@ -6,7 +6,6 @@ date: "2012-11-14"
 updated: "2012-11-15"
 tags: ["chain-gang", "international", "meta", "Not so popular"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/14/john-taylor-gattos-seven-lesson-schoolteacher-manifesto-read-it/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/14/john-taylor-gattos-seven-lesson-schoolteacher-manifesto-read-it/"
 ---

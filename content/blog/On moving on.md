@@ -5,7 +5,6 @@ slug: "on-moving-on"
 date: "2006-08-31"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/08/31/on-moving-on/"
 source: "https://archive.blogs.harvard.edu/sj/2006/08/31/on-moving-on/"
 ---

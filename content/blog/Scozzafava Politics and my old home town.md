@@ -5,7 +5,6 @@ slug: "scozzafava-politics-and-my-old-home-town"
 date: "2009-11-17"
 updated: "2009-12-06"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/11/17/scozzafava-politics-and-my-old-home-town/"
 source: "https://archive.blogs.harvard.edu/sj/2009/11/17/scozzafava-politics-and-my-old-home-town/"
 ---

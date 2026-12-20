@@ -6,7 +6,6 @@ date: "2008-09-30"
 updated: "2008-10-01"
 tags: ["Blogroll", "fly-by-wire", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/30/drown-crash-blog-links-and-noise/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/30/drown-crash-blog-links-and-noise/"
 ---

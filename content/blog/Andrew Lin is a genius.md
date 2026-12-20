@@ -6,7 +6,6 @@ date: "2006-11-06"
 updated: "2008-09-25"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/11/06/andrew-lin-is-a-genius/"
 source: "https://archive.blogs.harvard.edu/sj/2006/11/06/andrew-lin-is-a-genius/"
 ---

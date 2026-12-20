@@ -6,7 +6,6 @@ date: "2003-05-31"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/germanbilingualism/"
 source: "https://archive.blogs.harvard.edu/sj/germanbilingualism/"
 ---

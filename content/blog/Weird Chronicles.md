@@ -5,7 +5,6 @@ slug: "weird-chronicles"
 date: "2003-08-24"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/24/weird-chronicles/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/24/weird-chronicles/"
 ---

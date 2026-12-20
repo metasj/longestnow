@@ -5,7 +5,6 @@ slug: "lost-in-translation-becks-and-posh"
 date: "2003-06-15"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/15/lost-in-translation-becks-and-posh/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/15/lost-in-translation-becks-and-posh/"
 ---

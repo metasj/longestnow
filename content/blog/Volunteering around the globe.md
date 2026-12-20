@@ -6,7 +6,6 @@ date: "2003-08-21"
 updated: "2003-08-22"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/21/volunteering-around-the-globe/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/21/volunteering-around-the-globe/"
 ---

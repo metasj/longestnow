@@ -5,7 +5,6 @@ slug: "pattern-repositories"
 date: "2003-05-31"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/31/pattern-repositories/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/31/pattern-repositories/"
 ---

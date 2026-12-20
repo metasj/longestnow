@@ -5,7 +5,6 @@ slug: "latest-request"
 date: "2005-05-12"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/12/latest-request/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/12/latest-request/"
 ---

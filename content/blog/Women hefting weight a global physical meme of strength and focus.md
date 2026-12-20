@@ -5,7 +5,6 @@ slug: "women-bearing-loads-a-global-physical-meme-of-strength-and-focus"
 date: "2013-11-02"
 tags: ["gustatory", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/11/02/women-bearing-loads-a-global-physical-meme-of-strength-and-focus/"
 source: "https://archive.blogs.harvard.edu/sj/2013/11/02/women-bearing-loads-a-global-physical-meme-of-strength-and-focus/"
 ---

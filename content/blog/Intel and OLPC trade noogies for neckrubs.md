@@ -6,7 +6,6 @@ date: "2007-07-13"
 updated: "2007-10-02"
 tags: ["%a la mod", "international", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/07/13/intel-and-olpc-trade-in-noogies-for-neckrubs/"
 source: "https://archive.blogs.harvard.edu/sj/2007/07/13/intel-and-olpc-trade-in-noogies-for-neckrubs/"
 ---

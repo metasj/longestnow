@@ -5,7 +5,6 @@ slug: "awesome-writely-writeboard"
 date: "2006-01-25"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/01/25/awesome-writely-writeboard/"
 source: "https://archive.blogs.harvard.edu/sj/2006/01/25/awesome-writely-writeboard/"
 ---

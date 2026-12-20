@@ -5,7 +5,6 @@ slug: "the-coop-gets-mobbed"
 date: "2003-08-01"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/01/the-coop-gets-mobbed/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/01/the-coop-gets-mobbed/"
 ---

@@ -6,7 +6,6 @@ date: "2013-04-19"
 updated: "2013-04-20"
 tags: ["fly-by-wire", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/19/wow-raw-interview-ruslan-tsarni-uncle-of-the-boston-bombers/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/19/wow-raw-interview-ruslan-tsarni-uncle-of-the-boston-bombers/"
 ---

@@ -5,7 +5,6 @@ slug: "baghdad-looting-catastrophe-exaggerated"
 date: "2003-08-17"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/17/baghdad-looting-catastrophe-exaggerated/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/17/baghdad-looting-catastrophe-exaggerated/"
 ---

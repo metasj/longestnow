@@ -6,7 +6,6 @@ date: "2005-09-27"
 updated: "2005-09-28"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/27/lexica-and-you/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/27/lexica-and-you/"
 ---

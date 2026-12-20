@@ -5,7 +5,6 @@ slug: "wikipedia-watching-steve-rubel-islam"
 date: "2005-12-01"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/01/wikipedia-watching-steve-rubel-islam/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/01/wikipedia-watching-steve-rubel-islam/"
 ---

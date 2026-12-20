@@ -5,7 +5,6 @@ slug: "katrina-chaos"
 date: "2005-09-01"
 tags: ["Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/09/01/katrina-chaos/"
 source: "https://archive.blogs.harvard.edu/sj/2005/09/01/katrina-chaos/"
 ---

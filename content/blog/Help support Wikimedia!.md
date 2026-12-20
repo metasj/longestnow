@@ -5,7 +5,6 @@ slug: "help-support-wikimedia"
 date: "2010-01-01"
 updated: "2010-01-14"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/01/01/help-support-wikimedia/"
 source: "https://archive.blogs.harvard.edu/sj/2010/01/01/help-support-wikimedia/"
 ---

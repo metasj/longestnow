@@ -5,7 +5,6 @@ slug: "non-fiction-prizes-glory-how-do-i-apply"
 date: "2004-10-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/22/non-fiction-prizes-glory-how-do-i-apply/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/22/non-fiction-prizes-glory-how-do-i-apply/"
 ---

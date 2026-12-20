@@ -4,7 +4,6 @@ title: "Weeklong sleeplessnesses"
 slug: "weeklong-sleeplessnesses"
 date: "2009-05-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/05/04/weeklong-sleeplessnesses/"
 source: "https://archive.blogs.harvard.edu/sj/2009/05/04/weeklong-sleeplessnesses/"
 ---

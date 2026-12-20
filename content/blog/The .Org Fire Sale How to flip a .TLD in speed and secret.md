@@ -6,7 +6,6 @@ date: "2019-12-02"
 updated: "2020-09-26"
 tags: ["%a la mod", "fly-by-wire", "international", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: ["/2019/12/02/the-dot-org-fire-sale-sold-for-half-its-valuation/", "/2019/12/02/diving-for-donuts-how-to-flip-org-for-cash-with-love-and-ethos/"]
 source: "https://archive.blogs.harvard.edu/sj/2019/12/02/the-dot-org-fire-sale-sold-for-half-its-valuation/"
 ---

@@ -6,7 +6,6 @@ date: "2012-01-17"
 updated: "2012-01-18"
 tags: ["chain-gang", "Glory, glory, glory", "international", "popular demand", "Too weird for fiction", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/01/17/mystery-hunt-2012-romancing-the-notes/"
 source: "https://archive.blogs.harvard.edu/sj/2012/01/17/mystery-hunt-2012-romancing-the-notes/"
 ---

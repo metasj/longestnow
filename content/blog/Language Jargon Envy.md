@@ -5,7 +5,6 @@ slug: "language-jargon-envy"
 date: "2003-06-04"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/04/language-jargon-envy/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/04/language-jargon-envy/"
 ---

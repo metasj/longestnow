@@ -5,7 +5,6 @@ slug: "feedme-seymour"
 date: "2003-06-01"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/01/feedme-seymour/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/01/feedme-seymour/"
 ---

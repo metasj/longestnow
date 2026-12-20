@@ -6,7 +6,6 @@ date: "2005-11-29"
 updated: "2005-11-30"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/29/gaming-rockstars-etc/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/29/gaming-rockstars-etc/"
 ---

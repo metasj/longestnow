@@ -5,7 +5,6 @@ slug: "topless-thief"
 date: "2003-09-27"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/27/topless-thief/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/27/topless-thief/"
 ---

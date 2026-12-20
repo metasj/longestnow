@@ -6,7 +6,6 @@ date: "2013-03-27"
 updated: "2013-03-28"
 tags: ["wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/03/27/wikimedia-executive-sue-gardner-looks-for-successor/"
 source: "https://archive.blogs.harvard.edu/sj/2013/03/27/wikimedia-executive-sue-gardner-looks-for-successor/"
 ---

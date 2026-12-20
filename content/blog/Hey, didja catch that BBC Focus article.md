@@ -5,7 +5,6 @@ slug: "hey-didja-catch-that-bbc-focus-article"
 date: "2006-04-17"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/17/hey-didja-catch-that-bbc-focus-article/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/17/hey-didja-catch-that-bbc-focus-article/"
 ---

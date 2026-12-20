@@ -5,7 +5,6 @@ slug: "pbswtf-obfuscation-through-obscurity"
 date: "2003-09-06"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/06/pbswtf-obfuscation-through-obscurity/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/06/pbswtf-obfuscation-through-obscurity/"
 ---

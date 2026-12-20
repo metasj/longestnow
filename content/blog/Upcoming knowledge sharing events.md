@@ -5,7 +5,6 @@ slug: "upcoming-knowledge-sharing-events"
 date: "2008-10-11"
 updated: "2008-10-12"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/11/upcoming-knowledge-sharing-events/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/11/upcoming-knowledge-sharing-events/"
 ---

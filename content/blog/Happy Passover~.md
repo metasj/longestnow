@@ -6,7 +6,6 @@ date: "2011-04-18"
 updated: "2011-04-19"
 tags: ["%a la mod", "international", "null", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/04/18/happy-passover/"
 source: "https://archive.blogs.harvard.edu/sj/2011/04/18/happy-passover/"
 ---

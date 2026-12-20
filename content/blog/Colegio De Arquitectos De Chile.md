@@ -6,7 +6,6 @@ date: "2013-06-06"
 updated: "2013-06-07"
 tags: ["Glory, glory, glory", "poetic justice", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/06/06/colegio-de-arquitectos-de-chile/"
 source: "https://archive.blogs.harvard.edu/sj/2013/06/06/colegio-de-arquitectos-de-chile/"
 ---

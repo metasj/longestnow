@@ -6,7 +6,6 @@ date: "2012-06-25"
 updated: "2012-07-02"
 tags: ["%a la mod", "chain-gang", "international", "meta", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/06/25/knowledge-is-infrastructure-not-commodity/"
 source: "https://archive.blogs.harvard.edu/sj/2012/06/25/knowledge-is-infrastructure-not-commodity/"
 ---

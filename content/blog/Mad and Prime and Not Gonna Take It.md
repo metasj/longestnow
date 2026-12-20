@@ -4,7 +4,6 @@ title: "Mad and Prime and Not Gonna Take It"
 slug: "mad-and-prime-and-not-gonna-take-it"
 date: "2007-10-12"
 author: "sj"
-comments: "closed"
 wp_path: "/2007/10/12/mad-and-prime-and-not-gonna-take-it/"
 source: "https://archive.blogs.harvard.edu/sj/2007/10/12/mad-and-prime-and-not-gonna-take-it/"
 ---

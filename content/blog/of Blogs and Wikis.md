@@ -5,7 +5,6 @@ slug: "of-blogs-and-wikis"
 date: "2004-04-02"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/02/of-blogs-and-wikis/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/02/of-blogs-and-wikis/"
 ---

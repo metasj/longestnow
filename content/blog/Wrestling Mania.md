@@ -5,7 +5,6 @@ slug: "wrestling-mania"
 date: "2003-09-11"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/09/11/wrestling-mania/"
 source: "https://archive.blogs.harvard.edu/sj/2003/09/11/wrestling-mania/"
 ---

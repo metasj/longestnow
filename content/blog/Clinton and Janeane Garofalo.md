@@ -5,7 +5,6 @@ slug: "clinton-and-janeane-garofalo"
 date: "2006-02-19"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/19/clinton-and-janeane-garofalo/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/19/clinton-and-janeane-garofalo/"
 ---

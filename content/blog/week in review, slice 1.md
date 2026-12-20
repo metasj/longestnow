@@ -5,7 +5,6 @@ slug: "week-in-review-slice-1"
 date: "2008-06-07"
 updated: "2008-06-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/06/07/week-in-review-slice-1/"
 source: "https://archive.blogs.harvard.edu/sj/2008/06/07/week-in-review-slice-1/"
 ---

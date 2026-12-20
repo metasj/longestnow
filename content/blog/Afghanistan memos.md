@@ -6,7 +6,6 @@ date: "2010-07-26"
 updated: "2010-08-06"
 tags: ["fly-by-wire", "indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/07/26/afghanistan-memos/"
 source: "https://archive.blogs.harvard.edu/sj/2010/07/26/afghanistan-memos/"
 ---

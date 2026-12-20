@@ -6,7 +6,6 @@ date: "2006-03-02"
 updated: "2006-03-03"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/02/new-hitwise-data-generated-for-wp/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/02/new-hitwise-data-generated-for-wp/"
 ---

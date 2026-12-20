@@ -5,7 +5,6 @@ slug: "grow"
 date: "2004-02-22"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/22/grow/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/22/grow/"
 ---

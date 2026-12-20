@@ -5,7 +5,6 @@ slug: "the-lizard"
 date: "2004-04-14"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/14/the-lizard/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/14/the-lizard/"
 ---

@@ -6,7 +6,6 @@ date: "2008-11-10"
 updated: "2008-11-13"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/11/10/simson-on-wikihechos/"
 source: "https://archive.blogs.harvard.edu/sj/2008/11/10/simson-on-wikihechos/"
 ---

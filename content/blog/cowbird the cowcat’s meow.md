@@ -6,7 +6,6 @@ date: "2011-12-09"
 updated: "2012-01-09"
 tags: ["Glory, glory, glory", "indescribable", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/12/09/cowbird-the-cowcats-meow/"
 source: "https://archive.blogs.harvard.edu/sj/2011/12/09/cowbird-the-cowcats-meow/"
 ---

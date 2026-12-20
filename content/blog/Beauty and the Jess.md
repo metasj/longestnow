@@ -5,7 +5,6 @@ slug: "beauty-and-the-jess"
 date: "2005-10-26"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/26/beauty-and-the-jess/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/26/beauty-and-the-jess/"
 ---

@@ -4,7 +4,6 @@ title: "What really happened: Philip Roth snark rebutted, new knowledge relished
 slug: "what-really-happened-philip-roth-snark-rebutted-new-knowledge-welcomed"
 date: "2012-09-12"
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/12/what-really-happened-philip-roth-snark-rebutted-new-knowledge-welcomed/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/12/what-really-happened-philip-roth-snark-rebutted-new-knowledge-welcomed/"
 ---

@@ -4,7 +4,6 @@ title: "Relativistic religion"
 slug: "relativistic-religion"
 date: "2008-10-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/04/relativistic-religion/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/04/relativistic-religion/"
 ---

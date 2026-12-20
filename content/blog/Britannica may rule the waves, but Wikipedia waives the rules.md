@@ -5,7 +5,6 @@ slug: "britannica-may-rule-the-waves-but-wikipedia-waives-the-rules"
 date: "2006-02-10"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/10/britannica-may-rule-the-waves-but-wikipedia-waives-the-rules/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/10/britannica-may-rule-the-waves-but-wikipedia-waives-the-rules/"
 ---

@@ -6,7 +6,6 @@ date: "2006-09-27"
 updated: "2006-09-28"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/09/27/getting-africa-wired/"
 source: "https://archive.blogs.harvard.edu/sj/2006/09/27/getting-africa-wired/"
 ---

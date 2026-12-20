@@ -5,7 +5,6 @@ slug: "reffer-madness-part-ii-cite-unseen"
 date: "2008-10-09"
 updated: "2011-01-29"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/09/reffer-madness-part-ii-cite-unseen/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/09/reffer-madness-part-ii-cite-unseen/"
 ---

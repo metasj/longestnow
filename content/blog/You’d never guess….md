@@ -4,7 +4,6 @@ title: "You’d never guess…"
 slug: "youd-never-guess"
 date: "2009-03-19"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/03/19/youd-never-guess/"
 source: "https://archive.blogs.harvard.edu/sj/2009/03/19/youd-never-guess/"
 ---

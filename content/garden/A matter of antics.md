@@ -6,7 +6,6 @@ date: "2010-03-31"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/a-matter-of-antics/"
 source: "https://archive.blogs.harvard.edu/sj/a-matter-of-antics/"
 ---

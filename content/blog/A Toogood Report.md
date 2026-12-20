@@ -5,7 +5,6 @@ slug: "a-toogood-report"
 date: "2003-10-01"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/01/a-toogood-report/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/01/a-toogood-report/"
 ---

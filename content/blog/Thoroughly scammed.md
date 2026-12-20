@@ -6,7 +6,6 @@ date: "2006-04-11"
 updated: "2006-04-12"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/04/11/thoroughly-scammed/"
 source: "https://archive.blogs.harvard.edu/sj/2006/04/11/thoroughly-scammed/"
 ---

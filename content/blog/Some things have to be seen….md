@@ -5,7 +5,6 @@ slug: "some-things-have-to-be-seen"
 date: "2004-05-07"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/07/some-things-have-to-be-seen/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/07/some-things-have-to-be-seen/"
 ---

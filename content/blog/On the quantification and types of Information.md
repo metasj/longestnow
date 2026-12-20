@@ -6,7 +6,6 @@ date: "2004-04-08"
 updated: "2004-04-09"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/08/on-the-quantification-and-types-of-information/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/08/on-the-quantification-and-types-of-information/"
 ---

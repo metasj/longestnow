@@ -5,7 +5,6 @@ slug: "language-choice-and-national-communication"
 date: "2003-05-31"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/05/31/language-choice-and-national-communication/"
 source: "https://archive.blogs.harvard.edu/sj/2003/05/31/language-choice-and-national-communication/"
 ---

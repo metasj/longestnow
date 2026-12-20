@@ -4,7 +4,6 @@ title: "Why I genuinely like Sarah Palin"
 slug: "why-i-genuinely-like-sarah-palin"
 date: "2008-10-04"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/04/why-i-genuinely-like-sarah-palin/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/04/why-i-genuinely-like-sarah-palin/"
 ---

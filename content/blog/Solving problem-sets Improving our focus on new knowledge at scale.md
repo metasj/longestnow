@@ -6,7 +6,6 @@ date: "2012-09-21"
 updated: "2023-06-30"
 tags: ["%a la mod", "chain-gang", "Glory, glory, glory", "knowledge", "unfinished draft", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/21/solving-problem-sets-improving-our-focus-on-new-knowledge-at-scale/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/21/solving-problem-sets-improving-our-focus-on-new-knowledge-at-scale/"
 ---

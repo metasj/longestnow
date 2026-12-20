@@ -6,7 +6,6 @@ date: "2013-03-29"
 updated: "2013-03-30"
 tags: ["international", "knowledge", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/03/29/the-unscrupulous-institute-for-cultural-diplomacy-fails/"
 source: "https://archive.blogs.harvard.edu/sj/2013/03/29/the-unscrupulous-institute-for-cultural-diplomacy-fails/"
 ---

@@ -5,7 +5,6 @@ slug: "igal-koshevoy-portland-open-source-leader-has-left-the-building"
 date: "2013-04-10"
 tags: ["indescribable", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/10/igal-koshevoy-portland-open-source-leader-has-left-the-building/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/10/igal-koshevoy-portland-open-source-leader-has-left-the-building/"
 ---

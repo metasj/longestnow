@@ -4,7 +4,6 @@ title: "Reinventing Mehran Nasseri"
 slug: "reinventing-mehran-nasseri"
 date: "2008-09-25"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/25/reinventing-mehran-nasseri/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/25/reinventing-mehran-nasseri/"
 ---

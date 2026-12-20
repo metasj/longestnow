@@ -5,7 +5,6 @@ slug: "copyright-failure-terms-are-much-much-much-too-long-solution-needed"
 date: "2012-05-21"
 tags: ["Blogroll", "chain-gang", "international", "meta", "SJ", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/21/copyright-failure-terms-are-much-much-much-too-long-solution-needed/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/21/copyright-failure-terms-are-much-much-much-too-long-solution-needed/"
 ---

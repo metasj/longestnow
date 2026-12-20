@@ -5,7 +5,6 @@ slug: "wikipedia-deathwatch-nyt-one-upsmanship"
 date: "2005-04-06"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/06/wikipedia-deathwatch-nyt-one-upsmanship/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/06/wikipedia-deathwatch-nyt-one-upsmanship/"
 ---

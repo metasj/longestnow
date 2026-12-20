@@ -4,7 +4,6 @@ title: "Health care sumo"
 slug: "health-care-sumo"
 date: "2010-03-22"
 author: "sj"
-comments: "closed"
 wp_path: "/2010/03/22/health-care-sumo/"
 source: "https://archive.blogs.harvard.edu/sj/2010/03/22/health-care-sumo/"
 ---

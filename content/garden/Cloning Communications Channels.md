@@ -6,7 +6,6 @@ date: "2003-05-16"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/channeling/"
 source: "https://archive.blogs.harvard.edu/sj/channeling/"
 ---

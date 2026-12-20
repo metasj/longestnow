@@ -12,3 +12,22 @@
 #trowel-desk .trowel-ledger { margin-top: 2rem; }
 #trowel-desk .trowel-ledger h2 { font-size: 1rem; }
 #trowel-desk .edit input[type='checkbox'] { display: inline; width: auto; }
+/* The Gate queue on the desk: comments held by the Gatehouse, and Feedback notes. */
+#trowel-desk .trowel-queue { margin-top: 2rem; }
+#trowel-desk .trowel-queue h2 { font-size: 1rem; }
+/* Moderating down the list: one row per comment, the current one ringed, decided ones tinted. */
+#trowel-desk .gq-bar { margin: 0.3rem 0; }
+#trowel-desk ol.gq { margin: 0; padding: 0; }
+#trowel-desk .gq-item { margin: 0; padding: 0.25rem 0.4rem; border-left: 3px solid transparent; outline: none; }
+#trowel-desk .gq-item.at { border-left-color: var(--ink); background: var(--wash); }
+#trowel-desk .gq-item.approve { border-left-color: #3f9150; }
+#trowel-desk .gq-item.drop { opacity: 0.55; }
+#trowel-desk .gq-item.drop .gq-body { text-decoration: line-through; }
+#trowel-desk .gq-item p { margin: 0.1rem 0; }
+#trowel-desk .gq-body { white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+#trowel-desk .gq-item.at .gq-body { display: block; }
+#trowel-desk .gq-item textarea { width: 100%; }
+#trowel-desk .gq-meta button { padding: 0 0.35rem; margin-right: 0.15rem; font-size: 0.85em; }
+#trowel-desk .gq-mark { font-variant: small-caps; color: var(--quiet); }
+#trowel-desk .gq-flag { margin-left: 0.4rem; padding: 0 0.3rem; font-size: 0.8em; border: 1px solid var(--rule); border-radius: 3px; color: var(--quiet); }
+#trowel-desk .gq-keys { font-size: 0.85em; }

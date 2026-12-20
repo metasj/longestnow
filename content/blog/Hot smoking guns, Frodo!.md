@@ -5,7 +5,6 @@ slug: "hot-smoking-guns-frodo"
 date: "2004-04-01"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/04/01/hot-smoking-guns-frodo/"
 source: "https://archive.blogs.harvard.edu/sj/2004/04/01/hot-smoking-guns-frodo/"
 ---

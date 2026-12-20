@@ -6,7 +6,6 @@ date: "2008-09-25"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/reinventing-mehran-nasseri/"
 source: "https://archive.blogs.harvard.edu/sj/reinventing-mehran-nasseri/"
 ---

@@ -6,7 +6,6 @@ date: "2013-12-09"
 updated: "2013-12-20"
 tags: ["Glory, glory, glory", "gustatory", "poetic justice", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/12/09/for-a-moment-i-am-a-thesaurus/"
 source: "https://archive.blogs.harvard.edu/sj/2013/12/09/for-a-moment-i-am-a-thesaurus/"
 ---

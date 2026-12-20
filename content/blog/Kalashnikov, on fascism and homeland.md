@@ -4,7 +4,6 @@ title: "Kalashnikov, on fascism and homeland"
 slug: "kalashnikov-on-fascism-and-homeland"
 date: "2009-12-09"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/12/09/kalashnikov-on-fascism-and-homeland/"
 source: "https://archive.blogs.harvard.edu/sj/2009/12/09/kalashnikov-on-fascism-and-homeland/"
 ---

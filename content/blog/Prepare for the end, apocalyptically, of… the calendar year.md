@@ -5,7 +5,6 @@ slug: "prepare-for-the-end-apocalyptically-of-the-calendar-year"
 date: "2012-09-18"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/18/prepare-for-the-end-apocalyptically-of-the-calendar-year/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/18/prepare-for-the-end-apocalyptically-of-the-calendar-year/"
 ---

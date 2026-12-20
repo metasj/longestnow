@@ -5,7 +5,6 @@ slug: "boston-it-is"
 date: "2005-10-23"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/23/boston-it-is/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/23/boston-it-is/"
 ---

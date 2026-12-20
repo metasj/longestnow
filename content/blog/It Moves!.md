@@ -5,7 +5,6 @@ slug: "it-moves"
 date: "2003-03-28"
 tags: ["sjStories"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/03/28/it-moves/"
 source: "https://archive.blogs.harvard.edu/sj/2003/03/28/it-moves/"
 ---

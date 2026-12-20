@@ -5,7 +5,6 @@ slug: "hawking-in-hospital-again"
 date: "2004-01-22"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/22/hawking-in-hospital-again/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/22/hawking-in-hospital-again/"
 ---

@@ -4,7 +4,6 @@ title: "Colin Thompson’s art and Gelaskin printing make sweet laptop covers"
 slug: "colin-thompsons-art-and-gelaskin-printing-make-sweet-laptop-covers"
 date: "2013-12-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2013/12/08/colin-thompsons-art-and-gelaskin-printing-make-sweet-laptop-covers/"
 source: "https://archive.blogs.harvard.edu/sj/2013/12/08/colin-thompsons-art-and-gelaskin-printing-make-sweet-laptop-covers/"
 ---

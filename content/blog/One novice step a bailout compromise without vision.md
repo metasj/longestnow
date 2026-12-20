@@ -4,7 +4,6 @@ title: "One novice step : a bailout compromise without vision"
 slug: "one-frightening-step-the-bailout-compromise"
 date: "2008-09-28"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/28/one-frightening-step-the-bailout-compromise/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/28/one-frightening-step-the-bailout-compromise/"
 ---

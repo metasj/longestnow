@@ -5,7 +5,6 @@ slug: "simmons-gslis-blog-takes-off"
 date: "2006-02-22"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/02/22/simmons-gslis-blog-takes-off/"
 source: "https://archive.blogs.harvard.edu/sj/2006/02/22/simmons-gslis-blog-takes-off/"
 ---

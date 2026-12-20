@@ -6,7 +6,6 @@ date: "2003-06-16"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/fallacies/"
 source: "https://archive.blogs.harvard.edu/sj/fallacies/"
 ---

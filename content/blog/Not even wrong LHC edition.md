@@ -5,7 +5,6 @@ slug: "not-even-wrong-lhc-edition"
 date: "2009-10-13"
 updated: "2009-11-12"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/10/13/not-even-wrong-lhc-edition/"
 source: "https://archive.blogs.harvard.edu/sj/2009/10/13/not-even-wrong-lhc-edition/"
 ---

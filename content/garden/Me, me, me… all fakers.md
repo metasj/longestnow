@@ -6,7 +6,6 @@ date: "2005-04-15"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/sjs/"
 source: "https://archive.blogs.harvard.edu/sj/sjs/"
 ---

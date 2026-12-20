@@ -5,7 +5,6 @@ slug: "bull-dies-of-exhaustion-near-times-square"
 date: "2008-09-19"
 tags: ["poetic justice", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/09/19/bull-dies-of-exhaustion-near-times-square/"
 source: "https://archive.blogs.harvard.edu/sj/2008/09/19/bull-dies-of-exhaustion-near-times-square/"
 ---

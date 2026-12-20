@@ -6,7 +6,6 @@ date: "2011-06-06"
 updated: "2011-06-07"
 tags: ["fly-by-wire", "international", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/06/movement-roles-0/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/06/movement-roles-0/"
 ---

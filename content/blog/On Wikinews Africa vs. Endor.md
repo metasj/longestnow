@@ -5,7 +5,6 @@ slug: "on-wikinews-africa-vs-endor"
 date: "2004-10-30"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/10/30/on-wikinews-africa-vs-endor/"
 source: "https://archive.blogs.harvard.edu/sj/2004/10/30/on-wikinews-africa-vs-endor/"
 ---

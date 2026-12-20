@@ -6,7 +6,6 @@ date: "2005-07-19"
 updated: "2005-07-20"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/19/beautiful-words/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/19/beautiful-words/"
 ---

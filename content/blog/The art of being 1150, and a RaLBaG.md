@@ -5,7 +5,6 @@ slug: "the-art-of-being-1150-and-a-ralbag"
 date: "2005-10-10"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/10/the-art-of-being-1150-and-a-ralbag/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/10/the-art-of-being-1150-and-a-ralbag/"
 ---

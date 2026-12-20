@@ -6,7 +6,6 @@ date: "2012-05-09"
 updated: "2012-05-22"
 tags: ["%a la mod", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/09/facing-death-sendak-v-colbert-part-3/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/09/facing-death-sendak-v-colbert-part-3/"
 ---

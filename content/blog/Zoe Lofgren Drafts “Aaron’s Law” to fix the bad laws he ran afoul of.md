@@ -6,7 +6,6 @@ date: "2013-01-16"
 updated: "2013-01-27"
 tags: ["Aasw", "international", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/16/zoe-lofgren-drafts-aarons-law-to-fix-the-bad-laws-he-ran-afoul-of/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/16/zoe-lofgren-drafts-aarons-law-to-fix-the-bad-laws-he-ran-afoul-of/"
 ---

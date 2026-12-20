@@ -5,7 +5,6 @@ slug: "open-physics-questions-foreshadow-future-insight-yet-elude-answers"
 date: "2013-04-05"
 tags: ["ideonomy", "knowledge"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/05/open-physics-questions-foreshadow-future-insight-yet-elude-answers/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/05/open-physics-questions-foreshadow-future-insight-yet-elude-answers/"
 ---

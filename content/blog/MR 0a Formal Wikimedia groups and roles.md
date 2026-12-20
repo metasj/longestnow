@@ -6,7 +6,6 @@ date: "2011-06-06"
 updated: "2011-06-07"
 tags: ["chain-gang", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/06/06/movement-roles-0a/"
 source: "https://archive.blogs.harvard.edu/sj/2011/06/06/movement-roles-0a/"
 ---

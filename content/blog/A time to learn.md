@@ -6,7 +6,6 @@ date: "2011-08-27"
 updated: "2011-10-02"
 tags: ["international", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/08/27/a-time-to-learn/"
 source: "https://archive.blogs.harvard.edu/sj/2011/08/27/a-time-to-learn/"
 ---

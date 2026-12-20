@@ -5,7 +5,6 @@ slug: "slashdot-comments-rule"
 date: "2004-09-21"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/09/21/slashdot-comments-rule/"
 source: "https://archive.blogs.harvard.edu/sj/2004/09/21/slashdot-comments-rule/"
 ---

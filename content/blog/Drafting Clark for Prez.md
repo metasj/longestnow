@@ -5,7 +5,6 @@ slug: "drafting-clark-for-prez"
 date: "2003-06-20"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/06/20/drafting-clark-for-prez/"
 source: "https://archive.blogs.harvard.edu/sj/2003/06/20/drafting-clark-for-prez/"
 ---

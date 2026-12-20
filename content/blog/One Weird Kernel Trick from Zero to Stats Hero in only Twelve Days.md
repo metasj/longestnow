@@ -5,7 +5,6 @@ slug: "one-weird-kernel-trick-from-zero-to-stats-hero-in-only-twelve-days"
 date: "2013-04-09"
 tags: ["Glory, glory, glory", "knowledge", "meta", "metrics", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/09/one-weird-kernel-trick-from-zero-to-stats-hero-in-only-twelve-days/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/09/one-weird-kernel-trick-from-zero-to-stats-hero-in-only-twelve-days/"
 ---

@@ -5,7 +5,6 @@ slug: "adam-curry-and-the-poison-pen"
 date: "2005-12-07"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/07/adam-curry-and-the-poison-pen/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/07/adam-curry-and-the-poison-pen/"
 ---

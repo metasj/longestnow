@@ -5,7 +5,6 @@ slug: "theyre-just-land-shrimp"
 date: "2005-10-10"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/10/theyre-just-land-shrimp/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/10/theyre-just-land-shrimp/"
 ---

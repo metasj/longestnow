@@ -5,7 +5,6 @@ slug: "wiki-wednesday-tomorrow-grafton-street-6pm"
 date: "2006-03-07"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/03/07/wiki-wednesday-tomorrow-grafton-street-6pm/"
 source: "https://archive.blogs.harvard.edu/sj/2006/03/07/wiki-wednesday-tomorrow-grafton-street-6pm/"
 ---

@@ -5,7 +5,6 @@ slug: "olpc-thoughts-pictures-labs"
 date: "2008-05-08"
 updated: "2008-05-09"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/05/08/olpc-thoughts-pictures-labs/"
 source: "https://archive.blogs.harvard.edu/sj/2008/05/08/olpc-thoughts-pictures-labs/"
 ---

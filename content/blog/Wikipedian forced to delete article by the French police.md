@@ -6,7 +6,6 @@ date: "2013-04-30"
 updated: "2013-07-13"
 tags: ["international", "metrics", "Not so popular", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/04/30/wikipedian-forced-to-delete-article-by-the-french-police/"
 source: "https://archive.blogs.harvard.edu/sj/2013/04/30/wikipedian-forced-to-delete-article-by-the-french-police/"
 ---

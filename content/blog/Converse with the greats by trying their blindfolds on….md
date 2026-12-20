@@ -5,7 +5,6 @@ slug: "converse-with-the-greats-by-trying-their-blindfolds-on"
 date: "2012-10-28"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/28/converse-with-the-greats-by-trying-their-blindfolds-on/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/28/converse-with-the-greats-by-trying-their-blindfolds-on/"
 ---

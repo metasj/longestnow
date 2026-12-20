@@ -5,7 +5,6 @@ slug: "america"
 date: "2005-05-28"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/28/america/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/28/america/"
 ---

@@ -7,7 +7,6 @@ updated: "2018-03-25"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: ["/c-and-m/", "/C-and-M/"]
 source: "https://archive.blogs.harvard.edu/sj/c-and-m/"
 ---

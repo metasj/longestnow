@@ -5,7 +5,6 @@ slug: "hawking-on-the-higgs-i-just-lost-100"
 date: "2012-07-04"
 tags: ["%a la mod", "Blogroll"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/07/04/hawking-on-the-higgs-i-just-lost-100/"
 source: "https://archive.blogs.harvard.edu/sj/2012/07/04/hawking-on-the-higgs-i-just-lost-100/"
 ---

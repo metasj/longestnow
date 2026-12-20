@@ -5,7 +5,6 @@ slug: "public-knowledge-repositories-alternatives-to-agglomeration"
 date: "2005-07-08"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/07/08/public-knowledge-repositories-alternatives-to-agglomeration/"
 source: "https://archive.blogs.harvard.edu/sj/2005/07/08/public-knowledge-repositories-alternatives-to-agglomeration/"
 ---

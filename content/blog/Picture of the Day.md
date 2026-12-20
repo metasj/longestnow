@@ -5,7 +5,6 @@ slug: "picture-of-the-day"
 date: "2005-03-20"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/20/picture-of-the-day/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/20/picture-of-the-day/"
 ---

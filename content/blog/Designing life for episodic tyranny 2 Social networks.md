@@ -5,7 +5,6 @@ slug: "designing-life-for-episodic-tyranny-2-social-networks"
 date: "2016-11-12"
 updated: "2016-12-12"
 author: "sj"
-comments: "closed"
 wp_path: "/2016/11/12/designing-life-for-episodic-tyranny-2-social-networks/"
 source: "https://archive.blogs.harvard.edu/sj/2016/11/12/designing-life-for-episodic-tyranny-2-social-networks/"
 ---

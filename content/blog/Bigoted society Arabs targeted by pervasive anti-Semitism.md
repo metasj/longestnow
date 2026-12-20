@@ -4,7 +4,6 @@ title: "Bigoted society : Arabs targeted by pervasive anti-Semitism"
 slug: "bigoted-society-arabs-targeted-by-pervasive-anti-semitism"
 date: "2008-10-15"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/15/bigoted-society-arabs-targeted-by-pervasive-anti-semitism/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/15/bigoted-society-arabs-targeted-by-pervasive-anti-semitism/"
 ---

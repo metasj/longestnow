@@ -4,7 +4,6 @@ title: "^_^  VIBBER"
 slug: "vibber"
 date: "2009-06-05"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/06/05/_-vibber/"
 source: "https://archive.blogs.harvard.edu/sj/2009/06/05/_-vibber/"
 ---

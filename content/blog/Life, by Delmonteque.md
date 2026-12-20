@@ -6,7 +6,6 @@ date: "2003-11-23"
 updated: "2011-04-19"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/23/life-by-delmonteque/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/23/life-by-delmonteque/"
 ---

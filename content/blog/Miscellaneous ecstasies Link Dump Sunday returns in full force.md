@@ -6,7 +6,6 @@ date: "2013-02-17"
 updated: "2023-07-01"
 tags: ["poetic justice", "Rogue content editor", "unfinished draft"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/02/17/miscellaneous-ecstasies-link-dump-sunday-returns-in-full-force/"
 source: "https://archive.blogs.harvard.edu/sj/2013/02/17/miscellaneous-ecstasies-link-dump-sunday-returns-in-full-force/"
 ---

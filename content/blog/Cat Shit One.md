@@ -6,7 +6,6 @@ date: "2011-02-23"
 updated: "2011-02-28"
 tags: ["fly-by-wire", "indescribable", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/02/23/cat-shit-one/"
 source: "https://archive.blogs.harvard.edu/sj/2011/02/23/cat-shit-one/"
 ---

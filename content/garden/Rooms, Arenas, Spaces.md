@@ -6,7 +6,6 @@ date: "2003-05-13"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/arenas/"
 source: "https://archive.blogs.harvard.edu/sj/arenas/"
 ---

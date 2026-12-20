@@ -4,7 +4,6 @@ title: "Teaching a poodle to make certain requests of his human partner"
 slug: "teaching-a-poodle-to-communicate-requests"
 date: "2020-11-01"
 author: "sj"
-comments: "closed"
 wp_path: "/2020/11/01/teaching-a-poodle-to-communicate-requests/"
 source: "https://archive.blogs.harvard.edu/sj/2020/11/01/teaching-a-poodle-to-communicate-requests/"
 ---

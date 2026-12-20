@@ -5,7 +5,6 @@ slug: "the-aga-khan-of-the-west"
 date: "2003-11-11"
 tags: ["fly-by-wire"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/11/11/the-aga-khan-of-the-west/"
 source: "https://archive.blogs.harvard.edu/sj/2003/11/11/the-aga-khan-of-the-west/"
 ---

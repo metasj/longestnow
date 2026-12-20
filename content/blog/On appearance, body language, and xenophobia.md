@@ -5,7 +5,6 @@ slug: "on-appearanc-and-xenophobia"
 date: "2011-10-02"
 tags: ["%a la mod", "Glory, glory, glory", "indescribable", "Not so popular", "Rogue content editor"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/10/02/on-appearanc-and-xenophobia/"
 source: "https://archive.blogs.harvard.edu/sj/2011/10/02/on-appearanc-and-xenophobia/"
 ---

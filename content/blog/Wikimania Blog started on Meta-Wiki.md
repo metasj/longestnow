@@ -6,7 +6,6 @@ date: "2005-08-01"
 updated: "2005-08-02"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/01/wikimania-blog-started-on-meta-wiki/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/01/wikimania-blog-started-on-meta-wiki/"
 ---

@@ -5,7 +5,6 @@ slug: "site-design-otw"
 date: "2004-02-03"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/03/site-design-otw/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/03/site-design-otw/"
 ---

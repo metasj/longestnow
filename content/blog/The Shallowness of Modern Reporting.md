@@ -5,7 +5,6 @@ slug: "the-shallowness-of-modern-reporting"
 date: "2003-08-03"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/08/03/the-shallowness-of-modern-reporting/"
 source: "https://archive.blogs.harvard.edu/sj/2003/08/03/the-shallowness-of-modern-reporting/"
 ---

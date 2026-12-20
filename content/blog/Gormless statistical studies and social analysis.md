@@ -5,7 +5,6 @@ slug: "gormless-statistical-studies-and-social-analysis"
 date: "2009-02-02"
 updated: "2009-02-03"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/02/02/gormless-statistical-studies-and-social-analysis/"
 source: "https://archive.blogs.harvard.edu/sj/2009/02/02/gormless-statistical-studies-and-social-analysis/"
 ---

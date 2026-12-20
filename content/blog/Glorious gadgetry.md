@@ -5,7 +5,6 @@ slug: "glorious-gadgetry"
 date: "2005-10-28"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/10/28/glorious-gadgetry/"
 source: "https://archive.blogs.harvard.edu/sj/2005/10/28/glorious-gadgetry/"
 ---

@@ -6,7 +6,6 @@ date: "2009-09-24"
 updated: "2009-09-25"
 tags: ["chain-gang", "Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/09/24/ts2-dual-touch-screen-trend-setting/"
 source: "https://archive.blogs.harvard.edu/sj/2009/09/24/ts2-dual-touch-screen-trend-setting/"
 ---

@@ -5,7 +5,6 @@ slug: "daily-context-sun-clarity-reflection"
 date: "2012-04-28"
 tags: ["%a la mod", "meta", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/04/28/daily-context-sun-clarity-reflection/"
 source: "https://archive.blogs.harvard.edu/sj/2012/04/28/daily-context-sun-clarity-reflection/"
 ---

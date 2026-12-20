@@ -6,7 +6,6 @@ date: "2009-05-28"
 updated: "2009-07-21"
 tags: ["wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/05/28/another-reason-not-to-copyright-logos/"
 source: "https://archive.blogs.harvard.edu/sj/2009/05/28/another-reason-not-to-copyright-logos/"
 ---

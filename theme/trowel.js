@@ -2,7 +2,8 @@
 //
 // GitHub Pages serves only files, so there is no service here to sign in to. Instead the admin signs
 // in once, at /trowel/, with a GitHub fine-grained token that can write to this site's repository.
-// The token stays in this browser and is sent only to api.github.com. Saving a page makes one commit
+// The token stays in this browser and is sent to api.github.com, and to the Gatehouse (worker/tally/gate.mjs),
+// which shows it to GitHub to check that it can write here and keeps nothing. Saving a page makes one commit
 // that changes the page's markdown and appends a line to the Ledger (content/ledger.jsonl); the usual
 // Pages build then republishes the site, about a minute later.
 //
@@ -11,12 +12,14 @@
 //   Trowel desk   the page at /trowel/: sign in, open a page, edit, save
 //   Trowel mark   the "Edit this page" link and the sidebar note shown on every page once signed in
 //   Ledger line   the one-line record of an edit, the same shape lib/ledger.js writes locally
+//   Gate queue    readers' comments held by the Gatehouse, approved here as commits (docs/gate.md)
 (function () {
   'use strict';
   var SITE = new URL('../', document.currentScript.src);
   var API = 'https://api.github.com';
   var KEY = 'tln-trowel';
   var LEDGER = 'content/ledger.jsonl';
+  var GATE = document.documentElement.dataset.gate ? new URL(document.documentElement.dataset.gate, SITE) : null;
 
   // ---- the Trowel key: kept for this tab only, or on this device if the admin asks ----
 
@@ -60,6 +63,22 @@
           err.status = res.status;
           throw err;
         }
+        return json;
+      });
+    });
+  }
+
+  // ---- the Gatehouse: comments waiting, asked for with the same key ----
+
+  function gateAsk(key, step, body) {
+    return fetch(new URL(step, GATE), {
+      method: body ? 'POST' : 'GET',
+      headers: { 'authorization': 'Bearer ' + key.token, 'content-type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.json().then(function (json) {
+        if (!res.ok) { var err = new Error(json.error || ('the Gatehouse answered ' + res.status)); err.status = res.status; throw err; }
         return json;
       });
     });
@@ -147,6 +166,14 @@
       out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
       add(box, add(line, out));
       accountBox.parentNode.insertBefore(box, accountBox.nextSibling);
+      // Comments and notes waiting at the Gatehouse, if any: a link straight to them.
+      if (GATE && !document.getElementById('trowel-desk')) gateAsk(key, 'queue').then(function (q) {
+        var n = q.comments.length, f = q.feedback.length;
+        if (!n && !f) return;
+        var waiting = el('p');
+        add(waiting, el('a', { href: desk.href + '#queue' }, (n ? n + ' comment' + (n === 1 ? '' : 's') : '') + (n && f ? ', ' : '') + (f ? f + ' note' + (f === 1 ? '' : 's') : '') + ' waiting'));
+        box.appendChild(waiting);
+      }, function () {});
     }
   }
 
@@ -194,7 +221,7 @@
         deskPage(document.getElementById('trowel-desk'));
       }).catch(function (err) { status.textContent = 'Not signed in: ' + err.message + '.'; });
     });
-    add(desk, form, el('p', { 'class': 'quiet' }, 'The token is kept in this browser and sent only to api.github.com. Revoke it on GitHub at any time; signing out here forgets it.'));
+    add(desk, form, el('p', { 'class': 'quiet' }, 'The token is kept in this browser and sent to api.github.com, and to the site’s Gatehouse, which asks GitHub whether it may read the comment queue and keeps nothing. Revoke it on GitHub at any time; signing out here forgets it.'));
   }
 
   function home(desk, key) {
@@ -216,7 +243,227 @@
     out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
     var last = el('p'); last.appendChild(out);
     add(desk, form, last);
+    if (GATE) queueList(desk, key);
     ledgerList(desk, key);
+  }
+
+  // ---- the Gate queue: readers' comments held by the Gatehouse, moderated down a list ----
+  //
+  // Each comment is decided with one key (a approve, x throw away, u undecided), and nothing is written until
+  // "Apply": then every approval goes into ONE commit (the comment files and their Ledger lines), and the
+  // Gatehouse forgets everything decided. Decisions wait in this tab (sessionStorage) until applied.
+
+  var DECIDED = 'tln-gate-decided';
+  function loadDecisions() { try { return JSON.parse(sessionStorage.getItem(DECIDED) || '{}'); } catch (e) { return {}; } }
+  function saveDecisions(d) { try { sessionStorage.setItem(DECIDED, JSON.stringify(d)); } catch (e) {} }
+
+  function when(t) { return String(t).slice(0, 16).replace('T', ' '); }
+  // "/e/a-name-is-enough/" reads as "a name is enough".
+  function pageName(c) {
+    var slug = String(c.page || '').split('/').filter(Boolean).pop();
+    try { slug = decodeURIComponent(slug || ''); } catch (e) {}
+    return slug ? slug.replace(/-/g, ' ') : 'page ' + c.post;
+  }
+
+  // Signs worth a glance, shown beside each comment; none of them decides anything.
+  function signals(c, all) {
+    var out = [];
+    var links = (c.body.match(/https?:\/\/|www\./gi) || []).length;
+    if (links) out.push([links + (links === 1 ? ' link' : ' links'), 'Web addresses in the text']);
+    if (/https?:|www\.|\.(com|net|ru|xyz)\b/i.test(c.author)) out.push(['address as name', 'The name given looks like a web address']);
+    var same = all.filter(function (o) { return o !== c && o.body.trim() === c.body.trim(); }).length;
+    if (same) out.push(['repeated ×' + (same + 1), 'The same text was sent ' + (same + 1) + ' times']);
+    if (c.body.length > 2000) out.push(['long', c.body.length + ' characters']);
+    var letters = c.body.replace(/[^A-Za-z]/g, '');
+    if (letters.length > 20 && letters === letters.toUpperCase()) out.push(['shouting', 'All in capitals']);
+    return out;
+  }
+
+  function queueList(desk, key) {
+    var section = el('section', { 'class': 'trowel-queue', id: 'queue' });
+    var heading = el('h2', {}, 'Comments waiting');
+    var bar = el('p', { 'class': 'gq-bar' });
+    var apply = el('button', { type: 'button', disabled: '' }, 'Apply');
+    var allOk = el('button', { type: 'button', title: 'Mark every undecided comment approved (Shift-A)' }, 'Approve the rest');
+    var status = el('span', { 'class': 'quiet', role: 'status' }, 'Asking the Gatehouse…');
+    add(bar, apply, document.createTextNode(' '), allOk, document.createTextNode(' '), status);
+    var list = el('ol', { 'class': 'gq plain' });
+    var keys = el('p', { 'class': 'quiet gq-keys' }, 'Keys: j / k move · a approve · x throw away · u undecided · e edit · Shift-A approve the rest · Enter apply');
+    add(section, heading, bar, list, keys);
+    desk.appendChild(section);
+
+    var items = [], rows = [], at = 0, decided = loadDecisions(), notes = el('ul', { 'class': 'plain' });
+
+    gateAsk(key, 'queue').then(function (q) {
+      items = q.comments;
+      Object.keys(decided).forEach(function (id) { if (!items.some(function (c) { return c.id === id; })) delete decided[id]; });
+      items.forEach(function (c) { var row = waitingRow(c); rows.push(row); list.appendChild(row); });
+      refresh();
+      if (rows.length) focus(0);
+      if (q.feedback.length) {
+        add(section, el('h2', {}, 'Feedback notes'), notes);
+        q.feedback.forEach(function (f) { notes.appendChild(feedbackNote(key, f)); });
+      }
+    }, function (err) { status.textContent = 'Could not read the queue: ' + err.message + '.'; });
+
+    function waitingRow(c) {
+      var li = el('li', { 'class': 'gq-item', tabindex: '-1', 'data-id': c.id });
+      var meta = el('p', { 'class': 'gq-meta' });
+      var mark = el('span', { 'class': 'gq-mark', 'aria-hidden': 'true' });
+      var yes = el('button', { type: 'button', 'class': 'gq-yes', title: 'Approve (a)' }, '✓');
+      var no = el('button', { type: 'button', 'class': 'gq-no', title: 'Throw away (x)' }, '✗');
+      add(meta, yes, no, mark, el('strong', {}, c.author), document.createTextNode(' on '),
+        el('a', { href: SITE.href.replace(/\/$/, '') + (c.page || '/id/' + c.post + '/'), target: '_blank', rel: 'noopener', title: c.page || '' }, pageName(c)),
+        el('span', { 'class': 'ctx', title: c.t }, ' ' + when(c.t)));
+      signals(c, items).forEach(function (s) { meta.appendChild(el('span', { 'class': 'gq-flag', title: s[1] }, s[0])); });
+      var body = el('p', { 'class': 'gq-body' }, c.body);
+      add(li, meta, c.anchor && c.anchor.exact ? el('p', { 'class': 'quoted' }, '“' + c.anchor.exact + '”') : null, body);
+      yes.addEventListener('click', function () { focus(rows.indexOf(li)); decide('approve'); });
+      no.addEventListener('click', function () { focus(rows.indexOf(li)); decide('drop'); });
+      li.addEventListener('click', function (e) { if (!e.target.closest('a, button, textarea')) focus(rows.indexOf(li)); });
+      li.item = c; li.body = body;
+      return li;
+    }
+
+    function focus(i) {
+      if (!rows.length) return;
+      at = Math.max(0, Math.min(rows.length - 1, i));
+      rows.forEach(function (r, j) { r.classList.toggle('at', j === at); });
+      rows[at].focus({ preventScroll: true });
+      rows[at].scrollIntoView({ block: 'nearest' });
+    }
+
+    function decide(what, next) {
+      var row = rows[at];
+      if (!row) return;
+      if (what) decided[row.item.id] = what; else delete decided[row.item.id];
+      saveDecisions(decided);
+      refresh();
+      if (next !== false && what) focus(at + 1);
+    }
+
+    function refresh() {
+      var ok = 0, drop = 0;
+      rows.forEach(function (r) {
+        var d = decided[r.item.id];
+        r.classList.toggle('approve', d === 'approve');
+        r.classList.toggle('drop', d === 'drop');
+        r.querySelector('.gq-mark').textContent = d === 'approve' ? 'approve · ' : d === 'drop' ? 'throw away · ' : '';
+        if (d === 'approve') ok++; else if (d === 'drop') drop++;
+      });
+      heading.textContent = rows.length ? 'Comments waiting (' + rows.length + ')' : 'Comments waiting';
+      apply.disabled = !(ok + drop);
+      apply.textContent = ok + drop ? 'Apply: ' + [ok ? ok + ' approve' : '', drop ? drop + ' throw away' : ''].filter(Boolean).join(', ') : 'Apply';
+      allOk.hidden = !rows.some(function (r) { return !decided[r.item.id]; });
+      if (!rows.length) status.textContent = 'No comments waiting.';
+      else if (!(ok + drop)) status.textContent = (rows.length - ok - drop) + ' to decide. Nothing is written until Apply.';
+      else status.textContent = (rows.length - ok - drop) + ' undecided.';
+    }
+
+    function edit() {
+      var row = rows[at];
+      if (!row || row.querySelector('textarea')) return;
+      var box = el('textarea', { rows: '5', spellcheck: 'true' });
+      box.value = row.item.body;
+      row.body.replaceWith(box);
+      box.focus();
+      function done(keep) {
+        if (keep && box.value.trim()) row.item.body = box.value.replace(/\r\n/g, '\n').trim();
+        row.body.textContent = row.item.body;
+        box.replaceWith(row.body);
+        focus(at);
+      }
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); done(false); }
+        else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); done(true); }
+        e.stopPropagation();
+      });
+      box.addEventListener('blur', function () { if (box.parentNode) done(true); });
+    }
+
+    function applyAll() {
+      var approved = rows.filter(function (r) { return decided[r.item.id] === 'approve'; }).map(function (r) { return r.item; });
+      var dropped = rows.filter(function (r) { return decided[r.item.id] === 'drop'; }).map(function (r) { return r.item; });
+      if (!approved.length && !dropped.length) return;
+      apply.disabled = allOk.disabled = true;
+      status.textContent = approved.length ? 'Committing ' + approved.length + '…' : 'Telling the Gatehouse…';
+      var write = approved.length ? approveComments(key, approved, 0) : Promise.resolve(null);
+      write.then(function (made) {
+        var ids = approved.concat(dropped).map(function (c) { return c.id; });
+        return gateAsk(key, 'done', { ids: ids }).then(function () { return made; });
+      }).then(function (made) {
+        rows = rows.filter(function (r) {
+          if (!decided[r.item.id]) return true;
+          delete decided[r.item.id]; r.remove(); return false;
+        });
+        saveDecisions(decided);
+        allOk.disabled = false;
+        refresh();
+        status.textContent = (approved.length ? approved.length + ' approved in one commit, live after the next build' : '') +
+          (approved.length && dropped.length ? '; ' : '') + (dropped.length ? dropped.length + ' thrown away' : '') + '. ' + status.textContent;
+        if (made && made.html_url) { status.appendChild(document.createTextNode(' ')); status.appendChild(el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit')); }
+        focus(0);
+      }, function (err) {
+        allOk.disabled = false; refresh();
+        status.textContent = 'Not applied: ' + err.message + '. Your decisions are kept; try Apply again.';
+      });
+    }
+
+    apply.addEventListener('click', applyAll);
+    allOk.addEventListener('click', function () {
+      rows.forEach(function (r) { if (!decided[r.item.id]) decided[r.item.id] = 'approve'; });
+      saveDecisions(decided); refresh();
+    });
+    section.addEventListener('keydown', function (e) {
+      if (e.target.closest('textarea, input') || e.metaKey || e.ctrlKey || e.altKey) return;
+      var k = e.key, used = true;
+      if (k === 'j' || k === 'ArrowDown') focus(at + 1);
+      else if (k === 'k' || k === 'ArrowUp') focus(at - 1);
+      else if (k === 'a') decide('approve');
+      else if (k === 'x' || k === 'Delete' || k === 'Backspace') decide('drop');
+      else if (k === 'u') decide(null, false);
+      else if (k === 'e') edit();
+      else if (k === 'A') allOk.click();
+      else if (k === 'Enter') applyAll();
+      else used = false;
+      if (used) e.preventDefault();
+    });
+  }
+
+  // One commit for a whole batch: each comment's file, as the local service would write it, and a Ledger line each.
+  function approveComments(key, list, tries) {
+    var head, by = key.login, t = new Date().toISOString();
+    return gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
+      head = ref.object.sha;
+      return readFile(key, LEDGER, head);
+    }).then(function (file) {
+      var ledger = file ? file.text : '';
+      if (ledger && !/\n$/.test(ledger)) ledger += '\n';
+      var files = {};
+      list.forEach(function (c) {
+        files[c.path] = '---\n' + c.header + '\n---\n' + c.body.replace(/\r\n/g, '\n').trim() + '\n';
+        ledger += JSON.stringify({ t: t, id: String(c.post), title: c.page || String(c.post), file: c.path, kind: 'comment', by: c.author, via: 'gate', note: 'approved by ' + by }) + '\n';
+      });
+      files[LEDGER] = ledger;
+      var message = list.length === 1 ? 'Gatehouse: comment by ' + list[0].author + ' on ' + (list[0].page || list[0].post)
+        : 'Gatehouse: ' + list.length + ' comments approved\n\n' + list.map(function (c) { return '- ' + c.author + ' on ' + (c.page || c.post); }).join('\n');
+      return commit(key, head, files, message);
+    }).catch(function (err) {
+      if (err.status === 422 && tries < 2) return approveComments(key, list, tries + 1);
+      throw err;
+    });
+  }
+
+  function feedbackNote(key, f) {
+    var li = el('li');
+    var done = el('button', { type: 'button', title: 'Forget this note' }, 'Done');
+    add(li, el('a', { href: SITE.href.replace(/\/$/, '') + f.page, target: '_blank', rel: 'noopener' }, f.page),
+      el('span', { 'class': 'ctx' }, ' ' + (f.name ? f.name + ', ' : '') + when(f.t) + ' '), done, el('p', {}, f.text));
+    done.addEventListener('click', function () {
+      done.disabled = true;
+      gateAsk(key, 'done', { feedback: f.id }).then(function () { li.remove(); }, function () { done.disabled = false; });
+    });
+    return li;
   }
 
   // The latest lines of the Ledger, read from the repository (the Ledger is not published as a page yet).
@@ -364,6 +611,10 @@
   if (desk) deskPage(desk);
   var key = loadKey();
   if (key && key.token) {
+    // Signed in: show what is kept for members (the Projects link, the pages under /o/).
+    document.documentElement.classList.add('signed-in');
+    var reveal = function () { document.querySelectorAll('[data-members-only][hidden]').forEach(function (n) { n.hidden = false; }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mark(key); });
     else mark(key);
   }

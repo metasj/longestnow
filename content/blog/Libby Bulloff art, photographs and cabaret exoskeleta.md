@@ -6,7 +6,6 @@ date: "2012-09-16"
 updated: "2017-03-09"
 tags: ["%a la mod", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/16/libby-bulloff-art-photographs-and-cabaret-exoskeletons/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/16/libby-bulloff-art-photographs-and-cabaret-exoskeletons/"
 ---

@@ -6,7 +6,6 @@ date: "2014-03-02"
 updated: "2017-01-24"
 tags: ["chain-gang", "Glory, glory, glory", "metrics", "poetic justice", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/03/02/womens-public-voice-points-gaps-mary-beards-history/"
 source: "https://archive.blogs.harvard.edu/sj/2014/03/02/womens-public-voice-points-gaps-mary-beards-history/"
 ---

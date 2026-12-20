@@ -5,7 +5,6 @@ slug: "sophisticated-lakeside-swims"
 date: "2003-07-03"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/03/sophisticated-lakeside-swims/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/03/sophisticated-lakeside-swims/"
 ---

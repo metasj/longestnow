@@ -5,7 +5,6 @@ slug: "gratuitous-gaming-2"
 date: "2005-05-24"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/24/gratuitous-gaming-2/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/24/gratuitous-gaming-2/"
 ---

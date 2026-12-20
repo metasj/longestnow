@@ -6,7 +6,6 @@ date: "2003-07-10"
 updated: "2003-07-11"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/10/omniglot/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/10/omniglot/"
 ---

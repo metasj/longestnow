@@ -5,7 +5,6 @@ slug: "footnotes-to-an-afghan-image"
 date: "2011-07-09"
 tags: ["chain-gang", "international", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/07/09/footnotes-to-an-afghan-image/"
 source: "https://archive.blogs.harvard.edu/sj/2011/07/09/footnotes-to-an-afghan-image/"
 ---

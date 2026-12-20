@@ -6,7 +6,6 @@ date: "2012-05-12"
 updated: "2012-05-27"
 tags: ["%a la mod", "fly-by-wire", "null"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/05/12/tracking-local-news-a-case-study/"
 source: "https://archive.blogs.harvard.edu/sj/2012/05/12/tracking-local-news-a-case-study/"
 ---

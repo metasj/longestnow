@@ -5,7 +5,6 @@ slug: "wikimedia-weekly-week"
 date: "2005-02-15"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/15/wikimedia-weekly-week/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/15/wikimedia-weekly-week/"
 ---

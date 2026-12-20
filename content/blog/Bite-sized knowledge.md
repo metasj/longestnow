@@ -5,7 +5,6 @@ slug: "bite-sized-knowledge"
 date: "2005-05-29"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/05/29/bite-sized-knowledge/"
 source: "https://archive.blogs.harvard.edu/sj/2005/05/29/bite-sized-knowledge/"
 ---

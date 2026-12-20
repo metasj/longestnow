@@ -5,7 +5,6 @@ slug: "wikinews-discussion"
 date: "2005-01-30"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/01/30/wikinews-discussion/"
 source: "https://archive.blogs.harvard.edu/sj/2005/01/30/wikinews-discussion/"
 ---

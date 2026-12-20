@@ -4,7 +4,6 @@ title: "Loki’s  time"
 slug: "lokis-time"
 date: "2008-10-21"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/21/lokis-time/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/21/lokis-time/"
 ---

@@ -5,7 +5,6 @@ slug: "wikinews-gets-a-scoop-gets-laid"
 date: "2005-02-17"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/02/17/wikinews-gets-a-scoop-gets-laid/"
 source: "https://archive.blogs.harvard.edu/sj/2005/02/17/wikinews-gets-a-scoop-gets-laid/"
 ---

@@ -5,7 +5,6 @@ slug: "not-a-paper-of-the-totimorphous-an-audio-l-s"
 date: "2012-09-16"
 tags: ["Blogroll", "indescribable", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/16/not-a-paper-of-the-totimorphous-an-audio-l-s/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/16/not-a-paper-of-the-totimorphous-an-audio-l-s/"
 ---

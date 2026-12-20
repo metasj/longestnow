@@ -5,7 +5,6 @@ slug: "rand-ten-overlooked-intl-security-issues"
 date: "2003-07-11"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/07/11/rand-ten-overlooked-intl-security-issues/"
 source: "https://archive.blogs.harvard.edu/sj/2003/07/11/rand-ten-overlooked-intl-security-issues/"
 ---

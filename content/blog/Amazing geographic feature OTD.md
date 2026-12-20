@@ -5,7 +5,6 @@ slug: "amazing-geographic-feature-otd"
 date: "2010-03-03"
 tags: ["Glory, glory, glory", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/03/03/amazing-geographic-feature-otd/"
 source: "https://archive.blogs.harvard.edu/sj/2010/03/03/amazing-geographic-feature-otd/"
 ---

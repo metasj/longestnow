@@ -5,7 +5,6 @@ slug: "a-shift-in-the-quality-of-transparency"
 date: "2004-02-25"
 tags: ["metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/02/25/a-shift-in-the-quality-of-transparency/"
 source: "https://archive.blogs.harvard.edu/sj/2004/02/25/a-shift-in-the-quality-of-transparency/"
 ---

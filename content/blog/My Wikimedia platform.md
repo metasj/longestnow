@@ -6,7 +6,6 @@ date: "2009-07-30"
 updated: "2009-08-01"
 tags: ["chain-gang", "international", "popular demand", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2009/07/30/my-wikimedia-platform/"
 source: "https://archive.blogs.harvard.edu/sj/2009/07/30/my-wikimedia-platform/"
 ---

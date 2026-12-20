@@ -5,7 +5,6 @@ slug: "trap-her-keep-her"
 date: "2012-10-17"
 tags: ["%a la mod", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/10/17/trap-her-keep-her/"
 source: "https://archive.blogs.harvard.edu/sj/2012/10/17/trap-her-keep-her/"
 ---

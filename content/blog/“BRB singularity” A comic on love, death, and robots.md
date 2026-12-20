@@ -5,7 +5,6 @@ slug: "brb-singularity-a-comic-on-love-death-and-robots"
 date: "2014-02-24"
 tags: ["%a la mod", "chain-gang", "Glory, glory, glory", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2014/02/24/brb-singularity-a-comic-on-love-death-and-robots/"
 source: "https://archive.blogs.harvard.edu/sj/2014/02/24/brb-singularity-a-comic-on-love-death-and-robots/"
 ---

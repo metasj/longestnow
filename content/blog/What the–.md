@@ -5,7 +5,6 @@ slug: "what-the"
 date: "2005-03-09"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/09/what-the/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/09/what-the/"
 ---

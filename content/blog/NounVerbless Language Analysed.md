@@ -5,7 +5,6 @@ slug: "nounverbless-language-analysed"
 date: "2004-01-09"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/09/nounverbless-language-analysed/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/09/nounverbless-language-analysed/"
 ---

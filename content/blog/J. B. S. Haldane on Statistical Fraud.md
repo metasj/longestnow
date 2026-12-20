@@ -5,7 +5,6 @@ slug: "j-b-s-haldane-on-statistical-fraud"
 date: "2012-03-09"
 tags: ["chain-gang", "metrics", "popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/03/09/j-b-s-haldane-on-statistical-fraud/"
 source: "https://archive.blogs.harvard.edu/sj/2012/03/09/j-b-s-haldane-on-statistical-fraud/"
 ---

@@ -5,7 +5,6 @@ slug: "perecs-valenes-dreams-life-a-users-manuals-story-concept-hoard"
 date: "2019-01-02"
 tags: ["%a la mod", "Glory, glory, glory", "ideonomy", "Seraphic"]
 author: "sj"
-comments: "closed"
 wp_path: "/2019/01/02/perecs-valenes-dreams-life-a-users-manuals-story-concept-hoard/"
 source: "https://archive.blogs.harvard.edu/sj/2019/01/02/perecs-valenes-dreams-life-a-users-manuals-story-concept-hoard/"
 ---

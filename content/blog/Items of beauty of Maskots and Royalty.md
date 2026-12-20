@@ -5,7 +5,6 @@ slug: "items-of-beauty-of-maskots-and-royalty"
 date: "2009-03-22"
 updated: "2023-06-30"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/03/22/items-of-beauty-of-maskots-and-royalty/"
 source: "https://archive.blogs.harvard.edu/sj/2009/03/22/items-of-beauty-of-maskots-and-royalty/"
 ---

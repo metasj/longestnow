@@ -70,6 +70,8 @@ const USAGE = `usage:
   tln adopt <folder> [--base 2000] [--type post]     take in a folder of markdown, remembering its source
   tln sources <folder>                               which adopted pages have changed upstream, or here
   tln write <page> <file> --agent <name>             an LLM edit; hand-kept sections are enforced
+  tln lock <folder> [--short name] [--password ...]  seal a private folder as a password-locked project
+       [--title ...] [--out dir --base url]          a web folder (index.html): its sealed files elsewhere, e.g. R2
   tln user <name> [--roles admin,reviewer,author,editor] [--password ...]
 
   <page> may be a title, an address such as w/mulch, or a number.`;
@@ -136,6 +138,18 @@ const commands = {
     build();
   },
 
+  // Seal a project from a private folder behind a password (lib/lock.js), then build.
+  lock(flags, source) {
+    if (!source) throw new Error('usage: tln lock <folder> [--short name] [--password ...]');
+    return require('../lib/lock').lock(DIR, source, {
+      short: typeof flags.short === 'string' ? flags.short : undefined,
+      password: typeof flags.password === 'string' ? flags.password : undefined,
+      title: typeof flags.title === 'string' ? flags.title : undefined,
+      base: typeof flags.base === 'string' ? flags.base : undefined,
+      out: typeof flags.out === 'string' ? flags.out : undefined,
+    }).then(r => { console.log(`locked ${r.short} into ${path.relative(DIR, r.target)}${r.files ? ` (${r.files} files, ${Math.round(r.bytes / 1e6)} MB sealed into ${r.sealedDir})` : ''}; the password is kept in data/locks.json`); build(); });
+  },
+
   user(flags, name) {
     const users = require('../lib/accounts').openAccounts(DIR);
     const password = typeof flags.password === 'string' ? flags.password : undefined;
@@ -151,8 +165,9 @@ if (require.main === module) {
   const [name, ...rest] = flags._;
   if (!commands[name]) console.log(USAGE);
   else {
-    try { commands[name](flags, ...rest); }
-    catch (err) { console.error(`error: ${err.message}`); process.exit(1); }
+    const fail = err => { console.error(`error: ${err.message}`); process.exit(1); };
+    try { Promise.resolve(commands[name](flags, ...rest)).catch(fail); }
+    catch (err) { fail(err); }
   }
 }
 

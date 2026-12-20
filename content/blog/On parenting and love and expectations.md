@@ -6,7 +6,6 @@ date: "2011-01-13"
 updated: "2013-03-30"
 tags: ["%a la mod", "fly-by-wire", "metrics"]
 author: "sj"
-comments: "closed"
 wp_path: "/2011/01/13/on-parenting-and-love-and-expectations/"
 source: "https://archive.blogs.harvard.edu/sj/2011/01/13/on-parenting-and-love-and-expectations/"
 ---

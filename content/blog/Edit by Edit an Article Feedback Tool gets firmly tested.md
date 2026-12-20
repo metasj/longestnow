@@ -6,7 +6,6 @@ date: "2013-02-02"
 updated: "2013-02-03"
 tags: ["%a la mod", "chain-gang", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/02/02/edit-by-edit-an-article-feedback-tool-gets-firmly-tested/"
 source: "https://archive.blogs.harvard.edu/sj/2013/02/02/edit-by-edit-an-article-feedback-tool-gets-firmly-tested/"
 ---

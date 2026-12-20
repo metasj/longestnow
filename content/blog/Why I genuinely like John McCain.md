@@ -5,7 +5,6 @@ slug: "when-photo-credits-go-bad"
 date: "2008-10-17"
 tags: ["fly-by-wire", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/17/when-photo-credits-go-bad/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/17/when-photo-credits-go-bad/"
 ---

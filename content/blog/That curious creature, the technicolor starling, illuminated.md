@@ -5,7 +5,6 @@ slug: "that-curious-creature-the-technicolor-starling-illuminated"
 date: "2013-10-22"
 tags: ["Glory, glory, glory", "indescribable", "zyzzylvania"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/10/22/that-curious-creature-the-technicolor-starling-illuminated/"
 source: "https://archive.blogs.harvard.edu/sj/2013/10/22/that-curious-creature-the-technicolor-starling-illuminated/"
 ---

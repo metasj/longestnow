@@ -6,7 +6,6 @@ date: "2013-03-28"
 updated: "2013-03-29"
 tags: ["Aasw", "chain-gang", "indescribable", "international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/03/28/genius-and-the-soil-inspired-by-aaron-thoughts-from-me-mako-jwyg/"
 source: "https://archive.blogs.harvard.edu/sj/2013/03/28/genius-and-the-soil-inspired-by-aaron-thoughts-from-me-mako-jwyg/"
 ---

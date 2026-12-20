@@ -5,7 +5,6 @@ slug: "failure-modes"
 date: "2004-06-26"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/06/26/failure-modes/"
 source: "https://archive.blogs.harvard.edu/sj/2004/06/26/failure-modes/"
 ---

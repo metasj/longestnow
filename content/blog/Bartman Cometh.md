@@ -6,7 +6,6 @@ date: "2003-10-15"
 updated: "2003-10-16"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/15/bartman-cometh/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/15/bartman-cometh/"
 ---

@@ -5,7 +5,6 @@ slug: "seigenthaler-and-wales-square-off-on-cnn"
 date: "2005-12-05"
 tags: ["poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/12/05/seigenthaler-and-wales-square-off-on-cnn/"
 source: "https://archive.blogs.harvard.edu/sj/2005/12/05/seigenthaler-and-wales-square-off-on-cnn/"
 ---

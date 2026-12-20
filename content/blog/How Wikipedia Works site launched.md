@@ -5,7 +5,6 @@ slug: "how-wikipedia-works-site-launched"
 date: "2008-10-01"
 updated: "2008-10-08"
 author: "sj"
-comments: "closed"
 wp_path: "/2008/10/01/how-wikipedia-works-site-launched/"
 source: "https://archive.blogs.harvard.edu/sj/2008/10/01/how-wikipedia-works-site-launched/"
 ---

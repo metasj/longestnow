@@ -6,7 +6,6 @@ date: "2004-05-27"
 updated: "2014-12-02"
 tags: ["indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/05/27/channels-of-digestion/"
 source: "https://archive.blogs.harvard.edu/sj/2004/05/27/channels-of-digestion/"
 ---

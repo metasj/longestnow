@@ -5,7 +5,6 @@ slug: "transparency-and-accountability"
 date: "2006-09-06"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/09/06/transparency-and-accountability/"
 source: "https://archive.blogs.harvard.edu/sj/2006/09/06/transparency-and-accountability/"
 ---

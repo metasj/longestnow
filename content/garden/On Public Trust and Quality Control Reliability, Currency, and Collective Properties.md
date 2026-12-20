@@ -6,7 +6,6 @@ date: "2005-06-22"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/ontrust/"
 source: "https://archive.blogs.harvard.edu/sj/ontrust/"
 ---

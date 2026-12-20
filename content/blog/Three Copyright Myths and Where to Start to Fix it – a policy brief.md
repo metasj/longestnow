@@ -5,7 +5,6 @@ slug: "three-copyright-myths-and-where-to-start-to-fix-it-a-policy-brief"
 date: "2012-11-20"
 tags: ["citation needed", "Glory, glory, glory", "international", "meta", "metrics", "Not so popular", "Rogue content editor", "wikipedia"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/20/three-copyright-myths-and-where-to-start-to-fix-it-a-policy-brief/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/20/three-copyright-myths-and-where-to-start-to-fix-it-a-policy-brief/"
 ---

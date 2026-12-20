@@ -5,7 +5,6 @@ slug: "wikipedia-deathwatch-andrea-dworkin-practice-makes-perfect"
 date: "2005-04-12"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/12/wikipedia-deathwatch-andrea-dworkin-practice-makes-perfect/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/12/wikipedia-deathwatch-andrea-dworkin-practice-makes-perfect/"
 ---

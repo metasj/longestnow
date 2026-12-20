@@ -5,7 +5,6 @@ slug: "boston-cyberarts-2005"
 date: "2005-04-21"
 tags: ["popular demand"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/04/21/boston-cyberarts-2005/"
 source: "https://archive.blogs.harvard.edu/sj/2005/04/21/boston-cyberarts-2005/"
 ---

@@ -5,7 +5,6 @@ slug: "technorati-goes-global"
 date: "2005-03-29"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/03/29/technorati-goes-global/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/29/technorati-goes-global/"
 ---

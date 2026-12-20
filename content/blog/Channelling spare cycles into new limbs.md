@@ -5,7 +5,6 @@ slug: "channelling-spare-cycles-into-new-limbs"
 date: "2003-10-20"
 tags: ["chain-gang"]
 author: "sj"
-comments: "closed"
 wp_path: "/2003/10/20/channelling-spare-cycles-into-new-limbs/"
 source: "https://archive.blogs.harvard.edu/sj/2003/10/20/channelling-spare-cycles-into-new-limbs/"
 ---

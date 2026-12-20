@@ -5,7 +5,6 @@ slug: "the-lightness-of-touch"
 date: "2007-09-27"
 tags: ["Glory, glory, glory"]
 author: "sj"
-comments: "closed"
 wp_path: "/2007/09/27/the-lightness-of-touch/"
 source: "https://archive.blogs.harvard.edu/sj/2007/09/27/the-lightness-of-touch/"
 ---

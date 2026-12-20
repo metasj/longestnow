@@ -6,7 +6,6 @@ date: "2005-08-02"
 updated: "2005-08-03"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/08/02/ward-arrives-tomorrow/"
 source: "https://archive.blogs.harvard.edu/sj/2005/08/02/ward-arrives-tomorrow/"
 ---

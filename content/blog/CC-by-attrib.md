@@ -5,7 +5,6 @@ slug: "cc-by-attrib"
 date: "2004-08-04"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/08/04/cc-by-attrib/"
 source: "https://archive.blogs.harvard.edu/sj/2004/08/04/cc-by-attrib/"
 ---

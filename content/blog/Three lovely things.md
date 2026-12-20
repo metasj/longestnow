@@ -6,7 +6,6 @@ date: "2010-08-21"
 updated: "2010-08-22"
 tags: ["Glory, glory, glory", "international", "poetic justice"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/08/21/two-lovely-things/"
 source: "https://archive.blogs.harvard.edu/sj/2010/08/21/two-lovely-things/"
 ---

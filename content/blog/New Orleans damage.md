@@ -5,7 +5,6 @@ slug: "new-orleans-damage"
 date: "2005-11-08"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2005/11/08/new-orleans-damage/"
 source: "https://archive.blogs.harvard.edu/sj/2005/11/08/new-orleans-damage/"
 ---

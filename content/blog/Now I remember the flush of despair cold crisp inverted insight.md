@@ -5,7 +5,6 @@ slug: "now-i-remember-the-flush-of-despair"
 date: "2013-01-27"
 tags: ["Aasw", "knowledge", "meta"]
 author: "sj"
-comments: "closed"
 wp_path: "/2013/01/27/now-i-remember-the-flush-of-despair/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/27/now-i-remember-the-flush-of-despair/"
 ---

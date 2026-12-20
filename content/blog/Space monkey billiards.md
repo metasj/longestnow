@@ -5,7 +5,6 @@ slug: "space-monkey-billiards"
 date: "2010-10-20"
 tags: ["chain-gang", "indescribable"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/10/20/space-monkey-billiards/"
 source: "https://archive.blogs.harvard.edu/sj/2010/10/20/space-monkey-billiards/"
 ---

@@ -6,7 +6,6 @@ date: "2010-09-01"
 updated: "2010-09-10"
 tags: ["chain-gang", "indescribable", "metrics", "Not so popular", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2010/09/01/new-photos-york-style/"
 source: "https://archive.blogs.harvard.edu/sj/2010/09/01/new-photos-york-style/"
 ---

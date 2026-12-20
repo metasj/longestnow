@@ -5,7 +5,6 @@ slug: "jerry-for-ohio"
 date: "2004-01-31"
 tags: ["%a la mod"]
 author: "sj"
-comments: "closed"
 wp_path: "/2004/01/31/jerry-for-ohio/"
 source: "https://archive.blogs.harvard.edu/sj/2004/01/31/jerry-for-ohio/"
 ---

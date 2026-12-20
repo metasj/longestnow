@@ -4,7 +4,6 @@ title: "Japanese young’uns freebasing refined sugar"
 slug: "japanese-younguns-freebasing-refined-sugar"
 date: "2009-04-24"
 author: "sj"
-comments: "closed"
 wp_path: "/2009/04/24/japanese-younguns-freebasing-refined-sugar/"
 source: "https://archive.blogs.harvard.edu/sj/2009/04/24/japanese-younguns-freebasing-refined-sugar/"
 ---

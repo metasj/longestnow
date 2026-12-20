@@ -6,7 +6,6 @@ date: "2012-11-20"
 updated: "2018-05-06"
 tags: ["international", "meta", "poetic justice", "SJ"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/11/20/on-the-benefit-of-passion-focus-poise-wit-for-sebastian/"
 source: "https://archive.blogs.harvard.edu/sj/2012/11/20/on-the-benefit-of-passion-focus-poise-wit-for-sebastian/"
 ---

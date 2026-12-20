@@ -6,7 +6,6 @@ date: "2005-06-23"
 type: "note"
 author: "sj"
 llm: "closed"
-comments: "closed"
 wp_path: "/wikis-information-communities-and-feedback-loops/"
 source: "https://archive.blogs.harvard.edu/sj/wikis-information-communities-and-feedback-loops/"
 ---

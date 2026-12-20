@@ -6,7 +6,6 @@ date: "2006-09-02"
 updated: "2006-09-03"
 tags: ["international"]
 author: "sj"
-comments: "closed"
 wp_path: "/2006/09/02/at-the-crossroads/"
 source: "https://archive.blogs.harvard.edu/sj/2006/09/02/at-the-crossroads/"
 ---

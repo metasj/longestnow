@@ -5,7 +5,6 @@ slug: "move-over-makmende-aki-ra-is-love"
 date: "2012-09-25"
 tags: ["fly-by-wire", "indescribable", "international", "null", "Too weird for fiction"]
 author: "sj"
-comments: "closed"
 wp_path: "/2012/09/25/move-over-makmende-aki-ra-is-love/"
 source: "https://archive.blogs.harvard.edu/sj/2012/09/25/move-over-makmende-aki-ra-is-love/"
 ---
