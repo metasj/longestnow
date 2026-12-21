@@ -2,7 +2,7 @@
 
 The one page to open first. It says where things stand, holds the **one open-tasks checklist** that every thread shares, and tells SJK how to work with many small threads without losing the thread. For the code itself (where to look, function and test catalog) see [code-state.md](code-state.md). Sections that grow past a screen or two move out to `docs/state/<name>.md` and leave a three-line summary and a link behind.
 
-Last touched: 2026-12-20. Keep this line honest; change it with every edit.
+Last touched: 2026-12-21. Keep this line honest; change it with every edit.
 
 ## Where we are
 
@@ -51,6 +51,8 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-22 G · Friends' feed: first run on the Mac or Actions to discover feeds · S · SJK
 - [ ] T-23 A · Build `bin/code-catalog.js` (regenerates the code-state catalog) and `bin/rewrite.js` (cheap prompt rewriter, sketched in code-state.md) · M · thread (Sonnet)
 - [ ] T-24 F · Edit suggestions stage 1 (SJK approved 2026-12-20) · M · thread
+- [x] T-25 G · Level 6 puzzles: *mirror* kind (Turnover) and *gusty* saddles; rubric 1 to 6 · S · thread · 2026-12-21
+- [x] T-26 A · Unblock deploys: `.gitignore` `/data/` (Bongard data was hidden), service test makes its own folder · S · thread · 2026-12-21
 
 ### Done
 

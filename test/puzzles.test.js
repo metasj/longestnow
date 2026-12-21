@@ -47,7 +47,7 @@ test('a pass is signed, short-lived, and not valid in the first moments after it
 test('dealing at random reaches every kind', () => {
   const seen = new Set();
   for (let i = 0; i < 200; i++) seen.add(puzzles.deal(SECRET).kind);
-  assert.deepStrictEqual([...seen].sort(), ['cube', 'odd', 'peak', 'saddle', 'spark']);
+  assert.deepStrictEqual([...seen].sort(), ['cube', 'mirror', 'odd', 'peak', 'saddle', 'spark']);
 });
 
 test('the picture is a short strip, and the question in words is dealt only when asked for', () => {
@@ -61,19 +61,19 @@ test('the picture is a short strip, and the question in words is dealt only when
   assert.strictEqual(puzzles.judge(SECRET, { token: dealt.token, x: 5, y: 5 }, 2000).verdict, 'invalid', 'a click does not answer a question in words');
 });
 
-test('every puzzle carries a difficulty from 1 to 5, and dealing covers a range of them', () => {
+test('every puzzle carries a difficulty from 1 to 6, and dealing covers a range of them', () => {
   const seen = new Set();
   for (const kind of [...Object.keys(puzzles.KINDS), 'word']) {
     const levels = new Set();
     for (let seed = 1; seed <= 200; seed++) {
       const { level } = puzzles.sample(puzzles.seeded(seed), kind);
-      assert.ok(Number.isInteger(level) && level >= 1 && level <= 5, `${kind} seed ${seed}: level ${level}`);
+      assert.ok(Number.isInteger(level) && level >= 1 && level <= puzzles.TOP, `${kind} seed ${seed}: level ${level}`);
       levels.add(level); seen.add(level);
     }
-    assert.ok(kind === 'saddle' || levels.size >= 2, `${kind} should not always be the same difficulty`);
+    assert.ok(levels.size >= 2, `${kind} should not always be the same difficulty`);
     assert.ok(puzzles.RUBRIC[kind], `${kind} has a line in the rubric`);
   }
-  assert.deepStrictEqual([...seen].sort(), [1, 2, 3, 4, 5]);
+  assert.deepStrictEqual([...seen].sort(), [1, 2, 3, 4, 5, 6]);
   const dealt = puzzles.deal(SECRET, { rnd: puzzles.seeded(9), kind: 'cube', now: 1000 });
   assert.ok(Number.isInteger(dealt.level), 'the level travels with the dealt puzzle');
 });
@@ -109,4 +109,22 @@ test('the question in words fits one line, so the puzzle stays two lines tall', 
     assert.ok(q.short.length <= 44, q.short);   // about 250px at the size shown, in a 261px column
     assert.ok(q.short.endsWith(q.ask.match(/^Of the words (.+?): /)[1]));
   }
+});
+
+test('the mirror puzzle: exactly one shape is turned over, and the rest are only turned', () => {
+  // Signed area tells a shape from its mirror image, whatever the turn.
+  const area = d => { const p = d.slice(1, -1).split('L').map(q => q.split(' ').map(Number)); let a = 0; p.forEach(([x, y], i) => { const [u, v] = p[(i + 1) % p.length]; a += x * v - u * y; }); return a; };
+  for (let seed = 1; seed <= 150; seed++) {
+    const q = puzzles.sample(puzzles.seeded(seed), 'mirror');
+    const signs = [...q.svg.matchAll(/d="(M[^"]+Z)"/g)].map(m => Math.sign(area(m[1])));
+    assert.strictEqual(signs.length, 5);
+    assert.strictEqual(new Set(signs).size, 2);
+    assert.ok([1, 4].includes(signs.filter(x => x === signs[0]).length), `seed ${seed}: one and only one is mirrored`);
+  }
+});
+
+test('level 6 is reached by the hardest kinds, and only by them', () => {
+  const sixes = new Set();
+  for (const kind of Object.keys(puzzles.KINDS)) for (let seed = 1; seed <= 300; seed++) if (puzzles.sample(puzzles.seeded(seed), kind).level === 6) sixes.add(kind);
+  assert.deepStrictEqual([...sixes].sort(), ['mirror', 'saddle']);
 });

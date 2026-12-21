@@ -269,8 +269,8 @@
       // In words, one short line; the whole question is read aloud and shown on hover, with the level.
       ask.textContent = !dealt ? 'No puzzle could be loaded.' : words && dealt.short ? dealt.short : dealt.ask;
       ask.removeAttribute('title'); ask.removeAttribute('aria-label');
-      if (words && dealt.short) { ask.title = dealt.ask + (dealt.level ? ' (Difficulty ' + dealt.level + ' of 5.)' : ''); ask.setAttribute('aria-label', dealt.ask); }
-      else if (dealt && dealt.level) ask.appendChild(el('span', { 'class': 'level', title: 'Difficulty, from 1 to 5' }, ' (' + dealt.level + ')'));
+      if (words && dealt.short) { ask.title = dealt.ask + (dealt.level ? ' (Difficulty ' + dealt.level + ' of 6.)' : ''); ask.setAttribute('aria-label', dealt.ask); }
+      else if (dealt && dealt.level) ask.appendChild(el('span', { 'class': 'level', title: 'Difficulty, from 1 to 6' }, ' (' + dealt.level + ')'));
       another.textContent = words ? '\u21bb' : '\u21bb another'; another.title = 'Another puzzle';
       swap.textContent = words ? 'picture' : 'in words'; swap.title = words ? 'A picture puzzle instead' : 'A question in words instead';
       ring = el('span', { 'class': 'ring' }); mark = el('span', { 'class': 'mark' });

@@ -87,15 +87,17 @@ a puzzle.
 - **Where:** `lib/puzzles.js` (kinds, sealing, judging), dealt by `lib/service.js`; tests in
   `test/puzzles.test.js`.
 - **Kinds:** *odd* (one shape faces the other way), *peak* (a summit among contours), *saddle* (a
-  saddle in a flow field), *cube* (a named colour), *spark* (the peak of a noisy sparkline), and
+  saddle in a flow field, now and then a *gusty* one whose arrows are jostled off true), *mirror* (five
+  turned F shapes, one also turned over: a *Turnover*), *cube* (a named colour), *spark* (the peak of a noisy sparkline), and
   *word*, a typed answer for readers who cannot see the pictures (patterns *byPosition*,
   *byLetter*, alphabetical). The word puzzle is two lines tall: a short question with its words
   (the whole sentence is read aloud and shown on hover), then the answer box. Enter drops the same
   circle a click leaves on a picture; it turns to a tick when right and shakes when wrong.
-- **Difficulty rubric:** every puzzle reports a level from 1 (a glance) to 5 (a real look), shown
+- **Difficulty rubric:** every puzzle reports a level from 1 (a glance) to 6 (a hard look), shown
   after a picture's question as "(3)", and on hover for the word puzzle. 1: named outright or different at a glance; 2: one comparison;
   3: the picture must be read; 4: a pattern must be inferred; 5: inference plus a small target or
-  low contrast. Per-kind rules are in `RUBRIC` in `lib/puzzles.js`.
+  low contrast, or turning a shape in the mind; 6: two of those at once (a small Turnover, a gusty
+  saddle with a small target). Per-kind rules are in `RUBRIC` in `lib/puzzles.js`.
 - **Status:** live.
 
 ## Clip
@@ -415,13 +417,13 @@ pages; the archive never held commenters' email addresses.
 | Calendar band | faint wash on every third row | Calendar |
 | Carry | sound that follows from page to page | Sound |
 | Clip | word-break snippets | Clip |
-| cube, odd, peak, saddle, spark, word | puzzle kinds | Captcha puzzles |
+| cube, mirror, odd, peak, saddle, spark, word | puzzle kinds | Captcha puzzles |
 | Cues | faint sounds for changed settings | Cues |
 | Curator | site host and search | Curator |
 | Day sway | part of the Year wheel | Almanac |
 | Day wheel | logo hue, one turn in 23 hours | Almanac |
 | Dials | Theme, Columns, Text buttons | Dials |
-| Difficulty rubric | puzzle levels 1 to 5 | Captcha puzzles |
+| Difficulty rubric | puzzle levels 1 to 6 | Captcha puzzles |
 | Drift | levels that wander | Sound |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
 | Faces | the text's typeface choice | Sensorium |
@@ -442,6 +444,7 @@ pages; the archive never held commenters' email addresses.
 | Gate queue | comments waiting, on the Trowel desk | Gatehouse |
 | Gatehouse | comments on the static site | Gatehouse |
 | Glossary | the wiki page of names | Glossary (the wiki page) |
+| Gusty | a saddle puzzle with jostled arrows | Captcha puzzles |
 | Held edit | editing one's own waiting comment | Gatehouse |
 | Hold | gathering problems for an umbrella | Bongard Atlas |
 | Kinship | likeness between two problems | Bongard Atlas |
@@ -486,6 +489,7 @@ pages; the archive never held commenters' email addresses.
 | Tally Worker | counter for the static site | Tally |
 | Trowel | admin's in-browser editor | Trowel |
 | Trowel desk | the /trowel/ page | Trowel |
+| Turnover | the mirror puzzle's flipped shape | Captcha puzzles |
 | Trowel key | stored admin sign-in | Trowel |
 | Trowel mark | edit link and admin line | Trowel |
 | Umbrella | a problem over problems | Bongard Atlas |

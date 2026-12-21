@@ -26,7 +26,7 @@ The open door for files. Whatever is dropped into the `barn` folder beside the s
 
 ## Captcha puzzles
 
-The small pictures a commenter answers with one click instead of proving their humanity to a stranger's satisfaction: a shape facing the wrong way, a single summit, a still point in a field of arrows, a cube of a named colour. Each says how hard it is, from one to five, and any of them can be swapped for a plain question in words.
+The small pictures a commenter answers with one click instead of proving their humanity to a stranger's satisfaction: a shape facing the wrong way, a single summit, a still point in a field of arrows, a cube of a named colour, a *Turnover* (one shape among five that has been flipped, not merely spun), and, on gusty days, arrows jostled off their course. Each says how hard it is, from one to six, and any of them can be swapped for a plain question in words.
 
 ## Curator
 
