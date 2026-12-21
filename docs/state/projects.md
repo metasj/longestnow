@@ -1,10 +1,12 @@
 # Projects (`/o/`) and Web that was
-Back to [state](../state.md). Spec: `docs/projects.md`. See also [bongard](bongard.md).
+Back to [state](../state.md). Spec: `docs/projects.md`. See also [bongard](bongard.md), [gatehouse](gatehouse.md).
 
-- Layout: `content/projects/<short>/index.md` plus files, served at `/o/<short>/`; `lib/projects.js`, `theme/projects.css`, `_template`. Search reads `out/o/projects.json`.
-- Stubs (status: in preparation): bagel, leopard, publicai, wcp, waikiki, wikiusa, ideonomy, silk. Sources go in `~/Work/longestnow/projects/` (T-16).
-- Members gate: projects show only to Trowel-signed-in readers, noindex, soft hide only (repo is public). `site.json "projects":"public"` lifts it. Planned stage gate: stub/start/C/B/A/good/featured.
-- Locks: `node bin/tln.js lock <folder> --short x --password ...` seals into `locked.json`; web-folder locks use `theme/lock-sw.js`. Last Chance to See (712 MB) goes to Cloudflare R2 (T-17). Its public page `content/projects/last-chance/index.md` (context, background, since then, footnotes, related) was written 2026-12-21 and shows "Not yet sealed" until SJK runs the lock; `tln lock` keeps a hand-written public page (`locked: site`).
-- Web that was: `/o/webthatwas/<name>/`. googlish (2003 capture) and OVPC (velociraptorz.org, 18 pages, cleaned by `ovpc/clean.py`) done. Store links point at `/x/` until a shop exists (T-20). web.archive.org is blocked in the cloud; SJK fetches on the Mac.
+- Layout: `content/projects/<short>/index.md` plus files, served at `/o/<short>/`; `lib/projects.js`, `theme/projects.css`, `_template`. Search reads `out/o/projects.json`. Project pages get Marginalia (margin notes) and Quill.
+- Folders now: bagel, bongard, ideonomy, last-chance, leopard, longestnow, longnow, publicai, silk, waikiki, wcp, webthatwas, wikiusa. Stubs are `status: in preparation`. Source drafts go in `~/Work/longestnow/projects/` (exists; one folder so far, `exchange-zazzle`).
+- Members gate: projects show only to Trowel-signed-in readers, noindex, soft hide (the repo is public). `site.json "projects":"public"` lifts it. Planned, not built: stage gate stub/start/C/B/A/good/featured.
+- Locks: `node bin/tln.js lock <folder> --short x --password ...` seals into `locked.json`; web-folder locks serve through `theme/lock-sw.js`; the lock box was restyled and shows "Open it" or "Not yet sealed" on a hand-written `locked: site` page. Re-locks are incremental (unchanged files keep names; password and `--base` remembered); `bin/r2-upload.sh` uses `rclone sync` to remote `r2`.
+- Last Chance to See: public page `content/projects/last-chance/index.md`, 712 MB sealed on Cloudflare R2, committed fc5e323, works. Its source `~/Work/last-chance/web` is read-only to Claude; edits go to SJK as a perl one-liner.
+- Web that was: `/o/webthatwas/<name>/`: googlish (2003 capture) and OVPC (velociraptorz.org, 18 pages, via `ovpc/clean.py`, square logo, store links to `/exchange/`). web.archive.org is blocked in the cloud, so SJK fetches on the Mac.
 - Dashboards: longnow and longestnow snapshots 2026-12-20.
-- Exchange (lane D): see `/swag-shop.md` in memory and the prototype in `shop/`; T-19.
+- Exchange (lane D): spec and prototype in `shop/`, memory `/swag-shop.md`; Zazzle store zazzle.com/store/longestnow is wired into Curator errands (`content/curator/errands.json`).
+- Pending decision: flatten project folders (T-32, awaiting SJ's go in the OVPC thread).

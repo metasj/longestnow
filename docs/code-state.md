@@ -22,7 +22,7 @@ Never touch: `out/`, `out.next/`, `data/`, `node_modules/`, raw archive. Never r
 | Page layout, sidebar, head, footer | `lib/render.js` (`emit`) | `theme/style.css`, `theme/site.js` | `test/core.test.js` |
 | Colours, palettes, logo drift | `theme/almanac.js`, `theme/palettes.js` | `theme/style.css` (`--ln-*`, `--sx-*`) | `test/almanac.test.js`, `test/sensorium.test.js` |
 | Sound, cues, frisson | `theme/sound.js`, `theme/sensorium.js` | `lib/sensorium.js` | `test/sensorium.test.js` |
-| Word or visual puzzles (captcha, proof of care) | `lib/puzzles.js` (`word`, `odd`, `peak`, `saddle`, `cube`, `judge`) | puzzle UI inside `theme/site.js`; `bin/tln.js` | `test/puzzles.test.js` |
+| Word or visual puzzles (captcha, proof of care) | `lib/puzzles.js` (`word`, `odd`, `peak`, `saddle`, `mirror`, `cube`, `judge`) | puzzle UI inside `theme/site.js`; `bin/tln.js` | `test/puzzles.test.js` |
 | Comments, moderation queue | `lib/gate.js`, `worker/tally/gate.mjs` | `theme/trowel.js`, `lib/views.js` (`queue`) | `test/gate.test.js` |
 | Quill (admin in-place edits on any project page, queued) | `theme/quill.js`, `theme/suggest.js` (admin mode) | `theme/trowel.js` (`placeOf`), `lib/projects.js` (`copyFiles`) | `test/gate.test.js`, `test/projects.test.js` |
 | Suggestions (reader edits), editing one's held comment | `theme/suggest.js`, `worker/tally/gate.mjs` (`suggest`, `amend`) | `theme/trowel.js` (`approveComments`, `diffOf`), `theme/site.js` (`attachPuzzle`, `shown`) | `test/gate.test.js` |
@@ -31,7 +31,7 @@ Never touch: `out/`, `out.next/`, `data/`, `node_modules/`, raw archive. Never r
 | Renames, aliases, redirects, folds | `lib/core.js` (`splitAlias`, `buildResolver`), `lib/ops.js` (`rename`) | — | `test/fold.test.js`, `test/core.test.js` |
 | `/o/` project pages, Members gate | `lib/projects.js`, `theme/projects.css` | `docs/projects.md`, `site.json` | `test/projects.test.js` |
 | Locks, sealed folders | `lib/lock.js`, `theme/lock.js`, `theme/lock-sw.js` | `bin/r2-upload.sh` | `test/lock.test.js` |
-| Bongard Atlas | `content/projects/bongard/atlas/`, `bin/bongard-*.py` (once applied) | `docs/bongard.md` | `test/bongard.test.js` |
+| Bongard Atlas | `content/projects/bongard/atlas/`, `bin/bongard-*.py`, `bin/arc-data.py` | `docs/bongard.md` | `test/bongard.test.js` |
 | Search and Curator | `lib/search.js`, `theme/curator.js` | `docs/curator.md` | `test/search.test.js` |
 | Visit counter, Feedback box | `lib/tally.js`, `lib/feedback.js`, `worker/tally/*.mjs`, `theme/tally.js`, `theme/feedback.js` | `docs/tally.md` | `test/tally.test.js`, `test/feedback.test.js` |
 | Friends, who's who | `lib/friends.js`, `bin/friends.js`, `bin/whos-who.js`, `content/friends.json` | `.github/workflows/friends.yml` | `test/friends.test.js` |
@@ -49,7 +49,7 @@ Functions are top-level declarations. Test counts are cases per file.
 
 | File | Functions | Test (cases) |
 |---|---|---|
-| `lib/core.js` | toPost loadThreads loadUpdates loadVault buildResolver splitAlias makeMarkdown preprocess excerptOf clip buildIndex | core (21), clip (4), fold (5) |
+| `lib/core.js` | toPost loadThreads loadUpdates loadVault buildResolver splitAlias makeMarkdown preprocess excerptOf clip buildIndex | core (22), clip (4), fold (5) |
 | `lib/render.js` | emit | via core |
 | `lib/ops.js` | tidy find writePage log nextId create publish rename humanSections saveBody adopt checkSources itemFile addItem setItem applySuggestion diff | service (15) |
 | `lib/service.js` | editRights createService | service |
@@ -57,21 +57,22 @@ Functions are top-level declarations. Test counts are cases per file.
 | `lib/accounts.js` | capabilities hashPassword openAccounts | service |
 | `lib/ledger.js` | lineCounts entry record read | ledger (3) |
 | `lib/gate.js` | cleanAnchor cleanBody cleanComment cleanSuggestion commentHeader | gate (14) |
-| `lib/lock.js` | passwords keepPassword keyOf seal open render lock lockSite openSite | lock (2) |
-| `lib/projects.js` | load copyFiles emit | projects (3) |
+| `lib/lock.js` | passwords keepPassword keyOf seal open render lock lockSite openSite | lock (4) |
+| `lib/projects.js` | load copyFiles emit | projects (4) |
 | `lib/barn.js` | walk sync load copyFiles emit | none |
 | `lib/sensorium.js` | emit | sensorium (5) |
-| `lib/search.js` | projectsOnDisk build write | search (4) |
+| `lib/search.js` | projectsOnDisk errandsOf build write | search (5) |
 | `lib/updates.js` | placeOf commitsByDay draftDay draft | none |
-| `lib/puzzles.js` | seeded shuffled odd peak saddle cube spark word seal unseal sample deal judge checkPass | puzzles (7) |
+| `lib/puzzles.js` | seeded shuffled odd peak saddle mirror cube spark word seal unseal sample deal judge checkPass | puzzles (10) |
 | `lib/tally.js` | countryOf additions summary hit fileStore | tally (7) |
 | `lib/feedback.js` | clean | feedback (4) |
 | `lib/friends.js` | parseFeed discover | friends (4) |
 | `lib/anchors.js` | mark | none |
 | `bin/tln.js` | publishFolder extras build parseArgs; commands build, serve, lock, barn, updates | none |
 | `theme/almanac.js` | OKLCH logo colours | almanac (6) |
+| `bin/bongard-*.py`, `bin/arc-data.py` | Bongard data fetch and build | bongard (9) |
 
-Gaps worth a test when next touched: barn, updates, anchors, the `bin/tln.js` commands.
+Gaps worth a test when next touched (T-33): barn, updates, anchors, the `bin/tln.js` commands. Counts last checked 2026-12-21 against HEAD ff649e4.
 
 ## Recurring task types (add a line each time one repeats)
 
@@ -82,6 +83,7 @@ Rule: the **second** time a kind of request arrives, add a line here saying how 
 - Add a link to the sidebar → `lib/render.js` sidebar block only → `npm run build`, grep `out/index.html` → trap: collides with other threads; keep the edit to one line.
 - Rename or move a page → use `ops.rename`, never by hand → `test/fold.test.js` → trap: old addresses must keep working.
 - New project page → copy `content/projects/_template` → build → trap: status stub hides it from the public list.
+- Add a link or tab to the sidebar's right-hand edge (Comments, Find, Sensorium) → `lib/render.js` sidebar block and `theme/style.css` → build and look; they share one right-edge rail (thumb index, T-31 done), so keep tabs alike and overlapping about 10%.
 - Add a feature name → entry in `docs/glossary.md` (alphabetical) and its Index table, plus the reader copy `content/garden/Glossary.md`.
 
 ## Cheap prompt rewriter (sketch)

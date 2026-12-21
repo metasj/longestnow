@@ -2,11 +2,21 @@
 
 The one page to open first. It says where things stand, holds the **one open-tasks checklist** that every thread shares, and tells SJK how to work with many small threads without losing the thread. For the code itself (where to look, function and test catalog) see [code-state.md](code-state.md). Sections that grow past a screen or two move out to `docs/state/<name>.md` and leave a three-line summary and a link behind.
 
-Last touched: 2026-12-21. Keep this line honest; change it with every edit.
+Last touched: 2026-12-21 (consolidated). Keep this line honest; change it with every edit.
 
 ## Where we are
 
-longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions). The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Most of the 19 to 20 Dec work is applied but **uncommitted** in that folder; pushing it in sensible commits is lane A.
+longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything built on 19 to 21 Dec is committed on `main` (HEAD ff649e4 as of this writing); the tree was clean when checked. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
+
+**Deploy rule:** run `npm test` on a clean clone before pushing; Actions runs the same and a red test blocks the deploy. **Worker rule:** changes to `worker/tally/*.mjs`, `lib/gate.js` or `lib/puzzles.js` reach readers only after SJK redeploys the Worker (`lib/puzzles.js` is imported by it).
+
+## Tomorrow (2026-12-22), in the order I'd take it
+
+1. T-30 Quill images, which also finishes T-12.
+2. T-02 Seams, now that the sidebar tabs have landed.
+3. T-21 glossary merge and T-33 tests, both small and good for a cheap model.
+4. SJK only: T-03 fetcher re-run on the Mac, T-22 first Friends' feed run, T-04 `cf` decision, T-32 flatten-folders answer, T-19 licence call.
+5. Watch for: Worker redeploy after any `gate.mjs` edit; the owner is shown on the site as "SJ".
 
 | Part | One line | Detail |
 |---|---|---|
@@ -27,40 +37,41 @@ Rules that hold everywhere: name every feature and list it in `docs/glossary.md`
 
 Every thread reads this list before starting and edits it before finishing. Format: `- [ ] T-nn lane · what · size (S/M/L) · who`. Numbers are never reused. Tick with `x` and add the date; move ticked items to **Done** monthly. Lanes follow Part 4: A Ship, B Barn, C Projects, D Exchange, E Gatehouse, F Writing, G Reading, H Curator, I Agents.
 
-- [ ] T-01 A · Commit the 19 to 20 Dec batch as separate commits (engine, projects, curator, tally, gatehouse, sidebar, sensorium, bongard, friends) · M · SJK
-- [ ] T-02 A · Seams refactor: head/sidebar/pages slots in `lib/render.js`, feature registry in `bin/tln.js` · L · thread
+### Open
+
+- [ ] T-02 A · Seams refactor: head/sidebar/pages slots in `lib/render.js`, feature registry in `bin/tln.js`; the sidebar is now where collisions bite most · L · thread (Opus)
 - [ ] T-03 A · Re-run fetcher for 3 wp- posts; recover 2 posts that 404 and 9 images · S · SJK (needs Mac)
-- [ ] T-04 A · Decide on `cf migrate` for `worker/tally` (see [cloudflare](state/cloudflare.md)) · S · SJK
-- [ ] T-05 G · Add sensorium and other sitewide curiosities to the sidebar for now; prune once unwieldy · S · thread
-- [ ] T-06 C · Bongard: add two problems by Aaron Tuor (images at the foot of his page) · S · thread
-- [ ] T-07 C · Bongard: section "Bongard Solvers" linking notes.fringeling.com/BongardSolvers/ · S · thread
-- [ ] T-08 C · Bongard: section "ARC problems" (ARC-AGI sequences, now two-step pairs, open to more steps); cf rybicki.io/blog/2025/04/05/on-bongard-problems.html · M · thread
-- [ ] T-09 G · Word-puzzle captcha: drop the dead "Check" button; cursor becomes the "you selected a point" circle used in the visual puzzles on Enter · S · thread
-- [ ] T-10 G · Tune puzzles to fit two lines of characters · S · thread
-- [ ] T-11 G · Logo palette (Almanac): drift faster and continuously, noticeable over a few hours, back to start over 23 hours · S · thread
-- [ ] T-12 F · Admin / original-author in-place section editing with images (Trowel) — approved, keep growing · M · thread
-- [x] T-13 F · Suggested edits for everyone: yes, start there (Suggestions flow) · M · thread · 2026-12-20
-- [ ] T-14 F · Wiki simultaneous multi-cursor editing — future, not now · L · parked
-- [ ] T-15 B · Create `~/Work/longestnow/barn/` and publish first files · S · SJK
-- [ ] T-16 C · Put project sources in `~/Work/longestnow/projects/` · S · SJK
-- [x] T-17 C · SJK: run lock + R2 upload for Last Chance to See with own password (docs/projects.md); sealed, uploaded and committed 2026-12-21 (fc5e323); re-locks are incremental · M · SJK
-- [ ] T-18 E · Gatehouse: set GATE_SECRET, deploy Worker, go live · S · SJK
-- [ ] T-19 D · Exchange: Zazzle listing pack, resolve Serafini art licence and print-on-demand rules · M · SJK + thread
-- [ ] T-20 C · Replace `/x/` store placeholder in restored OVPC pages once a shop URL exists · S · thread
-- [ ] T-21 A · Merge new glossary entries from bongard, friends, sensorium into `docs/glossary.md` · S · thread
+- [ ] T-04 A · Decide on `cf migrate` for `worker/tally` (see [cloudflare](state/cloudflare.md)); the dry run found a `cloudflare.config.ts` that is not in the repo, so check where it lives first · S · SJK
+- [ ] T-12 F · Admin editing with images: finish what Quill started (images by paste or drop), same as T-30 · M · thread
+- [ ] T-14 F · Wiki simultaneous multi-cursor editing, future, not now · L · parked
+- [ ] T-19 D · Exchange: Serafini art licence and print-on-demand content rules still open; Zazzle store zazzle.com/store/longestnow is wired into Curator errands · M · SJK + thread
+- [ ] T-21 A · Merge the Bongard, friends and sensorium glossary entries into `docs/glossary.md` and the reader Glossary; `bin/merge-glossary.py` exists, check what is still missing (Atlas, Forge) · S · thread (Haiku)
 - [ ] T-22 G · Friends' feed: first run on the Mac or Actions to discover feeds · S · SJK
 - [ ] T-23 A · Build `bin/code-catalog.js` (regenerates the code-state catalog) and `bin/rewrite.js` (cheap prompt rewriter, sketched in code-state.md) · M · thread (Sonnet)
-- [x] T-24 F · Edit suggestions stage 1 (SJK approved 2026-12-20): Suggestions, held-comment edit, word-puzzle fixes · M · thread · 2026-12-20
 - [ ] T-28 F · Margin notes for the Bongard Atlas intro and other hand-made HTML pages (a small `theme/mnote` for pages outside the frame) · S · thread
-- [x] T-29 F · Quill: admin edits text in place on any project page (Atlas too) and essays/wiki by section, no puzzle; queued in the Gate queue, one Apply commits the batch (docs/gate.md) · M · thread · 2026-12-21
-- [ ] T-30 F · Quill next: images by paste/drop in the section editor (rest of T-12); "copy stale edits as a task" for text a script builds · M · thread
-- [x] T-25 G · Level 6 puzzles: *mirror* kind (Turnover) and *gusty* saddles; rubric 1 to 6 · S · thread · 2026-12-21
-- [x] T-26 A · Unblock deploys: `.gitignore` `/data/` (Bongard data was hidden), service test makes its own folder · S · thread · 2026-12-21
+- [ ] T-30 F · Quill next: images by paste/drop in the section editor; "copy stale edits as a task" for text a script builds · M · thread
+- [ ] T-32 C · Proposal: flatten project folders (awaiting SJ's go in the OVPC thread; do not start before then) · M · SJK decides
+- [ ] T-33 A · Tests for the untested: `lib/barn.js`, `lib/updates.js`, `lib/anchors.js`, `bin/tln.js` commands · S · thread (Sonnet)
 
 ### Done
 
-- [x] T-00 2026-12-20 · This file and the checklist exist.
-- [x] T-27 2026-12-21 F · Marginalia everywhere markdown is set: projects, Barn, locks; asides moved into margin notes on Glossary, Flavours, Content model, Friends' feed, two project pages, the template (glossary: Marginalia).
+- [x] T-00 2026-12-20 This file and the checklist exist.
+- [x] T-01 2026-12-21 A · The 19 to 20 Dec batch is committed and pushed (HEAD ff649e4; deploy fixed by T-26).
+- [x] T-05 G · Sensorium is in the sidebar (`lib/render.js`, line near 140); prune later, as SJK said.
+- [x] T-06, T-07, T-08 C · Bongard: Tuor's two problems (`content/projects/bongard/extra/`), Solvers links, ARC problems (`atlas/arc.js`, `bin/arc-data.py`).
+- [x] T-09, T-10 G · Word puzzle: no Check button, Enter drops the circle, two lines.
+- [x] T-11 G · Logo hue is the Day wheel, one turn every 23 hours (`theme/almanac.js`).
+- [x] T-13, T-24 F 2026-12-20 · Suggestions for everyone, held-comment edit (stage 1).
+- [x] T-15 B · The Barn folder exists on the Mac (`~/Work/longestnow/barn/`, first files in `content/barn/`).
+- [x] T-16 C · `~/Work/longestnow/projects/` exists; its source files arrive as projects are worked.
+- [x] T-17 C 2026-12-21 · Last Chance to See sealed, uploaded to R2, committed fc5e323; re-locks incremental.
+- [x] T-18 E · GATE_SECRET set, `/gate/*` answers; Suggestions and Quill need a Worker redeploy after each change to `gate.mjs`.
+- [x] T-20 C · OVPC store links point at `/exchange/`.
+- [x] T-25 G 2026-12-21 · Level 6 puzzles: *mirror* (Turnover) and *gusty* saddles; rubric 1 to 6.
+- [x] T-26 A 2026-12-21 · Deploys unblocked (`/data/` ignore, service test makes its own folder).
+- [x] T-27 F 2026-12-21 · Marginalia everywhere markdown is set.
+- [x] T-31 G 2026-12-21 · Thumb-index sidebar: Find and Comments share one rail on the right edge, tabs alike and overlapping (SJK confirmed).
+- [x] T-29 F 2026-12-21 · Quill: admin in-place edits on any page, queued, one Apply commits the batch.
 
 ## How SJK works with many small threads
 
