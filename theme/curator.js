@@ -504,10 +504,10 @@
   document.addEventListener('pointerover', function (e) { if (e.target.closest && e.target.closest('[data-curator-open]')) load(); }, { passive: true });
 
   // A tab on the right edge: the curator's place on the page, always one press away.
-  tab = el('button', { type: 'button', class: 'curator-tab', 'data-curator-open': '', title: 'Find (press / or ' + (mac ? '\u2318K' : 'Ctrl K') + ')', 'aria-label': 'Find on this site' });
-  tab.appendChild(el('span', { class: 'curator-tab-glyph', 'aria-hidden': 'true' }, '\u2315'));
-  tab.appendChild(el('span', { class: 'curator-tab-word' }, 'Find'));
-  document.body.appendChild(tab);
+  tab = el('button', { type: 'button', class: 'thumb curator-tab', 'data-curator-open': '', title: 'Find (press / or ' + (mac ? '\u2318K' : 'Ctrl K') + ')', 'aria-label': 'Find on this site' });
+  tab.appendChild(el('span', { class: 'thumb-glyph', 'aria-hidden': 'true' }, '\u2315'));
+  tab.appendChild(el('span', { class: 'thumb-word' }, 'Find'));
+  if (window.tlnThumb) window.tlnThumb(tab, true); else document.body.appendChild(tab);
   var findLink = document.querySelector('#sidebar .find kbd');
   if (findLink) findLink.textContent = mac ? '\u2318K' : '/';
 

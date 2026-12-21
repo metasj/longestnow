@@ -6,18 +6,8 @@ kbd { font-family: var(--mono); font-size: 0.72em; border: 1px solid var(--rule)
 /* In the sidebar: Find, with its key. */
 #sidebar .find kbd { margin-left: 0.3em; font-variant-caps: normal; letter-spacing: 0; vertical-align: 0.1em; }
 
-/* The tab: a narrow handle on the right edge, half out of sight until pointed at. */
-.curator-tab {
-  position: fixed; right: 0; top: 38vh; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-  padding: 0.55rem 0.3rem 0.6rem; border: 1px solid var(--rule); border-right: 0; border-radius: 6px 0 0 6px;
-  background: var(--bg); color: var(--quiet); font-size: 0.72rem; line-height: 1; letter-spacing: 0.1em;
-  transform: translateX(0.35rem); transition: transform 0.18s, color 0.18s, border-color 0.18s; box-shadow: -1px 1px 6px rgba(0, 0, 0, 0.05);
-}
-.curator-tab:hover, .curator-tab:focus-visible { transform: none; color: var(--ink); border-color: var(--ink); }
-.curator-tab-glyph { font-size: 1.05rem; }
-.curator-tab-word { writing-mode: vertical-rl; font-variant-caps: small-caps; }
+/* The tab is one leaf of the thumb index on the right edge (style.css, #thumbs); here only what is its own. */
 html.curator-open .curator-tab { opacity: 0; pointer-events: none; }
-@media (max-width: 700px) { .curator-tab { top: auto; bottom: 1.2rem; padding: 0.5rem 0.45rem; } .curator-tab-word { display: none; } }
 @media print { .curator-tab, #curator { display: none !important; } }
 
 /* The panel. */
@@ -30,7 +20,7 @@ html.curator-open .curator-tab { opacity: 0; pointer-events: none; }
 }
 #curator.in .curator-scrim { opacity: 1; }
 #curator.in .curator-sheet { transform: none; }
-@media (prefers-reduced-motion: reduce) { .curator-sheet, .curator-scrim, .curator-tab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .curator-sheet, .curator-scrim { transition: none; } }
 :root[data-theme='dark'] .curator-scrim { background: rgba(0, 0, 0, 0.4); }
 
 .curator-head { display: flex; align-items: center; gap: 0.6rem; padding: 1rem 1rem 0.7rem; border-bottom: 1px solid var(--rule); }

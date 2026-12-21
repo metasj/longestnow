@@ -161,13 +161,26 @@
     tab.hidden = !talk || !(offscreen || root.classList.contains('talk-in'));
   }
 
-  var tab = el('button', { id: 'talk-toggle', type: 'button', hidden: '' }, 'Comments');
-  tab.addEventListener('click', function () {
-    root.classList.toggle('talk-in');
-    tab.textContent = root.classList.contains('talk-in') ? 'Close' : 'Comments';
-    settle();
-  });
-  document.body.appendChild(tab);
+  // The thumb index: one rail on the right edge for every tab that lives there (style.css, #thumbs).
+  // tlnThumb(button, first) files a tab in it; first puts it at the top.
+  var thumbs = el('div', { id: 'thumbs' });
+  document.body.appendChild(thumbs);
+  window.tlnThumb = function (button, first) {
+    if (first) thumbs.insertBefore(button, thumbs.firstChild); else thumbs.appendChild(button);
+    return button;
+  };
+
+  var tab = el('button', { id: 'talk-toggle', class: 'thumb', type: 'button', hidden: '' });
+  var tabGlyph = el('span', { class: 'thumb-glyph', 'aria-hidden': 'true' }, '\u201c');
+  var tabWord = el('span', { class: 'thumb-word' }, 'Comments');
+  tab.appendChild(tabGlyph); tab.appendChild(tabWord);
+  function talkIn(open) {
+    root.classList.toggle('talk-in', open);
+    tabWord.textContent = open ? 'Close' : 'Comments';
+    tabGlyph.textContent = open ? '\u00d7' : '\u201c';
+  }
+  tab.addEventListener('click', function () { talkIn(!root.classList.contains('talk-in')); settle(); });
+  window.tlnThumb(tab);
   addEventListener('resize', settle);
   addEventListener('load', settle);
 
@@ -601,7 +614,7 @@
   }
 
   function init() {
-    root.classList.remove('talk-in'); tab.textContent = 'Comments';
+    talkIn(false);
     pendingAnchor = null; offer.hidden = true;
     patternTool();
     applyLayout();

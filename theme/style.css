@@ -96,7 +96,7 @@ main { display: flex; flex-direction: column; min-width: 0; }
   html[data-layout='3'] .talk { position: static; max-height: none; border-left: 0; padding-left: 0; margin-top: 1.2rem; }
 
   /* When the talk column is off-screen, a tab at the edge brings it in over the context column, and sends it back. */
-  html:not([data-layout='1']):not([data-layout='3']) #talk-toggle { display: block; position: fixed; right: 0; top: 40%; z-index: 6; writing-mode: vertical-rl; padding: 0.6rem 0.25rem; font-size: 0.74rem; letter-spacing: 0.08em; font-variant-caps: small-caps; border-right: 0; }
+  html:not([data-layout='1']):not([data-layout='3']) #talk-toggle:not([hidden]) { display: flex; }
   html.talk-in:not([data-layout='1']):not([data-layout='3']) .talk { grid-area: context; grid-row: 1 / -1; z-index: 5; width: var(--w-talk); background: var(--bg); box-shadow: -8px 0 0 var(--bg); }
   html.talk-in:not([data-layout='1']):not([data-layout='3']) .context { visibility: hidden; }
 
@@ -277,7 +277,7 @@ mark.anchored.lit, mark.anchored:target { background: var(--wash); border-bottom
 .people th, .people td { text-align: left; border-top: 1px solid var(--rule); padding: 0.3rem 0.8rem 0.3rem 0; }
 
 @media (max-width: 700px) { .columns { display: block; } .post p { text-align: left; } html { font-size: 18px; } html[data-size='smaller'] { font-size: 16px; } html[data-size='larger'] { font-size: 20px; } }
-@media print { #sidebar, .context, #comment-form, #bg, #talk-toggle { display: none !important; } #page { display: block; max-width: 38rem; } }
+@media print { #sidebar, .context, #comment-form, #bg, #thumbs { display: none !important; } #page { display: block; max-width: 38rem; } }
 
 /* The Tally, in the sidebar */
 .tally p { margin: 0.15rem 0; }
@@ -355,3 +355,28 @@ article > .sg-pen { float: right; margin: 0 0 0 0.4rem; }
 .comment.pending textarea { display: block; width: 100%; }
 .comment .held-actions { margin: 0.2rem 0; }
 .comment .held-actions button { font-size: 0.75rem; padding: 0 0.4rem; }
+
+/* ---- the thumb index ----
+   Every aid on the right edge (Find, Comments, whatever comes next) is one tab in a single rail, cut like the
+   thumb index of an old dictionary: the same half-moon shape and paper, shades alternating down the edge,
+   each tab lapping a tenth of the way over the one above, so they touch and never collide.
+   A script puts its tab in the rail with tlnThumb(button); the button takes class "thumb",
+   a .thumb-glyph and a .thumb-word. */
+#thumbs { position: fixed; right: 0; top: 36vh; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+#thumbs > * { pointer-events: auto; }
+.thumb {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; box-sizing: border-box;
+  width: 1.85rem; min-height: 5.6rem; padding: 0.6rem 0 0.7rem; margin: 0;
+  border: 1px solid var(--rule); border-right: 0; border-radius: 0.95rem 0 0 0.95rem;
+  background: color-mix(in srgb, var(--bg) 93%, var(--ink)); color: var(--quiet);
+  font-size: 0.72rem; line-height: 1; letter-spacing: 0.1em;
+  box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.08), inset 1px 0 0 rgba(255, 255, 255, 0.35);
+  transform: translateX(0.3rem); transition: transform 0.18s, color 0.18s, border-color 0.18s, opacity 0.18s;
+}
+#thumbs > .thumb:nth-child(even) { background: color-mix(in srgb, var(--bg) 86%, var(--ink)); }
+#thumbs > .thumb:not([hidden]) ~ .thumb { margin-top: -0.56rem; }
+.thumb:hover, .thumb:focus-visible { transform: none; color: var(--ink); border-color: var(--ink); z-index: 1; }
+.thumb-glyph { font-size: 1.05rem; font-variant-caps: normal; letter-spacing: 0; }
+.thumb-word { writing-mode: vertical-rl; font-variant-caps: small-caps; }
+@media (max-width: 700px) { #thumbs { top: auto; bottom: 1.2rem; } .thumb { min-height: 0; padding: 0.5rem 0; } .thumb-word { display: none; } }
+@media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }
