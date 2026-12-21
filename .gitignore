@@ -1,5 +1,5 @@
 # Service state: accounts, password hashes, signing secret, visits, pending items. Never public.
-data/
+/data/
 # Built by Actions
 out/
 out.next/

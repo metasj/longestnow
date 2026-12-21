@@ -300,6 +300,7 @@ test('a comment may be tied to words, a puzzle may be asked for in words, and a 
 
 test('the tests do not read the working content folder', () => {
   const stray = path.join(__dirname, '..', 'content/comments/9004/zz-stray.md');
+  fs.mkdirSync(path.dirname(stray), { recursive: true });
   fs.writeFileSync(stray, '---\nauthor: x\ndate: 2026-11-22T00:00:00.000Z\nstatus: pending\n---\nstray\n');
   try { assert.strictEqual(fs.readdirSync(path.join(site(), 'content/comments/9004')).length, 3); }
   finally { fs.unlinkSync(stray); }
