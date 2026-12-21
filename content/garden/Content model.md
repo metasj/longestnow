@@ -16,6 +16,10 @@ Every page is one markdown file with a short header. The title and nearly everyt
 | `status` | A `draft` is seen only by those who have signed in |
 | `tags` | Each tag has a page listing what carries it |
 | `paper`, `banner` | One of three papers, or a pattern of one's own making |
-| `llm` | `open` or `closed` to edits by language models |
+| `llm` | `open` or `closed` to edits by language models[^llm] |
 | `comments` | `open` or `closed` |
-| `id` | The permanent number on which links and comments hang |
+| `id` | The permanent number on which links and comments hang[^id] |
+
+[^llm]: Posts are closed unless someone says otherwise, and notes are open. A section whose heading ends in `{human}` stays closed either way, as [[Editing together]] explains.
+
+[^id]: It surfaces only in the permanent link at the side of each page, and is the one thing that a rename or a [[Glossary#Fold|fold]] never touches.

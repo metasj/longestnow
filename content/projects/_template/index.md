@@ -29,4 +29,6 @@ What it is and why it exists.
 
 ## Background
 
-Where it came from.
+Where it came from.[^aside]
+
+[^aside]: Asides go in footnotes like this one. On the page each waits in the left margin, beside the paragraph that cites it.

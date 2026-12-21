@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { createService } = require('../lib/service');
 const { openAccounts } = require('../lib/accounts');
 const puzzles = require('../lib/puzzles');
@@ -299,13 +300,15 @@ test('a comment may be tied to words, a puzzle may be asked for in words, and a 
 });
 
 test('the tests do not read the working content folder', () => {
-  const stray = path.join(__dirname, '..', 'content/comments/9004/zz-stray.md');
-  fs.mkdirSync(path.dirname(stray), { recursive: true });
-  fs.writeFileSync(stray, '---\nauthor: x\ndate: 2026-11-22T00:00:00.000Z\nstatus: pending\n---\nstray\n');
-  try { assert.strictEqual(fs.readdirSync(path.join(site(), 'content/comments/9004')).length, 3); }
-  finally { fs.unlinkSync(stray); }
+  // Checked without writing into the working folder: a test site is a fresh copy of test/sample, in
+  // the temporary folder, holding exactly the sample's files.
+  const walk = (root, rel = '') => fs.readdirSync(path.join(root, rel), { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? walk(root, path.join(rel, e.name)) : [path.join(rel, e.name)]).sort();
+  const dir = site();
+  assert.ok(dir.startsWith(os.tmpdir()), 'a test site lives in the temporary folder');
+  assert.deepStrictEqual(walk(path.join(dir, 'content')), walk(path.join(__dirname, 'sample', 'content')));
+  assert.strictEqual(fs.readdirSync(path.join(dir, 'content/comments/9004')).length, 3);
 });
-
 test('making a page and writing its first text is one entry in the change log, and the first save asks for no summary', async t => {
   const s = await start(t), ann = s.as();
   await ann.api('account', { name: 'ann' });

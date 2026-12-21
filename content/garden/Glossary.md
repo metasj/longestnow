@@ -60,6 +60,10 @@ Where a stranger's comment waits. The public site is only files and cannot take 
 
 The changelog of edits to pages, one line for each, committed with the pages themselves so that the record travels with the site. Every way of editing writes the same line.
 
+## Marginalia
+
+The notes that live in the left margin. A footnote written the ordinary way, `[^name]` in the sentence and `[^name]: …` beneath, rests beside its paragraph as a thin numbered mark, and opens when that paragraph comes up into the part of the window where one reads, or when a hand passes over it; a click pins it open. In a single column, or with scripts turned off, the notes gather at the foot of the page, as footnotes always have. They are where an aside goes when it is worth keeping but would break the stride of the sentence that prompted it.[^gutter] [[How this new site works]] keeps several; so do the [[Flavours]] and the [[Content model]], and any [project](/o/) or [Barn](/barn/) page may.
+
 ## Papers
 
 The faint backgrounds behind each page, three of them, drawn at build time from a seed. A page may choose one; otherwise its number chooses, so that neighbours differ and nothing is left to chance. New ones can be drawn with the [pattern maker](/patterns/).
@@ -78,7 +82,7 @@ What has lately been [written, renamed, imported or said](/changes/), the newest
 
 ## Snug
 
-The house rule for space: white space used sparingly and with thought, no lines that hold one lonely item, and as much as possible on one screen. Asides go into a hover, not onto the page.
+The house rule for space: white space used sparingly and with thought, no lines that hold one lonely item, and as much as possible on one screen. Asides go into a hover, or, in prose, into the margin as *Marginalia*, not onto the page.
 
 ## Tally
 
@@ -91,3 +95,5 @@ The keeper's editor on the live site, at `/trowel/`. Signed in once with a key t
 ## Wiki
 
 The *Garden*'s own [index](/wiki/): every note with its backlinks, the most linked, the wanted pages that exist so far only as names, and the former addresses that still lead somewhere.
+
+[^gutter]: Like this one. The sidebar scrolls away with the top of the page, and that is what leaves the margin free; a note will not open by itself while the sidebar is still beside it.

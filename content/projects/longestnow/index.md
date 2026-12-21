@@ -26,4 +26,6 @@ Each runs, or is meant to run, for a century or more. The longest horizon comes 
 
 ## To add
 
-Candidates that need a check before they go in: the Arctic World Archive, Memory of Mankind in Hallstatt, the Onkalo nuclear waste repository, the Internet Archive, and the Rosetta disk (on the [Long Now dashboard](/o/longnow/)).
+Candidates that need a check before they go in: the Arctic World Archive, Memory of Mankind in Hallstatt, the Onkalo nuclear waste repository, the Internet Archive, and the Rosetta disk.[^rosetta]
+
+[^rosetta]: The Rosetta disk is Long Now's own, and so is kept on the [Long Now dashboard](/o/longnow/), beside the clock that heads this one.

@@ -24,6 +24,7 @@ Never touch: `out/`, `out.next/`, `data/`, `node_modules/`, raw archive. Never r
 | Sound, cues, frisson | `theme/sound.js`, `theme/sensorium.js` | `lib/sensorium.js` | `test/sensorium.test.js` |
 | Word or visual puzzles (captcha, proof of care) | `lib/puzzles.js` (`word`, `odd`, `peak`, `saddle`, `cube`, `judge`) | puzzle UI inside `theme/site.js`; `bin/tln.js` | `test/puzzles.test.js` |
 | Comments, moderation queue | `lib/gate.js`, `worker/tally/gate.mjs` | `theme/trowel.js`, `lib/views.js` (`queue`) | `test/gate.test.js` |
+| Quill (admin in-place edits on any project page, queued) | `theme/quill.js`, `theme/suggest.js` (admin mode) | `theme/trowel.js` (`placeOf`), `lib/projects.js` (`copyFiles`) | `test/gate.test.js`, `test/projects.test.js` |
 | Suggestions (reader edits), editing one's held comment | `theme/suggest.js`, `worker/tally/gate.mjs` (`suggest`, `amend`) | `theme/trowel.js` (`approveComments`, `diffOf`), `theme/site.js` (`attachPuzzle`, `shown`) | `test/gate.test.js` |
 | Puzzles (pictures, word puzzle) | `lib/puzzles.js` | `theme/site.js` (`attachPuzzle`), `theme/style.css` (`.puzzle`) | `test/puzzles.test.js` |
 | Admin/in-place editing, Suggestions | `theme/trowel.js`, `lib/ops.js` (`saveBody`, `applySuggestion`, `humanSections`) | `lib/service.js`, `lib/views.js` | `test/service.test.js` |

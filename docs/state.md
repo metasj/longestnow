@@ -21,7 +21,7 @@ longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Act
 | Code map | Architecture, function and test catalog, where to look first | [code-state](code-state.md) |
 | Puzzles and Almanac | Word and visual puzzles, logo colours | [puzzles-almanac](state/puzzles-almanac.md) |
 
-Rules that hold everywhere: name every feature and list it in `docs/glossary.md`; be Snug (sparing white space, no one-item lines); asides go in a hover; raw archive and secrets never enter the public repo; `AGENTS.md` governs what agents may edit.
+Rules that hold everywhere: name every feature and list it in `docs/glossary.md`; be Snug (sparing white space, no one-item lines); asides go in a hover, or in prose a margin note (Marginalia); raw archive and secrets never enter the public repo; `AGENTS.md` governs what agents may edit.
 
 ## Open tasks (the one checklist)
 
@@ -39,24 +39,28 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-10 G · Tune puzzles to fit two lines of characters · S · thread
 - [ ] T-11 G · Logo palette (Almanac): drift faster and continuously, noticeable over a few hours, back to start over 23 hours · S · thread
 - [ ] T-12 F · Admin / original-author in-place section editing with images (Trowel) — approved, keep growing · M · thread
-- [ ] T-13 F · Suggested edits for everyone: yes, start there (Suggestions flow) · M · thread
+- [x] T-13 F · Suggested edits for everyone: yes, start there (Suggestions flow) · M · thread · 2026-12-20
 - [ ] T-14 F · Wiki simultaneous multi-cursor editing — future, not now · L · parked
 - [ ] T-15 B · Create `~/Work/longestnow/barn/` and publish first files · S · SJK
 - [ ] T-16 C · Put project sources in `~/Work/longestnow/projects/` · S · SJK
-- [ ] T-17 C · SJK: run lock + R2 upload for Last Chance to See with own password (docs/projects.md) · M · SJK
+- [ ] T-17 C · SJK: run lock + R2 upload for Last Chance to See with own password (docs/projects.md); public page written 2026-12-21, waits only on the lock · M · SJK
 - [ ] T-18 E · Gatehouse: set GATE_SECRET, deploy Worker, go live · S · SJK
 - [ ] T-19 D · Exchange: Zazzle listing pack, resolve Serafini art licence and print-on-demand rules · M · SJK + thread
 - [ ] T-20 C · Replace `/x/` store placeholder in restored OVPC pages once a shop URL exists · S · thread
 - [ ] T-21 A · Merge new glossary entries from bongard, friends, sensorium into `docs/glossary.md` · S · thread
 - [ ] T-22 G · Friends' feed: first run on the Mac or Actions to discover feeds · S · SJK
 - [ ] T-23 A · Build `bin/code-catalog.js` (regenerates the code-state catalog) and `bin/rewrite.js` (cheap prompt rewriter, sketched in code-state.md) · M · thread (Sonnet)
-- [ ] T-24 F · Edit suggestions stage 1 (SJK approved 2026-12-20) · M · thread
+- [x] T-24 F · Edit suggestions stage 1 (SJK approved 2026-12-20): Suggestions, held-comment edit, word-puzzle fixes · M · thread · 2026-12-20
+- [ ] T-28 F · Margin notes for the Bongard Atlas intro and other hand-made HTML pages (a small `theme/mnote` for pages outside the frame) · S · thread
+- [x] T-29 F · Quill: admin edits text in place on any project page (Atlas too) and essays/wiki by section, no puzzle; queued in the Gate queue, one Apply commits the batch (docs/gate.md) · M · thread · 2026-12-21
+- [ ] T-30 F · Quill next: images by paste/drop in the section editor (rest of T-12); "copy stale edits as a task" for text a script builds · M · thread
 - [x] T-25 G · Level 6 puzzles: *mirror* kind (Turnover) and *gusty* saddles; rubric 1 to 6 · S · thread · 2026-12-21
 - [x] T-26 A · Unblock deploys: `.gitignore` `/data/` (Bongard data was hidden), service test makes its own folder · S · thread · 2026-12-21
 
 ### Done
 
 - [x] T-00 2026-12-20 · This file and the checklist exist.
+- [x] T-27 2026-12-21 F · Marginalia everywhere markdown is set: projects, Barn, locks; asides moved into margin notes on Glossary, Flavours, Content model, Friends' feed, two project pages, the template (glossary: Marginalia).
 
 ## How SJK works with many small threads
 

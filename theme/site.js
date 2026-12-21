@@ -127,6 +127,8 @@
 
   function marginalia() {
     main.querySelectorAll('.post:not(.stream) sup.footnote-ref a').forEach(function (ref) {
+      if (ref.dataset.margin) return; // already in the gutter: marginalia() may run again on new text
+      ref.dataset.margin = '1';
       var footnote = document.getElementById(ref.getAttribute('href').split('#')[1]);
       var block = ref.closest('.post > *');
       if (!footnote || !block) return;
@@ -147,6 +149,8 @@
     });
     settle();
   }
+  // Pages that bring in text after loading (an opened lock, for one) call this to give its notes a margin.
+  window.tlnMarginalia = marginalia;
 
   // Put each note level with its paragraph, and decide whether the talk column needs its tab.
   function settle() {

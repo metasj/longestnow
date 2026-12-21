@@ -72,9 +72,31 @@ unreadable without the password). For Last Chance to See (`~/Work/last-chance/we
       --out ~/Work/longestnow/sealed/last-chance --base https://pub-….r2.dev/last-chance/
     bin/r2-upload.sh ~/Work/longestnow/sealed/last-chance longestnow-locked/last-chance
 
-Then commit and push as usual: only `content/projects/last-chance/` (the title and the sealed
-manifest) enters the repository. To edit, change the folder, lock again, and upload again; every
-file gets a new name each time, so old uploads can be cleared from the bucket.
+The upload is quick with rclone (one process, 32 files at once; about a minute for 712 MB). Once:
+make an R2 API token in the Cloudflare dashboard (R2, Manage API tokens, Object Read & Write, this
+bucket only), then `brew install rclone` and
+
+    rclone config create r2 s3 provider Cloudflare access_key_id <id> secret_access_key <secret> \
+      endpoint https://<account-id>.r2.cloudflarestorage.com acl private no_check_bucket true
+
+Without that remote the script falls back to wrangler, about a file a second. Either way a stopped
+run can be started again and skips what is already up.
+
+Then commit and push as usual: only `content/projects/last-chance/` (the public page and the sealed
+manifest) enters the repository.
+
+A locked site can keep a public page of its own. Write `content/projects/<short>/index.md` by hand,
+with `locked: site` and the usual context, background, tags and related links; `tln lock` leaves it
+as written and only adds `locked.json` beside it. The page then reads like any project page, with
+the password box under "Open it" where a demo would go (and "Not yet sealed" until the lock is run).
+It is open to all and never indexed, and nothing from inside the sealed site is shown on it. A page
+without a body, or one `tln lock` wrote itself, is still the bare password page. To edit, change the folder, lock again (the password and `--base` are remembered,
+so `node bin/tln.js lock ~/Work/last-chance/web --short last-chance --out ~/Work/longestnow/sealed/last-chance`
+is enough), and upload again. Locking again is incremental: files whose bytes have not changed keep
+their sealed copies and names, and only new or changed ones are sealed, under new names, so a one-line
+fix uploads one file to the bucket (the new manifest is in `locked.json`, which goes with the commit). Old seals
+are cleared from the sealed folder, and rclone's sync clears them from the bucket. A new password
+reseals everything.
 
 ## Stages and who sees them (planned, not for v1)
 

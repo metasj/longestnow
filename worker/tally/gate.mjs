@@ -7,6 +7,7 @@
 //   POST /gate/comment    {post, page, author, body, anchor, pass, website}   held for review
 //   POST /gate/suggest    {post, page, source, section, heading, base, body, summary, author, pass, website}
 //                                                   a Suggestion: new text for one section, held for review
+//                                                   with a reviewer's key instead of a pass: the admin's own queued edit
 //   POST /gate/amend      {id, key, body}           change one's own comment while it still waits (key came back with it)
 //   GET  /gate/queue      (reviewer)                comments and suggestions waiting, and recent feedback
 //   POST /gate/done       (reviewer) {ids | id | feedback}  forget them once committed or thrown away
@@ -145,16 +146,21 @@ export async function gateRoute(request, env, reply, fromSite, { store = d1Gate(
 
     if (step === 'comment' || step === 'suggest') {
       const body = await readJson(request, step === 'suggest' ? 2 * gate.LIMITS.section + 4000 : 12000);
-      const c = step === 'suggest' ? gate.cleanSuggestion(body) : gate.cleanComment(body);
-      const verdict = puzzles.checkPass(secret, body.pass, now, { minMs: Number(env.PASS_MIN_MS || 3000) });
-      if (verdict !== 'ok') return reply(400, { error: `puzzle: ${verdict}` });
-      const counts = await store.counts(c.post);
-      if (counts.all >= gate.CAPS.waiting || counts.post >= gate.CAPS.perPost) return reply(429, { error: 'the review queue is full just now; please try again tomorrow' });
-      if (!(await store.once('p:' + body.pass, now))) return reply(400, { error: 'that puzzle was already used; solve a fresh one' });
-      await store.prune(now - 3 * HOUR);
+      // The admin's own edits (Quill, or a section edit while signed in to the Trowel) carry the Trowel key
+      // instead of a pass: no puzzle, no caps, and a project's folder may stand for the file.
+      const reviewer = step === 'suggest' && request.headers.get('authorization') ? await isReviewer(request, env, fetcher, now) : false;
+      const c = step === 'suggest' ? gate.cleanSuggestion(body, { reviewer }) : gate.cleanComment(body);
+      if (!reviewer) {
+        const verdict = puzzles.checkPass(secret, body.pass, now, { minMs: Number(env.PASS_MIN_MS || 3000) });
+        if (verdict !== 'ok') return reply(400, { error: `puzzle: ${verdict}` });
+        const counts = await store.counts(c.post);
+        if (counts.all >= gate.CAPS.waiting || counts.post >= gate.CAPS.perPost) return reply(429, { error: 'the review queue is full just now; please try again tomorrow' });
+        if (!(await store.once('p:' + body.pass, now))) return reply(400, { error: 'that puzzle was already used; solve a fresh one' });
+        await store.prune(now - 3 * HOUR);
+      }
       c.t = new Date(now).toISOString();
       c.id = gate.itemId(c.t, hex(3));
-      if (step === 'suggest') { await store.addSuggestion(c); return reply(200, { status: 'held' }); }
+      if (step === 'suggest') { await store.addSuggestion(c); return reply(200, { status: 'held', id: c.id }); }
       await store.add(c);
       return reply(200, { status: 'held', id: c.id, key: await editKey(secret, c.id) });
     }

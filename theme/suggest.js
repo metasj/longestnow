@@ -15,6 +15,19 @@
   if (!tln) return;
   var el = tln.el, main = document.getElementById('main');
   var on = false, article = null, bar = null, sections = [], file = null;
+  // Signed in to the Trowel: the admin's own edits skip the puzzle and wait in the queue all the same, so a
+  // day's edits are read together and applied in one commit. The pencils are there from the start.
+  var admin = null;
+  ['sessionStorage', 'localStorage'].forEach(function (kind) {
+    try { if (!admin && window[kind].getItem('tln-trowel')) admin = JSON.parse(window[kind].getItem('tln-trowel')); } catch (e) {}
+  });
+  if (admin && !admin.token) admin = null;
+  var GATE = document.documentElement.dataset.gate;
+  function sendSuggestion(body) {
+    if (!admin) return tln.talk('suggest', body);
+    return fetch(new URL('suggest', new URL(GATE, location.href)), { method: 'POST', headers: { authorization: 'Bearer ' + admin.token, 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || 'not accepted'); return j; }); });
+  }
 
   var HEADER = /^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/;
   var ATX = /^(#{1,6})[ \t]+(.*?)[ \t#]*$/;
@@ -88,7 +101,9 @@
       bar.textContent = '';
       var done = el('button', { type: 'button' }, 'Done');
       done.addEventListener('click', leave);
-      bar.appendChild(document.createTextNode('Suggesting: click \u270e by a section, or double-click it, to propose new text. Someone reads each suggestion before it goes in. '));
+      bar.appendChild(document.createTextNode(admin
+        ? 'Editing: double-click a section, or click \u270e. Edits wait in the Gate queue until you apply them together. '
+        : 'Suggesting: click \u270e by a section, or double-click it, to propose new text. Someone reads each suggestion before it goes in. '));
       bar.appendChild(done);
     }, function (err) {
       bar.textContent = 'Suggestions are not open here: ' + err.message + '.';
@@ -141,12 +156,13 @@
     p.editor = box;
     text.focus();
 
-    var pz = tln.attachPuzzle(puzzle, {
+    if (admin) { puzzle.hidden = true; who.value = admin.login || who.value; send.disabled = false; send.textContent = 'Queue edit'; }
+    var pz = admin ? { pass: function () { return null; }, fresh: function () {} } : tln.attachPuzzle(puzzle, {
       passed: function () { send.disabled = false; result.textContent = ''; },
       reset: function () { send.disabled = true; },
       say: function (t) { result.textContent = t; },
     });
-    tln.ready().then(function (first) { if (first) pz.show(first); else pz.fresh(); }, function () { result.textContent = 'Suggestions cannot be sent just now.'; });
+    if (!admin) tln.ready().then(function (first) { if (first) pz.show(first); else pz.fresh(); }, function () { result.textContent = 'Suggestions cannot be sent just now.'; });
 
     function close() {
       box.remove(); p.editor = null;
@@ -162,12 +178,12 @@
       if (next === base) { result.textContent = 'Nothing has changed yet.'; return; }
       try { sessionStorage.setItem('tln-name', author); } catch (err) {}
       send.disabled = true; result.textContent = 'Sending…';
-      tln.talk('suggest', {
+      sendSuggestion({
         post: article.dataset.id, page: location.pathname, source: article.dataset.source, section: p.index, heading: p.heading,
         base: base, body: next, summary: why.value.trim(), author: author, website: website.value, pass: pz.pass(),
       }).then(function () {
         close();
-        var note = el('p', { 'class': 'sg-sent' }, 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
+        var note = el('p', { 'class': 'sg-sent' }, admin ? 'Queued: apply it from the Trowel desk with the rest.' : 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
         p.nodes[0].parentNode.insertBefore(note, p.nodes[p.nodes.length - 1].nextSibling);
       }, function (err) {
         result.textContent = 'Not sent: ' + err.message + '.';
@@ -177,5 +193,5 @@
   }
 
   tln.suggest = enter;
-  if (/[?&]suggest\b/.test(location.search)) enter();
+  if (/[?&]suggest\b/.test(location.search) || (admin && GATE)) enter();
 })();

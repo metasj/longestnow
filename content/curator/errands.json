@@ -15,8 +15,9 @@
    "project": "o/publicai/",
    "routes": [
     {
-     "how": "soon",
-     "store": "the LN shop on Zazzle"
+     "how": "store",
+     "store": "the LN shop on Zazzle",
+     "url": "https://www.zazzle.com/store/longestnow"
     },
     {
      "how": "gift"
@@ -149,8 +150,9 @@
    ],
    "routes": [
     {
-     "how": "soon",
-     "store": "the LN shop on Zazzle"
+     "how": "store",
+     "store": "the LN shop on Zazzle",
+     "url": "https://www.zazzle.com/store/longestnow"
     }
    ]
   },
@@ -168,8 +170,9 @@
    ],
    "routes": [
     {
-     "how": "soon",
-     "store": "the LN shop on Zazzle"
+     "how": "store",
+     "store": "the LN shop on Zazzle",
+     "url": "https://www.zazzle.com/store/longestnow"
     }
    ]
   },
@@ -187,8 +190,9 @@
    ],
    "routes": [
     {
-     "how": "soon",
-     "store": "the LN shop on Zazzle"
+     "how": "store",
+     "store": "the LN shop on Zazzle",
+     "url": "https://www.zazzle.com/store/longestnow"
     }
    ]
   },
@@ -228,8 +232,9 @@
      "how": "print"
     },
     {
-     "how": "soon",
-     "store": "the LN shop on Zazzle"
+     "how": "store",
+     "store": "the LN shop on Zazzle",
+     "url": "https://www.zazzle.com/store/longestnow"
     }
    ]
   },

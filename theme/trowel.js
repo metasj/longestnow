@@ -319,7 +319,7 @@
         el('a', { href: SITE.href.replace(/\/$/, '') + (c.page || '/id/' + c.post + '/'), target: '_blank', rel: 'noopener', title: c.page || '' }, pageName(c)),
         el('span', { 'class': 'ctx', title: c.t }, ' ' + when(c.t)));
       if (c.kind === 'suggest') {
-        meta.insertBefore(el('span', { 'class': 'gq-flag gq-edit', title: 'A Suggestion: new text for one section of ' + c.source }, 'edit'), meta.querySelector('strong'));
+        meta.insertBefore(el('span', { 'class': 'gq-flag gq-edit', title: /\/$/.test(c.source) ? 'A Quill edit: the old text is looked for among the files of ' + c.source : 'A Suggestion: new text for one section of ' + c.source }, 'edit'), meta.querySelector('strong'));
         if (c.heading) meta.appendChild(el('span', { 'class': 'ctx' }, ' · § ' + c.heading));
         li.classList.add('gq-suggest');
       }
@@ -459,9 +459,20 @@
     return gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
       head = ref.object.sha;
       var sources = suggestions.map(function (x) { return x.source; }).filter(function (p, i, all) { return all.indexOf(p) === i; });
-      return Promise.all([readFile(key, LEDGER, head)].concat(sources.map(function (p) {
+      var files1 = sources.filter(function (p) { return !/\/$/.test(p); }), scopes = sources.filter(function (p) { return /\/$/.test(p); });
+      // A Quill edit names its project's folder: read the folder's text files (not its data), to find the old text in.
+      var tree = scopes.length ? gh(key, 'GET', '/repos/' + key.repo + '/git/trees/' + head + '?recursive=1') : Promise.resolve({ tree: [] });
+      return Promise.all([readFile(key, LEDGER, head), tree].concat(files1.map(function (p) {
         return readFile(key, p, head).then(function (f) { pages[p] = f ? f.text.replace(/\r\n/g, '\n') : null; });
-      })));
+      }))).then(function (read) {
+        var wanted = read[1].tree.filter(function (f) {
+          return f.type === 'blob' && f.size < 400000 && /\.(md|html|js)$/.test(f.path) && !/\/data\//.test(f.path) &&
+            scopes.some(function (sc) { return f.path.indexOf(sc) === 0; }) && !(f.path in pages);
+        }).slice(0, 80);
+        return Promise.all(wanted.map(function (f) {
+          return gh(key, 'GET', '/repos/' + key.repo + '/git/blobs/' + f.sha).then(function (blob) { pages[f.path] = fromBase64(blob.content).replace(/\r\n/g, '\n'); });
+        })).then(function () { return read; });
+      });
     }).then(function (read) {
       var file = read[0], ledger = file ? file.text : '', stale = [], applied = [];
       if (ledger && !/\n$/.test(ledger)) ledger += '\n';
@@ -470,22 +481,22 @@
         ledger += JSON.stringify({ t: t, id: String(c.post), title: c.page || String(c.post), file: c.path, kind: 'comment', by: c.author, via: 'gate', note: 'approved by ' + by }) + '\n';
       });
       suggestions.forEach(function (x) {
-        var text = pages[x.source];
-        var parts = text == null ? null : split(text);
-        var at = parts ? parts.body.indexOf(x.base) : -1;
-        if (at < 0 || parts.body.indexOf(x.base, at + 1) >= 0) { stale.push(x); return; }
-        var body = parts.body.slice(0, at) + x.body + parts.body.slice(at + x.base.length);
-        pages[x.source] = '---\n' + setField(parts.header.replace(/\s+$/, ''), 'updated', today()) + '\n---\n' + body;
-        files[x.source] = pages[x.source];
-        var counts = lineCounts(x.base, x.body);
-        ledger += JSON.stringify({ t: t, id: String(x.post), title: x.page || String(x.post), file: x.source, kind: 'edit', by: x.author, via: 'suggestion',
-          note: ('suggested' + (x.summary ? ': ' + x.summary : '') + '; applied by ' + by).slice(0, 300), added: counts.added, removed: counts.removed }) + '\n';
+        var place = placeOf(x, pages);
+        if (!place) { stale.push(x); return; }
+        var text = pages[place.path], at = place.at;
+        text = text.slice(0, at) + place.body + text.slice(at + place.base.length);
+        var parts = /\.md$/.test(place.path) ? split(text) : null;
+        if (parts && parts.header) text = '---\n' + setField(parts.header.replace(/\s+$/, ''), 'updated', today()) + '\n---\n' + parts.body;
+        pages[place.path] = files[place.path] = text;
+        var counts = lineCounts(place.base, place.body), quill = /\/$/.test(x.source);
+        ledger += JSON.stringify({ t: t, id: String(x.post), title: x.page || String(x.post), file: place.path, kind: 'edit', by: x.author, via: quill ? 'quill' : 'suggestion',
+          note: ((quill ? 'queued' : 'suggested') + (x.summary ? ': ' + x.summary : '') + '; applied by ' + by).slice(0, 300), added: counts.added, removed: counts.removed }) + '\n';
         applied.push(x);
       });
       var done = comments.concat(applied);
       if (!done.length) return { stale: stale };
       files[LEDGER] = ledger;
-      var name = function (c) { return (c.kind === 'suggest' ? 'suggestion by ' : 'comment by ') + c.author + ' on ' + (c.page || c.post); };
+      var name = function (c) { return (c.kind !== 'suggest' ? 'comment by ' : /\/$/.test(c.source) ? 'edit by ' : 'suggestion by ') + c.author + ' on ' + (c.page || c.post); };
       var message = done.length === 1 ? 'Gatehouse: ' + name(done[0])
         : 'Gatehouse: ' + [comments.length ? comments.length + ' comment' + (comments.length === 1 ? '' : 's') : '', applied.length ? applied.length + ' suggestion' + (applied.length === 1 ? '' : 's') : ''].filter(Boolean).join(' and ') + ' approved\n\n' +
           done.map(function (c) { return '- ' + name(c); }).join('\n');
@@ -494,6 +505,30 @@
       if (err.status === 422 && tries < 2) return approveComments(key, list, tries + 1);
       throw err;
     });
+  }
+
+  // Where a Suggestion's old text stands now: { path, at, base, body }, or null if it is not there exactly once.
+  // A section edit names its file; a Quill edit names a folder, and every file read from it is searched. The
+  // old text is tried as the browser gave it, then with HTML's escapes undone (&amp; to &, and so on), since
+  // a source file may hold the plain characters. A section Suggestion is looked for in the markdown's body only.
+  var UNESCAPE = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': '\u00a0' };
+  function unescapeHtml(s) { return s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, function (m) { return UNESCAPE[m]; }); }
+  function placeOf(x, pages) {
+    var paths = /\/$/.test(x.source) ? Object.keys(pages).filter(function (p) { return p.indexOf(x.source) === 0; }) : [x.source];
+    var tries = [[x.base, x.body]];
+    if (unescapeHtml(x.base) !== x.base) tries.push([unescapeHtml(x.base), unescapeHtml(x.body)]);
+    for (var k = 0; k < tries.length; k++) {
+      var found = [], base = tries[k][0];
+      paths.forEach(function (p) {
+        var text = pages[p];
+        if (text == null) return;
+        var from = /\.md$/.test(p) && !/\/$/.test(x.source) ? text.length - split(text).body.length : 0;   // a Quill edit may be to a header line, such as the tagline
+        for (var at = text.indexOf(base, from); at >= 0; at = text.indexOf(base, at + 1)) found.push({ path: p, at: at });
+      });
+      if (found.length === 1) return { path: found[0].path, at: found[0].at, base: base, body: tries[k][1] };
+      if (found.length > 1) return null;   // ambiguous: left for a hand
+    }
+    return null;
   }
 
   // Old and new text of a Suggestion, line by line: removed lines struck, added lines marked (a plain LCS).

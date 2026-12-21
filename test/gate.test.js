@@ -231,3 +231,16 @@ test('a commenter may change their own comment while it waits, and only their ow
   store.pending.length = 0;                                   // approved or thrown away: no longer changeable
   assert.strictEqual((await ask('amend', { id, key, body: 'late' })).status, 404);
 });
+
+test('the admin queues an edit with the Trowel key: no puzzle, and a project folder may stand for the file', async () => {
+  const store = memory(), ask = harness(store);
+  const edit = { post: '0', page: '/o/bongard/atlas/#clusters', source: 'content/projects/bongard/', base: 'Problems gathered by kinship', body: 'Problems gathered by kin', author: 'metasj' };
+  assert.strictEqual((await ask('suggest', edit, { token: 'github_pat_good_reviewer_token_123' })).status, 200);
+  assert.strictEqual(store.suggest[0].source, 'content/projects/bongard/');
+  assert.strictEqual((await ask('suggest', edit)).status, 400, 'a stranger may not name a folder');
+  assert.strictEqual((await ask('suggest', { ...edit, pass: pass() })).status, 400, 'not even with a pass');
+  assert.strictEqual((await ask('suggest', edit, { token: 'github_pat_readonly_token_123456' })).status, 400, 'a key that cannot push is a stranger');
+  for (const source of ['content/projects/../', 'content/', 'site.json', 'content/projects/a/b/']) {
+    assert.strictEqual((await ask('suggest', { ...edit, source }, { token: 'github_pat_good_reviewer_token_123' })).status, 400, source);
+  }
+});

@@ -247,6 +247,22 @@ site's Recent changes for now, until those are designed (that page still reads `
     a log. Full diffs are in git.
 - **Status:** built 2026-12-19, not yet pushed.
 
+## Marginalia
+
+Footnotes in the left margin. A markdown footnote (`[^name]`, via markdown-it-footnote) is copied by
+the browser into the gutter beside the block that cites it: a thin numbered mark at rest, opening
+leftward when its paragraph reaches the reading band of the window (28% to 48% from the top), on
+hover, or pinned by a click. It never opens on its own while the sidebar is still beside it. In one
+column (Columns dial = 1) or without scripts the usual list at the foot of the page shows instead.
+House style (SJK, 2026-12-21): blog and wiki pages use them, and an aside in prose belongs in one.
+
+- **Where:** `theme/site.js` (`marginalia`, `settle`; `window.tlnMarginalia` for text added later,
+  called by `theme/lock.js` when a lock opens), `theme/style.css` (`.mnote`). Markdown with the
+  plugin: `lib/core.js` (posts and notes), `lib/projects.js` (`/o/`), `lib/barn.js` (`/barn/`),
+  `lib/lock.js` (sealed pages). Stream pages (year, month) keep notes at the foot of each post.
+  Hand-made HTML pages (the Bongard Atlas) do not have them. Test in `test/projects.test.js`.
+- **Status:** posts and notes since 2026-11; projects, Barn and locks added 2026-12-21, not yet pushed.
+
 ## Palettes
 
 Named trios of colour, after the logo's Fork, carried into the small places where colour is cheap to
@@ -284,6 +300,20 @@ is published as it is, so a project is updated by dropping files in.
   `status: draft` hides a project and anything else shows it.
 - **History:** 2026-12-19, SJK set out the stages and who sees each (future theory, not v1).
 
+## Quill
+
+The admin's in-place editing, queued (SJK, 2026-12-21). Signed in to the Trowel, the admin double-clicks
+text on a project page, a standalone page such as the Bongard Atlas, or a restored old site, edits it where
+it stands, and queues it; essays and wiki pages open in section-edit mode by themselves, with no puzzle.
+Nothing is committed until the Gate queue's Apply, which finds the old text in the project's files and
+commits the whole batch at once.
+
+- **Where:** `theme/quill.js`, admin mode in `theme/suggest.js`, `placeOf` in `theme/trowel.js`, the reviewer
+  path of `POST /gate/suggest` in `worker/tally/gate.mjs`, `copyFiles` in `lib/projects.js` (adds the script).
+  Tests in `test/gate.test.js` and `test/projects.test.js`. Spec: `docs/gate.md`, "The Quill".
+- **Parts:** *Quill pill* (the count in the corner, linking to the queue).
+- **Status:** built 2026-12-21.
+
 ## Sensorium
 
 The workboard for how it feels to be on the site, at `/exp/`: seven lanes (colour, sound, light and
@@ -315,7 +345,7 @@ The site-wide spacing rule (SJK, 2026-12-20): use white space thoughtfully and s
 lines that hold a single short item, and fit things on one screen where possible. Applied to
 headings, paragraphs, lists, side boxes, the archive stream, the sidebar and comments; short facts
 share a line (the home page's site counts, "Edit · Permanent link" in This page). Explanations and
-asides go in a hover (a title), not on the page.
+asides go in a hover (a title), or in prose a margin note (Marginalia), not on the page.
 
 - **Where:** `theme/style.css` throughout; small markup changes in `lib/render.js`.
 - **Status:** built 2026-12-20, not yet pushed. New features should follow it.
@@ -457,6 +487,7 @@ pages; the archive never held commenters' email addresses.
 | Line count | added/removed lines | Ledger |
 | Lock | password-sealed project | Projects (/o/) |
 | Longer sequences | a rule run for several steps | Bongard Atlas |
+| Marginalia | footnotes in the left margin | Marginalia |
 | Members gate | projects only for the signed in | Projects (/o/) |
 | Moon breath | logo chroma | Almanac |
 | On this day | posts from this date in other years | Sensorium |
@@ -465,6 +496,8 @@ pages; the archive never held commenters' email addresses.
 | Placement | where a new problem would stand | Bongard Atlas |
 | Projects | showcase at /o/ | Projects (/o/) |
 | Puzzle mode | rules blurred until hovered | Bongard Atlas |
+| Quill | admin's in-place edits, queued | Quill |
+| Quill pill | queued-edit count in the corner | Quill |
 | Role | a place a palette tints | Palettes |
 | Scene | a named sound mix | Sound |
 | Sensorium | the /exp/ workboard | Sensorium |

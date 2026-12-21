@@ -94,6 +94,27 @@ Trowel, whose admin is sent to the desk as before.
 
 After deploying this version: run step 1 above again (it adds `gate_suggest`), then `npx wrangler deploy`.
 
+## The Quill: the admin's edits, queued
+
+SJK, 21 December 2026: text on every page should be editable where it stands, at least by the admin, and
+the edits should wait so that a day's changes are read together and applied at once, with little churn in
+Recent changes and the history.
+
+- Signed in to the Trowel (a key in this browser), essays and wiki pages open in edit mode by themselves:
+  double-click a section, or its pencil, and its markdown opens in place, with no puzzle. **Queue edit**
+  sends it to the Gate queue with the Trowel key instead of a pass.
+- Everywhere else on a project (its `/o/<short>/` page, standalone pages such as `/o/bongard/atlas/`,
+  restored old sites), double-click a paragraph, heading, list item or cell: it becomes editable in place.
+  Ctrl-Enter (or **Queue**) queues it, Esc drops it. A pill in the corner counts what waits and links to the
+  queue. `lib/projects.js` adds the script to a project's own HTML pages when `site.json` names `"gate"`;
+  it does nothing without a Trowel key.
+- A Quill edit names the project's folder (`content/projects/<short>/`), not a file; only a reviewer's key
+  may do so. On Apply the Trowel reads that folder's `.md`, `.html` and `.js` files (not `data/`) at the
+  branch head and swaps the old text for the new where it is found exactly once, first as the browser
+  gave it, then with HTML's escapes undone. Text a script builds from data or numbers (the Explore count,
+  say) is not in any file as shown: that edit is marked *stale* and waits for a hand.
+- All of it goes into the one Apply commit, with a Ledger line each (`via: quill`).
+
 ## Not yet
 
 - Accounts, sign-in and members skipping the puzzle: these still need the local service.

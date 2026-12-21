@@ -4,6 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { webcrypto } = require('crypto');
 const lock = require('../lib/lock');
 const { site, make, read, exists } = require('./helpers');
 
@@ -55,4 +56,68 @@ test('a web folder is sealed file by file, under names that say nothing, beside 
   make(dir);
   assert.match(read(dir, 'out', 'o', 'hidden', 'index.html'), /data-kind="site"/);
   assert.ok(exists(dir, 'out', 'o', 'hidden', 'lock-sw.js'));
+});
+
+test('a locked web folder keeps a hand-written public page, with the password box where the demo goes', async () => {
+  const dir = site();
+  const target = path.join(dir, 'content', 'projects', 'seen');
+  fs.mkdirSync(target, { recursive: true });
+  const page = '---\ntitle: Last Look\ntagline: Animals at the edge.\nlocked: site\n---\n\n## Context\n\nWhy it exists.[^n]\n\n[^n]: A margin note.\n';
+  fs.writeFileSync(path.join(target, 'index.md'), page);
+  make(dir);
+  const before = read(dir, 'out', 'o', 'seen', 'index.html');
+  assert.match(before, /Why it exists/);
+  assert.match(before, /Not yet sealed/, 'before it is locked, the page says so instead of a password box');
+  assert.ok(!exists(dir, 'out', 'o', 'seen', 'lock-sw.js'));
+  const source = fs.mkdtempSync(path.join(os.tmpdir(), 'tln-site-'));
+  fs.writeFileSync(path.join(source, 'index.html'), '<title>Inside Title</title><p>Inside</p>');
+  const r = await lock.lock(dir, source, { short: 'seen', password: 'correct horse' });
+  assert.ok(r.kept);
+  assert.strictEqual(read(dir, 'content', 'projects', 'seen', 'index.md'), page, 'the public page is left as written');
+  make(dir);
+  const after = read(dir, 'out', 'o', 'seen', 'index.html');
+  assert.match(after, /Animals at the edge/);
+  assert.match(after, /id="lock"[^>]*data-kind="site"/);
+  assert.match(after, /class="footnote/);
+  assert.match(after, /name="robots" content="noindex"/);
+  assert.doesNotMatch(after, /Inside Title/, 'nothing from inside the sealed site is shown');
+  assert.ok(exists(dir, 'out', 'o', 'seen', 'lock-sw.js'));
+});
+
+test('locking a web folder again reseals only what changed, and keeps the names of the rest', async () => {
+  const dir = site();
+  const source = fs.mkdtempSync(path.join(os.tmpdir(), 'tln-site-'));
+  fs.writeFileSync(path.join(source, 'index.html'), '<title>Again</title><p>One</p>');
+  fs.writeFileSync(path.join(source, 'calc.js'), 'const round = v => v;');
+  fs.writeFileSync(path.join(source, 'photo.png'), Buffer.from([9, 9, 9]));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tln-sealed-'));
+  const opts = { short: 'again', password: 'correct horse', out, base: 'https://bucket.example/again/' };
+  const sealedOf = () => JSON.parse(read(dir, 'content', 'projects', 'again', 'locked.json'));
+  const filesOf = async () => (await lock.openSite(sealedOf(), 'correct horse', id => fs.readFileSync(path.join(out, id)))).manifest.files;
+  const first = await lock.lock(dir, source, opts);
+  assert.strictEqual(first.sealed, 3);
+  const one = await filesOf();
+  // Locks made before hashes were kept: strip them from the manifest; the next lock compares by opening.
+  const s = sealedOf(), b = x => Uint8Array.from(Buffer.from(x, 'base64'));
+  const base = await webcrypto.subtle.importKey('raw', new TextEncoder().encode('correct horse'), 'PBKDF2', false, ['deriveKey']);
+  const key = await webcrypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(s.salt), iterations: s.rounds, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  const bare = Object.fromEntries(Object.entries(one).map(([k, v]) => [k, v.slice(0, 3)]));
+  const iv = webcrypto.getRandomValues(new Uint8Array(12));
+  s.iv = Buffer.from(iv).toString('base64');
+  s.data = Buffer.from(await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ title: 'Again', files: bare })))).toString('base64');
+  fs.writeFileSync(path.join(dir, 'content', 'projects', 'again', 'locked.json'), JSON.stringify(s));
+  const same = await lock.lock(dir, source, { short: 'again', out });
+  assert.deepStrictEqual([same.sealed, same.unchanged, same.cleared], [0, 3, 0], 'nothing changed, nothing resealed');
+  assert.strictEqual(sealedOf().base, 'https://bucket.example/again/', 'the base is remembered');
+  fs.writeFileSync(path.join(source, 'calc.js'), 'const round = v => Math.round(v * 10) / 10;');
+  const edit = await lock.lock(dir, source, { short: 'again', out });
+  assert.deepStrictEqual([edit.sealed, edit.unchanged, edit.cleared], [1, 2, 1]);
+  const two = await filesOf();
+  assert.strictEqual(two['photo.png'][0], one['photo.png'][0]);
+  assert.notStrictEqual(two['calc.js'][0], one['calc.js'][0], 'a changed file gets a new name');
+  assert.strictEqual(fs.readdirSync(out).length, 3);
+  const opened = await lock.openSite(sealedOf(), 'correct horse', id => fs.readFileSync(path.join(out, id)));
+  assert.match(String(await opened.file('calc.js')), /\* 10/);
+  const fresh = await lock.lock(dir, source, { short: 'again', out, password: 'a new password' });
+  assert.strictEqual(fresh.sealed, 3, 'a new password reseals everything');
 });

@@ -28,6 +28,7 @@
     shelf.innerHTML = page.html;
     shelf.hidden = false;
     box.hidden = true;
+    if (window.tlnMarginalia) window.tlnMarginalia();
   }
 
   // ---- a whole sealed site: keep the key where the service worker can use it, then go in ----

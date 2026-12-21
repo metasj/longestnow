@@ -32,7 +32,7 @@ function publishFolder(target, fill) {
 
 // Things every copy of the site carries besides its pages.
 function extras(dir, folder, opts = {}) {
-  projects.copyFiles(projects.load(dir, opts), folder);
+  projects.copyFiles(projects.load(dir, opts), folder, { gate: opts.gate });
   barn.copyFiles(barn.load(dir), folder);
   const media = path.join(paths(dir).content, 'media');
   if (fs.existsSync(media)) fs.cpSync(media, path.join(folder, 'media'), { recursive: true });
@@ -51,7 +51,7 @@ function extras(dir, folder, opts = {}) {
 function build(dir = DIR, out = OUT, opts = {}) {
   const started = Date.now();
   const result = buildIndex(dir, opts);
-  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir) }); extras(dir, folder); search.write(result, folder, dir); });
+  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir) }); extras(dir, folder, { gate: result.index.site.gate }); search.write(result, folder, dir); });
   publishFolder(previewOf(dir), folder => {
     const preview = buildIndex(dir, { ...opts, drafts: true });
     emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }), barn: barn.load(dir) }); extras(dir, folder, { drafts: true });
@@ -152,7 +152,7 @@ const commands = {
       title: typeof flags.title === 'string' ? flags.title : undefined,
       base: typeof flags.base === 'string' ? flags.base : undefined,
       out: typeof flags.out === 'string' ? flags.out : undefined,
-    }).then(r => { console.log(`locked ${r.short} into ${path.relative(DIR, r.target)}${r.files ? ` (${r.files} files, ${Math.round(r.bytes / 1e6)} MB sealed into ${r.sealedDir})` : ''}; the password is kept in data/locks.json`); build(); });
+    }).then(r => { console.log(`locked ${r.short} into ${path.relative(DIR, r.target)}${r.files ? ` (${r.files} files, ${Math.round(r.bytes / 1e6)} MB, in ${r.sealedDir}: ${r.sealed} sealed now, ${r.unchanged} unchanged, ${r.cleared} old ones cleared)` : ''}; the password is kept in data/locks.json`); build(); });
   },
 
   // The Barn: mirror the keeper's barn folder into content/barn/ (lib/barn.js), then build.

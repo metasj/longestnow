@@ -17,7 +17,7 @@ A blog and a wiki in one folder of markdown.
 - `out/`: the built site. Never edit it; it is replaced on every build.
 
 Every page is one file: a YAML header, then markdown. Links are `[[Page title]]`; `![[Page title]]`
-transcludes a page; `[^1]` footnotes become marginal notes. A link in ordinary markdown that begins
+transcludes a page; `[^1]` footnotes become marginal notes (Marginalia, in `docs/glossary.md`): use them for asides on blog, wiki and project pages, in place of parentheses that break a sentence's stride. A link in ordinary markdown that begins
 with `/` means the site root.
 
 ## Reading
