@@ -13,7 +13,7 @@
     var s = S.get();
     $$('[data-sx-set]').forEach(function (b) {
       var key = b.dataset.sxSet, v = b.dataset.sxValue, now = key === 'cues' ? (cuesOn() ? 'on' : 'off') : (s[key] || '');
-      var dflt = { measure: 'normal', leading: 'normal', font: 'Source Serif' }[key];
+      var dflt = { measure: 'normal', leading: 'normal', font: 'Source Serif', webmcp: 'on' }[key];
       b.setAttribute('aria-pressed', String(now === v || (!now && v === (dflt || ''))));
     });
   }

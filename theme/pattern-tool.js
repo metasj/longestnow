@@ -13,7 +13,6 @@
     var art = tool.querySelector('.pattern-art'), preview = tool.querySelector('.pattern-preview');
     var how = tool.querySelector('.pattern-how'), status = tool.querySelector('.pattern-status');
     var save = tool.querySelector('.pattern-save');
-    var COLOURS = { tide: 'paper-tide', loam: 'paper-loam', moss: 'paper-moss' };
     var current = null;
 
     function settings() {
@@ -23,7 +22,7 @@
     function draw() {
       current = window.TLNPatterns.make(settings());
       art.style.backgroundImage = "url('data:image/svg+xml," + encodeURIComponent(current.svg) + "')";
-      preview.className = 'pattern-preview ' + COLOURS[form.paper.value];
+      preview.className = 'pattern-preview paper-' + form.paper.value;
       how.textContent = '';
       how.appendChild(document.createTextNode('To use it, save the drawing as '));
       how.appendChild(code(current.name));
@@ -36,7 +35,17 @@
     }
     function code(text) { var c = document.createElement('code'); c.textContent = text; return c; }
 
-    form.addEventListener('input', draw);
+    // Each kind begins from its own default: the paper made with it, and that paper's settings.
+    function begin(kind) {
+      var papers = window.TLNPatterns.PAPERS;
+      Object.keys(papers).forEach(function (paper) {
+        if (papers[paper].kind !== kind) return;
+        form.paper.value = paper;
+        ['seed', 'density', 'sway', 'weight'].forEach(function (dial) { form[dial].value = papers[paper][dial]; });
+      });
+    }
+
+    form.addEventListener('input', function (e) { if (e.target === form.kind) begin(form.kind.value); draw(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     tool.querySelector('.reseed').addEventListener('click', function () { form.seed.value = Math.floor(Math.random() * 100000); draw(); });
 

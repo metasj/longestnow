@@ -111,6 +111,22 @@ popups (about 280).
   `lib/render.js`. Fragment cache bumped (`FRAGMENT_VERSION`) so old cuts are rebuilt.
 - **Status:** built 2026-12-20, not yet pushed.
 
+## Colophon riddles
+
+An option (`riddles:on`): at the foot of each post, a riddle for a word found once on the page, in one paragraph, told by length and first and last letters; ordinary words are preferred to names. The build keeps only `sha256(id:word)`, first 16 hex, in `data-riddle`, so the source does not spoil it; the browser checks a guess with `crypto.subtle`. Solved riddles are kept in `tln-riddles`.
+
+- **Where:** `riddle()` in `lib/sensorium.js`, `theme/sensorium.js`, `theme/sensorium.css`.
+- **Status:** built 2026-12-21, not yet pushed.
+
+## Context line
+
+At the top of every page, in words: where it sits (the **Trail**: Home › Archive › 2011 › May), when
+it was written and last changed, what live tools or outside data it draws on (the **Tools note**), and how the page is set for this reader now (palette, light,
+type, sound). Always in the page for screen readers and agents; shown to sighted readers who ask.
+
+- **Where:** `context()` in `lib/sensorium.js`, the live part in `theme/sensorium.js`; pref `context:show`.
+- **Status:** built 2026-12-21, not yet pushed.
+
 ## Cues
 
 A faint sound for a changed setting: a sparkle, a chime, or a distant roll of thunder, quiet enough
@@ -145,6 +161,17 @@ the next setting; pointing at one shows its current setting in a small popover b
     (Columns, and now and then the others). Web Audio, made on the spot, only after a press.
     `localStorage['tln-quiet'] = '1'` silences it; reduced motion drops the glint.
 - **Status:** built 2026-12-20, not yet pushed.
+
+## Doors
+
+The ways in for readers who do not need the frame. **Text twins**: every post and note also as
+markdown, at its address plus `index.md`, with a short header. **llms.txt**: a map of the site in the
+llmstxt.org form. **robots.txt**. **Markdown first**: a pref that makes links open twins. **Prefs**: the Sensorium written for
+agents, at `/exp/prefs/`, settable by address (`?sense=key:value,...`). **Controls**: WebMCP tools
+(`read_page_context`, `list_preferences`, `set_preference`, `wander`, `play_sound`, `stop_sound`).
+
+- **Where:** `lib/doors.js`, `theme/sensorium.js`; spec `docs/sensorium.md`.
+- **Status:** built 2026-12-21, not yet pushed.
 
 ## Exchange (/x/)
 
@@ -230,6 +257,16 @@ The reader's glossary, `content/garden/Glossary.md` at `/w/glossary/`, linked fr
 same names as this file, in the site's own voice and without file paths. Keep the two in step when a
 name is added.
 
+## Hovertext
+
+"Here be hovertext": a word that holds more than it shows, dotted and marked with a small ellipsis; the
+rest opens just below it on hover or keyboard focus, and is read in full by screen readers. First use:
+**Settings** in the Context line. Reusable anywhere as
+`<span class="hovertext" tabindex="0" data-hover="..." aria-label="Word: ...">Word</span>`.
+
+- **Where:** `.hovertext` in `theme/sensorium.css`.
+- **Status:** built 2026-12-21, not yet pushed.
+
 ## Ledger
 
 The changelog of page edits: one JSON line per edit, kept in `content/ledger.jsonl` and committed
@@ -274,6 +311,19 @@ hour), **Tide** (a 12 h 25 min swell), **Leaf** (each page its own tint, from it
 - **Where:** `/exp/color/`; `theme/palettes.js`, roles in `theme/sensorium.css`; spec `docs/sensorium.md`.
 - **Status:** built 2026-12-20, not yet pushed.
 
+## Patterns
+
+The faint line drawings behind pages, and the maker at `/patterns/` where they are drawn. Six kinds:
+*waves*, *strata*, *rings*, *roots* (let down from the top edge, forking), *cracks* (uneven cells sharing
+walls; sway 0 is a honeycomb) and *stars* (with a few unnamed constellations). Each kind has a default, a
+**Paper**: a colour and one set of settings. Tide (waves 7), loam (strata 11) and moss (rings 5) are the
+*Site defaults*, dealt to pages by number; peat (roots 3), clay (cracks 13) and dusk (stars 17) are used
+only where a page's header names them (`paper: dusk`). Choosing a kind in the maker loads its default.
+
+- **Where:** `theme/patterns.js` (`KINDS`, `PAPERS`, `DEFAULTS`), `theme/pattern-tool.js`, colours in
+  `theme/style.css`, the page in `lib/render.js`; tests in `test/core.test.js`.
+- **Status:** the last three kinds built 2026-12-21, not yet committed.
+
 ## Projects (/o/)
 
 The showcase of single projects at `/o/`, with one landing page per project at `/o/<short>/`:
@@ -316,8 +366,8 @@ commits the whole batch at once.
 
 ## Sensorium
 
-The workboard for how it feels to be on the site, at `/exp/`: seven lanes (colour, sound, light and
-shadow, font, line and flow, serendipity, sociality), each experiment live, trying or idea. A reader's
+The workboard for how it feels to be on the site, at `/exp/`: eleven lanes (colour, sound, light and
+shadow, font, line and flow, serendipity, sociality, doors, wayfinding, context, source), each experiment live, trying or idea. A reader's
 choices stay in their browser. Parts: **Light** (Sunlight, Lamplight), **Faces**, **Measure**,
 **Leading**, **Pretty**, **Wander**, **On this day**.
 
@@ -420,6 +470,16 @@ Pages build republishes the site a minute or two later. No outside service beyon
 
 ---
 
+## Wayfinding
+
+Choosing what to read before reading it. **Contents** under the title of any page with three or more
+sections; **Pilcrows**, an address for every paragraph (`#p1`, `#p2`, ...) with a ¶ to copy it;
+`<meta name="last-modified">` on every page; the Trail in the Context line. Ideas: Summaries, First
+screen, Compass, The long way.
+
+- **Where:** `lib/render.js` (pilcrows, contents), `theme/sensorium.js`, `theme/sensorium.css`.
+- **Status:** built 2026-12-21, not yet pushed.
+
 ## Who's who
 
 The regulars of the old blog, read out of the archive: commenters who came back (merged across the
@@ -430,6 +490,20 @@ pages; the archive never held commenters' email addresses.
 - **Where:** `/w/whos-who/` (garden page, lists rewritten between its markers), `bin/whos-who.js`
   (`--json` prints the table). Spam is swept out by rule; hand notes go below the markers.
 - **Status:** built 2026-12-20, not yet pushed.
+
+## Year lines
+
+The few words under each year of the archive, always under 50 characters: "the year of laptops for lovers".
+They are kept in `content/years.json`, to be bettered by hand. A year with posts and no line yet is given
+one drawn from its most talked-about post, and `node bin/tln.js years` writes it down so it stays put.
+
+- **Parts:** *Quiet years*, an easter egg: a year with no posts but a line and a picture (2025, the year of
+  Gas Town, a tumbleweed; 2024, the year of Hermes-2, a dolphin). The little nav at the top of 2026 steps back
+  through them to 2023, and forward again; the Calendar leaves them out. If a post is ever dated in one, it
+  becomes an ordinary year. Readers who ask for less motion get a still.
+- **Where:** `lib/years.js`, the archive section of `lib/render.js`, pictures in `content/media/years/`;
+  tests in `test/years.test.js`.
+- **Status:** built 2026-12-21, not yet committed.
 
 ## Index of names
 
@@ -447,6 +521,10 @@ pages; the archive never held commenters' email addresses.
 | Calendar band | faint wash on every third row | Calendar |
 | Carry | sound that follows from page to page | Sound |
 | Clip | word-break snippets | Clip |
+| Colophon riddles | a hidden-word riddle at the foot of a post | Colophon riddles |
+| Contents | sections listed under the title | Wayfinding |
+| Context line | page state in words, at the top | Context line |
+| Controls | WebMCP tools on every page | Doors |
 | cube, mirror, odd, peak, saddle, spark, word | puzzle kinds | Captcha puzzles |
 | Cues | faint sounds for changed settings | Cues |
 | Curator | site host and search | Curator |
@@ -454,6 +532,7 @@ pages; the archive never held commenters' email addresses.
 | Day wheel | logo hue, one turn in 23 hours | Almanac |
 | Dials | Theme, Columns, Text buttons | Dials |
 | Difficulty rubric | puzzle levels 1 to 6 | Captcha puzzles |
+| Doors | ways in without the frame | Doors |
 | Drift | levels that wander | Sound |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
 | Faces | the text's typeface choice | Sensorium |
@@ -477,6 +556,7 @@ pages; the archive never held commenters' email addresses.
 | Gusty | a saddle puzzle with jostled arrows | Captcha puzzles |
 | Held edit | editing one's own waiting comment | Gatehouse |
 | Hold | gathering problems for an umbrella | Bongard Atlas |
+| Hovertext | a word whose rest opens on hover | Hovertext |
 | Kinship | likeness between two problems | Bongard Atlas |
 | Leading, Measure, Pretty | line and flow settings | Sensorium |
 | Leaf | each page its own tint | Palettes |
@@ -485,23 +565,33 @@ pages; the archive never held commenters' email addresses.
 | Ledger line | one edit's record | Ledger |
 | Light | Sunlight and Lamplight | Sensorium |
 | Line count | added/removed lines | Ledger |
+| llms.txt | the site map for language models | Doors |
 | Lock | password-sealed project | Projects (/o/) |
+| Long descriptions | full picture descriptions on request | Sensorium |
 | Longer sequences | a rule run for several steps | Bongard Atlas |
 | Marginalia | footnotes in the left margin | Marginalia |
+| Markdown first | links open text twins | Doors |
 | Members gate | projects only for the signed in | Projects (/o/) |
 | Moon breath | logo chroma | Almanac |
 | On this day | posts from this date in other years | Sensorium |
 | Page guard | conflict and rename check | Trowel |
 | Palettes | named colour trios | Palettes |
+| Paper | a colour and a pattern behind a page | Patterns |
+| Patterns | backdrop drawings and their maker | Patterns |
+| Pilcrows | an address for every paragraph | Wayfinding |
 | Placement | where a new problem would stand | Bongard Atlas |
+| Prefs | /exp/prefs/, the board for agents | Doors |
 | Projects | showcase at /o/ | Projects (/o/) |
 | Puzzle mode | rules blurred until hovered | Bongard Atlas |
+| Quiet years | postless years, each a line and a picture | Year lines |
 | Quill | admin's in-place edits, queued | Quill |
 | Quill pill | queued-edit count in the corner | Quill |
 | Role | a place a palette tints | Palettes |
 | Scene | a named sound mix | Sound |
+| Score | the Sound's rules, in words | Sound |
 | Sensorium | the /exp/ workboard | Sensorium |
 | Service tally | the service's own counter | Tally |
+| Site defaults | the three papers dealt to pages | Patterns |
 | Site update | daily note on Recent changes | Site update |
 | Sky | the concept graph | Bongard Atlas |
 | Snug | site-wide spacing rule | Snug |
@@ -520,6 +610,9 @@ pages; the archive never held commenters' email addresses.
 | Tally box | the count in The site box | Tally |
 | Tally rule | what a page view adds | Tally |
 | Tally Worker | counter for the static site | Tally |
+| Text twins | each page as markdown | Doors |
+| Tools note | what a page draws on | Context line |
+| Trail | where a page sits | Context line |
 | Trowel | admin's in-browser editor | Trowel |
 | Trowel desk | the /trowel/ page | Trowel |
 | Turnover | the mirror puzzle's flipped shape | Captcha puzzles |
@@ -527,7 +620,9 @@ pages; the archive never held commenters' email addresses.
 | Trowel mark | edit link and admin line | Trowel |
 | Umbrella | a problem over problems | Bongard Atlas |
 | Wander | a random door | Sensorium |
+| Wayfinding | choosing before reading | Wayfinding |
 | Weekly gathering | the friends workflow | Friends |
 | Who's who | regulars of the old blog | Who's who |
 | Worlds | the Forge's panel generators | Bongard Atlas |
+| Year lines | a few words under each archive year | Year lines |
 | Year wheel | yearly hue (season papers; formerly the logo) | Almanac |

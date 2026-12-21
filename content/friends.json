@@ -5,241 +5,1033 @@
       "name": "Phoebe Ayers",
       "site": "http://phoebeayers.info/phlog",
       "kind": "read",
-      "why": "the most frequent voice in the comments, 2005–14"
+      "why": "the most frequent voice in the comments, 2005–14",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "HTTP 500"
+      }
     },
     {
       "name": "Benjamin Mako Hill",
       "site": "https://mako.cc/copyrighteous/",
       "kind": "read",
-      "why": "commented as mako from 2006; Copyrighteous"
+      "why": "commented as mako from 2006; Copyrighteous",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://mako.cc/copyrighteous/feed",
+        "last": "2026-12-06T18:57:42.000Z",
+        "items": [
+          {
+            "title": "Peer Production: The Book!",
+            "link": "https://mako.cc/copyrighteous/peer-production-the-book",
+            "date": "2026-12-06T18:57:42.000Z"
+          },
+          {
+            "title": "Sad Story",
+            "link": "https://mako.cc/copyrighteous/sad-story",
+            "date": "2026-08-16T07:01:10.000Z"
+          },
+          {
+            "title": "Quote #75514",
+            "link": "https://mako.cc/copyrighteous/quote-75514",
+            "date": "2026-03-31T21:13:00.000Z"
+          },
+          {
+            "title": "How taboo shapes knowledge production on Wikipedia",
+            "link": "https://mako.cc/copyrighteous/how-taboo-shapes-knowledge-production-on-wikipedia",
+            "date": "2026-03-23T09:33:53.000Z"
+          },
+          {
+            "title": "Pronunciation",
+            "link": "https://mako.cc/copyrighteous/pronunciation-lesson",
+            "date": "2026-03-01T18:51:22.000Z"
+          },
+          {
+            "title": "What makes online groups vulnerable to governance capture?",
+            "link": "https://mako.cc/copyrighteous/what-makes-online-groups-vulnerable-to-governance-capture",
+            "date": "2026-02-22T21:12:41.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Jacob Rus",
       "site": "http://jacobrus.com/",
       "kind": "read",
-      "why": "nine comments, 2006–09"
+      "why": "nine comments, 2006–09",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "HTTP 404"
+      }
     },
     {
       "name": "Mike Linksvayer",
       "site": "http://gondwanaland.com/mlog/",
       "kind": "read",
-      "why": "commons and free culture, 2008–13"
+      "why": "commons and free culture, 2008–13",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Sage Ross",
       "site": "http://ragesoss.com",
       "kind": "read",
-      "why": "Wikimania and Wiki Education threads"
+      "why": "Wikimania and Wiki Education threads",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://ragesoss.com/feed/",
+        "last": "2021-12-28T19:47:42.000Z",
+        "items": [
+          {
+            "title": "Leaving Facebook for 2022",
+            "link": "https://ragesoss.com/2021/12/28/leaving-facebook-for-2022/",
+            "date": "2021-12-28T19:47:42.000Z"
+          },
+          {
+            "title": "A yak shave turned good: Switching from Poltergeist to Headless Chrome for Capybara browser tests",
+            "link": "https://ragesoss.com/2018/10/04/a-yak-shave-turned-good-switching-from-poltergeist-to-headless-chrome-for-capybara-browser-tests/",
+            "date": "2018-10-04T19:43:19.000Z"
+          },
+          {
+            "title": "Software podcast mashups I would listen to",
+            "link": "https://ragesoss.com/2018/03/18/software-podcast-mashups-i-would-listen-to/",
+            "date": "2018-03-18T14:41:40.000Z"
+          },
+          {
+            "title": "I am 💯 and you can too.",
+            "link": "https://ragesoss.com/2018/02/21/i-am-%f0%9f%92%af-and-you-can-too/",
+            "date": "2018-02-21T22:28:23.000Z"
+          },
+          {
+            "title": "Remote pairing with Teletype: worth trying",
+            "link": "https://ragesoss.com/2017/12/16/remote-pairing-with-teletype-worth-trying/",
+            "date": "2017-12-16T15:24:53.000Z"
+          },
+          {
+            "title": "First impressions of Ruby branch coverage with DeepCover",
+            "link": "https://ragesoss.com/2017/11/15/first-impressions-of-deep-cover/",
+            "date": "2017-11-15T01:09:08.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Willow Brugh",
       "site": "http://blog.bl00cyb.org",
       "kind": "read",
-      "why": "commented as willow, wb and bl00"
+      "why": "commented as willow, wb and bl00",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://blog.bl00cyb.org/feed/",
+        "last": "2026-12-06T21:02:34.000Z",
+        "items": [
+          {
+            "title": "The three wolves of gossip",
+            "link": "https://blog.bl00cyb.org/2026/12/the-three-wolves-of-gossip/",
+            "date": "2026-12-06T21:02:34.000Z"
+          },
+          {
+            "title": "Autonomy and the Left",
+            "link": "https://blog.bl00cyb.org/2026/10/autonomy-and-the-left/",
+            "date": "2026-10-15T18:44:01.000Z"
+          },
+          {
+            "title": "Deterministic and Non-deterministic tools",
+            "link": "https://blog.bl00cyb.org/2026/10/deterministic-and-non-deterministic-tools/",
+            "date": "2026-10-05T16:32:17.000Z"
+          },
+          {
+            "title": "Coming from a family of alcoholics (roughly a year later)",
+            "link": "https://blog.bl00cyb.org/2026/09/coming-from-a-family-of-alcoholics-roughly-a-year-later/",
+            "date": "2026-09-20T22:05:57.000Z"
+          },
+          {
+            "title": "Choosing a path for wealth redistribution",
+            "link": "https://blog.bl00cyb.org/2026/09/choosing-a-path-for-wealth-redistribution/",
+            "date": "2026-09-18T16:16:56.000Z"
+          },
+          {
+            "title": "Hierarchies and second puberty",
+            "link": "https://blog.bl00cyb.org/2026/09/hierarchies-and-second-puberty/",
+            "date": "2026-09-15T16:19:17.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "David Gerard",
       "site": "http://newstechnica.com",
       "kind": "read",
-      "why": "Citizendium and Aaron Swartz threads"
+      "why": "Citizendium and Aaron Swartz threads",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "The operation was aborted due to timeout"
+      }
     },
     {
       "name": "Eugene Eric Kim",
       "site": "http://eekim.com/",
       "kind": "read",
-      "why": "collaboration and the Boston Marathon post"
+      "why": "collaboration and the Boston Marathon post",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://eekim.com/feed/",
+        "last": "2026-08-24T17:10:49.000Z",
+        "items": [
+          {
+            "title": "Cult of the Brown",
+            "link": "https://eekim.com/2026/08/cult-of-the-brown/",
+            "date": "2026-08-24T17:10:49.000Z"
+          },
+          {
+            "title": "Which Way Do You Point Your Outdoor Slippers?",
+            "link": "https://eekim.com/2026/08/which-way-do-you-point-your-outdoor-slippers/",
+            "date": "2026-08-18T14:07:12.000Z"
+          },
+          {
+            "title": "Anthropomorphizing Anna’s Hummingbirds",
+            "link": "https://eekim.com/2026/07/anthropomorphizing-annas-hummingbirds/",
+            "date": "2026-07-21T03:42:48.000Z"
+          },
+          {
+            "title": "20% of America’s History",
+            "link": "https://eekim.com/2026/07/20-of-americas-history/",
+            "date": "2026-07-08T05:18:40.000Z"
+          },
+          {
+            "title": "Forsythia, the Stories Plants Tell, and the Bonds They Forge",
+            "link": "https://eekim.com/2026/05/forsythia-the-stories-plants-tell-and-the-bonds-they-forge/",
+            "date": "2026-05-22T14:10:28.000Z"
+          },
+          {
+            "title": "Goal-Setting Bingo Cards",
+            "link": "https://eekim.com/2026/05/goal-setting-bingo-cards/",
+            "date": "2026-05-22T12:36:18.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Bastien Guerry",
       "site": "http://bzg.fr",
       "kind": "read",
-      "why": "commented 2010–13"
+      "why": "commented 2010–13",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Joseph Reagle",
       "site": "http://reagle.org/joseph/blog/",
       "kind": "read",
-      "why": "Good Faith Collaboration; linked and commented"
+      "why": "Good Faith Collaboration; linked and commented",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "HTTP 403"
+      }
     },
     {
       "name": "Ed Summers",
       "site": "http://inkdroid.org",
       "kind": "read",
-      "why": "commented; web archiving"
+      "why": "commented; web archiving",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://inkdroid.org/feed.xml",
+        "last": "2026-12-20T05:00:00.000Z",
+        "items": [
+          {
+            "title": "Bookmarks - ai, music, protocols, internet",
+            "link": "https://inkdroid.org/2026/12/20/bookmarks/",
+            "date": "2026-12-20T05:00:00.000Z"
+          },
+          {
+            "title": "EPA Reading Rooms",
+            "link": "https://inkdroid.org/2026/12/17/epa-reading-rooms/",
+            "date": "2026-12-17T05:00:00.000Z"
+          },
+          {
+            "title": "indice MCP",
+            "link": "https://inkdroid.org/2026/12/15/indice-mcp/",
+            "date": "2026-12-15T05:00:00.000Z"
+          },
+          {
+            "title": "Remembering John Summers",
+            "link": "https://inkdroid.org/2026/12/14/jas-songs/",
+            "date": "2026-12-14T05:00:00.000Z"
+          },
+          {
+            "title": "Bookmarks - manifestos, music, movies, anarchism",
+            "link": "https://inkdroid.org/2026/12/13/bookmarks/",
+            "date": "2026-12-13T05:00:00.000Z"
+          },
+          {
+            "title": "CD Sale (linked data style)",
+            "link": "https://inkdroid.org/2026/12/10/cds/",
+            "date": "2026-12-10T05:00:00.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Tom Morris",
       "site": "http://tommorris.org/",
       "kind": "read",
-      "why": "commented"
+      "why": "commented",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://tommorris.org/index.xml",
+        "last": "2026-10-09T12:38:32.000Z",
+        "items": [
+          {
+            "title": "TIL: Installing PWAs on macOS using Safari or Pake",
+            "link": "https://tommorris.org/posts/2026/til-installing-pwa-macos-safari-pake/",
+            "date": "2026-10-09T12:38:32.000Z"
+          },
+          {
+            "title": "What has Athens to do with Palo Alto?",
+            "link": "https://tommorris.org/posts/2026/what-has-athens-to-do-with-palo-alto/",
+            "date": "2026-09-16T12:12:57.000Z"
+          },
+          {
+            "title": "The invisible dragon discovered magical security vulnerabilities but they go to another school",
+            "link": "https://tommorris.org/posts/2026/the-invisible-dragon-discovered-magical-security-vulnerabilities-but-they-go-to-another-school/",
+            "date": "2026-07-24T20:50:42.000Z"
+          },
+          {
+            "title": "European court lawsplains trade marks to Sam Altman",
+            "link": "https://tommorris.org/posts/2026/european-court-lawsplains-trade-marks-to-sam-altman/",
+            "date": "2026-07-15T21:20:06.000Z"
+          },
+          {
+            "title": "Impedance mismatch at the University of Chicago",
+            "link": "https://tommorris.org/posts/2026/impedance-mismatch-at-the-university-of-chicago/",
+            "date": "2026-07-14T14:33:54.000Z"
+          },
+          {
+            "title": "A trip report into agentic coding",
+            "link": "https://tommorris.org/posts/2026/a-trip-report-into-agentic-coding/",
+            "date": "2026-06-10T23:23:04.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Asheesh Laroia",
       "site": "http://www.asheesh.org/",
       "kind": "read",
-      "why": "commented"
+      "why": "commented",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Paul Vixie",
       "site": "http://www.redbarn.org",
       "kind": "read",
-      "why": "on the .org sale, 2019"
+      "why": "on the .org sale, 2019",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "webchick",
       "site": "http://webchick.org/",
       "kind": "read",
-      "why": "commented 2009"
+      "why": "commented 2009",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "http://webchick.org/feed/",
+        "last": "2021-05-21T20:29:48.000Z",
+        "items": [
+          {
+            "title": "ROAD TRIP #2: Coquille Lighthouse",
+            "link": "http://webchick.org/2021/05/21/road-trip-2-coquille-lighthouse/",
+            "date": "2021-05-21T20:29:48.000Z"
+          },
+          {
+            "title": "/garden",
+            "link": "http://webchick.org/2021/03/11/garden/",
+            "date": "2021-03-11T18:36:00.000Z"
+          },
+          {
+            "title": "Road Trip #3: Shore Acres",
+            "link": "http://webchick.org/2019/02/20/road-trip-3-shore-acres/",
+            "date": "2019-02-20T03:53:18.000Z"
+          },
+          {
+            "title": "ROAD TRIP #1: Cape Blanco (2003)",
+            "link": "http://webchick.org/2018/11/07/memory-palace-v3-0/",
+            "date": "2018-11-07T17:40:32.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "zdamien",
       "site": "http://mindstalk.livejournal.com",
       "kind": "read",
-      "why": "commented 2012–14"
+      "why": "commented 2012–14",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "fetch failed"
+      }
     },
     {
       "name": "Daf",
       "site": "http://dgh.livejournal.com/",
       "kind": "read",
-      "why": "commented 2009"
+      "why": "commented 2009",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "fetch failed"
+      }
     },
     {
       "name": "Chris Ball",
       "site": "http://blog.printf.net/",
       "kind": "read",
-      "why": "linked from three posts; OLPC"
+      "why": "linked from three posts; OLPC",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://blog.printf.net/feed/atom/",
+        "last": "2017-08-12T13:51:23.000Z",
+        "items": [
+          {
+            "title": "Technical talks should be recorded",
+            "link": "https://blog.printf.net/articles/2013/05/22/technical-talks-should-be-recorded/",
+            "date": "2017-08-12T13:51:23.000Z"
+          },
+          {
+            "title": "Announcing GitTorrent: A Decentralized GitHub",
+            "link": "https://blog.printf.net/articles/2015/05/29/announcing-gittorrent-a-decentralized-github/",
+            "date": "2015-05-31T12:32:23.000Z"
+          },
+          {
+            "title": "Experimenting with Panamax",
+            "link": "https://blog.printf.net/articles/2014/08/25/experimenting-with-panamax/",
+            "date": "2014-08-25T16:20:50.000Z"
+          },
+          {
+            "title": "Serverless WebRTC, continued",
+            "link": "https://blog.printf.net/articles/2014/07/01/serverless-webrtc-continued/",
+            "date": "2014-07-18T13:04:46.000Z"
+          },
+          {
+            "title": "Fujitsu Lifebook U904 review",
+            "link": "https://blog.printf.net/articles/2014/02/02/fujitsu-lifebook-u904-review/",
+            "date": "2014-03-23T01:33:39.000Z"
+          },
+          {
+            "title": "A Robot for Timo",
+            "link": "https://blog.printf.net/articles/2014/03/18/a-robot-for-timo/",
+            "date": "2014-03-18T01:52:05.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Andrew Lih",
       "site": "http://wetware.blogspot.com/",
       "kind": "read",
-      "why": "named and linked"
+      "why": "named and linked",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://wetware.blogspot.com/feeds/posts/default",
+        "last": "2014-04-28T16:48:43.424Z",
+        "items": [
+          {
+            "title": "The Missing Economic Model",
+            "link": "https://wetware.blogspot.com/2014/04/the-missing-economic-model.html",
+            "date": "2014-04-28T16:48:43.424Z"
+          },
+          {
+            "title": "Jagdish Bhagwati in the FT",
+            "link": "https://wetware.blogspot.com/2014/04/jagdish-bhagwati-in-ft.html",
+            "date": "2014-04-18T13:59:09.877Z"
+          },
+          {
+            "title": "Are you part of the top 1%?",
+            "link": "https://wetware.blogspot.com/2014/02/are-you-part-of-top-1.html",
+            "date": "2014-02-10T19:37:43.379Z"
+          },
+          {
+            "title": "Ambedkar vs Gandhi on village empowerment",
+            "link": "https://wetware.blogspot.com/2014/02/ambedkar-vs-gandhi-on-village.html",
+            "date": "2014-02-09T09:52:17.907Z"
+          },
+          {
+            "title": "Arun Shourie's Wincott lecture from 2008",
+            "link": "https://wetware.blogspot.com/2014/02/arun-shouries-wincott-lecture-from-2008.html",
+            "date": "2014-02-09T09:50:15.970Z"
+          },
+          {
+            "title": "Car dependency in the US vs Europe",
+            "link": "https://wetware.blogspot.com/2014/02/car-dependency-in-us-vs-europe.html",
+            "date": "2014-02-09T09:48:10.390Z"
+          }
+        ]
+      }
     },
     {
       "name": "Andy Carvin",
       "site": "http://www.andycarvin.com",
       "kind": "read",
-      "why": "named in three posts"
+      "why": "named in three posts",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "David Weinberger",
       "site": "http://www.hyperorg.com/blogger/",
       "kind": "read",
-      "why": "Joho the Blog; the most-linked small site"
+      "why": "Joho the Blog; the most-linked small site",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://hyperorg.com/feed/",
+        "last": "2025-05-21T20:26:45.000Z",
+        "items": [
+          {
+            "title": "LLM’s Jokes for Other LLM’s",
+            "link": "https://hyperorg.com/2025/05/21/llms-jokes-for-other-llms/",
+            "date": "2025-05-21T20:26:45.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Ethan Zuckerman",
       "site": "http://www.ethanzuckerman.com/blog/",
       "kind": "read",
-      "why": "commented, and linked from four posts"
+      "why": "commented, and linked from four posts",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://ethanzuckerman.com/feed/",
+        "last": "2026-11-11T00:37:47.000Z",
+        "items": [
+          {
+            "title": "Upholding Democracy in the Age of AI: remarks from UMass",
+            "link": "https://ethanzuckerman.com/2026/11/10/upholding-democracy-in-the-age-of-ai-remarks-from-umass/",
+            "date": "2026-11-11T00:37:47.000Z"
+          },
+          {
+            "title": "My archive",
+            "link": "https://ethanzuckerman.com/2026/11/06/my-archive/",
+            "date": "2026-11-06T20:50:42.000Z"
+          },
+          {
+            "title": "Public Media vs. P(dystopia): reflections from Attention 2026",
+            "link": "https://ethanzuckerman.com/2026/10/26/public-media-vs-pdystopia-reflections-from-attention-2026/",
+            "date": "2026-10-26T15:38:55.000Z"
+          },
+          {
+            "title": "My personal contribution to the US/Canada trade war",
+            "link": "https://ethanzuckerman.com/2026/08/27/my-personal-contribution-to-the-us-canada-trade-war/",
+            "date": "2026-08-27T18:47:00.000Z"
+          },
+          {
+            "title": "The Eyes Have Had It: A (Mental) Health Update from the Summer of Sue",
+            "link": "https://ethanzuckerman.com/2026/08/10/the-eyes-have-had-it-a-mental-health-update-from-the-summer-of-sue/",
+            "date": "2026-08-10T16:08:17.000Z"
+          },
+          {
+            "title": "Recent Writing, as of March 2026",
+            "link": "https://ethanzuckerman.com/2026/03/31/recent-writing-as-of-march-2026/",
+            "date": "2026-03-31T15:45:50.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "James Grimmelmann",
       "site": "http://laboratorium.net",
       "kind": "read",
-      "why": "The Laboratorium; linked 2003–14"
+      "why": "The Laboratorium; linked 2003–14",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://3d.laboratorium.net/feed.xml",
+        "last": "2026-09-17T04:00:00.000Z",
+        "items": [
+          {
+            "title": "Do Not Confuse",
+            "link": "https://3d.laboratorium.net/2026-09-17-do-not-confuse",
+            "date": "2026-09-17T04:00:00.000Z"
+          },
+          {
+            "title": "Nonfeasance, Misfeasance, and Malfeasance: Academic Freedom in a Nutshell",
+            "link": "https://3d.laboratorium.net/2026-08-23-academic-misfeasance",
+            "date": "2026-08-23T04:00:00.000Z"
+          },
+          {
+            "title": "Long Black Veil, Part 2",
+            "link": "https://3d.laboratorium.net/2026-08-13-long-black-veil",
+            "date": "2026-08-13T04:00:00.000Z"
+          },
+          {
+            "title": "Four Kinds of Purpose",
+            "link": "https://3d.laboratorium.net/2026-07-06-four-kinds-of-purpose",
+            "date": "2026-07-06T04:00:00.000Z"
+          },
+          {
+            "title": "How Not to Investigate a University President",
+            "link": "https://3d.laboratorium.net/2026-05-22-how-not-to-investigate",
+            "date": "2026-05-22T04:00:00.000Z"
+          },
+          {
+            "title": "Mission Statement",
+            "link": "https://3d.laboratorium.net/2026-04-01-mission-statement",
+            "date": "2026-04-01T04:00:00.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Clay Shirky",
       "site": "http://shirky.com",
       "kind": "read",
-      "why": "Ontology is Overrated, and others"
+      "why": "Ontology is Overrated, and others",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://shirky.com/feed/",
+        "last": "2013-11-19T22:58:00.000Z",
+        "items": [
+          {
+            "title": "Healthcare.gov and the Gulf Between Planning and Reality",
+            "link": "https://shirky.com/weblog/healthcare-gov-and-the-gulf-between-planning-and-reality/",
+            "date": "2013-11-19T22:58:00.000Z"
+          },
+          {
+            "title": "Napster, Udacity, and the Academy",
+            "link": "https://shirky.com/weblog/napster-udacity-and-the-academy/",
+            "date": "2012-11-12T22:17:00.000Z"
+          },
+          {
+            "title": "Wikileaks and the Long Haul",
+            "link": "https://shirky.com/weblog/wikileaks-and-the-long-haul/",
+            "date": "2010-12-06T23:38:00.000Z"
+          },
+          {
+            "title": "The Times’ Paywall and Newsletter Economics",
+            "link": "https://shirky.com/weblog/the-times-paywall-and-newsletter-economics/",
+            "date": "2010-11-08T23:42:00.000Z"
+          },
+          {
+            "title": "The Collapse of Complex Business Models",
+            "link": "https://shirky.com/weblog/the-collapse-of-complex-business-models/",
+            "date": "2010-04-01T16:50:00.000Z"
+          },
+          {
+            "title": "Newspapers and Thinking the Unthinkable",
+            "link": "https://shirky.com/weblog/newspapers-and-thinking-the-unthinkable/",
+            "date": "2009-03-14T01:59:00.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Joi Ito",
       "site": "http://joi.ito.com",
       "kind": "read",
-      "why": "linked from five posts"
+      "why": "linked from five posts",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Lawrence Lessig",
       "site": "http://lessig.tumblr.com",
       "kind": "read",
-      "why": "guest blog, and the Aaron posts"
+      "why": "guest blog, and the Aaron posts",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://lessig.tumblr.com/rss",
+        "last": "2023-02-09T13:15:53.000Z",
+        "items": [
+          {
+            "title": "Design for democracy - pro bono?",
+            "link": "https://lessig.tumblr.com/post/708783430224232448",
+            "date": "2023-02-09T13:15:53.000Z"
+          },
+          {
+            "title": "Buddy Roemer, RIP",
+            "link": "https://lessig.tumblr.com/post/660494224577396736",
+            "date": "2021-05-18T12:59:00.000Z"
+          },
+          {
+            "title": "Hey journalists, here’s the question you need to be asking the insurrectionists.",
+            "link": "https://lessig.tumblr.com/post/641301780581515264",
+            "date": "2021-01-25T16:43:57.000Z"
+          },
+          {
+            "title": "Oral Argument in PATRICK v. Alaska",
+            "link": "https://lessig.tumblr.com/post/641029701193940992",
+            "date": "2021-01-22T16:39:22.000Z"
+          },
+          {
+            "title": "DONE: Final words on the Cruz and Hawley outrage",
+            "link": "https://lessig.tumblr.com/post/641029624582766592",
+            "date": "2021-01-22T16:38:09.000Z"
+          },
+          {
+            "title": "MEDIUM: Why Senator Hawley&rsquo;s latest defense is just more offense.",
+            "link": "https://lessig.tumblr.com/post/640403366589153280",
+            "date": "2021-01-15T18:44:02.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Mathias Schindler",
       "site": "http://www.mathiasschindler.de/",
       "kind": "read",
-      "why": "German Wikipedia on CD, lexika"
+      "why": "German Wikipedia on CD, lexika",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://mathiasschindler.de/feed/",
+        "last": "2025-12-04T05:42:45.000Z",
+        "items": [
+          {
+            "title": "Zusammenhalt Geschwister Sprüche: Stärke der Familienbande",
+            "link": "https://mathiasschindler.de/prominenz/zusammenhalt-geschwister-spruche-starke-der-familienbande/",
+            "date": "2025-12-04T05:42:45.000Z"
+          },
+          {
+            "title": "ZDF Mediathek Lena Lorenz: alle Folgen und Termine",
+            "link": "https://mathiasschindler.de/prominenz/zdf-mediathek-lena-lorenz-alle-folgen-und-termine/",
+            "date": "2025-12-04T05:42:45.000Z"
+          },
+          {
+            "title": "Wo spielt die Serie Lena Lorenz? Drehorte im Berchtesgadener Land",
+            "link": "https://mathiasschindler.de/prominenz/wo-spielt-die-serie-lena-lorenz-drehorte-im-berchtesgadener-land/",
+            "date": "2025-12-04T05:42:45.000Z"
+          },
+          {
+            "title": "Margit Sponheimer: Wie alt ist der Ehemann von Margit Sponheimer?",
+            "link": "https://mathiasschindler.de/prominenz/margit-sponheimer-wie-alt-ist-der-ehemann-von-margit-sponheimer/",
+            "date": "2025-12-04T05:42:44.000Z"
+          },
+          {
+            "title": "Wer ist die Mutter von Lena? Die Frau hinter dem Star",
+            "link": "https://mathiasschindler.de/prominenz/wer-ist-die-mutter-von-lena-die-frau-hinter-dem-star/",
+            "date": "2025-12-04T05:42:44.000Z"
+          },
+          {
+            "title": "Ulrike Folkerts: Wer hat Lena Odenthal gespielt?",
+            "link": "https://mathiasschindler.de/prominenz/ulrike-folkerts-wer-hat-lena-odenthal-gespielt/",
+            "date": "2025-12-04T05:42:44.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Velveteen Rabbi",
       "site": "http://velveteenrabbi.blogs.com/blog/",
       "kind": "read",
-      "why": "the Haggadah, and holy days"
+      "why": "the Haggadah, and holy days",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "HTTP 403"
+      }
     },
     {
       "name": "Kyle Gann, PostClassic",
       "site": "http://www.artsjournal.com/postclassic/",
       "kind": "listen",
-      "why": "On minimalism; sand castles of knowledge"
+      "why": "On minimalism; sand castles of knowledge",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://www.artsjournal.com/postclassic/feed/",
+        "last": "",
+        "items": []
+      }
     },
     {
       "name": "Language Log",
       "site": "http://languagelog.ldc.upenn.edu/nll/",
       "kind": "read",
-      "why": "linked whenever words misbehaved"
+      "why": "linked whenever words misbehaved",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://languagelog.ldc.upenn.edu/nll/?feed=rss2",
+        "last": "2026-12-16T13:08:56.000Z",
+        "items": [
+          {
+            "title": "Good AI predictions",
+            "link": "https://languagelog.ldc.upenn.edu/nll/?p=74768&utm_source=rss&utm_medium=rss&utm_campaign=good-ai-predictions",
+            "date": "2026-12-16T13:08:56.000Z"
+          },
+          {
+            "title": "Should auld acquaintance be forgot",
+            "link": "https://languagelog.ldc.upenn.edu/nll/?p=74760&utm_source=rss&utm_medium=rss&utm_campaign=should-auld-acquaintance-be-forgot",
+            "date": "2026-12-14T11:51:10.000Z"
+          },
+          {
+            "title": "\"All things NOUN\"",
+            "link": "https://languagelog.ldc.upenn.edu/nll/?p=74755&utm_source=rss&utm_medium=rss&utm_campaign=all-things-noun",
+            "date": "2026-12-10T17:38:05.000Z"
+          },
+          {
+            "title": "\"Friendly fire\"",
+            "link": "https://languagelog.ldc.upenn.edu/nll/?p=74740&utm_source=rss&utm_medium=rss&utm_campaign=friendly-fire",
+            "date": "2026-12-07T11:22:10.000Z"
+          },
+          {
+            "title": "\"Unpick\" ?",
+            "link": "https://languagelog.ldc.upenn.edu/nll/?p=74734&utm_source=rss&utm_medium=rss&utm_campaign=unpick",
+            "date": "2026-12-06T12:18:15.000Z"
+          },
+          {
+            "title": "The NAME of it all",
+            "link": "https://languagelog.ldc.upenn.edu/nll/?p=74722&utm_source=rss&utm_medium=rss&utm_campaign=the-name-of-it-all",
+            "date": "2026-12-05T10:35:55.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Patrick Farley, Electric Sheep Comix",
       "site": "http://www.electricsheepcomix.com/",
       "kind": "read",
-      "why": "Apocamon, and the spiders"
+      "why": "Apocamon, and the spiders",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Trevor Van Meter",
       "site": "http://www.trevorvanmeter.com/",
       "kind": "watch",
-      "why": "FlyGuy"
+      "why": "FlyGuy",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Robot Wisdom (Jorn Barger)",
       "site": "http://www.robotwisdom.com/",
       "kind": "read",
-      "why": "the first weblog, linked 2003–13"
+      "why": "the first weblog, linked 2003–13",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "fetch failed"
+      }
     },
     {
       "name": "Public.Resource.Org",
       "site": "https://public.resource.org/",
       "kind": "read",
-      "why": "Carl Malamud's public-domain law"
+      "why": "Carl Malamud's public-domain law",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Internet Archive",
       "site": "http://blog.archive.org/",
       "kind": "read",
-      "why": "where Nemo's links pointed; the Wayback"
+      "why": "where Nemo's links pointed; the Wayback",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://blog.archive.org/feed/",
+        "last": "2026-12-21T18:24:46.000Z",
+        "items": [
+          {
+            "title": "LISTEN: Legal Risks in Web Preservation",
+            "link": "https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/",
+            "date": "2026-12-21T18:24:46.000Z"
+          },
+          {
+            "title": "Coming January 1: A Culinary Classic Enters the Public Domain",
+            "link": "https://blog.archive.org/2026/12/14/coming-january-1/",
+            "date": "2026-12-14T18:25:02.000Z"
+          },
+          {
+            "title": "Celebrate “The Joy of the Public Domain” with the Internet Archive in January",
+            "link": "https://blog.archive.org/2026/12/09/celebrate-the-joy-of-the-public-domain-with-the-internet-archive-in-january/",
+            "date": "2026-12-09T16:55:16.000Z"
+          },
+          {
+            "title": "Are Frankenstein and Dracula in the Public Domain?",
+            "link": "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
+            "date": "2026-12-07T20:00:00.000Z"
+          },
+          {
+            "title": "Democracy’s Library Enriched with Addition of Local Government Documents",
+            "link": "https://blog.archive.org/2026/12/01/democracys-library-october-stage/",
+            "date": "2026-12-01T16:00:00.000Z"
+          },
+          {
+            "title": "Petition to Unionize",
+            "link": "https://blog.archive.org/2026/11/30/petition-to-unionize/",
+            "date": "2026-12-01T02:07:11.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Creative Commons",
       "site": "https://creativecommons.org/blog/",
       "kind": "read",
-      "why": "linked from five posts"
+      "why": "linked from five posts",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://creativecommons.org/blog/feed/",
+        "last": "2016-05-25T21:29:11.000Z",
+        "items": [
+          {
+            "title": "Stay up-to-date on commons news",
+            "link": "https://creativecommons.org/blog/?utm_source=rss&utm_medium=rss&utm_campaign=blog",
+            "date": "2016-05-25T21:29:11.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Global Voices",
       "site": "https://globalvoices.org/",
       "kind": "read",
-      "why": "linked 2006–12"
+      "why": "linked 2006–12",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://globalvoices.org/feed/",
+        "last": "2026-12-21T08:45:32.000Z",
+        "items": [
+          {
+            "title": "Ultra-processed food industry turns to the courts to delay public health policies in Brazil",
+            "link": "https://globalvoices.org/2026/12/21/ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazil/",
+            "date": "2026-12-21T08:45:32.000Z"
+          },
+          {
+            "title": "Ecuador led Latin America on food labels; now it's time for the next step",
+            "link": "https://globalvoices.org/2026/12/20/ecuador-led-latin-america-on-food-labels-now-its-time-for-the-next-step/",
+            "date": "2026-12-20T04:45:53.000Z"
+          },
+          {
+            "title": "A community project trains women to become grassroots paralegals in Brazil",
+            "link": "https://globalvoices.org/2026/12/19/a-project-that-turns-women-into-grassroots-paralegals-in-brazil/",
+            "date": "2026-12-19T20:12:25.000Z"
+          },
+          {
+            "title": "Inside the little-known nonprofit taking its anti-LGBTQ+ agenda worldwide",
+            "link": "https://globalvoices.org/2026/12/19/inside-the-little-known-nonprofit-taking-its-anti-lgbtq-agenda-worldwide/",
+            "date": "2026-12-19T08:46:08.000Z"
+          },
+          {
+            "title": "Resisting data centers: A shared narrative among community organizers",
+            "link": "https://globalvoices.org/2026/12/18/resisting-data-centers-a-shared-narrative-among-community-organizers/",
+            "date": "2026-12-18T18:37:30.000Z"
+          },
+          {
+            "title": "Digital repression in Latin America: ‘You don’t need to arrest everyone to make a whole community afraid to speak’",
+            "link": "https://globalvoices.org/2026/12/18/digital-repression-in-latin-america-you-dont-need-to-arrest-everyone-to-make-a-whole-community-afraid-to-speak/",
+            "date": "2026-12-18T06:00:54.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Wikimedia Diff (the Wikimedia blog)",
       "site": "https://diff.wikimedia.org/",
       "kind": "read",
-      "why": "the movement's news, once blog.wikimedia.org"
+      "why": "the movement's news, once blog.wikimedia.org",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://diff.wikimedia.org/feed/",
+        "last": "2026-12-21T18:00:00.000Z",
+        "items": [
+          {
+            "title": "The Igala Wikimedia Community 2026 Year in Review",
+            "link": "https://diff.wikimedia.org/2026/12/21/the-igala-wikimedia-community-2026-year-in-review/",
+            "date": "2026-12-21T18:00:00.000Z"
+          },
+          {
+            "title": "Celebrating Wikidata at 14: How the Gurene Wikimedia Community Marked the Birthday",
+            "link": "https://diff.wikimedia.org/2026/12/21/celebrating-wikidata-at-14-how-the-gurene-wikimedia-community-marked-the-birthday/",
+            "date": "2026-12-21T16:00:00.000Z"
+          },
+          {
+            "title": "Maintaining Risk Preparedness In a Changing World",
+            "link": "https://diff.wikimedia.org/2026/12/21/maintaining-risk-preparedness-in-a-changing-world/",
+            "date": "2026-12-21T15:39:43.000Z"
+          },
+          {
+            "title": "Tech News 2026 – Issue 51",
+            "link": "https://diff.wikimedia.org/2026/12/21/tech-news-2026-issue-51/",
+            "date": "2026-12-21T15:29:12.000Z"
+          },
+          {
+            "title": "The Beginning of A New Journey- Sakidaya’s Glossary of Artificial Intelligence",
+            "link": "https://diff.wikimedia.org/2026/12/21/the-beginning-of-a-new-journey-sakidayas-glossary-of-artificial-intelligence/",
+            "date": "2026-12-21T13:00:00.000Z"
+          },
+          {
+            "title": "Discovering the power of the Wikimedia Community at WikiIndaba 2026 and finding new reasons to contribute.",
+            "link": "https://diff.wikimedia.org/2026/12/21/discovering-the-power-of-the-wikimedia-community-at-wikiindaba-2026-and-finding-new-reasons-to-contribute/",
+            "date": "2026-12-21T11:00:00.000Z"
+          }
+        ]
+      }
     },
     {
       "name": "Curator's Code",
       "site": "http://www.curatorscode.org/",
       "kind": "read",
-      "why": "ᔥ and ↬, used across the old posts"
+      "why": "ᔥ and ↬, used across the old posts",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": true
+      }
     },
     {
       "name": "Techdirt",
       "site": "https://www.techdirt.com/",
       "kind": "read",
-      "why": "SOPA and the .org sale"
+      "why": "SOPA and the .org sale",
+      "found": {
+        "checked": "2026-12-21",
+        "alive": false,
+        "error": "HTTP 403"
+      }
     },
     {
       "name": "OpenRefine",
@@ -248,7 +1040,42 @@
       "kind": "test",
       "why": "linked as Refine, 2012",
       "found": {
-        "checked": "2026-12-20",
+        "checked": "2026-12-21",
+        "alive": true,
+        "feed": "https://openrefine.org/blog/rss.xml",
+        "last": "2026-10-26T00:00:00.000Z",
+        "items": [
+          {
+            "title": "OpenRefine 2026 User Survey Results",
+            "link": "https://openrefine.org/blog/2026/10/26/2026-survey-results",
+            "date": "2026-10-26T00:00:00.000Z"
+          },
+          {
+            "title": "OpenRefine and Wikidata Reconciliation: Roles and Responsibilities",
+            "link": "https://openrefine.org/blog/2026/10/02/Wikidata-reconciliation-service",
+            "date": "2026-10-02T00:00:00.000Z"
+          },
+          {
+            "title": "2025 Fundraising Campaign Results",
+            "link": "https://openrefine.org/blog/2026/01/27/fundraising-2025-campaign-results",
+            "date": "2026-01-27T00:00:00.000Z"
+          },
+          {
+            "title": "OpenRefine in 2025: A Year in Review",
+            "link": "https://openrefine.org/blog/2025/12/17/year-in-review-2025",
+            "date": "2025-12-17T00:00:00.000Z"
+          },
+          {
+            "title": "OpenRefine launches community merchandising store",
+            "link": "https://openrefine.org/blog/2025/10/01/annoucing-store",
+            "date": "2025-10-01T00:00:00.000Z"
+          },
+          {
+            "title": "Passing on the maintainer hat",
+            "link": "https://openrefine.org/blog/2025/08/20/antonin-leaving",
+            "date": "2025-08-20T00:00:00.000Z"
+          }
+        ],
         "changelog": "https://github.com/OpenRefine/OpenRefine/commits.atom",
         "codeLast": "2026-12-18T19:32:48.000Z",
         "codeItems": [

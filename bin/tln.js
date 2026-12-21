@@ -10,6 +10,7 @@ const search = require('../lib/search');
 const projects = require('../lib/projects');
 const barn = require('../lib/barn');
 const updates = require('../lib/updates');
+const years = require('../lib/years');
 
 const HOME = path.join(__dirname, '..');
 const DIR = process.env.TLN_DIR || HOME;
@@ -45,16 +46,18 @@ function extras(dir, folder, opts = {}) {
     const agents = path.join(base, 'AGENTS.md');
     if (fs.existsSync(agents)) { fs.copyFileSync(agents, path.join(folder, 'agents.md')); break; }
   }
+  // Doors: a markdown twin of every page, llms.txt and robots.txt (lib/doors.js).
+  require('../lib/doors').write(dir, folder);
 }
 
 // The public site leaves drafts out. A second copy, with drafts in, is kept beside it for editors.
 function build(dir = DIR, out = OUT, opts = {}) {
   const started = Date.now();
   const result = buildIndex(dir, opts);
-  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir) }); extras(dir, folder, { gate: result.index.site.gate }); search.write(result, folder, dir); });
+  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir), years: years.load(dir) }); extras(dir, folder, { gate: result.index.site.gate }); search.write(result, folder, dir); });
   publishFolder(previewOf(dir), folder => {
     const preview = buildIndex(dir, { ...opts, drafts: true });
-    emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }), barn: barn.load(dir) }); extras(dir, folder, { drafts: true });
+    emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }), barn: barn.load(dir), years: years.load(dir) }); extras(dir, folder, { drafts: true });
     search.write(preview, folder, dir);
   });
   if (!opts.quiet) {
@@ -77,6 +80,7 @@ const USAGE = `usage:
        [--title ...] [--out dir --base url]          a web folder (index.html): its sealed files elsewhere, e.g. R2
   tln barn [folder]                                  carry the barn folder (default ../barn) into content/barn, then build
   tln updates [--since 2026-12-18] [--until ...]     draft a site update for each day with commits a reader would notice
+  tln years                                          give each archive year without a line one from its posts (content/years.json)
   tln user <name> [--roles admin,reviewer,author,editor] [--password ...]
 
   <page> may be a title, an address such as w/mulch, or a number.`;
@@ -166,6 +170,14 @@ const commands = {
   // Site updates: draft content/updates/<day>.md from the day's commits (lib/updates.js), for a person or agent to polish.
   updates(flags) {
     for (const d of updates.draft(DIR, { since: flags.since, until: flags.until })) console.log(`${d.written ? 'drafted' : 'kept   '} content/updates/${d.day}.md  (${d.commits} commit(s))`);
+  },
+
+  // Year lines: write down a line for each year that has none yet (lib/years.js), then build.
+  years() {
+    const added = years.keep(DIR, buildIndex(DIR).index);
+    for (const a of added) console.log(`${a.year}: ${a.line}`);
+    if (!added.length) console.log('every year has its line');
+    build();
   },
 
   user(flags, name) {

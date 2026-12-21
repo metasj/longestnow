@@ -1,0 +1,44 @@
+/* The Sensorium's own pages (/exp/, /exp/color/, /exp/sound/): loaded only there. Site-wide effects are in sensorium.css. */
+/* ---- The workboard (/exp/) ---- */
+.sx-lanes { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
+.sx-card { border: 1px solid var(--rule); padding: 0.45rem 0.6rem 0.35rem; font-size: 0.84rem; line-height: 1.4; background: var(--bg); }
+.sx-card h2 { font-size: 0.95rem; margin: 0 0 0.15rem; font-variant-caps: small-caps; letter-spacing: 0.06em; }
+.sx-card h2 a { text-decoration: none; }
+.sx-card .q { margin: 0 0 0.3rem; color: var(--quiet); font-style: italic; }
+.sx-row { margin: 0 0 0.2rem; } .sx-row.sx-set { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.35rem; }
+.sx-def { text-decoration: underline dotted var(--rule); text-underline-offset: 0.18em; cursor: help; }
+.sx-state { display: inline-block; margin-right: 0.15em; font-size: 0.68rem; font-variant-caps: all-small-caps; letter-spacing: 0.06em; color: var(--quiet); }
+.sx-state.live { color: var(--ln-1, var(--ink)); }
+.sx-ctl { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; }
+.sx-ctl button, .sx-btn { font: inherit; font-size: 0.74rem; line-height: 1.3; padding: 0 0.4rem; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
+.sx-ctl button[aria-pressed='true'], .sx-btn[aria-pressed='true'] { border-color: var(--ink); background: var(--wash); }
+.sx-out { font-size: 0.78rem; color: var(--quiet); margin: 0.2rem 0 0; min-height: 1.1em; }
+
+/* ---- Colour (/exp/color/) ---- */
+.sx-palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.45rem; margin: 0.4rem 0 0.8rem; }
+.sx-pal { font: inherit; text-align: left; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 0.35rem 0.5rem; cursor: pointer; font-size: 0.8rem; line-height: 1.35; }
+.sx-pal[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sx-pal b { font-variant-caps: small-caps; letter-spacing: 0.05em; font-size: 0.9rem; }
+.sx-pal .kind { float: right; font-size: 0.66rem; font-variant-caps: all-small-caps; color: var(--quiet); }
+.sx-chips { display: flex; gap: 2px; margin: 0.25rem 0; } .sx-chips i { flex: 1; height: 0.7rem; }
+.sx-roles { font-size: 0.8rem; } .sx-roles td { padding: 0.05rem 0.5rem 0.05rem 0; } .sx-roles i { display: inline-block; width: 2.2rem; height: 0.7rem; vertical-align: middle; }
+
+/* ---- Sound (/exp/sound/) ---- */
+#sound-board { font-size: 0.86rem; }
+.sx-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; margin: 0.3rem 0 0.6rem; }
+.sx-play { font: inherit; font-size: 1rem; padding: 0.15rem 0.9rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; }
+.sx-play[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.sx-layers { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.15rem 1rem; margin: 0 0 0.6rem; }
+.sx-layer { display: grid; grid-template-columns: 5.2rem 1fr; align-items: center; gap: 0.4rem; }
+.sx-layer span { font-variant-caps: small-caps; letter-spacing: 0.05em; } .sx-layer.on span { color: var(--ln-1, var(--ink)); }
+.sx-layer input, .sx-bands input { width: 100%; accent-color: var(--ln-1, var(--ink)); }
+.sx-bands { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.2rem; height: 7.5rem; margin: 0.2rem 0 0.1rem; }
+.sx-bands label { display: flex; flex-direction: column; align-items: center; font-size: 0.64rem; color: var(--quiet); }
+.sx-bands input { writing-mode: vertical-lr; direction: rtl; width: 1.2rem; height: 6rem; }
+.sx-scope { width: 100%; height: 2.6rem; display: block; margin: 0.2rem 0 0.5rem; }
+.sx-scenes { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.2rem 0 0.6rem; }
+
+/* the popped-out board: the sound alone */
+html.sx-mini #sidebar, html.sx-mini .context, html.sx-mini .head .lead, html.sx-mini .body > p.quiet, html.sx-mini #talk-toggle { display: none !important; }
+html.sx-mini #page { display: block; padding: 0.6rem; } html.sx-mini .sx-layers { grid-template-columns: 1fr; }
+

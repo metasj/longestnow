@@ -283,6 +283,13 @@ test('the pattern maker draws the same thing every time, and the site ships it',
   const dir = site();
   make(dir);
   assert.match(read(dir, 'out/patterns/index.html'), /id="pattern-tool"/);
+  assert.deepStrictEqual(Object.values(patterns.PAPERS).map(p => p.kind), patterns.kinds, 'every kind has a default of its own');
+  for (const paper of Object.keys(patterns.PAPERS)) {
+    assert.ok(exists(dir, `out/assets/paper-${paper}.svg`));
+    assert.ok(read(dir, 'out/assets/style.css').includes(`.paper-${paper} {`), `${paper} has a colour`);
+  }
+  assert.match(read(dir, 'out/patterns/index.html'), /<p class="lead">Backdrop textures for pages and sections<\/p>/);
+  assert.match(read(dir, 'out/patterns/index.html'), /Site defaults are tide waves 7, loam strata 11, and moss rings 5\./);
   assert.ok(exists(dir, 'out/assets/patterns.js') && exists(dir, 'out/assets/pattern-tool.js'));
 });
 

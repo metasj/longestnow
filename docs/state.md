@@ -33,6 +33,8 @@ longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Act
 
 Rules that hold everywhere: name every feature and list it in `docs/glossary.md`; be Snug (sparing white space, no one-item lines); asides go in a hover, or in prose a margin note (Marginalia); raw archive and secrets never enter the public repo; `AGENTS.md` governs what agents may edit.
 
+**Weekly cruft review** (SJK, 2026-12-21): once a week, a thread weighs every page type (bytes sent, requests, scripts that block the first paint, CSS and JS that most pages never use) and refactors toward the lightest site that still meets the main design rules: Snug, settings applied before first paint, features loaded only where used, reusable parts shared rather than copied. It lists what it cut and what it kept and why, and adds a line under **Done**. Good for a mid-sized model with this file and `code-state.md` as its brief, asking for patches against named files with tests.
+
 ## Open tasks (the one checklist)
 
 Every thread reads this list before starting and edits it before finishing. Format: `- [ ] T-nn lane · what · size (S/M/L) · who`. Numbers are never reused. Tick with `x` and add the date; move ticked items to **Done** monthly. Lanes follow Part 4: A Ship, B Barn, C Projects, D Exchange, E Gatehouse, F Writing, G Reading, H Curator, I Agents.
@@ -52,6 +54,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-30 F · Quill next: images by paste/drop in the section editor; "copy stale edits as a task" for text a script builds · M · thread
 - [ ] T-32 C · Proposal: flatten project folders (awaiting SJ's go in the OVPC thread; do not start before then) · M · SJK decides
 - [ ] T-33 A · Tests for the untested: `lib/barn.js`, `lib/updates.js`, `lib/anchors.js`, `bin/tln.js` commands · S · thread (Sonnet)
+- [ ] T-34 A · Weekly cruft review: page weight, load order, unused CSS/JS, shared parts (first one: compare page sizes before and after the 2026-12-21 Sensorium loading change) · S · thread, weekly
 
 ### Done
 
@@ -72,6 +75,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [x] T-27 F 2026-12-21 · Marginalia everywhere markdown is set.
 - [x] T-31 G 2026-12-21 · Thumb-index sidebar: Find and Comments share one rail on the right edge, tabs alike and overlapping (SJK confirmed).
 - [x] T-29 F 2026-12-21 · Quill: admin in-place edits on any page, queued, one Apply commits the batch.
+- [x] T-35 G 2026-12-21 · Year lines under each archive year (`content/years.json`), Quiet years 2025 and 2024 with their GIFs, and three more patterns (roots, cracks, stars) with papers of their own (peat, clay, dusk). Uncommitted.
 
 ## How SJK works with many small threads
 

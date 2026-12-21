@@ -15,47 +15,47 @@ Once a week a small script (`node bin/friends.js`, run by the site's own workflo
 
 | Friend | For | Known here for | Feed or changelog |
 | --- | --- | --- | --- |
-| [Phoebe Ayers](http://phoebeayers.info/phlog) | to read | the most frequent voice in the comments, 2005–14 | not yet looked |
-| [Benjamin Mako Hill](https://mako.cc/copyrighteous/) | to read | commented as mako from 2006; Copyrighteous | not yet looked |
-| [Jacob Rus](http://jacobrus.com/) | to read | nine comments, 2006–09 | not yet looked |
-| [Mike Linksvayer](http://gondwanaland.com/mlog/) | to read | commons and free culture, 2008–13 | not yet looked |
-| [Sage Ross](http://ragesoss.com) | to read | Wikimania and Wiki Education threads | not yet looked |
-| [Willow Brugh](http://blog.bl00cyb.org) | to read | commented as willow, wb and bl00 | not yet looked |
-| [David Gerard](http://newstechnica.com) | to read | Citizendium and Aaron Swartz threads | not yet looked |
-| [Eugene Eric Kim](http://eekim.com/) | to read | collaboration and the Boston Marathon post | not yet looked |
-| [Bastien Guerry](http://bzg.fr) | to read | commented 2010–13 | not yet looked |
-| [Joseph Reagle](http://reagle.org/joseph/blog/) | to read | Good Faith Collaboration; linked and commented | not yet looked |
-| [Ed Summers](http://inkdroid.org) | to read | commented; web archiving | not yet looked |
-| [Tom Morris](http://tommorris.org/) | to read | commented | not yet looked |
-| [Asheesh Laroia](http://www.asheesh.org/) | to read | commented | not yet looked |
-| [Paul Vixie](http://www.redbarn.org) | to read | on the .org sale, 2019 | not yet looked |
-| [webchick](http://webchick.org/) | to read | commented 2009 | not yet looked |
-| [zdamien](http://mindstalk.livejournal.com) | to read | commented 2012–14 | not yet looked |
-| [Daf](http://dgh.livejournal.com/) | to read | commented 2009 | not yet looked |
-| [Chris Ball](http://blog.printf.net/) | to read | linked from three posts; OLPC | not yet looked |
-| [Andrew Lih](http://wetware.blogspot.com/) | to read | named and linked | not yet looked |
-| [Andy Carvin](http://www.andycarvin.com) | to read | named in three posts | not yet looked |
-| [David Weinberger](http://www.hyperorg.com/blogger/) | to read | Joho the Blog; the most-linked small site | not yet looked |
-| [Ethan Zuckerman](http://www.ethanzuckerman.com/blog/) | to read | commented, and linked from four posts | not yet looked |
-| [James Grimmelmann](http://laboratorium.net) | to read | The Laboratorium; linked 2003–14 | not yet looked |
-| [Clay Shirky](http://shirky.com) | to read | Ontology is Overrated, and others | not yet looked |
-| [Joi Ito](http://joi.ito.com) | to read | linked from five posts | not yet looked |
-| [Lawrence Lessig](http://lessig.tumblr.com) | to read | guest blog, and the Aaron posts | not yet looked |
-| [Mathias Schindler](http://www.mathiasschindler.de/) | to read | German Wikipedia on CD, lexika | not yet looked |
-| [Velveteen Rabbi](http://velveteenrabbi.blogs.com/blog/) | to read | the Haggadah, and holy days | not yet looked |
-| [Kyle Gann, PostClassic](http://www.artsjournal.com/postclassic/) | to hear | On minimalism; sand castles of knowledge | not yet looked |
-| [Language Log](http://languagelog.ldc.upenn.edu/nll/) | to read | linked whenever words misbehaved | not yet looked |
-| [Patrick Farley, Electric Sheep Comix](http://www.electricsheepcomix.com/) | to read | Apocamon, and the spiders | not yet looked |
-| [Trevor Van Meter](http://www.trevorvanmeter.com/) | to watch | FlyGuy | not yet looked |
-| [Robot Wisdom (Jorn Barger)](http://www.robotwisdom.com/) | to read | the first weblog, linked 2003–13 | not yet looked |
-| [Public.Resource.Org](https://public.resource.org/) | to read | Carl Malamud's public-domain law | not yet looked |
-| [Internet Archive](http://blog.archive.org/) | to read | where Nemo's links pointed; the Wayback | not yet looked |
-| [Creative Commons](https://creativecommons.org/blog/) | to read | linked from five posts | not yet looked |
-| [Global Voices](https://globalvoices.org/) | to read | linked 2006–12 | not yet looked |
-| [Wikimedia Diff (the Wikimedia blog)](https://diff.wikimedia.org/) | to read | the movement's news, once blog.wikimedia.org | not yet looked |
-| [Curator's Code](http://www.curatorscode.org/) | to read | ᔥ and ↬, used across the old posts | not yet looked |
-| [Techdirt](https://www.techdirt.com/) | to read | SOPA and the .org sale | not yet looked |
-| [OpenRefine](https://openrefine.org/) | to try | linked as Refine, 2012 | no feed found · [changelog](https://github.com/OpenRefine/OpenRefine/commits.atom) · last 2026-12-18 |
+| [Phoebe Ayers](http://phoebeayers.info/phlog) | to read | the most frequent voice in the comments, 2005–14 | site gone quiet |
+| [Benjamin Mako Hill](https://mako.cc/copyrighteous/) | to read | commented as mako from 2006; Copyrighteous | [feed](https://mako.cc/copyrighteous/feed) · last 2026-12-06 |
+| [Jacob Rus](http://jacobrus.com/) | to read | nine comments, 2006–09 | site gone quiet |
+| [Mike Linksvayer](http://gondwanaland.com/mlog/) | to read | commons and free culture, 2008–13 | no feed found |
+| [Sage Ross](http://ragesoss.com) | to read | Wikimania and Wiki Education threads | [feed](https://ragesoss.com/feed/) · last 2021-12-28 |
+| [Willow Brugh](http://blog.bl00cyb.org) | to read | commented as willow, wb and bl00 | [feed](https://blog.bl00cyb.org/feed/) · last 2026-12-06 |
+| [David Gerard](http://newstechnica.com) | to read | Citizendium and Aaron Swartz threads | site gone quiet |
+| [Eugene Eric Kim](http://eekim.com/) | to read | collaboration and the Boston Marathon post | [feed](https://eekim.com/feed/) · last 2026-08-24 |
+| [Bastien Guerry](http://bzg.fr) | to read | commented 2010–13 | no feed found |
+| [Joseph Reagle](http://reagle.org/joseph/blog/) | to read | Good Faith Collaboration; linked and commented | site gone quiet |
+| [Ed Summers](http://inkdroid.org) | to read | commented; web archiving | [feed](https://inkdroid.org/feed.xml) · last 2026-12-20 |
+| [Tom Morris](http://tommorris.org/) | to read | commented | [feed](https://tommorris.org/index.xml) · last 2026-10-09 |
+| [Asheesh Laroia](http://www.asheesh.org/) | to read | commented | no feed found |
+| [Paul Vixie](http://www.redbarn.org) | to read | on the .org sale, 2019 | no feed found |
+| [webchick](http://webchick.org/) | to read | commented 2009 | [feed](http://webchick.org/feed/) · last 2021-05-21 |
+| [zdamien](http://mindstalk.livejournal.com) | to read | commented 2012–14 | site gone quiet |
+| [Daf](http://dgh.livejournal.com/) | to read | commented 2009 | site gone quiet |
+| [Chris Ball](http://blog.printf.net/) | to read | linked from three posts; OLPC | [feed](https://blog.printf.net/feed/atom/) · last 2017-08-12 |
+| [Andrew Lih](http://wetware.blogspot.com/) | to read | named and linked | [feed](https://wetware.blogspot.com/feeds/posts/default) · last 2014-04-28 |
+| [Andy Carvin](http://www.andycarvin.com) | to read | named in three posts | no feed found |
+| [David Weinberger](http://www.hyperorg.com/blogger/) | to read | Joho the Blog; the most-linked small site | [feed](https://hyperorg.com/feed/) · last 2025-05-21 |
+| [Ethan Zuckerman](http://www.ethanzuckerman.com/blog/) | to read | commented, and linked from four posts | [feed](https://ethanzuckerman.com/feed/) · last 2026-11-11 |
+| [James Grimmelmann](http://laboratorium.net) | to read | The Laboratorium; linked 2003–14 | [feed](https://3d.laboratorium.net/feed.xml) · last 2026-09-17 |
+| [Clay Shirky](http://shirky.com) | to read | Ontology is Overrated, and others | [feed](https://shirky.com/feed/) · last 2013-11-19 |
+| [Joi Ito](http://joi.ito.com) | to read | linked from five posts | no feed found |
+| [Lawrence Lessig](http://lessig.tumblr.com) | to read | guest blog, and the Aaron posts | [feed](https://lessig.tumblr.com/rss) · last 2023-02-09 |
+| [Mathias Schindler](http://www.mathiasschindler.de/) | to read | German Wikipedia on CD, lexika | [feed](https://mathiasschindler.de/feed/) · last 2025-12-04 |
+| [Velveteen Rabbi](http://velveteenrabbi.blogs.com/blog/) | to read | the Haggadah, and holy days | site gone quiet |
+| [Kyle Gann, PostClassic](http://www.artsjournal.com/postclassic/) | to hear | On minimalism; sand castles of knowledge | [feed](https://www.artsjournal.com/postclassic/feed/) |
+| [Language Log](http://languagelog.ldc.upenn.edu/nll/) | to read | linked whenever words misbehaved | [feed](https://languagelog.ldc.upenn.edu/nll/?feed=rss2) · last 2026-12-16 |
+| [Patrick Farley, Electric Sheep Comix](http://www.electricsheepcomix.com/) | to read | Apocamon, and the spiders | no feed found |
+| [Trevor Van Meter](http://www.trevorvanmeter.com/) | to watch | FlyGuy | no feed found |
+| [Robot Wisdom (Jorn Barger)](http://www.robotwisdom.com/) | to read | the first weblog, linked 2003–13 | site gone quiet |
+| [Public.Resource.Org](https://public.resource.org/) | to read | Carl Malamud's public-domain law | no feed found |
+| [Internet Archive](http://blog.archive.org/) | to read | where Nemo's links pointed; the Wayback | [feed](https://blog.archive.org/feed/) · last 2026-12-21 |
+| [Creative Commons](https://creativecommons.org/blog/) | to read | linked from five posts | [feed](https://creativecommons.org/blog/feed/) · last 2016-05-25 |
+| [Global Voices](https://globalvoices.org/) | to read | linked 2006–12 | [feed](https://globalvoices.org/feed/) · last 2026-12-21 |
+| [Wikimedia Diff (the Wikimedia blog)](https://diff.wikimedia.org/) | to read | the movement's news, once blog.wikimedia.org | [feed](https://diff.wikimedia.org/feed/) · last 2026-12-21 |
+| [Curator's Code](http://www.curatorscode.org/) | to read | ᔥ and ↬, used across the old posts | no feed found |
+| [Techdirt](https://www.techdirt.com/) | to read | SOPA and the .org sale | site gone quiet |
+| [OpenRefine](https://openrefine.org/) | to try | linked as Refine, 2012 | [feed](https://openrefine.org/blog/rss.xml) · last 2026-10-26 · [changelog](https://github.com/OpenRefine/OpenRefine/commits.atom) · last 2026-12-18 |
 
 <!-- friends:end -->
 

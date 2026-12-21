@@ -28,6 +28,14 @@ The open door for files. Whatever is dropped into the `barn` folder beside the s
 
 The small pictures a commenter answers with one click instead of proving their humanity to a stranger's satisfaction: a shape facing the wrong way, a single summit, a still point in a field of arrows, a cube of a named colour, a *Turnover* (one shape among five that has been flipped, not merely spun), and, on gusty days, arrows jostled off their course. Each says how hard it is, from one to six, and any of them can be swapped for a plain question in words.
 
+## Colophon riddles
+
+A small riddle at the foot of a post, for those who read all the way down: a word hidden in one paragraph, told only by its length and its first and last letters. The answer is kept as a hash, so even the page's source cannot give it away. Switched on in the [[Sensorium]].
+
+## Context line
+
+A line at the top of every page saying, in words, where the page sits (its trail: Home › Archive › 2011 › May), when it was written and last changed, what it draws on, and how it is set for you now. Screen readers always hear it; anyone may choose to see it.
+
 ## Curator
 
 The site's host, a key away on every page (press `/`). For now it is the *Finder*, which searches every post, note and project by title, tag or phrase; in time it is meant to welcome, to point, and to answer.
@@ -35,6 +43,10 @@ The site's host, a key away on every page (press `/`). For now it is the *Finder
 ## Dials
 
 The three small buttons at the foot of the side column, *Theme*, *Columns* and *Text*, set on one line in three faintly different whites. Pointing at one shows what it is set to; pressing it moves to the next setting, with a sound so slight that most will never notice it, a brief shimmer or a far-off roll of thunder.
+
+## Doors
+
+The ways in that do not need the frame: a plain-markdown twin of every post and note (add `index.md` to its address), a map of the whole at [/llms.txt](/llms.txt), settings that can be given in an address, and tools a browsing agent can call. Told plainly at [Prefs](/exp/prefs/).
 
 ## Exchange
 
@@ -64,13 +76,21 @@ The changelog of edits to pages, one line for each, committed with the pages the
 
 The notes that live in the left margin. A footnote written the ordinary way, `[^name]` in the sentence and `[^name]: …` beneath, rests beside its paragraph as a thin numbered mark, and opens when that paragraph comes up into the part of the window where one reads, or when a hand passes over it; a click pins it open. In a single column, or with scripts turned off, the notes gather at the foot of the page, as footnotes always have. They are where an aside goes when it is worth keeping but would break the stride of the sentence that prompted it.[^gutter] [[How this new site works]] keeps several; so do the [[Flavours]] and the [[Content model]], and any [project](/o/) or [Barn](/barn/) page may.
 
+## Palettes
+
+Named trios of colour, after the logo's three, carried into the small places where colour is cheap: the underline of a link, the wash of selected words, the counts beside the years. Some hold still (Inkwell, Rubric, Lichen, Tidepool, Ember, Plum); some move with the clock, the tide, the hour, or the page. See [Colour](/exp/color/).
+
 ## Papers
 
-The faint backgrounds behind each page, three of them, drawn at build time from a seed. A page may choose one; otherwise its number chooses, so that neighbours differ and nothing is left to chance. New ones can be drawn with the [pattern maker](/patterns/).
+The faint backgrounds behind each page, drawn at build time from a seed. Three are the site's own, tide, loam and moss, and a page that says nothing is dealt one of them by its number, so that neighbours differ and nothing is left to chance; three more, peat with its roots, clay with its cracks, and dusk with its stars, wait to be asked for by name. New ones can be drawn with the [pattern maker](/patterns/).
 
 ## Permanent link
 
 An address of the form `/id/<number>/` that follows a page through every change of title, and through being folded into another. It is offered in the side column of every page, under *This page*.
+
+## Pilcrows
+
+Every paragraph has its own address, #p1, #p2 and on, and a ¶ beside it when the pointer rests there: for citing a spot, and for coming back to it.
 
 ## Projects
 
@@ -80,9 +100,17 @@ The showcase at `/o/`: one landing page for each project, with its context and b
 
 What has lately been [written, renamed, imported or said](/changes/), the newest first. Among the entries is the *Site update*: one line a day, when something about the site itself changed in a way a reader would notice, with links to the parts that changed.
 
+## Sensorium
+
+The [workboard](/exp/) for how it feels to be here, to any reader of any make: colour, sound, light, type, the flow of lines, chance, company, and the doors and paths for those who come by other senses. Whatever you choose stays in your own browser.
+
 ## Snug
 
 The house rule for space: white space used sparingly and with thought, no lines that hold one lonely item, and as much as possible on one screen. Asides go into a hover, or, in prose, into the margin as *Marginalia*, not onto the page.
+
+## Sound
+
+A [room to read in](/exp/sound/): rain, wind, surf, a brook, a hearth, crickets, birds, far thunder, a bowl, a slow clock, and a bed of noise in ten bands, all made as you listen, after myNoise and Moodist. Its rules are written out as a [score](/exp/sound/score.md).
 
 ## Tally
 
@@ -91,6 +119,10 @@ The count of visits, and of the countries they come from, in the side column of 
 ## Trowel
 
 The keeper's editor on the live site, at `/trowel/`. Signed in once with a key to the repository, it saves each edit as a single commit, writes the *Ledger* line in the same breath, and holds the *Gatehouse* queue for moderation.
+
+## Wayfinding
+
+Choosing what to read before reading it: the sections of a long page listed under its title, an address for every paragraph, and, to come, short summaries and a compass for moving through the site by its shape.
 
 ## Wiki
 

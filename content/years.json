@@ -1,0 +1,36 @@
+{
+  "2003": { "line": "the year of chain-gangs and a draft for Clark" },
+  "2004": { "line": "the year of tin-foil hats and wiki madness" },
+  "2005": { "line": "the year of the wiki, and of stormchannels" },
+  "2006": { "line": "the year Wikipedia waived the rules" },
+  "2007": { "line": "the year of laptops for lovers" },
+  "2008": { "line": "the year of field failures and compressed joy" },
+  "2009": { "line": "the year of dreaming in purple links" },
+  "2010": { "line": "the year of quakes, ash, and tonic for the soul" },
+  "2011": { "line": "the year of the 99%, and a time to learn" },
+  "2012": { "line": "the year of Blackout Wednesday" },
+  "2013": { "line": "the year we lost Aaron" },
+  "2014": { "line": "the year of the Utter License" },
+  "2015": { "line": "the year of happiness, briefly noted" },
+  "2016": { "line": "the year of episodic tyranny" },
+  "2017": { "line": "the year of the Memetic Zoo" },
+  "2018": { "line": "the year of a Lem shrine and a journey west" },
+  "2019": { "line": "the year of the great .ORG heist" },
+  "2020": { "line": "the year of a heist averted and a lettered poodle" },
+  "2021": { "line": "the year of the Kostoff knowledge" },
+  "2022": { "line": "the year everything was fine" },
+  "2023": { "line": "the year the lights went out at Harvard" },
+  "2024": {
+    "line": "the year of Hermes-2",
+    "picture": "years/2024-dolphin.gif",
+    "still": "years/2024-dolphin-still.png",
+    "alt": "A dolphin blows a bubble ring, and rolls all the way over beneath it as it rises."
+  },
+  "2025": {
+    "line": "the year of Gas Town",
+    "picture": "years/2025-tumbleweed.gif",
+    "still": "years/2025-tumbleweed-still.png",
+    "alt": "A tumbleweed bounds past a leaning desert shed and a lone gas pump."
+  },
+  "2026": { "line": "the year of hello again" }
+}

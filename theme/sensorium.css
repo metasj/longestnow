@@ -33,45 +33,31 @@
 .sx-chip.on { color: var(--ln-1, var(--ink)); opacity: 0.9; animation: sx-breathe 6s ease-in-out infinite; }
 @keyframes sx-breathe { 50% { opacity: 0.45; } }
 
-/* ---- The workboard (/exp/) ---- */
-.sx-lanes { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
-.sx-card { border: 1px solid var(--rule); padding: 0.45rem 0.6rem 0.35rem; font-size: 0.84rem; line-height: 1.4; background: var(--bg); }
-.sx-card h2 { font-size: 0.95rem; margin: 0 0 0.15rem; font-variant-caps: small-caps; letter-spacing: 0.06em; }
-.sx-card h2 a { text-decoration: none; }
-.sx-card .q { margin: 0 0 0.3rem; color: var(--quiet); font-style: italic; }
-.sx-card ul { margin: 0 0 0.3rem; padding: 0; list-style: none; }
-.sx-card li { margin: 0 0 0.12rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.35rem; }
-.sx-state { display: inline-block; min-width: 3.6em; font-size: 0.68rem; font-variant-caps: all-small-caps; letter-spacing: 0.06em; color: var(--quiet); }
-.sx-state.live { color: var(--ln-1, var(--ink)); }
-.sx-ctl { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; }
-.sx-ctl button, .sx-btn { font: inherit; font-size: 0.74rem; line-height: 1.3; padding: 0 0.4rem; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
-.sx-ctl button[aria-pressed='true'], .sx-btn[aria-pressed='true'] { border-color: var(--ink); background: var(--wash); }
-.sx-out { font-size: 0.78rem; color: var(--quiet); margin: 0.2rem 0 0; min-height: 1.1em; }
+/* ---- Context line: in every page for screen readers and agents; shown to sighted readers who ask ---- */
+.sx-context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+:root[data-sx-context='show'] .sx-context { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  font-size: 0.74rem; line-height: 1.35; color: var(--quiet); margin: 0 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px dotted var(--rule); }
+.sx-context a { text-decoration-style: dotted; }
 
-/* ---- Colour (/exp/color/) ---- */
-.sx-palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.45rem; margin: 0.4rem 0 0.8rem; }
-.sx-pal { font: inherit; text-align: left; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 0.35rem 0.5rem; cursor: pointer; font-size: 0.8rem; line-height: 1.35; }
-.sx-pal[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.sx-pal b { font-variant-caps: small-caps; letter-spacing: 0.05em; font-size: 0.9rem; }
-.sx-pal .kind { float: right; font-size: 0.66rem; font-variant-caps: all-small-caps; color: var(--quiet); }
-.sx-chips { display: flex; gap: 2px; margin: 0.25rem 0; } .sx-chips i { flex: 1; height: 0.7rem; }
-.sx-roles { font-size: 0.8rem; } .sx-roles td { padding: 0.05rem 0.5rem 0.05rem 0; } .sx-roles i { display: inline-block; width: 2.2rem; height: 0.7rem; vertical-align: middle; }
+/* ---- Contents up top, Pilcrows, Long descriptions ---- */
+.toc-top { margin: 0.1rem 0 0.2rem; font-size: 0.8rem; line-height: 1.4; } .toc-top a { text-decoration: none; } .toc-top a:hover { text-decoration: underline; }
+.sx-pil { margin-left: 0.3em; font-size: 0.8em; color: var(--quiet); text-decoration: none; opacity: 0.6; } .sx-pil:hover { opacity: 1; color: var(--ink); }
+.sx-alt { display: block; margin: 0.15rem 0 0.5rem; font-size: 0.8rem; line-height: 1.4; color: var(--quiet); font-style: italic; }
+:target { scroll-margin-top: 1rem; } article.post p:target { background: var(--wash); }
 
-/* ---- Sound (/exp/sound/) ---- */
-#sound-board { font-size: 0.86rem; }
-.sx-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; margin: 0.3rem 0 0.6rem; }
-.sx-play { font: inherit; font-size: 1rem; padding: 0.15rem 0.9rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; }
-.sx-play[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-.sx-layers { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.15rem 1rem; margin: 0 0 0.6rem; }
-.sx-layer { display: grid; grid-template-columns: 5.2rem 1fr; align-items: center; gap: 0.4rem; }
-.sx-layer span { font-variant-caps: small-caps; letter-spacing: 0.05em; } .sx-layer.on span { color: var(--ln-1, var(--ink)); }
-.sx-layer input, .sx-bands input { width: 100%; accent-color: var(--ln-1, var(--ink)); }
-.sx-bands { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.2rem; height: 7.5rem; margin: 0.2rem 0 0.1rem; }
-.sx-bands label { display: flex; flex-direction: column; align-items: center; font-size: 0.64rem; color: var(--quiet); }
-.sx-bands input { writing-mode: vertical-lr; direction: rtl; width: 1.2rem; height: 6rem; }
-.sx-scope { width: 100%; height: 2.6rem; display: block; margin: 0.2rem 0 0.5rem; }
-.sx-scenes { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.2rem 0 0.6rem; }
+/* ---- Colophon riddles ---- */
+.sx-riddle { margin: 1.2rem 0 0.4rem; padding-top: 0.4rem; border-top: 1px dotted var(--rule); font-size: 0.82rem; line-height: 1.45; color: var(--quiet); }
+.sx-riddle b { font-variant-caps: small-caps; letter-spacing: 0.05em; font-weight: 400; color: var(--ink); }
+.sx-riddle input { font: inherit; width: 9em; padding: 0 0.3em; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); }
+.sx-riddle .mark { display: inline-block; width: 1.1em; text-align: center; transform: scale(0.2); opacity: 0; transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s; }
+.sx-riddle.solved .mark { transform: scale(1); opacity: 1; color: var(--ln-1, var(--ink)); } .sx-riddle.wrong input { border-bottom-color: var(--ln-2, var(--ink)); }
 
-/* the popped-out board: the sound alone */
-html.sx-mini #sidebar, html.sx-mini .context, html.sx-mini .head .lead, html.sx-mini .body > p.quiet, html.sx-mini #talk-toggle { display: none !important; }
-html.sx-mini #page { display: block; padding: 0.6rem; } html.sx-mini .sx-layers { grid-template-columns: 1fr; }
+/* ---- Hovertext ("here be hovertext"): a word that holds more than it shows. Dotted, with a small mark;
+   the rest appears just below it on hover or focus. Reusable anywhere: <span class="hovertext" tabindex="0"
+   data-hover="the rest" aria-label="Word: the rest">Word</span>. ---- */
+.hovertext { position: relative; cursor: help; text-decoration: underline dotted var(--quiet); text-underline-offset: 0.2em; }
+.hovertext::before { content: '\2026'; position: absolute; right: -0.9em; top: -0.2em; font-size: 0.75em; color: var(--quiet); }
+.hovertext:hover::after, .hovertext:focus::after { content: attr(data-hover); position: absolute; left: 0; top: 100%; z-index: 40; margin-top: 0.25rem;
+  min-width: 12rem; max-width: 22rem; padding: 0.25rem 0.5rem; white-space: normal; text-align: left; font-size: 0.78rem; line-height: 1.35; font-style: normal;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.hovertext { margin-right: 0.9em; }

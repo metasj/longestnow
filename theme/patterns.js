@@ -68,7 +68,66 @@
     return out;
   }
 
-  var KINDS = { waves: waves, strata: strata, rings: rings };
+  // Roots let down from the top edge, wandering and forking as they go: what the mulch is for.
+  function roots(rnd, o) {
+    var out = '';
+    function grow(x, y, angle, steps, depth) {
+      var d = 'M' + n(x) + ' ' + n(y);
+      for (var i = 0; i < steps; i++) {
+        angle += (rnd() - 0.5) * 0.9 * o.sway - angle * 0.12; // wander, and be drawn down again
+        x += Math.sin(angle) * 17; y += Math.cos(angle) * 17;
+        d += 'L' + n(x) + ' ' + n(y);
+        if (depth < 3 && i > 0 && rnd() < 0.3) grow(x, y, angle + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.6), Math.ceil((steps - i) * 0.7), depth + 1);
+      }
+      out += '<path d="' + d + '"/>';
+    }
+    var stems = Math.round(20 * o.density);
+    for (var s = 0; s < stems; s++) grow((s + 0.2 + rnd() * 0.6) * WIDTH / stems, -4, (rnd() - 0.5) * 0.6, 7 + Math.floor(rnd() * 9), 0);
+    return out;
+  }
+
+  // Uneven cells sharing their walls, like dried mud or the glaze on an old cup.
+  function cracks(rnd, o) {
+    var size = 62 / Math.sqrt(o.density), cols = Math.ceil(WIDTH / size) + 2, rows = Math.ceil(HEIGHT / size) + 2, at = [], out = '';
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var nudge = (r + c) % 2 ? 0.17 : -0.17; // sway 0 is a honeycomb
+      at.push([(c - 0.5 + (rnd() - 0.5) * 0.62 * o.sway) * size, (r - 0.5 + nudge + (rnd() - 0.5) * 0.5 * o.sway) * size]);
+    }
+    for (r = 0; r < rows; r++) {
+      var row = '';
+      for (c = 0; c < cols; c++) {
+        var p = at[r * cols + c], q = at[(r + 1) * cols + c];
+        row += (c ? 'L' : 'M') + n(p[0]) + ' ' + n(p[1]);
+        if (q && (r + c) % 2) out += '<path d="M' + n(p[0]) + ' ' + n(p[1]) + 'L' + n(q[0]) + ' ' + n(q[1]) + '"/>';
+      }
+      out += '<path d="' + row + '"/>';
+    }
+    return out;
+  }
+
+  // A scatter of stars, some of them joined into constellations nobody has named.
+  function stars(rnd, o) {
+    var out = '', groups = Math.round(15 * o.density), dust = Math.round(130 * o.density), i;
+    function star(x, y, r) {
+      out += '<path d="M' + n(x - r) + ' ' + n(y) + 'h' + n(2 * r) + 'M' + n(x) + ' ' + n(y - r) + 'v' + n(2 * r) + '"/>';
+    }
+    for (i = 0; i < dust; i++) out += '<path d="M' + n(rnd() * WIDTH) + ' ' + n(rnd() * HEIGHT) + 'h0.1"/>';
+    for (i = 0; i < groups; i++) {
+      var x = (i + rnd()) * WIDTH / groups, y = 15 + rnd() * (HEIGHT - 60), heading = rnd() * 6.28, count = 3 + Math.floor(rnd() * 4);
+      for (var k = 0; k < count; k++) {
+        star(x, y, 2.5 + rnd() * 4.5);
+        if (k === count - 1) break;
+        heading += (rnd() - 0.5) * 2.4 * o.sway;
+        var step = 38 + rnd() * 46, dx = Math.cos(heading), dy = Math.sin(heading) * 0.8;
+        // the line stops short of each star, as on a chart
+        out += '<path d="M' + n(x + dx * 10) + ' ' + n(y + dy * 10) + 'L' + n(x + dx * (step - 10)) + ' ' + n(y + dy * (step - 10)) + '"/>';
+        x += dx * step; y += dy * step;
+      }
+    }
+    return out;
+  }
+
+  var KINDS = { waves: waves, strata: strata, rings: rings, roots: roots, cracks: cracks, stars: stars };
 
   function clamp(value, low, high, fallback) {
     value = Number(value);
@@ -91,12 +150,17 @@
     return { svg: svg, options: o, name: o.kind + '-' + o.seed + '.svg' };
   }
 
-  // The site's three papers: each a colour (in the stylesheet) and one of these patterns.
+  // The papers: each a colour (in the stylesheet) and the default settings of one kind of pattern.
   var PAPERS = {
     tide: { kind: 'waves', seed: 7, density: 1, sway: 1, weight: 1.2 },
     loam: { kind: 'strata', seed: 11, density: 1, sway: 1, weight: 1.3 },
-    moss: { kind: 'rings', seed: 5, density: 1, sway: 1, weight: 1.1 }
+    moss: { kind: 'rings', seed: 5, density: 1, sway: 1, weight: 1.1 },
+    peat: { kind: 'roots', seed: 3, density: 1, sway: 1, weight: 1.2 },
+    clay: { kind: 'cracks', seed: 13, density: 1, sway: 1, weight: 1.1 },
+    dusk: { kind: 'stars', seed: 17, density: 1, sway: 1, weight: 1.4 }
   };
+  // The site's defaults, dealt out to pages that name no paper. The others wait to be asked for by name.
+  var DEFAULTS = ['tide', 'loam', 'moss'];
 
-  return { make: make, kinds: Object.keys(KINDS), PAPERS: PAPERS };
+  return { make: make, kinds: Object.keys(KINDS), PAPERS: PAPERS, DEFAULTS: DEFAULTS };
 });
