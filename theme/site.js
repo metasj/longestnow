@@ -37,7 +37,7 @@
     return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) })
       .then(function (res) {
         return res.json().then(function (json) {
-          if (!res.ok) throw new Error(json.error || 'not accepted');
+          if (!res.ok) throw Object.assign(new Error(json.error || 'not accepted'), { status: res.status });
           return json;
         });
       });
@@ -246,34 +246,37 @@
     var last = el('p'); last.appendChild(out); accountBox.appendChild(last);
   }
 
-  // ---- comments: a short strip of picture and one click, then held for review. Members skip the puzzle. ----
+  // ---- the puzzle: a strip of picture to click once, or a word to type and Enter. Comments and Suggestions both use it. ----
 
-  var pendingAnchor = null; // words the reader selected to comment on, if any
-  var showPending = function () {}; // redraws the line in the form that names them
+  var PUZZLE_HTML = '<p class="ask"></p><div class="pz" role="img" aria-label="A small picture puzzle"></div>' +
+    '<p class="typed" hidden><input name="answer" autocomplete="off" aria-label="Your answer, then Enter"><span class="mark" aria-hidden="true"></span></p>' +
+    '<p class="swap"><button type="button" class="another">\u21bb another</button> <button type="button" class="words">in words</button></p>';
 
-  function commentForm() {
-    var old = main.querySelector('#comment-form');
-    if (!old) return;
-    var form = old.cloneNode(true);
-    old.replaceWith(form); // a fresh copy carries no listeners from an earlier pass
-
-    var puzzle = form.querySelector('.puzzle'), box = form.querySelector('.pz'), ask = form.querySelector('.ask'), typed = form.querySelector('.typed');
-    var send = form.querySelector('button[type=submit]'), result = form.querySelector('.result'), on = form.querySelector('.on');
+  function attachPuzzle(puzzle, hooks) {
+    var box = puzzle.querySelector('.pz'), ask = puzzle.querySelector('.ask'), typed = puzzle.querySelector('.typed');
+    var input = typed.querySelector('input');
+    var another = puzzle.querySelector('.another'), swap = puzzle.querySelector('.words');
     var current = null, pass = null, ring = null, mark = null, wantWords = false;
 
     function show(dealt) {
       current = dealt; pass = null;
       puzzle.classList.remove('solved');
       var words = !!dealt && dealt.kind === 'word';
+      puzzle.classList.toggle('words', words);
       box.hidden = words; typed.hidden = !words;
-      box.className = 'pz';
+      box.className = 'pz'; typed.classList.remove('entered', 'miss');
       box.innerHTML = dealt && dealt.svg ? dealt.svg : '';
-      ask.textContent = dealt ? dealt.ask : 'No puzzle could be loaded.';
-      if (dealt && dealt.level) ask.appendChild(el('span', { 'class': 'level', title: 'Difficulty, from 1 to 5' }, ' (' + dealt.level + ')'));
+      // In words, one short line; the whole question is read aloud and shown on hover, with the level.
+      ask.textContent = !dealt ? 'No puzzle could be loaded.' : words && dealt.short ? dealt.short : dealt.ask;
+      ask.removeAttribute('title'); ask.removeAttribute('aria-label');
+      if (words && dealt.short) { ask.title = dealt.ask + (dealt.level ? ' (Difficulty ' + dealt.level + ' of 5.)' : ''); ask.setAttribute('aria-label', dealt.ask); }
+      else if (dealt && dealt.level) ask.appendChild(el('span', { 'class': 'level', title: 'Difficulty, from 1 to 5' }, ' (' + dealt.level + ')'));
+      another.textContent = words ? '\u21bb' : '\u21bb another'; another.title = 'Another puzzle';
+      swap.textContent = words ? 'picture' : 'in words'; swap.title = words ? 'A picture puzzle instead' : 'A question in words instead';
       ring = el('span', { 'class': 'ring' }); mark = el('span', { 'class': 'mark' });
       box.appendChild(ring); box.appendChild(mark);
-      form.answer.value = '';
-      send.disabled = true;
+      input.value = '';
+      hooks.reset();
     }
     function fresh() {
       if (live || gate) return talk('challenge', { kind: wantWords ? 'word' : '' }).then(function (reply) { show(reply.challenge); }, function () { show(null); });
@@ -282,11 +285,11 @@
         show(fitting[Math.floor(Math.random() * fitting.length)]);
       });
     }
-    function solved(earned) { pass = earned; box.classList.add('solved'); puzzle.classList.add('solved'); send.disabled = false; result.textContent = ''; }
+    function solved(earned) { pass = earned; box.classList.add('solved'); puzzle.classList.add('solved'); hooks.passed(earned); }
     function missed(next) {
-      box.classList.add('miss');
-      result.textContent = 'Not quite there.';
-      setTimeout(function () { box.classList.remove('miss'); if (next) show(next); }, 320);
+      box.classList.add('miss'); typed.classList.add('miss');
+      hooks.say('Not quite there.');
+      setTimeout(function () { box.classList.remove('miss'); typed.classList.remove('miss', 'entered'); if (next) show(next); }, 360);
     }
     // One answer, either a click at (x, y) on the picture or a typed word.
     function answer(given) {
@@ -310,13 +313,50 @@
       mark.style.left = (e.clientX - r.left) + 'px'; mark.style.top = (e.clientY - r.top) + 'px';
       answer({ x: (e.clientX - r.left) * view.width / r.width, y: (e.clientY - r.top) * view.height / r.height });
     });
-    form.querySelector('.check').addEventListener('click', function () { answer({ text: form.answer.value }); });
-    form.answer.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); answer({ text: form.answer.value }); } });
-    form.querySelector('.another').addEventListener('click', fresh);
-    form.querySelector('.words').addEventListener('click', function (e) {
-      wantWords = !wantWords;
-      e.target.textContent = wantWords ? 'as a picture instead' : 'in words instead';
-      fresh();
+    // Enter drops the same circle a click would, just after the word, and it turns to a tick when right.
+    input.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (pass || !input.value.trim()) return;
+      typed.classList.add('entered');
+      answer({ text: input.value });
+    });
+    input.addEventListener('input', function () { if (!pass) typed.classList.remove('entered'); });
+    another.addEventListener('click', fresh);
+    swap.addEventListener('click', function () { wantWords = !wantWords; fresh(); });
+    return { show: show, fresh: fresh, pass: function () { return pass; } };
+  }
+
+  // What theme/suggest.js needs from here: the way to the Gatehouse, and the puzzle.
+  window.tln = window.tln || {};
+  window.tln.el = el;
+  window.tln.talk = function (name, body) { return talk(name, body); };
+  window.tln.puzzleHtml = PUZZLE_HTML;
+  window.tln.attachPuzzle = attachPuzzle;
+  // Resolves once the Gatehouse (or the service) has answered, with a first puzzle; rejects if neither will.
+  window.tln.ready = function () {
+    if (live) return Promise.resolve(null);
+    if (gate) return Promise.resolve(null);
+    if (!GATE) return Promise.reject(new Error('no Gatehouse'));
+    return talk('challenge', {}).then(function (reply) { gate = true; return reply.challenge; });
+  };
+
+  // ---- comments: a short strip of picture and one click, then held for review. Members skip the puzzle. ----
+
+  var pendingAnchor = null; // words the reader selected to comment on, if any
+  var showPending = function () {}; // redraws the line in the form that names them
+
+  function commentForm() {
+    var old = main.querySelector('#comment-form');
+    if (!old) return;
+    var form = old.cloneNode(true);
+    old.replaceWith(form); // a fresh copy carries no listeners from an earlier pass
+
+    var puzzle = form.querySelector('.puzzle'), send = form.querySelector('button[type=submit]'), result = form.querySelector('.result'), on = form.querySelector('.on');
+    var pz = attachPuzzle(puzzle, {
+      passed: function () { send.disabled = false; result.textContent = ''; },
+      reset: function () { send.disabled = true; },
+      say: function (text) { result.textContent = text; },
     });
 
     function showAnchor() {
@@ -333,19 +373,72 @@
 
     form.querySelector('.who').hidden = puzzle.hidden = !!me;
     if (me) { result.textContent = 'Signed in as ' + me.name + '.'; send.disabled = false; }
-    else if (live || gate) show(challenge);
-    else fresh();
+    else if (live || gate) pz.show(challenge);
+    else pz.fresh();
 
-    function shown(author, body, label) {
+    // A comment of one's own that is still waiting: shown only here, with an edit button while it waits.
+    // held: { id, key, post, author, body, anchor } as kept in this browser; key lets the Gatehouse accept an edit.
+    function shown(author, body, label, held, anchor) {
+      if (held && main.querySelector('li[data-held="' + held.id + '"]')) return;
       var list = main.querySelector('ol.comments');
       if (!list) { list = el('ol', { 'class': 'comments' }); form.parentNode.insertBefore(list, form); }
-      var item = el('li', { 'class': 'comment pending' }), meta = el('div', { 'class': 'comment-meta' });
+      var item = el('li', { 'class': 'comment pending' });
+      if (held) item.dataset.held = held.id;
+      var meta = el('div', { 'class': 'comment-meta' });
       meta.appendChild(el('span', { 'class': 'author' }, author));
       meta.appendChild(document.createTextNode(' · ' + label));
       item.appendChild(meta);
-      if (pendingAnchor) item.appendChild(el('p', { 'class': 'quoted' }, '“' + pendingAnchor.exact + '”'));
-      item.appendChild(el('p', {}, body)); list.appendChild(item);
-      form.body.value = ''; pendingAnchor = null; showAnchor();
+      if (anchor) item.appendChild(el('p', { 'class': 'quoted' }, '“' + anchor.exact + '”'));
+      var text = el('p', { 'class': 'held-text' }, body);
+      item.appendChild(text); list.appendChild(item);
+      if (held || !(live || gate)) {
+        var edit = el('button', { type: 'button', 'class': 'held-edit', title: 'Fix or add to your comment while it waits' }, 'edit');
+        meta.appendChild(document.createTextNode(' '));
+        meta.appendChild(edit);
+        edit.addEventListener('click', function () { amend(item, text, edit, held); });
+      }
+    }
+
+    function amend(item, text, edit, held) {
+      if (item.querySelector('textarea')) return;
+      var box = el('textarea', { rows: '4', maxlength: '5000' }), row = el('p', { 'class': 'held-actions' });
+      var save = el('button', { type: 'button' }, 'Save'), cancel = el('button', { type: 'button' }, 'Cancel'), note = el('span', { 'class': 'ctx', role: 'status' });
+      box.value = text.textContent;
+      row.appendChild(save); row.appendChild(document.createTextNode(' ')); row.appendChild(cancel); row.appendChild(document.createTextNode(' ')); row.appendChild(note);
+      text.replaceWith(box); item.appendChild(row); edit.hidden = true; box.focus();
+      function close() { box.replaceWith(text); row.remove(); edit.hidden = false; }
+      cancel.addEventListener('click', close);
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); save.click(); }
+      });
+      save.addEventListener('click', function () {
+        var next = box.value.trim();
+        if (!next) { note.textContent = 'An empty comment cannot be saved; Cancel keeps the old one.'; return; }
+        if (!held) { text.textContent = next; close(); return; }   // the demonstration: nothing is stored anywhere
+        save.disabled = true; note.textContent = 'Saving…';
+        talk('amend', { id: held.id, key: held.key, body: next }).then(function () {
+          held.body = next; keepHeld(held);
+          text.textContent = next; close();
+        }, function (err) {
+          save.disabled = false;
+          note.textContent = 'Not saved: ' + err.message + '.';
+          if (err.status === 404) { dropHeld(held.id); edit.remove(); }
+        });
+      });
+    }
+
+    // Comments of one's own still waiting, kept in this browser so that they show, and can be edited, after a reload.
+    // Each goes once the built page carries it (approved), or after 30 days.
+    var HELD = 'tln-held';
+    function heldList() { try { return JSON.parse(localStorage.getItem(HELD) || '[]'); } catch (err) { return []; } }
+    function saveHeld(list) { try { localStorage.setItem(HELD, JSON.stringify(list.slice(-50))); } catch (err) {} }
+    function keepHeld(h) { saveHeld(heldList().filter(function (o) { return o.id !== h.id; }).concat([h])); }
+    function dropHeld(id) { saveHeld(heldList().filter(function (o) { return o.id !== id; })); }
+    if (gate) {
+      var month = Date.now() - 30 * 24 * 3600 * 1000;
+      saveHeld(heldList().filter(function (h) { return h.at > month && !document.getElementById('c-' + h.id); }));
+      heldList().forEach(function (h) { if (h.post === form.dataset.post) shown(h.author, h.body, 'held for review, visible only to you', h, h.anchor); });
     }
 
     form.addEventListener('submit', function (e) {
@@ -354,19 +447,24 @@
       if (!author || !body) { result.textContent = 'A name and a comment are both needed.'; return; }
       try { sessionStorage.setItem('tln-name', author); } catch (err) {}   // Feedback (theme/feedback.js) signs with it, this tab only
       if (!live && !gate) {
-        shown(author, body, 'held for review, visible only to you');
+        shown(author, body, 'held for review, visible only to you', null, pendingAnchor);
+        form.body.value = ''; pendingAnchor = null; showAnchor();
         result.textContent = 'This is a demonstration with no service behind it, so nothing was stored.';
-        fresh();
+        pz.fresh();
         return;
       }
-      talk('comment', { post: form.dataset.post, page: location.pathname, author: author, body: body, website: form.website.value, pass: pass, anchor: pendingAnchor }).then(
+      var anchor = pendingAnchor;
+      talk('comment', { post: form.dataset.post, page: location.pathname, author: author, body: body, website: form.website.value, pass: pz.pass(), anchor: anchor }).then(
         function (reply) {
           var published = reply.status === 'published';
-          shown(author, body, published ? 'published' : 'held for review, visible only to you');
+          var held = reply.id && reply.key ? { id: reply.id, key: reply.key, post: form.dataset.post, author: author, body: body, anchor: anchor, at: Date.now() } : null;
+          if (held) keepHeld(held);
+          shown(author, body, published ? 'published' : 'held for review, visible only to you', held, anchor);
+          form.body.value = ''; pendingAnchor = null; showAnchor();
           result.textContent = published ? 'Published.' : 'Thank you. It will appear once someone has read it.';
         },
         function (err) { result.textContent = 'Not sent: ' + err.message + '.'; })
-        .then(function () { if (!me) return fresh(); });
+        .then(function () { if (!me) return pz.fresh(); });
     });
   }
 
@@ -424,9 +522,13 @@
   // Links that only the service can answer say so, rather than fail, when it is not there.
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('a.service-link');
-    if (!link || live) return;
+    if (!link || live || root.classList.contains('signed-in')) return;   // the Trowel sends its admin to the desk instead
     e.preventDefault(); e.stopImmediatePropagation();
-    if (!link.nextSibling) link.parentNode.appendChild(el('span', { 'class': 'ctx' }, 'This needs the site’s service, which is not running in this demonstration.'));
+    // On the live site, "Edit, or suggest an edit" opens Suggestions: new text for a section, held at the Gatehouse (theme/suggest.js).
+    if (GATE && /(^|\/)edit\//.test(link.getAttribute('href')) && window.tln && window.tln.suggest && window.tln.suggest()) return;
+    // (Said once, after the link's line: the link usually has a neighbour, so a check on nextSibling said nothing.)
+    var box = link.closest('p') || link.parentNode;
+    if (!box.querySelector('.service-note')) box.appendChild(el('span', { 'class': 'ctx service-note' }, ' This needs the site’s service, which is not running here.'));
   }, true);
 
   // ---- inside an embedding frame, move between pages by fetching them (the frame keeps only a plain #name) ----

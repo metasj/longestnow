@@ -285,3 +285,8 @@ test('the pattern maker draws the same thing every time, and the site ships it',
   assert.match(read(dir, 'out/patterns/index.html'), /id="pattern-tool"/);
   assert.ok(exists(dir, 'out/assets/patterns.js') && exists(dir, 'out/assets/pattern-tool.js'));
 });
+
+test('asterisks inside an inline code span render as emphasis', () => {
+  const html = require('../lib/core').makeMarkdown().render('`57  Aria from *Orlando* by 2*3*4`');
+  assert.match(html, /<code>57\s*Aria from <em>Orlando<\/em>/);
+});

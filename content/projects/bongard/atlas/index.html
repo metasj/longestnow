@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bongard Atlas · The Longest Now</title>
+<meta name="claude:search" content="An explorer for Bongard problems, the visual puzzles of six panels against six sorted by one hidden rule. Browse the encyclopedia of problems, see its concepts as a star map, cluster problems and propose umbrella problems over them, and forge new problems in line art, animation, music notation or sound, with a check for unintended giveaways.">
+<meta name="description" content="Explore, cluster and extend the Bongard Problems of the On-Line Encyclopedia: six panels against six, and the one idea that divides them.">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../" title="The Bongard Atlas project page, with its context and background">Bongard Atlas</a>
+  <nav class="tabs" aria-label="Atlas views">
+    <a href="#explore" data-tab="explore" title="Every problem of the encyclopedia, searchable">Explore</a>
+    <a href="#sky" data-tab="sky" title="The concept graph: concepts as stars, joined by the company they keep">Sky</a>
+    <a href="#clusters" data-tab="clusters" title="Problems gathered by kinship, each cluster named by what it shares">Clusters</a>
+    <a href="#umbrellas" data-tab="umbrellas" title="Higher problems that would hold several at once">Umbrellas</a>
+    <a href="#forge" data-tab="forge" title="Describe a new property, tag it, place it, draw its panels and test it">Forge</a>
+    <a href="#frontiers" data-tab="frontiers" title="Media the encyclopedia has scarcely touched">Frontiers</a>
+    <a href="#arc" data-tab="arc" title="ARC tasks: grids and what they become, read as sequences">ARC</a>
+    <a href="#solvers" data-tab="solvers" title="Programs and papers that solve, or try to solve, Bongard problems">Solvers</a>
+  </nav>
+  <span class="held" id="held" title="Problems held for an umbrella; open Umbrellas to see what they share"></span>
+</header>
+<main id="view" aria-live="polite"><p class="quiet">Unfolding the encyclopedia…</p></main>
+<div id="detail" class="detail" hidden></div>
+<footer class="foot">Problems, panels and concepts from <a href="https://oebp.org">The On-Line Encyclopedia of Bongard Problems</a> and its many authors (CC BY 4.0), by way of <a href="https://huggingface.co/datasets/LouisJalouzot/BongardProblems">its mirror</a> and its own pages (December 2026). Each problem links to its own page there. The Atlas is part of <a href="/o/">the projects</a> of <a href="/">The Longest Now</a>.</footer>
+<script src="atlas-core.js"></script>
+<script src="forge.js"></script>
+<script src="arc.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

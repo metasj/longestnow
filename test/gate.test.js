@@ -16,13 +16,16 @@ const load = () => import('../worker/tally/gate.mjs');
 
 // An in-memory store with the same shape as the Worker's D1 store.
 function memory() {
-  const pending = [], spent = {}, feedback = [{ id: 1, t: '2026-12-20T10:00:00Z', page: '/', name: 'Ann', text: 'Lovely.' }];
+  const pending = [], suggest = [], spent = {}, feedback = [{ id: 1, t: '2026-12-20T10:00:00Z', page: '/', name: 'Ann', text: 'Lovely.' }];
   return {
-    pending, spent, feedback,
-    counts: post => ({ all: pending.length, post: pending.filter(c => c.post === post).length }),
+    pending, suggest, spent, feedback,
+    counts: post => ({ all: pending.length + suggest.length, post: pending.concat(suggest).filter(c => c.post === post).length }),
+    addSuggestion: x => { suggest.push({ ...x }); },
+    suggestions: () => suggest.map(x => ({ ...x })),
     add: c => { pending.push({ ...c }); },
+    amend: (id, body) => { const c = pending.find(x => x.id === id); if (c) c.body = body; return !!c; },
     list: () => pending.map(c => ({ ...c })),
-    remove: id => { const i = pending.findIndex(c => c.id === id); if (i >= 0) pending.splice(i, 1); },
+    remove: id => { for (const list of [pending, suggest]) { const i = list.findIndex(c => c.id === id); if (i >= 0) list.splice(i, 1); } },
     once: k => (k in spent ? false : (spent[k] = 1, true)),
     misses: k => spent[k] || 0,
     miss: k => { spent[k] = (spent[k] || 0) + 1; },
@@ -63,7 +66,9 @@ test('a stranger solves a puzzle, comments, and the comment is held, not publish
   assert.ok(dealt.token && dealt.svg && !('x' in dealt), 'the answer never travels in the open');
   const p = pass();
   const res = await ask('comment', { post: '9001', page: '/w/mulch/', author: 'Ann', body: 'A thought.\r\nTwo lines.', pass: p, anchor: { exact: '  some   words ', prefix: 'x', suffix: 'y' } });
-  assert.deepStrictEqual(res, { status: 200, body: { status: 'held' } });
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.body.status, 'held');
+  assert.strictEqual(res.body.id, store.pending[0].id, 'the id comes back, with a key for editing while it waits');
   assert.strictEqual(store.pending.length, 1);
   const c = store.pending[0];
   assert.match(c.id, /^\d{8}T\d{6}-[0-9a-f]{6}$/);
@@ -166,4 +171,63 @@ test('the built pages tell the comment form where the Gatehouse is', () => {
   fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ ...conf, gate: 'https://tally.example/gate/' }));
   make(dir);
   assert.match(read(dir, 'out', 'index.html'), /data-gate="https:\/\/tally\.example\/gate\/"/);
+});
+
+test('a Suggestion is held with its section, refused when it changes nothing or names a stray file', async () => {
+  const store = memory(), ask = harness(store);
+  const ok = { post: '2001', page: '/e/a-name-is-enough/', source: 'content/blog/a-name-is-enough.md', section: 2, heading: 'Why',
+    base: '## Why\n\nOld words.', body: '## Why\n\nBetter words.', summary: 'clearer', author: 'Ann', pass: pass() };
+  const held = await ask('suggest', ok);
+  assert.strictEqual(held.status, 200);
+  assert.strictEqual(store.suggest.length, 1);
+  assert.strictEqual(store.suggest[0].section, 2);
+  assert.match(store.suggest[0].id, /^\d{8}T\d{6}-[0-9a-f]{6}$/);
+  assert.strictEqual((await ask('suggest', { ...ok, pass: ok.pass })).status, 400, 'a pass is used once');
+  for (const bad of [{ body: ok.base }, { source: 'content/blog/../../site.json' }, { source: 'site.json' }, { source: 'content/comments/1/x.md' }, { base: '' }, { author: '' }, { pass: 'demo' }]) {
+    const r = await ask('suggest', { ...ok, pass: pass(), ...bad });
+    assert.strictEqual(r.status, 400, JSON.stringify(bad));
+  }
+  assert.strictEqual(store.suggest.length, 1);
+  assert.strictEqual((await ask('suggest', ok, { fromSite: false })).status, 403);
+  const q = await ask('queue', null, { token: 'github_pat_good_reviewer_token_123' });
+  assert.strictEqual(q.body.suggestions.length, 1);
+  assert.strictEqual(q.body.suggestions[0].body, ok.body);
+  await ask('done', { ids: [store.suggest[0].id] }, { token: 'github_pat_good_reviewer_token_123' });
+  assert.strictEqual(store.suggest.length, 0);
+});
+
+test('comments and Suggestions share the caps', async () => {
+  const store = memory(), ask = harness(store);
+  for (let i = 0; i < gate.CAPS.perPost; i++) store.suggest.push({ id: 's' + i, post: '2001' });
+  const r = await ask('comment', { post: '2001', author: 'Ann', body: 'Hello', pass: pass() });
+  assert.strictEqual(r.status, 429);
+});
+
+test('essays and wiki pages say where their markdown is, for Suggestions; only with the Gatehouse and a repository', () => {
+  const dir = site();
+  const conf = JSON.parse(read(dir, 'site.json'));
+  fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ ...conf, repo: 'someone/site', branch: 'main', gate: 'https://tally.example/gate/' }));
+  const { index } = make(dir);
+  const p = index.posts.find(x => x.source === 'content/blog/A name is enough.md');
+  const html = read(dir, 'out', p.url, 'index.html');
+  assert.match(html, /data-source="content\/blog\/A name is enough\.md" data-src="https:\/\/raw\.githubusercontent\.com\/someone\/site\/main\/content\/blog\/A%20name%20is%20enough\.md"/);
+  assert.match(html, /assets\/suggest\.js/);
+  const bare = site();
+  make(bare);
+  assert.doesNotMatch(read(bare, 'out', p.url, 'index.html'), /data-src=/);
+});
+
+test('a commenter may change their own comment while it waits, and only their own', async () => {
+  const store = memory(), ask = harness(store);
+  const sent = await ask('comment', { post: '2001', author: 'Ann', body: 'Frist!', pass: pass() });
+  assert.strictEqual(sent.status, 200);
+  const { id, key } = sent.body;
+  assert.ok(id && /^[0-9a-f]{32}$/.test(key));
+  assert.strictEqual((await ask('amend', { id, key, body: 'First, and a fuller thought.' })).status, 200);
+  assert.strictEqual(store.pending[0].body, 'First, and a fuller thought.');
+  assert.strictEqual((await ask('amend', { id, key: '0'.repeat(32), body: 'hijacked' })).status, 403);
+  assert.strictEqual((await ask('amend', { id, key, body: '   ' })).status, 400);
+  assert.strictEqual((await ask('amend', { id, key, body: 'x' }, { fromSite: false })).status, 403);
+  store.pending.length = 0;                                   // approved or thrown away: no longer changeable
+  assert.strictEqual((await ask('amend', { id, key, body: 'late' })).status, 404);
 });

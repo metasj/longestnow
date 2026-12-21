@@ -85,11 +85,11 @@ test('the question in words is asked three ways, each with exactly one right ans
     const list = q.ask.match(/^Of the words (.+?): /)[1].split(', ');
     assert.ok(list.length === 3 || list.length === 4);
     assert.ok(list.includes(q.text));
-    if (/begins with “(.)”/.test(q.ask)) {
+    if (/starting “(.)”/.test(q.ask)) {
       asked.add('letter');
-      const letter = q.ask.match(/begins with “(.)”/)[1];
+      const letter = q.ask.match(/starting “(.)”/)[1];
       assert.deepStrictEqual(list.filter(w => w[0] === letter), [q.text]);
-    } else if (/in the alphabet/.test(q.ask)) {
+    } else if (/alphabetically/.test(q.ask)) {
       asked.add('alphabet');
       const sorted = list.slice().sort();
       assert.strictEqual(q.text, /last/.test(q.ask) ? sorted.at(-1) : sorted[0]);
@@ -101,4 +101,12 @@ test('the question in words is asked three ways, each with exactly one right ans
   const dealt = new Set();
   for (let i = 0; i < 6; i++) dealt.add(puzzles.deal(SECRET, { kind: 'word' }).ask.replace(/^Of the words .+?: /, '').split(' ').slice(0, 5).join(' '));
   assert.ok(dealt.size >= 3, 'live dealing rotates among the ways of asking');
+});
+
+test('the question in words fits one line, so the puzzle stays two lines tall', () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const q = puzzles.sample(puzzles.seeded(seed), 'word');
+    assert.ok(q.short.length <= 44, q.short);   // about 250px at the size shown, in a 261px column
+    assert.ok(q.short.endsWith(q.ask.match(/^Of the words (.+?): /)[1]));
+  }
 });

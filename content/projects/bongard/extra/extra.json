@@ -1,0 +1,12 @@
+[
+  {"id": 900001, "label": "Tuor 1", "author": "Aaron Tuor", "source": "https://sw.cs.wwu.edu/~tuora/aarontuor/computerscience/bongardproblems.html",
+   "left": "", "right": "", "unstated": true, "concepts": [], "keywords": ["unsolved", "beyond-oebp"],
+   "comments": "Hand-drawn, on a ring-bound sketchbook page. The author leaves the rule unstated.",
+   "image": "tuor-1.png", "strip": "tuor-1-strip.png", "n": [6, 6],
+   "crop": {"x": [[43, 210], [226, 394], [540, 707], [724, 891]], "y": [[28, 197], [211, 380], [394, 563]], "inset": 4}},
+  {"id": 900002, "label": "Tuor 2", "author": "Aaron Tuor", "source": "https://sw.cs.wwu.edu/~tuora/aarontuor/computerscience/bongardproblems.html",
+   "left": "", "right": "", "unstated": true, "concepts": [], "keywords": ["unsolved", "beyond-oebp"],
+   "comments": "Nine hand-written glyphs to a panel, in four shapes on the left; on the right the same glyphs and others (noughts and crosses, rings, faces). The author leaves the rule unstated.",
+   "image": "tuor-2.png", "strip": "tuor-2-strip.png", "n": [6, 6],
+   "crop": {"x": [[62, 222], [238, 398], [538, 698], [713, 873]], "y": [[38, 199], [214, 374], [389, 550]], "inset": 4}}
+]

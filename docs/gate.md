@@ -21,6 +21,14 @@ it into the repository like any other edit. Glossary: "Gatehouse".
 The comment file is the same one the local service writes (`status: approved`, `via: gate`, and the
 anchor if the reader selected words), so the build treats both alike.
 
+## Editing a comment while it waits
+
+`POST /gate/comment` answers with the comment's id and a key (an HMAC of the id, never stored). The
+browser keeps both in localStorage (`tln-held`), so the comment shows on its page, "held for review,
+visible only to you", with an **edit** button, even after a reload. `POST /gate/amend {id, key, body}`
+changes the text while it is still in `gate_pending`; once approved or thrown away the Worker answers
+404 and the button goes. The kept copy is dropped once the built page carries the comment, or after 30 days.
+
 ## What is kept, and what is not
 
 - Kept until approved or thrown away: page number and address, the name given, the text, the selected
@@ -34,7 +42,7 @@ anchor if the reader selected words), so the build treats both alike.
 
 In `worker/tally/` on the Mac:
 
-1. `npx wrangler d1 execute tally --remote --file schema.sql` adds the two new tables (the existing
+1. `npx wrangler d1 execute tally --remote --file schema.sql` adds the new tables (the existing
    ones are untouched: every statement is `CREATE TABLE IF NOT EXISTS`).
 2. `openssl rand -hex 24 | npx wrangler secret put GATE_SECRET` sets the key that seals puzzles.
 3. `npx wrangler deploy`. The Worker now needs `nodejs_compat`, already set in `wrangler.toml`.
@@ -64,8 +72,31 @@ The *Gate queue* on `/trowel/` is built to be worked through quickly, oldest fir
   commit (the comment files and their Ledger lines), so a batch costs one build, then tells the
   Gatehouse to forget everything decided.
 
+## Suggestions
+
+Stage 1 of editing for everyone (SJK, 20 December 2026). On the live site, "Edit, or suggest an edit"
+(or "Edit this page" on a wiki page) turns on suggest mode, unless the reader is signed in to the
+Trowel, whose admin is sent to the desk as before.
+
+- The page's markdown is fetched from raw.githubusercontent.com (the article's `data-src`), split at
+  its `#` headings outside code fences, and paired with the rendered headings by order and words. If
+  they do not pair, the whole page is one section.
+- A pencil by each section, or a double-click on it, opens its markdown in place: the text, a line for
+  what changed and why, a name, the usual puzzle, Send and Cancel (Esc).
+- `POST /gate/suggest` takes `{post, page, source, section, heading, base, body, summary, author, pass}`.
+  `source` must be a `.md` under `content/blog/` or `content/garden/`; `base` is the section as the
+  reader saw it, and must differ from `body`. Held in `gate_suggest`; the caps count it with comments.
+- In the Gate queue it is an *edit* row with the change line by line; the same keys work, and `e` edits
+  the proposed text. Apply reads each page at the branch head and swaps `base` for `body` only where
+  `base` occurs exactly once; otherwise the row is marked *stale* and stays, undecided. Approved
+  Suggestions go into the same single commit as approved comments, each with `updated:` set and a
+  Ledger line (`kind: edit`, `via: suggestion`, `by` the reader, `note` naming the approver).
+
+After deploying this version: run step 1 above again (it adds `gate_suggest`), then `npx wrangler deploy`.
+
 ## Not yet
 
 - Accounts, sign-in and members skipping the puzzle: these still need the local service.
-- Suggested edits from readers: the same queue, next.
+- Admin and original-author editing of a section in place, with images: the same editor, committing
+  straight away (next, SJK 2026-12-20). Live multi-cursor editing of wiki pages: later.
 - Email to the admin when the queue grows.

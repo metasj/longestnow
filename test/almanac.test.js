@@ -13,16 +13,21 @@ test('the same moment always gives the same colours', () => {
   assert.deepStrictEqual(A.almanac('2026-12-19T19:00Z'), A.almanac(Date.parse('2026-12-19T19:00Z')));
 });
 
-test('Year wheel: blue at the December solstice, a full turn a year, a gentle daily drift', () => {
-  const noon = t => Date.parse(t + 'T06:00Z'); // the Day sway is zero at 06:00 UTC
-  const h = A.yearWheel(noon('2026-12-21'));
-  assert.ok(Math.abs(h - 250) < 3, `solstice hue ${h}`);
-  const later = A.yearWheel(noon('2027-12-21'));
-  assert.ok(Math.abs(later - h) < 2, 'back where it started a year on');
-  const tomorrow = A.yearWheel(noon('2026-12-22'));
-  assert.ok(Math.abs(((h - tomorrow + 540) % 360) - 180) < 1.5, 'about a degree a day');
-  const summer = A.yearWheel(noon('2027-06-21'));
-  assert.ok(Math.abs(summer - 70) < 5, `June is gold: ${summer}`);
+test('Day wheel: back to the same colour every 23 hours, and visibly different within a few', () => {
+  const t0 = Date.parse('2026-12-20T20:00Z');
+  const hour = 3600000;
+  const gap = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+  const r0 = A.almanac(t0), r23 = A.almanac(t0 + 23 * hour);
+  assert.ok(gap(r0.hue, r23.hue) < 1e-6, 'the same hue 23 hours on');
+  assert.ok(Math.abs(gap(A.dayWheel(t0), A.dayWheel(t0 + hour)) - 360 / 23) < 1e-6, 'about 16 degrees an hour');
+  assert.ok(gap(A.dayWheel(t0), A.dayWheel(t0 + 3 * hour)) > 45, 'a clear change over three hours');
+  assert.ok(gap(A.dayWheel(t0), A.dayWheel(t0 + 60000)) < 0.3, 'smooth from minute to minute');
+});
+
+test('Year wheel still turns once a year (for the season papers)', () => {
+  const at6 = t => Date.parse(t + 'T06:00Z');
+  assert.ok(Math.abs(A.yearWheel(at6('2026-12-21')) - 250) < 3);
+  assert.ok(Math.abs(A.yearWheel(at6('2027-06-21')) - 70) < 5);
 });
 
 test('Fork: colours 2 and 3 sit 150 degrees either side of colour 1', () => {

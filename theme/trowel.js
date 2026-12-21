@@ -168,10 +168,11 @@
       accountBox.parentNode.insertBefore(box, accountBox.nextSibling);
       // Comments and notes waiting at the Gatehouse, if any: a link straight to them.
       if (GATE && !document.getElementById('trowel-desk')) gateAsk(key, 'queue').then(function (q) {
-        var n = q.comments.length, f = q.feedback.length;
-        if (!n && !f) return;
+        var n = q.comments.length, x = (q.suggestions || []).length, f = q.feedback.length;
+        if (!n && !x && !f) return;
+        var plural = function (k, word) { return k ? k + ' ' + word + (k === 1 ? '' : 's') : ''; };
         var waiting = el('p');
-        add(waiting, el('a', { href: desk.href + '#queue' }, (n ? n + ' comment' + (n === 1 ? '' : 's') : '') + (n && f ? ', ' : '') + (f ? f + ' note' + (f === 1 ? '' : 's') : '') + ' waiting'));
+        add(waiting, el('a', { href: desk.href + '#queue' }, [plural(n, 'comment'), plural(x, 'suggestion'), plural(f, 'note')].filter(Boolean).join(', ') + ' waiting'));
         box.appendChild(waiting);
       }, function () {});
     }
@@ -247,7 +248,7 @@
     ledgerList(desk, key);
   }
 
-  // ---- the Gate queue: readers' comments held by the Gatehouse, moderated down a list ----
+  // ---- the Gate queue: readers' comments and Suggestions held by the Gatehouse, moderated down a list ----
   //
   // Each comment is decided with one key (a approve, x throw away, u undecided), and nothing is written until
   // "Apply": then every approval goes into ONE commit (the comment files and their Ledger lines), and the
@@ -281,10 +282,10 @@
 
   function queueList(desk, key) {
     var section = el('section', { 'class': 'trowel-queue', id: 'queue' });
-    var heading = el('h2', {}, 'Comments waiting');
+    var heading = el('h2', {}, 'Waiting for review');
     var bar = el('p', { 'class': 'gq-bar' });
     var apply = el('button', { type: 'button', disabled: '' }, 'Apply');
-    var allOk = el('button', { type: 'button', title: 'Mark every undecided comment approved (Shift-A)' }, 'Approve the rest');
+    var allOk = el('button', { type: 'button', title: 'Mark everything undecided approved (Shift-A)' }, 'Approve the rest');
     var status = el('span', { 'class': 'quiet', role: 'status' }, 'Asking the Gatehouse…');
     add(bar, apply, document.createTextNode(' '), allOk, document.createTextNode(' '), status);
     var list = el('ol', { 'class': 'gq plain' });
@@ -295,7 +296,9 @@
     var items = [], rows = [], at = 0, decided = loadDecisions(), notes = el('ul', { 'class': 'plain' });
 
     gateAsk(key, 'queue').then(function (q) {
-      items = q.comments;
+      // Comments and Suggestions in one list, oldest first. A Suggestion carries kind 'suggest'.
+      items = q.comments.concat((q.suggestions || []).map(function (x) { x.kind = 'suggest'; return x; }))
+        .sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
       Object.keys(decided).forEach(function (id) { if (!items.some(function (c) { return c.id === id; })) delete decided[id]; });
       items.forEach(function (c) { var row = waitingRow(c); rows.push(row); list.appendChild(row); });
       refresh();
@@ -315,9 +318,15 @@
       add(meta, yes, no, mark, el('strong', {}, c.author), document.createTextNode(' on '),
         el('a', { href: SITE.href.replace(/\/$/, '') + (c.page || '/id/' + c.post + '/'), target: '_blank', rel: 'noopener', title: c.page || '' }, pageName(c)),
         el('span', { 'class': 'ctx', title: c.t }, ' ' + when(c.t)));
+      if (c.kind === 'suggest') {
+        meta.insertBefore(el('span', { 'class': 'gq-flag gq-edit', title: 'A Suggestion: new text for one section of ' + c.source }, 'edit'), meta.querySelector('strong'));
+        if (c.heading) meta.appendChild(el('span', { 'class': 'ctx' }, ' · § ' + c.heading));
+        li.classList.add('gq-suggest');
+      }
       signals(c, items).forEach(function (s) { meta.appendChild(el('span', { 'class': 'gq-flag', title: s[1] }, s[0])); });
-      var body = el('p', { 'class': 'gq-body' }, c.body);
-      add(li, meta, c.anchor && c.anchor.exact ? el('p', { 'class': 'quoted' }, '“' + c.anchor.exact + '”') : null, body);
+      var body = c.kind === 'suggest' ? diffOf(c.base, c.body) : el('p', { 'class': 'gq-body' }, c.body);
+      add(li, meta, c.anchor && c.anchor.exact ? el('p', { 'class': 'quoted' }, '“' + c.anchor.exact + '”') : null,
+        c.kind === 'suggest' && c.summary ? el('p', { 'class': 'gq-why' }, c.summary) : null, body);
       yes.addEventListener('click', function () { focus(rows.indexOf(li)); decide('approve'); });
       no.addEventListener('click', function () { focus(rows.indexOf(li)); decide('drop'); });
       li.addEventListener('click', function (e) { if (!e.target.closest('a, button, textarea')) focus(rows.indexOf(li)); });
@@ -351,11 +360,11 @@
         r.querySelector('.gq-mark').textContent = d === 'approve' ? 'approve · ' : d === 'drop' ? 'throw away · ' : '';
         if (d === 'approve') ok++; else if (d === 'drop') drop++;
       });
-      heading.textContent = rows.length ? 'Comments waiting (' + rows.length + ')' : 'Comments waiting';
+      heading.textContent = rows.length ? 'Waiting for review (' + rows.length + ')' : 'Waiting for review';
       apply.disabled = !(ok + drop);
       apply.textContent = ok + drop ? 'Apply: ' + [ok ? ok + ' approve' : '', drop ? drop + ' throw away' : ''].filter(Boolean).join(', ') : 'Apply';
       allOk.hidden = !rows.some(function (r) { return !decided[r.item.id]; });
-      if (!rows.length) status.textContent = 'No comments waiting.';
+      if (!rows.length) status.textContent = 'Nothing waiting.';
       else if (!(ok + drop)) status.textContent = (rows.length - ok - drop) + ' to decide. Nothing is written until Apply.';
       else status.textContent = (rows.length - ok - drop) + ' undecided.';
     }
@@ -367,9 +376,10 @@
       box.value = row.item.body;
       row.body.replaceWith(box);
       box.focus();
+      if (row.item.kind === 'suggest') box.rows = String(Math.min(24, row.item.body.split('\n').length + 1));
       function done(keep) {
-        if (keep && box.value.trim()) row.item.body = box.value.replace(/\r\n/g, '\n').trim();
-        row.body.textContent = row.item.body;
+        if (keep && box.value.trim()) row.item.body = row.item.kind === 'suggest' ? box.value.replace(/\r\n/g, '\n').replace(/\s+$/, '') : box.value.replace(/\r\n/g, '\n').trim();
+        if (row.item.kind === 'suggest') row.body = diffOf(row.item.base, row.item.body); else row.body.textContent = row.item.body;
         box.replaceWith(row.body);
         focus(at);
       }
@@ -387,8 +397,16 @@
       if (!approved.length && !dropped.length) return;
       apply.disabled = allOk.disabled = true;
       status.textContent = approved.length ? 'Committing ' + approved.length + '…' : 'Telling the Gatehouse…';
+      var stale = [];
       var write = approved.length ? approveComments(key, approved, 0) : Promise.resolve(null);
       write.then(function (made) {
+        // A Suggestion whose old text has moved on stays in the queue, undecided, marked stale.
+        stale = made && made.stale || [];
+        stale.forEach(function (c) {
+          delete decided[c.id];
+          rows.forEach(function (r) { if (r.item === c && !r.querySelector('.gq-stale')) r.querySelector('.gq-meta').appendChild(el('span', { 'class': 'gq-flag gq-stale', title: 'The page has changed since: the old text is not in it exactly once. Edit the page by hand, or throw this away.' }, 'stale')); });
+        });
+        approved = approved.filter(function (c) { return stale.indexOf(c) < 0; });
         var ids = approved.concat(dropped).map(function (c) { return c.id; });
         return gateAsk(key, 'done', { ids: ids }).then(function () { return made; });
       }).then(function (made) {
@@ -401,6 +419,7 @@
         refresh();
         status.textContent = (approved.length ? approved.length + ' approved in one commit, live after the next build' : '') +
           (approved.length && dropped.length ? '; ' : '') + (dropped.length ? dropped.length + ' thrown away' : '') + '. ' + status.textContent;
+        if (stale.length) status.textContent += ' ' + stale.length + ' suggestion' + (stale.length === 1 ? ' is' : 's are') + ' stale and left waiting.';
         if (made && made.html_url) { status.appendChild(document.createTextNode(' ')); status.appendChild(el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit')); }
         focus(0);
       }, function (err) {
@@ -430,28 +449,73 @@
     });
   }
 
-  // One commit for a whole batch: each comment's file, as the local service would write it, and a Ledger line each.
+  // One commit for a whole batch: each comment's file, as the local service would write it; each Suggestion's
+  // new text put in its page, where the old text is still there exactly once; and a Ledger line each.
+  // Resolves with the commit (null if nothing could be written), and .stale: the Suggestions left out.
   function approveComments(key, list, tries) {
-    var head, by = key.login, t = new Date().toISOString();
+    var head, by = key.login, t = new Date().toISOString(), files = {}, pages = {};
+    var suggestions = list.filter(function (c) { return c.kind === 'suggest'; });
+    var comments = list.filter(function (c) { return c.kind !== 'suggest'; });
     return gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
       head = ref.object.sha;
-      return readFile(key, LEDGER, head);
-    }).then(function (file) {
-      var ledger = file ? file.text : '';
+      var sources = suggestions.map(function (x) { return x.source; }).filter(function (p, i, all) { return all.indexOf(p) === i; });
+      return Promise.all([readFile(key, LEDGER, head)].concat(sources.map(function (p) {
+        return readFile(key, p, head).then(function (f) { pages[p] = f ? f.text.replace(/\r\n/g, '\n') : null; });
+      })));
+    }).then(function (read) {
+      var file = read[0], ledger = file ? file.text : '', stale = [], applied = [];
       if (ledger && !/\n$/.test(ledger)) ledger += '\n';
-      var files = {};
-      list.forEach(function (c) {
+      comments.forEach(function (c) {
         files[c.path] = '---\n' + c.header + '\n---\n' + c.body.replace(/\r\n/g, '\n').trim() + '\n';
         ledger += JSON.stringify({ t: t, id: String(c.post), title: c.page || String(c.post), file: c.path, kind: 'comment', by: c.author, via: 'gate', note: 'approved by ' + by }) + '\n';
       });
+      suggestions.forEach(function (x) {
+        var text = pages[x.source];
+        var parts = text == null ? null : split(text);
+        var at = parts ? parts.body.indexOf(x.base) : -1;
+        if (at < 0 || parts.body.indexOf(x.base, at + 1) >= 0) { stale.push(x); return; }
+        var body = parts.body.slice(0, at) + x.body + parts.body.slice(at + x.base.length);
+        pages[x.source] = '---\n' + setField(parts.header.replace(/\s+$/, ''), 'updated', today()) + '\n---\n' + body;
+        files[x.source] = pages[x.source];
+        var counts = lineCounts(x.base, x.body);
+        ledger += JSON.stringify({ t: t, id: String(x.post), title: x.page || String(x.post), file: x.source, kind: 'edit', by: x.author, via: 'suggestion',
+          note: ('suggested' + (x.summary ? ': ' + x.summary : '') + '; applied by ' + by).slice(0, 300), added: counts.added, removed: counts.removed }) + '\n';
+        applied.push(x);
+      });
+      var done = comments.concat(applied);
+      if (!done.length) return { stale: stale };
       files[LEDGER] = ledger;
-      var message = list.length === 1 ? 'Gatehouse: comment by ' + list[0].author + ' on ' + (list[0].page || list[0].post)
-        : 'Gatehouse: ' + list.length + ' comments approved\n\n' + list.map(function (c) { return '- ' + c.author + ' on ' + (c.page || c.post); }).join('\n');
-      return commit(key, head, files, message);
+      var name = function (c) { return (c.kind === 'suggest' ? 'suggestion by ' : 'comment by ') + c.author + ' on ' + (c.page || c.post); };
+      var message = done.length === 1 ? 'Gatehouse: ' + name(done[0])
+        : 'Gatehouse: ' + [comments.length ? comments.length + ' comment' + (comments.length === 1 ? '' : 's') : '', applied.length ? applied.length + ' suggestion' + (applied.length === 1 ? '' : 's') : ''].filter(Boolean).join(' and ') + ' approved\n\n' +
+          done.map(function (c) { return '- ' + name(c); }).join('\n');
+      return commit(key, head, files, message).then(function (made) { made.stale = stale; return made; });
     }).catch(function (err) {
       if (err.status === 422 && tries < 2) return approveComments(key, list, tries + 1);
       throw err;
     });
+  }
+
+  // Old and new text of a Suggestion, line by line: removed lines struck, added lines marked (a plain LCS).
+  function diffOf(before, after) {
+    var a = before.split('\n'), b = after.split('\n'), n = a.length, m = b.length;
+    var out = el('div', { 'class': 'gq-diff' });
+    if (n * m > 400000) { add(out, el('p', { 'class': 'gq-del' }, before), el('p', { 'class': 'gq-ins' }, after)); return out; }
+    var L = []; for (var i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var lines = [], kept = 0;
+    for (i = 0, j = 0; i < n || j < m;) {
+      if (i < n && j < m && a[i] === b[j]) { lines.push(['', a[i]]); i++; j++; }
+      else if (i < n && (j >= m || L[i + 1][j] >= L[i][j + 1])) lines.push(['del', a[i++]]);
+      else lines.push(['ins', b[j++]]);
+    }
+    // Unchanged lines far from any change fold into "…", so the row stays short.
+    var near = lines.map(function (l, k) { return l[0] || lines.slice(Math.max(0, k - 1), k + 2).some(function (o) { return o[0]; }); });
+    lines.forEach(function (l, k) {
+      if (!near[k]) { if (k === 0 || near[k - 1]) out.appendChild(el('p', { 'class': 'gq-fold' }, '…')); return; }
+      out.appendChild(el('p', { 'class': l[0] ? 'gq-' + l[0] : 'gq-same' }, l[1] || ' '));
+    });
+    return out;
   }
 
   function feedbackNote(key, f) {

@@ -227,8 +227,18 @@ mark.anchored.lit, mark.anchored:target { background: var(--wash); border-bottom
 .pz.miss { animation: shake 0.3s; }
 .puzzle .swap { margin: 0.3rem 0 0; }
 .puzzle .swap button { font-size: 0.68rem; padding: 0.05rem 0.4rem; color: var(--quiet); border-color: var(--rule); }
-.puzzle .typed { margin: 0; }
-#comment-form .puzzle .typed input { display: inline-block; width: 9rem; }
+/* In words: two lines, the question, then the word, its circle and the swaps. Enter drops the circle; right turns it to a tick. */
+.puzzle.words { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; }
+.puzzle.words .ask { flex-basis: 100%; margin: 0 0 0.2rem; font-size: 0.8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.puzzle.words .swap { margin: 0; }
+.puzzle .typed { margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; }
+.puzzle .typed[hidden] { display: none; }
+.puzzle .typed input, #comment-form .puzzle .typed input { display: inline-block; width: 7rem; margin: 0; }
+.puzzle .typed .mark { position: relative; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); transform: scale(0.2); opacity: 0; transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s; }
+.puzzle .typed.entered .mark { transform: scale(1); opacity: 1; }
+.puzzle .typed.miss { animation: shake 0.3s; }
+.puzzle.solved .typed .mark { transform: scale(1); opacity: 1; }
+.puzzle.solved .typed .mark::after { content: '\2713'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.7rem; }
 .puzzle.solved .typed input { border-color: var(--ink); }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
@@ -319,3 +329,25 @@ li.site-update .kind { color: var(--ln-1, var(--quiet)); }
 .update-more[open] { display: block; margin: 0.1rem 0 0.3rem; }
 .update-more ul { font-size: 0.92em; }
 .update-more ul { margin: 0.1rem 0; padding-left: 1rem; }
+
+/* ---- Suggestions (theme/suggest.js): new text for one section, held at the Gatehouse ---- */
+.sg-bar { margin: 0 0 0.6rem; padding: 0.3rem 0.5rem; background: var(--wash); font-size: 0.85rem; }
+.sg-bar button { font-size: 0.75rem; padding: 0 0.4rem; margin-left: 0.3rem; }
+.sg-pen { font-size: 0.75rem; line-height: 1; padding: 0.05rem 0.3rem; margin-left: 0.4rem; vertical-align: middle; color: var(--quiet); border-color: var(--rule); font-weight: normal; }
+article > .sg-pen { float: right; margin: 0 0 0 0.4rem; }
+.suggesting article.post > :not(.sg-bar):not(.sg-editor):not(.sg-pen):hover { outline: 1px dashed var(--rule); outline-offset: 3px; cursor: text; }
+.sg-hidden { display: none !important; }
+.sg-editor { margin: 0.4rem 0 0.8rem; padding: 0.4rem 0.5rem; border-left: 2px solid var(--ink); }
+.sg-editor textarea { display: block; width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; }
+.sg-editor .sg-line { display: flex; gap: 0.4rem; margin: 0.3rem 0; }
+.sg-editor .sg-line input[name=summary] { flex: 3; }
+.sg-editor .sg-line input[name=author] { flex: 1; min-width: 7rem; }
+.sg-editor .hp { position: absolute; left: -9999px; }
+.sg-editor .puzzle { margin: 0.3rem 0; }
+.sg-actions { margin: 0.3rem 0 0; }
+.sg-actions .result { font-size: 0.85rem; color: var(--quiet); }
+.sg-sent { font-size: 0.85rem; font-style: italic; color: var(--quiet); }
+.comment .held-edit { font-size: 0.7rem; padding: 0 0.35rem; color: var(--quiet); border-color: var(--rule); }
+.comment.pending textarea { display: block; width: 100%; }
+.comment .held-actions { margin: 0.2rem 0; }
+.comment .held-actions button { font-size: 0.75rem; padding: 0 0.4rem; }

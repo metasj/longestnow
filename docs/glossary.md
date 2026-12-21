@@ -13,8 +13,9 @@ pushed, planned). Add a dated line under **History** when the entry changes in a
 ## Almanac
 
 The logo's three colours, read off the clock. Every moment has one reading, the same for every
-visitor (it runs on UTC), so the logo drifts slowly and together everywhere: about a degree of hue a
-day round the year, a small sway within each day, and a little more or less colour with the moon.
+visitor (it runs on UTC), so the logo drifts together everywhere: a full, smooth turn of hue every
+23 hours (about 16° an hour, so the change shows over a few hours), and a little more or less colour
+with the moon.
 Colour 1 is the **LN**, colour 2 the box around it, colour 3 **The Longest Now**.
 
 - **Where:** `theme/almanac.js` (the function, shared by the build and the browser), the
@@ -24,17 +25,21 @@ Colour 1 is the **LN**, colour 2 the box around it, colour 3 **The Longest Now**
   light or heavy the logo looks. One lightness for light pages (0.52) and one for dark (0.78); every
   colour keeps at least 4.5:1 contrast against its page.
 - **Parts:**
-  - *Year wheel*: the first hue. One full turn a year, blue at the December solstice, green at the
-    March equinox, gold in June, rose in September. Includes the *Day sway* (±12°, peaking at noon UTC).
+  - *Day wheel*: the first hue. One full turn every 23 hours, back to where it started; since 23
+    hours is not a day, a given clock time's colour slips an hour earlier each day. Repainted every minute.
+  - *Year wheel*: a hue that turns once a year (blue at the December solstice, green in March, gold
+    in June, rose in September), with the *Day sway* (±12°, peaking at noon UTC). The logo's hue until
+    2026-12-20; kept for the season papers.
   - *Moon breath*: chroma, the amount of colour: 0.085 ± 0.025, fullest at the full moon.
   - *Fork*: the split complement. Colours 2 and 3 sit 150° either side of colour 1, flanking its
     true complement.
   - *Gamut guard*: a colour a screen cannot show gives up chroma, never hue or lightness, until it fits.
-- **Tweaking:** every knob is in `SETTINGS` at the top of `theme/almanac.js` (winter hue, sway,
-  chroma, moon swing, fork angle, lightness). Preview any moment with `?almanac=2027-06-21` on a
+- **Tweaking:** every knob is in `SETTINGS` at the top of `theme/almanac.js` (starting hue, Day wheel
+  period `dayWheelHours`, chroma, moon swing, fork angle, lightness). Preview any moment with `?almanac=2027-06-21` on a
   page's address, or `Almanac.paint('2027-06-21T12:00Z')` in the console. Hovering the logo shows
   the current reading.
-- **Status:** built 2026-12-19, not yet pushed.
+- **Status:** built 2026-12-19, committed in d496e83; the 23-hour change is not committed yet.
+- **History:** 2026-12-20, the logo's hue moved from the Year wheel to the 23-hour Day wheel (SJK: change noticeable over a few hours).
 
 ## Barn
 
@@ -48,6 +53,18 @@ came: HTML, images, PDFs and the rest as they are; markdown also set in the site
   or `node lib/barn.js [folder]`; the build calls it from `bin/tln.js` and `lib/render.js`; tests in
   `test/fold.test.js`.
 - **Status:** built 2026-12-20, not yet pushed. Not yet in the Finder's index.
+
+## Bongard Atlas
+
+An explorer and workshop for Bongard problems at `/o/bongard/atlas/`, built on the On-Line Encyclopedia of
+Bongard Problems (spec: docs/bongard.md). Eight rooms: **Explore** (every problem on the 6 + 6 template,
+**Puzzle mode** blurs the rules, the **Stranger trial** lifts two panels out to be put back), **Sky** (the
+concept graph), **Clusters**, **Umbrellas** (a higher problem covering several; **Hold** gathers them),
+**Forge** (describe, **Tag well**, **Placement**, **Worlds**, **Leak check**, **Friend's link**, keep),
+**Frontiers** (media the encyclopedia has scarcely touched), the **ARC room** (ARC tasks as sequences of
+**Steps**; **Before and after** reads a task as a Bongard problem; **Longer sequences** run a rule for more
+steps) and **Solvers**. Concepts are shelved in thirteen **Families**; **Kinship** is the likeness between
+two problems.
 
 ## Calendar
 
@@ -72,9 +89,11 @@ a puzzle.
 - **Kinds:** *odd* (one shape faces the other way), *peak* (a summit among contours), *saddle* (a
   saddle in a flow field), *cube* (a named colour), *spark* (the peak of a noisy sparkline), and
   *word*, a typed answer for readers who cannot see the pictures (patterns *byPosition*,
-  *byLetter*, alphabetical).
+  *byLetter*, alphabetical). The word puzzle is two lines tall: a short question with its words
+  (the whole sentence is read aloud and shown on hover), then the answer box. Enter drops the same
+  circle a click leaves on a picture; it turns to a tick when right and shakes when wrong.
 - **Difficulty rubric:** every puzzle reports a level from 1 (a glance) to 5 (a real look), shown
-  after its question as "(3)". 1: named outright or different at a glance; 2: one comparison;
+  after a picture's question as "(3)", and on hover for the word puzzle. 1: named outright or different at a glance; 2: one comparison;
   3: the picture must be read; 4: a pattern must be inferred; 5: inference plus a small target or
   low contrast. Per-kind rules are in `RUBRIC` in `lib/puzzles.js`.
 - **Status:** live.
@@ -164,12 +183,6 @@ is cheap*; their comments moved to `content/comments/9002/`.
   `headOf()` in `lib/render.js`; tests in `test/fold.test.js`.
 - **Status:** built 2026-12-20, not yet pushed.
 
-## Glossary (the wiki page)
-
-The reader's glossary, `content/garden/Glossary.md` at `/w/glossary/`, linked from the sidebar: the
-same names as this file, in the site's own voice and without file paths. Keep the two in step when a
-name is added.
-
 ## Friends
 
 The friends of the site: people and projects the old blog talked with, named or kept returning
@@ -203,8 +216,17 @@ page. Nothing a stranger sends is public before that, and no reader's address is
   - *Gate queue*: comments waiting, and Feedback notes, on `/trowel/` for anyone whose GitHub key can
     push to the repository. Moderated down the list with one key each (`a`, `x`, `e`), then one Apply
     makes one commit for the whole batch.
-  - *Gate caps*: at most 200 comments waiting, 20 on any one page; past that the form says to try later.
-- **Status:** built 2026-12-20, not yet deployed (needs `GATE_SECRET` and the two new tables).
+  - *Gate caps*: at most 200 items waiting (comments and Suggestions together), 20 on any one page;
+    past that the form says to try later.
+  - *Held edit*: the edit button on one's own comment while it waits (`POST /gate/amend`, key kept in the browser).
+  - *Suggestion*: see its own entry.
+- **Status:** built 2026-12-20, not yet deployed (needs `GATE_SECRET` and the new tables).
+
+## Glossary (the wiki page)
+
+The reader's glossary, `content/garden/Glossary.md` at `/w/glossary/`, linked from the sidebar: the
+same names as this file, in the site's own voice and without file paths. Keep the two in step when a
+name is added.
 
 ## Ledger
 
@@ -305,6 +327,25 @@ Binaural), **Bed** (pink noise in ten **Bands**), **Scene**, **Drift**, **Sleep*
 - **Where:** `/exp/sound/`; `theme/sound.js`.
 - **Status:** built 2026-12-20, not yet pushed.
 
+## Suggestion
+
+A reader's new text for one section of an essay or wiki page, sent from the live site and held at the
+Gatehouse like a comment (stage 1 of editing for everyone, SJK 2026-12-20). "Edit, or suggest an edit"
+turns on *suggest mode*: the page's markdown is read from the repository, split at its headings, and
+each section gets a pencil; the pencil or a double-click opens the section's markdown in place, with a
+note of what changed, a name and a puzzle. In the Gate queue a Suggestion shows as an *edit* row with
+its change line by line; `e` edits the proposed text. Apply puts the new text in the page only if the
+old text is still there exactly once (else the row is marked *stale* and left waiting), sets
+`updated:`, and writes a Ledger line (kind `edit`, via `suggestion`, by the reader), all in the same
+one commit as the comments.
+
+- **Where:** `theme/suggest.js` (suggest mode), `cleanSuggestion` in `lib/gate.js`, `POST /gate/suggest`
+  in `worker/tally/gate.mjs`, table `gate_suggest`, the queue and `diffOf` in `theme/trowel.js`;
+  `data-source`/`data-src` on the article from `lib/render.js`. Tests in `test/gate.test.js`.
+- **Parts:** *suggest mode* (the page with pencils), *stale* (a Suggestion whose old text has moved on).
+- **Status:** built 2026-12-20, not yet deployed (run `schema.sql` again, then `wrangler deploy`).
+  Next: admins edit a section in place, with images (the same editor, committing straight away).
+
 ## Tally
 
 Visits to the site and the countries they come from, in The site box in the right-hand column
@@ -363,9 +404,12 @@ pages; the archive never held commenters' email addresses.
 | Name | Kind | Entry |
 |---|---|---|
 | Almanac | logo colours over time | Almanac |
+| ARC room | ARC tasks read as sequences | Bongard Atlas |
 | Bands | the Bed's ten octave sliders | Sound |
 | Barn | files served at /barn/ as they came | Barn |
 | Bed | pink-noise layer | Sound |
+| Before and after | an ARC task as a Bongard problem | Bongard Atlas |
+| Bongard Atlas | Bongard problems explorer at /o/bongard/ | Bongard Atlas |
 | byLetter, byPosition | word-puzzle patterns | Captcha puzzles |
 | Calendar | archive years and months with counts | Calendar |
 | Calendar band | faint wash on every third row | Calendar |
@@ -375,47 +419,67 @@ pages; the archive never held commenters' email addresses.
 | Cues | faint sounds for changed settings | Cues |
 | Curator | site host and search | Curator |
 | Day sway | part of the Year wheel | Almanac |
+| Day wheel | logo hue, one turn in 23 hours | Almanac |
 | Dials | Theme, Columns, Text buttons | Dials |
 | Difficulty rubric | puzzle levels 1 to 5 | Captcha puzzles |
 | Drift | levels that wander | Sound |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
 | Faces | the text's typeface choice | Sensorium |
+| Families | the Atlas's concept groups | Bongard Atlas |
 | Feedback | reader notes from the sidebar | Feedback |
-| Fold | a page gathered into another as a section | Fold |
 | Finder | the curator's search | Curator |
+| Fold | a page gathered into another as a section | Fold |
+| Forge | making and testing new Bongard problems | Bongard Atlas |
 | Fork | split-complement colours | Almanac |
+| Friend's link | a Forge problem shared without its rule | Bongard Atlas |
 | Friends | reading list of friends, with feeds | Friends |
 | Friends' feed | weekly news from the friends | Friends |
 | Frisson | faint sound and glint on a Dial | Dials |
+| Frontiers | media with few or no Bongard problems | Bongard Atlas |
 | Gamut guard | keeps colours displayable | Almanac |
 | Gate caps | limits on the waiting queue | Gatehouse |
 | Gate pass | one-use pass from a solved puzzle | Gatehouse |
 | Gate queue | comments waiting, on the Trowel desk | Gatehouse |
 | Gatehouse | comments on the static site | Gatehouse |
 | Glossary | the wiki page of names | Glossary (the wiki page) |
+| Held edit | editing one's own waiting comment | Gatehouse |
+| Hold | gathering problems for an umbrella | Bongard Atlas |
+| Kinship | likeness between two problems | Bongard Atlas |
 | Leading, Measure, Pretty | line and flow settings | Sensorium |
 | Leaf | each page its own tint | Palettes |
+| Leak check | does a plain measure already sort the sides | Bongard Atlas |
 | Ledger | changelog of page edits | Ledger |
 | Ledger line | one edit's record | Ledger |
 | Light | Sunlight and Lamplight | Sensorium |
 | Line count | added/removed lines | Ledger |
 | Lock | password-sealed project | Projects (/o/) |
+| Longer sequences | a rule run for several steps | Bongard Atlas |
 | Members gate | projects only for the signed in | Projects (/o/) |
 | Moon breath | logo chroma | Almanac |
 | On this day | posts from this date in other years | Sensorium |
 | Page guard | conflict and rename check | Trowel |
 | Palettes | named colour trios | Palettes |
+| Placement | where a new problem would stand | Bongard Atlas |
 | Projects | showcase at /o/ | Projects (/o/) |
+| Puzzle mode | rules blurred until hovered | Bongard Atlas |
 | Role | a place a palette tints | Palettes |
 | Scene | a named sound mix | Sound |
 | Sensorium | the /exp/ workboard | Sensorium |
 | Service tally | the service's own counter | Tally |
 | Site update | daily note on Recent changes | Site update |
+| Sky | the concept graph | Bongard Atlas |
 | Snug | site-wide spacing rule | Snug |
+| Solvers | programs that solve Bongard problems | Bongard Atlas |
 | Sound | background-sound generator | Sound |
 | Stage | a project's development stage | Projects (/o/) |
 | Stage gate | who sees a project at each stage | Projects (/o/) |
+| Stale | a Suggestion whose old text has moved on | Suggestion |
+| Step | one input and what it becomes | Bongard Atlas |
+| Stranger trial | put two lifted panels back | Bongard Atlas |
+| Suggest mode | a page with a pencil on each section | Suggestion |
+| Suggestion | a reader's new text for one section | Suggestion |
 | Sundial, Tide | dynamic palettes | Palettes |
+| Tag well | suggested concepts for a new problem | Bongard Atlas |
 | Tally | visits and countries in the sidebar | Tally |
 | Tally box | the count in The site box | Tally |
 | Tally rule | what a page view adds | Tally |
@@ -424,7 +488,9 @@ pages; the archive never held commenters' email addresses.
 | Trowel desk | the /trowel/ page | Trowel |
 | Trowel key | stored admin sign-in | Trowel |
 | Trowel mark | edit link and admin line | Trowel |
+| Umbrella | a problem over problems | Bongard Atlas |
 | Wander | a random door | Sensorium |
 | Weekly gathering | the friends workflow | Friends |
 | Who's who | regulars of the old blog | Who's who |
-| Year wheel | logo hue over the year | Almanac |
+| Worlds | the Forge's panel generators | Bongard Atlas |
+| Year wheel | yearly hue (season papers; formerly the logo) | Almanac |

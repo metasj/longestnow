@@ -31,3 +31,14 @@
 #trowel-desk .gq-mark { font-variant: small-caps; color: var(--quiet); }
 #trowel-desk .gq-flag { margin-left: 0.4rem; padding: 0 0.3rem; font-size: 0.8em; border: 1px solid var(--rule); border-radius: 3px; color: var(--quiet); }
 #trowel-desk .gq-keys { font-size: 0.85em; }
+/* Suggestions in the Gate queue: the note of why, then the change line by line. */
+#trowel-desk .gq-edit { border-color: var(--ink); color: var(--ink); margin: 0 0.3rem 0 0; }
+#trowel-desk .gq-stale { border-color: #b5542f; color: #b5542f; }
+#trowel-desk .gq-why { font-style: italic; color: var(--quiet); }
+#trowel-desk .gq-diff { font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; max-height: 4.5em; overflow: hidden; }
+#trowel-desk .gq-item.at .gq-diff { max-height: none; }
+#trowel-desk .gq-diff p { margin: 0; white-space: pre-wrap; }
+#trowel-desk .gq-del { background: rgba(181, 84, 47, 0.12); text-decoration: line-through; }
+#trowel-desk .gq-ins { background: rgba(63, 145, 80, 0.14); }
+#trowel-desk .gq-same, #trowel-desk .gq-fold { color: var(--quiet); }
+#trowel-desk .gq-item.drop .gq-diff { text-decoration: line-through; }

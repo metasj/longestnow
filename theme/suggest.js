@@ -1,0 +1,181 @@
+// Suggestions: any reader may propose new text for one section of a page, on the live site.
+//
+// "Edit, or suggest an edit" (or "Edit this page") turns the page into suggest mode. Each section, split at
+// its headings, gets a pencil; the pencil or a double-click opens that section's markdown in place, with a
+// short note of what changed, a name, and the same puzzle comments use. Send holds it at the Gatehouse
+// (POST /gate/suggest); the admin reads it in the Trowel's Gate queue beside comments, and applying it
+// commits the new text, only if the old text is still in the page, exactly once.
+//
+// The page's markdown is read from the repository (the article's data-src). Sections are matched to the
+// rendered headings by order, with a check on their words; where they do not match, the whole page is one
+// section. Without the Gatehouse nothing here runs. See docs/gate.md, "Suggestions".
+(function () {
+  'use strict';
+  var tln = window.tln;
+  if (!tln) return;
+  var el = tln.el, main = document.getElementById('main');
+  var on = false, article = null, bar = null, sections = [], file = null;
+
+  var HEADER = /^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/;
+  var ATX = /^(#{1,6})[ \t]+(.*?)[ \t#]*$/;
+  var FENCE = /^[ \t]{0,3}(`{3,}|~{3,})/;
+
+  // The body's sections: [{ start, end, heading }] as offsets into the file, split at ATX headings outside fences.
+  function splitSections(text) {
+    var m = text.match(HEADER), start = m ? m[0].length : 0;
+    var out = [{ start: start, heading: '' }], fence = null, pos = start;
+    text.slice(start).split('\n').forEach(function (line) {
+      var f = line.match(FENCE);
+      if (f) { if (!fence) fence = f[1][0]; else if (f[1][0] === fence) fence = null; }
+      else if (!fence) {
+        var h = line.match(ATX);
+        if (h) out.push({ start: pos, heading: h[2] });
+      }
+      pos += line.length + 1;
+    });
+    out.forEach(function (s, i) { s.end = i + 1 < out.length ? out[i + 1].start : text.length; });
+    return out;
+  }
+
+  var words = function (s) { return String(s).toLowerCase().replace(/\[\[([^\]|]*\|)?|\]\]|\]\([^)]*\)|[^a-z0-9]+/g, ''); };
+  var trimEnd = function (s) { return s.replace(/\s+$/, ''); };
+
+  // Pair each markdown section with the article's nodes, walking the children once and starting a new
+  // section at each heading. False if the headings do not line up.
+  function group(parts) {
+    var kids = Array.prototype.slice.call(article.children).filter(function (n) { return !n.classList.contains('sg-bar'); });
+    var heads = kids.filter(function (n) { return /^H[1-6]$/.test(n.tagName); });
+    if (heads.length !== parts.length - 1) return false;
+    for (var i = 0; i < heads.length; i++) {
+      var a = words(heads[i].textContent), b = words(parts[i + 1].heading);
+      if (b && a.indexOf(b.slice(0, 6)) < 0) return false;
+    }
+    var k = 0;
+    parts.forEach(function (p) { p.nodes = []; });
+    kids.forEach(function (n) { if (n === heads[k]) k++; parts[k].nodes.push(n); });
+    return true;
+  }
+
+  function enter() {
+    article = main.querySelector('.post:not(.stream)[data-src]');
+    if (!article) return false;
+    if (on) { bar.scrollIntoView({ block: 'nearest' }); return true; }
+    on = true;
+    document.documentElement.classList.add('suggesting');
+    bar = el('p', { 'class': 'sg-bar', role: 'status' }, 'Reading the page’s text…');
+    article.insertBefore(bar, article.firstChild);
+    fetch(article.dataset.src, { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('the page’s text could not be read');
+      return res.text();
+    }).then(function (text) {
+      file = text.replace(/\r\n/g, '\n');
+      var parts = splitSections(file);
+      if (!group(parts)) {                 // the headings do not line up: offer the whole page as one section
+        var whole = { start: parts[0].start, end: file.length, heading: '', nodes: [] };
+        Array.prototype.forEach.call(article.children, function (n) { if (n !== bar) whole.nodes.push(n); });
+        parts = [whole];
+      }
+      sections = parts.filter(function (p) { return file.slice(p.start, p.end).trim() && p.nodes.length; });
+      sections.forEach(function (p, i) {
+        p.index = parts.indexOf(p);
+        p.nodes.forEach(function (n) { n.sgSection = p; });
+        var pen = el('button', { type: 'button', 'class': 'sg-pen', title: 'Suggest new text for ' + (p.heading ? '“' + p.heading + '”' : parts.length > 1 ? 'the opening' : 'this page') }, '\u270e');
+        pen.addEventListener('click', function () { open(p); });
+        var first = p.nodes[0];
+        if (/^H[1-6]$/.test(first.tagName)) first.appendChild(pen); else first.parentNode.insertBefore(pen, first);
+        p.pen = pen;
+      });
+      bar.textContent = '';
+      var done = el('button', { type: 'button' }, 'Done');
+      done.addEventListener('click', leave);
+      bar.appendChild(document.createTextNode('Suggesting: click \u270e by a section, or double-click it, to propose new text. Someone reads each suggestion before it goes in. '));
+      bar.appendChild(done);
+    }, function (err) {
+      bar.textContent = 'Suggestions are not open here: ' + err.message + '.';
+    });
+    return true;
+  }
+
+  function leave() {
+    if (document.querySelector('.sg-editor textarea')) { var t = document.querySelector('.sg-editor'); t.scrollIntoView({ block: 'center' }); return; }
+    on = false;
+    document.documentElement.classList.remove('suggesting');
+    sections.forEach(function (p) { if (p.pen) p.pen.remove(); });
+    sections = [];
+    if (bar) bar.remove();
+  }
+
+  main.addEventListener('dblclick', function (e) {
+    if (!on || e.target.closest('.sg-editor, a, button, input, textarea')) return;
+    var n = e.target;
+    while (n && n.parentNode !== article) n = n.parentNode;
+    if (n && n.sgSection) { var s = getSelection(); if (s) s.removeAllRanges(); open(n.sgSection); }
+  });
+
+  function open(p) {
+    if (p.editor) { p.editor.querySelector('textarea').focus(); return; }
+    var base = trimEnd(file.slice(p.start, p.end));
+    var box = el('form', { 'class': 'sg-editor', novalidate: '' });
+    var text = el('textarea', { name: 'body', rows: String(Math.min(24, Math.max(4, base.split('\n').length + 1))), spellcheck: 'true', 'aria-label': 'New text, in markdown' });
+    text.value = base;
+    var line = el('p', { 'class': 'sg-line' });
+    var why = el('input', { name: 'summary', maxlength: '300', placeholder: 'What changed, and why (optional)' });
+    var who = el('input', { name: 'author', maxlength: '60', autocomplete: 'name', placeholder: 'Your name' });
+    try { who.value = sessionStorage.getItem('tln-name') || ''; } catch (err) {}
+    var hp = el('label', { 'class': 'hp', 'aria-hidden': 'true' }, 'Leave this empty ');
+    var website = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' });
+    hp.appendChild(website);
+    line.appendChild(why); line.appendChild(who);
+    var puzzle = el('div', { 'class': 'puzzle' });
+    puzzle.innerHTML = tln.puzzleHtml;
+    var actions = el('p', { 'class': 'sg-actions' });
+    var send = el('button', { type: 'submit', disabled: '' }, 'Send for review');
+    var cancel = el('button', { type: 'button' }, 'Cancel');
+    var result = el('span', { 'class': 'result', role: 'status' });
+    actions.appendChild(send); actions.appendChild(document.createTextNode(' ')); actions.appendChild(cancel); actions.appendChild(document.createTextNode(' ')); actions.appendChild(result);
+    [text, line, hp, puzzle, actions].forEach(function (n) { box.appendChild(n); });
+
+    p.nodes[0].parentNode.insertBefore(box, p.nodes[0]);
+    p.nodes.forEach(function (n) { n.classList.add('sg-hidden'); });
+    if (p.pen) p.pen.classList.add('sg-hidden');
+    p.editor = box;
+    text.focus();
+
+    var pz = tln.attachPuzzle(puzzle, {
+      passed: function () { send.disabled = false; result.textContent = ''; },
+      reset: function () { send.disabled = true; },
+      say: function (t) { result.textContent = t; },
+    });
+    tln.ready().then(function (first) { if (first) pz.show(first); else pz.fresh(); }, function () { result.textContent = 'Suggestions cannot be sent just now.'; });
+
+    function close() {
+      box.remove(); p.editor = null;
+      p.nodes.forEach(function (n) { n.classList.remove('sg-hidden'); });
+      if (p.pen) p.pen.classList.remove('sg-hidden');
+    }
+    cancel.addEventListener('click', close);
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    box.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var author = who.value.trim(), next = trimEnd(text.value.replace(/\r\n/g, '\n'));
+      if (!author) { result.textContent = 'A name is needed.'; who.focus(); return; }
+      if (next === base) { result.textContent = 'Nothing has changed yet.'; return; }
+      try { sessionStorage.setItem('tln-name', author); } catch (err) {}
+      send.disabled = true; result.textContent = 'Sending…';
+      tln.talk('suggest', {
+        post: article.dataset.id, page: location.pathname, source: article.dataset.source, section: p.index, heading: p.heading,
+        base: base, body: next, summary: why.value.trim(), author: author, website: website.value, pass: pz.pass(),
+      }).then(function () {
+        close();
+        var note = el('p', { 'class': 'sg-sent' }, 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
+        p.nodes[0].parentNode.insertBefore(note, p.nodes[p.nodes.length - 1].nextSibling);
+      }, function (err) {
+        result.textContent = 'Not sent: ' + err.message + '.';
+        pz.fresh();
+      });
+    });
+  }
+
+  tln.suggest = enter;
+  if (/[?&]suggest\b/.test(location.search)) enter();
+})();

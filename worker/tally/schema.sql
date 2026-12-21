@@ -5,3 +5,5 @@ CREATE TABLE IF NOT EXISTS feedback (t TEXT NOT NULL, page TEXT NOT NULL, name T
 -- The Gatehouse (worker/tally/gate.mjs): comments waiting for review, and used passes and missed puzzles.
 CREATE TABLE IF NOT EXISTS gate_pending (id TEXT PRIMARY KEY, post TEXT NOT NULL, page TEXT, author TEXT NOT NULL, body TEXT NOT NULL, anchor TEXT, t TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS gate_spent (k TEXT PRIMARY KEY, n INTEGER NOT NULL, t INTEGER NOT NULL);
+-- Suggestions (2026-12-20): a reader's new text for one section of a page, held like a comment until the Trowel applies it.
+CREATE TABLE IF NOT EXISTS gate_suggest (id TEXT PRIMARY KEY, post TEXT NOT NULL, page TEXT, source TEXT NOT NULL, section INTEGER NOT NULL, heading TEXT, base TEXT NOT NULL, body TEXT NOT NULL, summary TEXT, author TEXT NOT NULL, t TEXT NOT NULL);

@@ -1,13 +1,15 @@
 // Almanac: the logo's three colours, read off the clock.
 //
 // Every moment has one Almanac reading, the same for every visitor on Earth (it runs on UTC), so the
-// logo drifts together everywhere: about a degree of hue a day round the year, a small sway within
-// each day, and a little more or less colour with the moon. Nothing is random and nothing is stored.
+// logo drifts together everywhere: a full turn of hue every 23 hours (about 16 degrees an hour,
+// so the change shows over an afternoon), and a little more or less colour with the moon.
+// Nothing is random and nothing is stored.
 //
 // The parts, each named so we can talk about it and tweak it:
-//   Year wheel   hue: one turn a year, from blue at the December solstice through green (March),
-//                gold (June) and rose (September) back to blue. Plus the Day sway: +/-12 degrees,
-//                peaking at noon UTC.
+//   Day wheel    hue: one smooth turn every 23 hours, back to where it started. Because 23 hours is
+//                not a day, the colour at a given clock time slips an hour earlier each day.
+//   Year wheel   (not used by the logo since 2026-12-20; kept for the season papers): one turn a
+//                year, blue at the December solstice, green in March, gold in June, rose in September.
 //   Moon breath  chroma (how much colour): 0.085 +/- 0.025, fullest at the full moon. Gentle on purpose.
 //   Fork         the split complement: the two colours 150 and 210 degrees round from the first,
 //                which sit either side of its true complement.
@@ -33,8 +35,9 @@
   const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);   // a new moon: Moon breath's zero
 
   const SETTINGS = {
-    winterHue: 250,             // OKLCH hue at the December solstice (blue)
-    daySway: 12,                // degrees either side, over a UTC day
+    winterHue: 250,             // OKLCH hue at the reference solstice (blue); both wheels start here
+    dayWheelHours: 23,          // the Day wheel's period: one full turn of hue
+    daySway: 12,                // Year wheel only: degrees either side, over a UTC day
     chroma: 0.085, moonSwing: 0.025,
     fork: 150,                  // colours 2 and 3 sit at hue + fork and hue - fork
     lightness: { light: 0.52, dark: 0.78 },
@@ -43,7 +46,12 @@
   const frac = x => x - Math.floor(x);
   const wrap = h => ((h % 360) + 360) % 360;
 
-  // Year wheel (+ Day sway): the first colour's hue for a moment.
+  // Day wheel: the first colour's hue for a moment, one turn every dayWheelHours.
+  function dayWheel(t, s = SETTINGS) {
+    return wrap(s.winterHue - 360 * frac((t - SOLSTICE) / (s.dayWheelHours * 3600000)));
+  }
+
+  // Year wheel (+ Day sway): a hue that turns once a year. Not the logo's any more.
   function yearWheel(t, s = SETTINGS) {
     const year = frac((t - SOLSTICE) / TROPICAL_YEAR);
     const day = frac(t / DAY);
@@ -92,7 +100,7 @@
   function almanac(when = Date.now(), s = SETTINGS) {
     const t = when instanceof Date ? when.getTime() : typeof when === 'number' ? when : Date.parse(when);
     if (!Number.isFinite(t)) throw new Error('Almanac: not a time: ' + when);
-    const hues = fork(yearWheel(t, s), s.fork);
+    const hues = fork(dayWheel(t, s), s.fork);
     const C = moonBreath(t, s);
     const at = L => hues.map(h => swatch(L, C, h));
     return { t, hue: hues[0], chroma: +C.toFixed(4), light: at(s.lightness.light), dark: at(s.lightness.dark) };
@@ -108,7 +116,7 @@
     return `Almanac colours for ${d} UTC: hue ${Math.round(reading.hue)}\u00b0, chroma ${reading.chroma}`;
   }
 
-  // In the browser: repaint the logo now and every ten minutes (or hold a previewed moment).
+  // In the browser: repaint the logo now and every minute (or hold a previewed moment).
   function paint(when) {
     if (typeof document === 'undefined') return null;
     const reading = almanac(when);
@@ -123,8 +131,8 @@
   if (typeof document !== 'undefined' && typeof location !== 'undefined') {
     const held = new URLSearchParams(location.search).get('almanac');
     try { paint(held || undefined); } catch (e) { paint(); }
-    if (!held) setInterval(() => paint(), 10 * 60 * 1000);
+    if (!held) setInterval(() => paint(), 60 * 1000);
   }
 
-  return { SETTINGS, almanac, yearWheel, moonBreath, fork, gamutGuard, cssVars, describe, paint, oklchToLinear, hex };
+  return { SETTINGS, almanac, dayWheel, yearWheel, moonBreath, fork, gamutGuard, cssVars, describe, paint, oklchToLinear, hex };
 });
