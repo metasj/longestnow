@@ -43,7 +43,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-14 F · Wiki simultaneous multi-cursor editing — future, not now · L · parked
 - [ ] T-15 B · Create `~/Work/longestnow/barn/` and publish first files · S · SJK
 - [ ] T-16 C · Put project sources in `~/Work/longestnow/projects/` · S · SJK
-- [ ] T-17 C · SJK: run lock + R2 upload for Last Chance to See with own password (docs/projects.md); public page written 2026-12-21, waits only on the lock · M · SJK
+- [x] T-17 C · SJK: run lock + R2 upload for Last Chance to See with own password (docs/projects.md); sealed, uploaded and committed 2026-12-21 (fc5e323); re-locks are incremental · M · SJK
 - [ ] T-18 E · Gatehouse: set GATE_SECRET, deploy Worker, go live · S · SJK
 - [ ] T-19 D · Exchange: Zazzle listing pack, resolve Serafini art licence and print-on-demand rules · M · SJK + thread
 - [ ] T-20 C · Replace `/x/` store placeholder in restored OVPC pages once a shop URL exists · S · thread

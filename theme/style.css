@@ -152,6 +152,10 @@ a.wl { text-decoration-style: dotted; text-decoration-color: var(--quiet); }
 .footnotes-sep { margin: 1.2rem 0 0.6rem !important; border-top: 1px solid var(--rule) !important; width: 30%; }
 .footnotes-sep::after { content: none !important; }
 .footnote-ref a { text-decoration: none; font-feature-settings: 'lnum'; padding: 0 0.1em; }
+/* Superscripts (footnote marks and the rest) sit above the line without making it taller: no line box of their own. */
+sup, sub { line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.5em; }
+sub { top: 0.25em; }
 
 /* ---- lists, the context column, the archive ---- */
 ul.plain { list-style: none; padding: 0; margin: 0 0 0.7rem; line-height: 1.35; }

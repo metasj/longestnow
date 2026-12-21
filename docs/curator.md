@@ -65,8 +65,8 @@ The catalogue is fetched the first time the panel opens, or when the pointer mov
 
 Before the plain results, the panel now answers three kinds of query itself. There is no model behind it yet.
 
-- **Requests for things.** "stickers", "I want a shirt" or "where can I get an Internet in a Box?" list matching items from `content/curator/errands.json` under *You can get*, each with its way to get it: a store link, *Shop opening soon: ask for one*, *Ask for one as a gift*, or *Free to print*. Naming a kind of goods (sticker, shirt, button, poster, mug...) or a buying word counts as asking. When nothing fits, it offers *Ask SJK for it*. Asking opens the Feedback box with the request already written, so it reaches SJK through the same Tally route as feedback.
-- **Questions.** A query ending in `?` or starting with who, what, why, how... gets an *Answer*: the sentence from the best few pages that holds most of the question's words, with its page, and *Ask SJK directly*.
+- **Requests for things.** "stickers", "I want a shirt" or "where can I get an Internet in a Box?" list matching items from `content/curator/errands.json` under *You can get*, each with its way to get it: a store link, *Shop opening soon: ask for one*, *Ask for one as a gift*, or *Free to print*. Naming a kind of goods (sticker, shirt, button, poster, mug...) or a buying word counts as asking. When nothing fits, it offers *Ask SJ for it*. Asking opens the Feedback box with the request already written, so it reaches SJ through the same Tally route as feedback.
+- **Questions.** A query ending in `?` or starting with who, what, why, how... gets an *Answer*: the sentence from the best few pages that holds most of the question's words, with its page, and *Ask SJ directly*.
 - **Commands.** `>` lists commands: random post, dark, light or automatic theme, feedback, projects, forget my trail.
 
 `errands.json` was made from the shop prototype's item list and should be replaced by the shop's own items once the shop is in tln. Real conversation (Part 3) still needs a model and a server-side endpoint.
@@ -136,7 +136,7 @@ The curator should be as useful to a visiting agent as to a visiting person.
 
 All counted in aggregate, without identifying a reader.
 
-## Open questions for SJK
+## Open questions for SJ
 
 1. Should the curator have a name and a face (a monogram, a figure), or stay an unnamed function of the site?
 2. Is a gentle once-per-visit slide-in welcome, or should it only ever appear when called?

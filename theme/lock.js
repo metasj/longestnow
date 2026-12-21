@@ -84,6 +84,8 @@
     e.preventDefault();
     var input = form.querySelector('input[type=password]');
     if (input.value) attempt(input.value, false);
+    // Empty: a sealed site goes in with the key this device kept when it was last opened.
+    else if (box.dataset.kind === 'site') location.href = 'site/';
   });
   var kept = null;
   try { kept = sessionStorage.getItem(KEY); } catch (e) {}
@@ -94,7 +96,7 @@
     e.preventDefault();
     keep(null).then(function () {
       if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (regs) { regs.forEach(function (r) { if (r.active) r.active.postMessage('forget'); }); });
-      result.textContent = 'Locked again on this device.';
+      result.textContent = 'Relocked on this device.';
     });
   });
   sealed.catch(function () { result.textContent = 'The locked page is missing.'; });

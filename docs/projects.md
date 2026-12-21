@@ -60,7 +60,7 @@ A folder with an `index.html` and no `index.md` is locked as a site of its own: 
 by itself under a name that says nothing, with a sealed manifest of paths. When a reader's password
 opens the manifest, a service worker (`theme/lock-sw.js`, installed at `/o/<short>/lock-sw.js`) serves
 `/o/<short>/site/...` by fetching each sealed file and opening it in the browser, sound ranges
-included. "Lock it again on this device" on the password page forgets the key.
+included. The password box sits under the title and tagline; Open with the field empty goes in with the key this device kept, and the small "Relock" under the field forgets it.
 
 Large sites keep their sealed files out of the repository, on a public Cloudflare R2 bucket (they are
 unreadable without the password). For Last Chance to See (`~/Work/last-chance/web`, 712 MB):
@@ -88,7 +88,7 @@ manifest) enters the repository.
 A locked site can keep a public page of its own. Write `content/projects/<short>/index.md` by hand,
 with `locked: site` and the usual context, background, tags and related links; `tln lock` leaves it
 as written and only adds `locked.json` beside it. The page then reads like any project page, with
-the password box under "Open it" where a demo would go (and "Not yet sealed" until the lock is run).
+the password box under its tagline (and "Not yet sealed" until the lock is run).
 It is open to all and never indexed, and nothing from inside the sealed site is shown on it. A page
 without a body, or one `tln lock` wrote itself, is still the bare password page. To edit, change the folder, lock again (the password and `--base` are remembered,
 so `node bin/tln.js lock ~/Work/last-chance/web --short last-chance --out ~/Work/longestnow/sealed/last-chance`

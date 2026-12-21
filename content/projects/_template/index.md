@@ -3,6 +3,7 @@
 # Every other file in the folder is published beside the page, at /o/<short>/<file>.
 title: Project title
 tagline: One sentence on what it is.
+title_sup: ""            # optional tiny superscript after the title on its page (e.g. D)
 year: 2026
 status: draft            # draft keeps it off the public site; anything else is shown as a note (e.g. in preparation)
 stage: stub              # planned, not yet read by the build: stub, start, C, B, A, good, featured (docs/projects.md)

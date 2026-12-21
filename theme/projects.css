@@ -47,5 +47,23 @@ html[data-members-only]:not(.signed-in) .members-gate { display: block; grid-col
 html[data-members-only]:not(.signed-in) #main > :not(.members-gate) { display: none; }
 
 /* ---- a locked project's password box (theme/lock.js) ---- */
-.lock { text-align: center; margin: 2rem 0; }
-.lock form { display: inline-flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+.lock { text-align: center; margin: 0.8rem auto 0.25rem; }   /* the extra top space makes up for the shorter field */
+.lock form { display: inline-flex; gap: 0.5rem; align-items: flex-start; justify-content: center; }
+.lock .lock-field { display: inline-flex; flex-direction: column; align-items: center; }
+/* Gentle: the button is 1.7rem tall (a quarter shorter than other buttons), the field 4px shorter (2px each side), so its 2px focus ring meets
+   the button's edges exactly. */
+.lock button, .lock input { box-sizing: border-box; line-height: 1; }
+.lock button { height: 1.7rem; padding: 0 0.8rem; display: inline-flex; align-items: center; justify-content: center; }
+.lock input { width: 10rem; height: calc(1.7rem - 4px); margin-top: 2px; padding: 0 0.5rem; background: transparent; }
+.lock input:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+.lock input::placeholder { color: var(--quiet); opacity: 0.6; }
+/* A remembered password keeps the page's colour (Chrome paints autofilled fields white or pale blue). */
+.lock input:-webkit-autofill, .lock input:-webkit-autofill:hover, .lock input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink); caret-color: var(--ink); transition: background-color 9999999s ease 0s; }
+.lock input:autofill { background: transparent; }
+.lock .lock-again { font-size: 0.75rem; line-height: 1.4; }
+.lock .result:empty { display: none; }
+.lock .result { margin: 0.25rem 0 0; font-size: 0.85rem; }
+
+/* A tiny mark after a project's title (title_sup: D in its index.md): 6pt beside 28pt, set in full capitals. */
+.head h1 .title-sup { font-size: 0.21em; top: -2.1em; margin-left: 0.08em; font-variant-caps: normal; letter-spacing: 0; }

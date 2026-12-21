@@ -272,7 +272,7 @@
   function heading(text) { return el('li', { class: 'curator-group', role: 'presentation' }, text); }
 
   // ---- the concierge: requests for things, questions, and commands, answered before the plain results ----
-  // No model behind it yet: it routes requests to the shop's stores or to SJK, and answers a question with
+  // No model behind it yet: it routes requests to the shop's stores or to SJ, and answers a question with
   // the sentence on the site that best fits it. See docs/curator.md, parts 3 and 6.
 
   var WANT = /\b(buy|get|getting|order|want|wanted|need|needs|looking for|where can i|how (do|can|could) i (get|buy|order)|shop|store|purchase|gift|send me|ship|swag|merch|sell|sells|selling|price|cost)\b/;
@@ -301,7 +301,7 @@
   }
 
   function askRow(title, line, q) {
-    return { k: 'action', t: title, x: line, meta: 'Note to SJK', act: function () { feedback(q); } };
+    return { k: 'action', t: title, x: line, meta: 'Note to SJ', act: function () { feedback(q); } };
   }
 
   var HOW = {
@@ -309,7 +309,7 @@
     soon: function (it, r) { return { label: 'Shop opening soon: ask for one', go: function () { feedback('I would like: ' + it.t + ', when the shop opens. Size or colour, if it matters: '); } }; },
     gift: function (it) { return { label: 'Ask for one as a gift', go: function () { feedback('May I ask for ' + it.t + ' as a gift? Who it is for, and why: '); } }; },
     print: function (it) { return { label: 'Free to print', go: function () { location.href = new URL(it.u || 'o/', SITE).href; }, href: new URL(it.u || 'o/', SITE).href }; },
-    ask: function (it) { return { label: 'Ask SJK about it', go: function () { feedback('I am interested in ' + it.t + ': '); } }; }
+    ask: function (it) { return { label: 'Ask SJ about it', go: function () { feedback('I am interested in ' + it.t + ': '); } }; }
   };
 
   function errands(terms, wanting) {
@@ -366,7 +366,7 @@
       said = items.length === 1 ? 'Here is where to get it.' : 'Here are ' + items.length + ' things that fit, and where to get them.';
     } else if (wanting) {
       results.appendChild(heading('You asked for something'));
-      results.appendChild(row(askRow('Ask SJK for it', 'Nothing like that is on offer here yet. Say what you are after, and it may be made, found or given.', q), [], null));
+      results.appendChild(row(askRow('Ask SJ for it', 'Nothing like that is on offer here yet. Say what you are after, and it may be made, found or given.', q), [], null));
       said = 'Not on offer yet, but you can ask.';
     }
     if (asking && !wanting) {
@@ -376,7 +376,7 @@
         results.appendChild(row({ k: 'answer', t: a.e.t, u: a.e.u, quote: a.quote, meta: 'From ' + (KIND_NAME[a.e.k] || 'the site').toLowerCase() + (a.e.d ? ', ' + nice(a.e.d) : '') }, terms, null));
         said = 'The closest the site comes to an answer, with where it says so.';
       } else said = 'The site does not answer that directly yet.';
-      results.appendChild(row(askRow('Ask SJK directly', 'Send the question as a note.', q), [], null));
+      results.appendChild(row(askRow('Ask SJ directly', 'Send the question as a note.', q), [], null));
     }
     return said;
   }
@@ -390,7 +390,7 @@
     { t: 'Dark theme', x: 'Light text on a dark page', go: function () { theme('dark'); } },
     { t: 'Light theme', x: 'Dark text on a light page', go: function () { theme('light'); } },
     { t: 'Automatic theme', x: 'Follow this device', go: function () { theme('auto'); } },
-    { t: 'Feedback', x: 'Send SJK a note about this page', go: function () { feedback(''); } },
+    { t: 'Feedback', x: 'Send SJ a note about this page', go: function () { feedback(''); } },
     { t: 'Projects', x: 'The showcase at /o/', go: function () { location.href = new URL('o/', SITE).href; } },
     { t: 'Forget my trail', x: 'Clear the pages this browser remembers you visiting', go: function () { store.set(TRAIL, []); input.value = ''; render(); status.textContent = 'Forgotten.'; } }
   ];
@@ -420,7 +420,7 @@
     var said = concierge(q, found);
     if (!found.items.length) {
       status.textContent = said ? said : textLoaded ? 'Nothing found for \u201c' + q + '\u201d.' : 'Nothing in the titles yet; still reading the full text\u2026';
-      if (!said) results.appendChild(row(askRow('Ask SJK about \u201c' + q + '\u201d', 'Nothing here answers that yet. Send it as a note, and it may become a page.', q), [], null));
+      if (!said) results.appendChild(row(askRow('Ask SJ about \u201c' + q + '\u201d', 'Nothing here answers that yet. Send it as a note, and it may become a page.', q), [], null));
       select(0, false);
       return;
     }

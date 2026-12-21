@@ -1,5 +1,5 @@
 {
- "note": "Things a visitor can get, for the curator to route requests. Kept in step with the shop (see the shop spec). how: store (link out), soon (store not open yet), gift (ask for one as a gift), print (free to print), ask (write to SJK).",
+ "note": "Things a visitor can get, for the curator to route requests. Kept in step with the shop (see the shop spec). how: store (link out), soon (store not open yet), gift (ask for one as a gift), print (free to print), ask (write to SJ).",
  "items": [
   {
    "id": "pabuttons",
