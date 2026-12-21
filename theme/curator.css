@@ -64,3 +64,11 @@ html.curator-open { overflow: hidden; }
 .find-form { margin: 1rem 0; }
 .find-form input[type='search'] { width: min(22rem, 70vw); }
 .curator-suggest { padding-left: 1.2rem; }
+
+/* The concierge: things to get, answers, and notes to SJK. */
+.curator-quote { display: block; margin: 0.3rem 0 0; padding-left: 0.6rem; border-left: 2px solid var(--rule); font-size: 0.8rem; line-height: 1.45; font-style: italic; }
+.curator-routes { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0 0.6rem 0.5rem; }
+.curator-routes button { font-size: 0.66rem; padding: 0.1rem 0.45rem; border-color: var(--rule); border-radius: 3px; color: var(--quiet); }
+.curator-routes button:hover { color: var(--ink); border-color: var(--ink); }
+.kind-item .curator-meta, .kind-action .curator-meta { color: var(--ink); white-space: normal; text-align: right; max-width: 45%; }
+.kind-action .curator-title::before { content: '\2192\00a0'; color: var(--quiet); }

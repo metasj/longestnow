@@ -23,4 +23,4 @@ This copy comes from the Internet Archive's capture of 10 December 2004, the clo
 
 [One Velociraptor per Child](OVPC/) was a loving parody of One Laptop per Child: the same Pentagram design and much of the same text, offering a low-cost, connected velociraptor to the world's children as a survival tool. Its vision, velociraptor and children pages are all here, with the progress timeline from the Triassic to the launch.
 
-This copy was rebuilt from the Internet Archive's captures of the site. The share buttons and analytics are gone, links work from this folder, and the store now points at [the Longest Now store](/x/). The archive had kept none of the store's three product pictures, so the shirt, button and sticker are redrawn from the OVPC logo. Content CC-BY 2.5.
+This copy was rebuilt from the Internet Archive's captures of the site. The share buttons and analytics are gone, links work from this folder, and the store now points at [the Longest Now store](/exchange/). The archive had kept none of the store's three product pictures, so the shirt, button and sticker are redrawn from the OVPC logo. Content CC-BY 2.5.

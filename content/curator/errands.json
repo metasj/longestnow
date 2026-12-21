@@ -1,0 +1,272 @@
+{
+ "note": "Things a visitor can get, for the curator to route requests. Kept in step with the shop (see the shop spec). how: store (link out), soon (store not open yet), gift (ask for one as a gift), print (free to print), ask (write to SJK).",
+ "items": [
+  {
+   "id": "pabuttons",
+   "title": "Public AI buttons",
+   "shelf": "Public AI swag",
+   "description": "Pin-back buttons for the Public AI Network: I love public AI, with a steam train, a fast train or a raised fist.",
+   "words": [
+    "buttons",
+    "pins",
+    "event giveaway",
+    "campaign"
+   ],
+   "project": "o/publicai/",
+   "routes": [
+    {
+     "how": "soon",
+     "store": "the LN shop on Zazzle"
+    },
+    {
+     "how": "gift"
+    }
+   ]
+  },
+  {
+   "id": "wikiswag",
+   "title": "Wiki swag",
+   "shelf": "Wiki swag",
+   "description": "Stickers, pins and shirts from the community swag list on Meta-Wiki, for editors and edit-a-thons.",
+   "words": [
+    "editathon",
+    "event giveaway",
+    "gift for an editor",
+    "stickers",
+    "wikipedia"
+   ],
+   "routes": [
+    {
+     "how": "store",
+     "store": "Meta-Wiki swag",
+     "url": "https://meta.wikimedia.org/wiki/Swag"
+    },
+    {
+     "how": "gift"
+    }
+   ]
+  },
+  {
+   "id": "wpshirt",
+   "title": "Wikipedia free knowledge T-shirt",
+   "shelf": "Wiki swag",
+   "description": "The Wikimedia store's unisex free knowledge shirt, with a CC0 design.",
+   "words": [
+    "shirt",
+    "t-shirt",
+    "gift for an editor",
+    "clothes",
+    "wikipedia"
+   ],
+   "routes": [
+    {
+     "how": "store",
+     "store": "the Wikimedia store",
+     "url": "https://store.wikimedia.org/products/wikipedia-free-knowledge-t-shirt-unisex"
+    }
+   ]
+  },
+  {
+   "id": "citeneeded",
+   "title": "Citation needed sticker",
+   "shelf": "Wiki swag",
+   "description": "For laptops, and for claims made at dinner without a source.",
+   "words": [
+    "stickers",
+    "laptop",
+    "gift for an editor",
+    "citation needed"
+   ],
+   "routes": [
+    {
+     "how": "store",
+     "store": "the Wikimedia store",
+     "url": "https://store.wikimedia.org/products/citation-needed-sticker"
+    }
+   ]
+  },
+  {
+   "id": "iiab",
+   "title": "Internet in a Box",
+   "shelf": "Internets in a box",
+   "description": "A small server that carries Wikipedia, maps, books and lessons, and serves them over its own wifi to a room full of phones. Once sold through the Wikimedia store; now from iiab.org.",
+   "words": [
+    "wikipedia without internet",
+    "offline classroom",
+    "library",
+    "rural school",
+    "no internet",
+    "offline"
+   ],
+   "routes": [
+    {
+     "how": "store",
+     "store": "iiab.org",
+     "url": "https://iiab.org"
+    },
+    {
+     "how": "ask"
+    },
+    {
+     "how": "gift"
+    }
+   ]
+  },
+  {
+   "id": "farmhack",
+   "title": "Farm Hack box",
+   "shelf": "Internets in a box",
+   "description": "Open tools and know-how for farmers, boxed up by the Farm Hack community.",
+   "words": [
+    "farm",
+    "farmer",
+    "tools",
+    "offline",
+    "rural",
+    "open hardware"
+   ],
+   "routes": [
+    {
+     "how": "store",
+     "store": "Farm Hack's not-a-box store",
+     "url": "https://farmhack.community/not-a-box-store.html"
+    },
+    {
+     "how": "gift"
+    }
+   ]
+  },
+  {
+   "id": "codex",
+   "title": "Team Codex shirt",
+   "shelf": "Clothes",
+   "description": "A wardrobe machine in the manner of the Codex Seraphinianus, drawn in pale line on a black shirt, made for a mystery hunt team.",
+   "words": [
+    "shirt",
+    "gift for a reader",
+    "clothes",
+    "t-shirt"
+   ],
+   "routes": [
+    {
+     "how": "soon",
+     "store": "the LN shop on Zazzle"
+    }
+   ]
+  },
+  {
+   "id": "raptor",
+   "title": "One Velociraptor per Child shirt",
+   "shelf": "Clothes",
+   "description": "From velociraptorz.org, the fond parody of One Laptop per Child. Sold as shirts, hoodies, mugs, buttons and stickers around 2011; back in the LN shop.",
+   "words": [
+    "shirt",
+    "gift for a kid",
+    "clothes",
+    "t-shirt",
+    "dinosaur"
+   ],
+   "routes": [
+    {
+     "how": "soon",
+     "store": "the LN shop on Zazzle"
+    }
+   ]
+  },
+  {
+   "id": "pullover",
+   "title": "Putin pullout pullover",
+   "shelf": "Clothes",
+   "description": "A heavy pullover with grisly imagery and a single demand.",
+   "words": [
+    "sweater",
+    "pullover",
+    "clothes",
+    "warm",
+    "winter"
+   ],
+   "routes": [
+    {
+     "how": "soon",
+     "store": "the LN shop on Zazzle"
+    }
+   ]
+  },
+  {
+   "id": "slicer",
+   "title": "Möbius bagel slicer",
+   "shelf": "Objects I made",
+   "description": "A jig that guides one cut through a bagel so the halves come out linked, like two rings of a chain.",
+   "words": [
+    "gift for a baker",
+    "linked bagel halves",
+    "kitchen"
+   ],
+   "project": "o/bagel/",
+   "routes": [
+    {
+     "how": "ask"
+    },
+    {
+     "how": "ask"
+    }
+   ]
+  },
+  {
+   "id": "mposter",
+   "title": "Cutting a Möbius bagel, poster",
+   "shelf": "Prints and words",
+   "description": "The cut, step by step, as a diagram for a kitchen or a maths room.",
+   "words": [
+    "poster",
+    "maths classroom",
+    "topology"
+   ],
+   "project": "o/bagel/",
+   "routes": [
+    {
+     "how": "print"
+    },
+    {
+     "how": "soon",
+     "store": "the LN shop on Zazzle"
+    }
+   ]
+  },
+  {
+   "id": "leopard",
+   "title": "Il Gattopardo, illustrated and bilingual",
+   "shelf": "Prints and words",
+   "description": "The original beside an English reading, with drawings, set for reading aloud.",
+   "words": [
+    "italian",
+    "gift for a reader",
+    "book"
+   ],
+   "project": "o/leopard/",
+   "routes": [
+    {
+     "how": "print"
+    }
+   ]
+  },
+  {
+   "id": "oneact",
+   "title": "The Leopard, a one-act play",
+   "shelf": "Prints and words",
+   "description": "A short new version for a handful of voices, free to print and stage.",
+   "words": [
+    "play",
+    "reading group",
+    "drama class",
+    "theatre"
+   ],
+   "project": "o/leopard/",
+   "routes": [
+    {
+     "how": "print"
+    }
+   ]
+  }
+ ]
+}

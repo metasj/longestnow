@@ -49,8 +49,8 @@
 
   var catalogue = null, loading = null, textLoaded = false, byId = {};
   var WEIGHT = { t: 10, a: 6, g: 5, x: 2, b: 1 };
-  var KIND_BONUS = { section: 6, project: 5, note: 1, post: 0, tag: 0.5 };
-  var KIND_NAME = { section: 'Place', project: 'Project', note: 'Wiki', post: 'Post', tag: 'Tag' };
+  var KIND_BONUS = { item: 0, section: 6, project: 5, note: 1, post: 0, tag: 0.5 };
+  var KIND_NAME = { item: 'To get', action: '', answer: 'From the site', section: 'Place', project: 'Project', note: 'Wiki', post: 'Post', tag: 'Tag' };
 
   function load() {
     if (loading) return loading;
@@ -107,6 +107,7 @@
     var phrase = norm(query).replace(/\s+/g, ' ').trim();
     var found = [];
     for (var i = 0; i < catalogue.length; i++) {
+      if (catalogue[i].k === 'item') continue;      // things to get are routed separately (see errands)
       var s = score(catalogue[i], terms, phrase);
       if (s) found.push({ e: catalogue[i], s: s, where: catalogue[i]._where });
     }
@@ -194,13 +195,17 @@
     var timer;
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, catalogue ? 30 : 0); });
     input.addEventListener('keydown', onKey);
+    results.addEventListener('click', function (e) {
+      var r = e.target.closest && e.target.closest('.curator-row');
+      if (r && r._act && !e.target.closest('.curator-routes') && !(e.metaKey || e.ctrlKey)) { e.preventDefault(); r._act(e); }
+    });
     results.addEventListener('mousemove', function (e) {
       var row = e.target.closest && e.target.closest('.curator-row');
       if (row && rows.indexOf(row) !== active) select(rows.indexOf(row), false);
     });
     sheet.addEventListener('keydown', function (e) {        // keep focus inside the panel while it is open
       if (e.key !== 'Tab') return;
-      var stops = [input, close].concat(rows[active] ? [rows[active].querySelector('a')] : []);
+      var stops = [input, close].concat(rows[active] ? [].slice.call(rows[active].querySelectorAll('a, button')) : []);
       var i = stops.indexOf(document.activeElement);
       e.preventDefault();
       stops[(i + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
@@ -233,12 +238,14 @@
 
   function row(e, terms, where) {
     var li = el('li', { class: 'curator-row kind-' + e.k, role: 'option', id: 'curator-o' + rows.length });
-    var a = el('a', { href: new URL(e.u, SITE).href, tabindex: '-1' });
+    var a = el('a', { href: e.href || (e.u != null ? new URL(e.u, SITE).href : '#'), tabindex: '-1' });
+    if (e.act) { li._act = e.act; if (!e.href) a.setAttribute('role', 'button'); }
+    if (e.external) { a.target = '_blank'; a.rel = 'noopener'; }
     var top = el('span', { class: 'curator-top' });
     var title = el('span', { class: 'curator-title' });
     title.appendChild(marked(e.t, terms));
     top.appendChild(title);
-    var meta = el('span', { class: 'curator-meta' }, KIND_NAME[e.k] + (e.d ? ' \u00b7 ' + nice(e.d) : e.y ? ' \u00b7 ' + e.y : '') + (e.k === 'tag' && e.n ? ' \u00b7 ' + e.n : ''));
+    var meta = el('span', { class: 'curator-meta' }, e.meta != null ? e.meta : KIND_NAME[e.k] + (e.d ? ' \u00b7 ' + nice(e.d) : e.y ? ' \u00b7 ' + e.y : '') + (e.k === 'tag' && e.n ? ' \u00b7 ' + e.n : ''));
     top.appendChild(meta);
     a.appendChild(top);
     var line = '';
@@ -246,12 +253,160 @@
     if (!line) line = e.x || '';
     if (line) { var p = el('span', { class: 'curator-line' }); p.appendChild(marked(line, terms)); a.appendChild(p); }
     if (e.g && e.g.length && where && where.g) a.appendChild(el('span', { class: 'curator-tags' }, e.g.slice(0, 5).join(' \u00b7 ')));
+    if (e.quote) { var bq = el('span', { class: 'curator-quote' }); bq.appendChild(marked(e.quote, terms)); a.appendChild(bq); }
     li.appendChild(a);
+    // An item's other ways to get it, as small buttons under its first.
+    if (e.routes && e.routes.length > 1) {
+      var more = el('span', { class: 'curator-routes' });
+      e.routes.slice(1).forEach(function (r) {
+        var b = el('button', { type: 'button', tabindex: '-1' }, r.label);
+        b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); r.go(); });
+        more.appendChild(b);
+      });
+      li.appendChild(more);
+    }
     rows.push(li);
     return li;
   }
 
   function heading(text) { return el('li', { class: 'curator-group', role: 'presentation' }, text); }
+
+  // ---- the concierge: requests for things, questions, and commands, answered before the plain results ----
+  // No model behind it yet: it routes requests to the shop's stores or to SJK, and answers a question with
+  // the sentence on the site that best fits it. See docs/curator.md, parts 3 and 6.
+
+  var WANT = /\b(buy|get|getting|order|want|wanted|need|needs|looking for|where can i|how (do|can|could) i (get|buy|order)|shop|store|purchase|gift|send me|ship|swag|merch|sell|sells|selling|price|cost)\b/;
+  var QUESTION = /\?\s*$|^(who|what|whats|what's|why|how|where|when|which|is|are|can|could|does|do|did|should|will|tell me)\b/;
+  var GOODS = {};   // naming one of these is asking for it
+  'sticker shirt tee hoodie button badge pin poster mug pullover sweater jumper hat cap tote bag print'.split(' ').forEach(function (w) { GOODS[w] = 1; });
+  var STOP = {};
+  ('i me my a an the to of for and or in on at is are am be can could do does did how what who why where when which ' +
+   'want wanted need needs get getting buy order like would please some any one ones there here with about it this that ' +
+   'shop store swag merch purchase send ship sell sells selling price cost looking find you your have has tell')
+    .split(' ').forEach(function (w) { STOP[w] = 1; });
+  function stem(w) { return w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w; }
+  function content(q) { return words(q).filter(function (w) { return !STOP[w] && w.length > 1; }).map(stem); }
+
+  function feedback(text) {
+    var opener = document.getElementById('feedback-open');
+    var box = document.querySelector('#feedback textarea');
+    hide();
+    if (!opener || !box) { location.href = new URL('find/', SITE).href; return; }
+    setTimeout(function () {
+      opener.click();
+      box.value = text;
+      box.focus();
+      box.setSelectionRange(box.value.length, box.value.length);
+    }, reduced ? 0 : 230);
+  }
+
+  function askRow(title, line, q) {
+    return { k: 'action', t: title, x: line, meta: 'Note to SJK', act: function () { feedback(q); } };
+  }
+
+  var HOW = {
+    store: function (it, r) { return { label: 'At ' + r.store + ' \u2197', go: function () { window.open(r.url, '_blank', 'noopener'); }, href: r.url }; },
+    soon: function (it, r) { return { label: 'Shop opening soon: ask for one', go: function () { feedback('I would like: ' + it.t + ', when the shop opens. Size or colour, if it matters: '); } }; },
+    gift: function (it) { return { label: 'Ask for one as a gift', go: function () { feedback('May I ask for ' + it.t + ' as a gift? Who it is for, and why: '); } }; },
+    print: function (it) { return { label: 'Free to print', go: function () { location.href = new URL(it.u || 'o/', SITE).href; }, href: new URL(it.u || 'o/', SITE).href }; },
+    ask: function (it) { return { label: 'Ask SJK about it', go: function () { feedback('I am interested in ' + it.t + ': '); } }; }
+  };
+
+  function errands(terms, wanting) {
+    var found = [];
+    catalogue.forEach(function (e) {
+      if (e.k !== 'item') return;
+      var title = words(e.t).map(stem), want = words((e.w || []).join(' ') + ' ' + (e.g || []).join(' ')).map(stem), desc = words(e.x).map(stem);
+      var s = 0;
+      terms.forEach(function (w) {
+        if (title.indexOf(w) >= 0) s += 3; else if (want.indexOf(w) >= 0) s += 2; else if (desc.indexOf(w) >= 0) s += 0.5;
+      });
+      if (s >= (wanting ? 2 : 3 * terms.length)) found.push({ e: e, s: s });   // unasked, only a title that fits every word
+    });
+    return found.sort(function (a, b) { return b.s - a.s; }).slice(0, 5).map(function (f) { return f.e; });
+  }
+
+  function itemRow(it) {
+    var routes = (it.r || []).map(function (r) { return HOW[r.how] && HOW[r.how](it, r); }).filter(Boolean);
+    if (!routes.length) routes = [HOW.ask(it)];
+    return { k: 'item', t: it.t, x: it.x, meta: routes[0].label, routes: routes, act: routes[0].href ? null : routes[0].go,
+      href: routes[0].href || null, external: it.r && it.r[0] && it.r[0].how === 'store' };
+  }
+
+  // The sentence on the site that holds the most of the question's words, from the best few pages.
+  function answer(terms, found) {
+    if (!terms.length) return null;
+    var best = null;
+    found.items.slice(0, 8).forEach(function (f, rank) {
+      var e = f.e;
+      if (!e.b) return;
+      (e.b.match(/[^.!?]+[.!?]+["\u201d\u2019)]*|[^.!?]+$/g) || []).forEach(function (sentence) {
+        sentence = sentence.trim();
+        // Prose only: a list flattened into text, a caption or a heading run into a sentence is no answer.
+        if (sentence.length < 50 || sentence.length > 420 || /\u00b7|\s\d+\s+\d{4}|^[a-z\u2026]/.test(sentence) || sentence.split(' ').length < 8) return;
+        var have = words(sentence).map(stem), hits = 0;
+        terms.forEach(function (w) { if (have.indexOf(w) >= 0) hits++; });
+        var titled = terms.every(function (w) { return words(e.t).map(stem).indexOf(w) >= 0; });
+        var s = hits / terms.length - rank * 0.04 + (titled ? 0.3 : 0) + (e.k === 'section' || e.k === 'note' ? 0.05 : 0);
+        if (hits >= Math.max(1, Math.ceil(terms.length * 0.6)) && (!best || s > best.s)) best = { s: s, e: e, quote: sentence };
+      });
+    });
+    return best;
+  }
+
+  // Rows above the results, and a line for the status; nothing when the query is a plain search.
+  function concierge(q, found) {
+    var lower = norm(q), terms = content(q);
+    var wanting = WANT.test(lower) || terms.some(function (w) { return GOODS[w]; }), asking = QUESTION.test(lower);
+    var items = terms.length ? errands(terms, wanting) : [];
+    var said = '';
+    if (items.length) {
+      results.appendChild(heading(wanting ? 'You can get' : 'To get'));
+      items.forEach(function (it) { results.appendChild(row(itemRow(it), terms, { t: true })); });
+      said = items.length === 1 ? 'Here is where to get it.' : 'Here are ' + items.length + ' things that fit, and where to get them.';
+    } else if (wanting) {
+      results.appendChild(heading('You asked for something'));
+      results.appendChild(row(askRow('Ask SJK for it', 'Nothing like that is on offer here yet. Say what you are after, and it may be made, found or given.', q), [], null));
+      said = 'Not on offer yet, but you can ask.';
+    }
+    if (asking && !wanting) {
+      var a = answer(terms, found);
+      results.appendChild(heading('Answer'));
+      if (a) {
+        results.appendChild(row({ k: 'answer', t: a.e.t, u: a.e.u, quote: a.quote, meta: 'From ' + (KIND_NAME[a.e.k] || 'the site').toLowerCase() + (a.e.d ? ', ' + nice(a.e.d) : '') }, terms, null));
+        said = 'The closest the site comes to an answer, with where it says so.';
+      } else said = 'The site does not answer that directly yet.';
+      results.appendChild(row(askRow('Ask SJK directly', 'Send the question as a note.', q), [], null));
+    }
+    return said;
+  }
+
+  // ---- commands, after a > ----
+
+  var COMMANDS = [
+    { t: 'Random post', x: 'Any post from the last twenty-odd years', go: function () {
+      var posts = catalogue.filter(function (e) { return e.k === 'post'; });
+      location.href = new URL(posts[Math.floor(Math.random() * posts.length)].u, SITE).href; } },
+    { t: 'Dark theme', x: 'Light text on a dark page', go: function () { theme('dark'); } },
+    { t: 'Light theme', x: 'Dark text on a light page', go: function () { theme('light'); } },
+    { t: 'Automatic theme', x: 'Follow this device', go: function () { theme('auto'); } },
+    { t: 'Feedback', x: 'Send SJK a note about this page', go: function () { feedback(''); } },
+    { t: 'Projects', x: 'The showcase at /o/', go: function () { location.href = new URL('o/', SITE).href; } },
+    { t: 'Forget my trail', x: 'Clear the pages this browser remembers you visiting', go: function () { store.set(TRAIL, []); input.value = ''; render(); status.textContent = 'Forgotten.'; } }
+  ];
+  function theme(v) {
+    try { localStorage.setItem('tln-theme', v); } catch (e) {}
+    if (v === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', v);
+    var b = document.getElementById('theme-toggle'); if (b) b.textContent = 'Theme: ' + v;
+    hide();
+  }
+  function commands(q) {
+    var terms = words(q);
+    var list = COMMANDS.filter(function (c) { var n = norm(c.t + ' ' + c.x); return terms.every(function (w) { return n.indexOf(w) >= 0; }); });
+    status.textContent = list.length ? 'Commands' : 'No command like that.';
+    results.appendChild(heading('Commands'));
+    list.forEach(function (c) { results.appendChild(row({ k: 'action', t: c.t, x: c.x, meta: '', act: c.go }, terms, { t: true })); });
+  }
 
   function render() {
     if (!panel) return;
@@ -260,15 +415,19 @@
     rows = []; active = -1;
     if (!catalogue) return;
     if (!q) { welcome(); return; }
+    if (q.charAt(0) === '>') { commands(q.slice(1).trim()); select(0, false); return; }
     var found = find(q, 40);
+    var said = concierge(q, found);
     if (!found.items.length) {
-      status.textContent = textLoaded ? 'Nothing found for \u201c' + q + '\u201d.' : 'Nothing in the titles yet; still reading the full text\u2026';
+      status.textContent = said ? said : textLoaded ? 'Nothing found for \u201c' + q + '\u201d.' : 'Nothing in the titles yet; still reading the full text\u2026';
+      if (!said) results.appendChild(row(askRow('Ask SJK about \u201c' + q + '\u201d', 'Nothing here answers that yet. Send it as a note, and it may become a page.', q), [], null));
+      select(0, false);
       return;
     }
-    status.textContent = found.total + (found.total === 1 ? ' match' : ' matches') + (found.total > found.items.length ? ', the best ' + found.items.length + ' shown' : '') + (textLoaded ? '' : ' (titles only so far)');
+    status.textContent = said || (found.total + (found.total === 1 ? ' match' : ' matches') + (found.total > found.items.length ? ', the best ' + found.items.length + ' shown' : '') + (textLoaded ? '' : ' (titles only so far)'));
     found.items.forEach(function (f, i) {
-      if (i === 0) results.appendChild(heading('Best match'));
-      else if (i === 1) results.appendChild(heading('More'));
+      if (i === 0) results.appendChild(heading(said ? 'On the site' : 'Best match'));
+      else if (i === 1 && !said) results.appendChild(heading('More'));
       results.appendChild(row(f.e, found.terms, f.where));
     });
     select(0, false);
@@ -292,7 +451,7 @@
       .slice(0, 4).forEach(function (e) { results.appendChild(row(e, [], null)); });
     results.appendChild(heading('Places'));
     catalogue.filter(function (e) { return e.k === 'section'; }).forEach(function (e) { results.appendChild(row(e, [], null)); });
-    results.appendChild(el('li', { class: 'curator-note', role: 'presentation' }, 'For now the curator only finds things. In time it will also greet, guide and keep your place.'));
+    results.appendChild(el('li', { class: 'curator-note', role: 'presentation' }, 'Try \u201cstickers\u201d, \u201cwhere can I get an Internet in a Box?\u201d, \u201cwhat is the Longest Now?\u201d, or > for commands.'));
   }
 
   function select(i, scroll) {
@@ -312,6 +471,7 @@
       e.preventDefault();
       var link = rows[active] && rows[active].querySelector('a');
       if (!link) return;
+      if (rows[active]._act) { rows[active]._act(e); return; }
       if (e.metaKey || e.ctrlKey) window.open(link.href, '_blank', 'noopener');
       else location.href = link.href;
     } else if (e.key === 'Escape') {

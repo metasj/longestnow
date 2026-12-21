@@ -68,3 +68,16 @@ test('a project list written by the build names projects in place of their pages
   assert.deepStrictEqual([e.t, e.x, e.g, e.y], ['The Leopard', 'A one-act play', ['theatre'], '2026']);
   assert.match(text[e.id], /Gattopardo/);
 });
+
+test('things a visitor can ask for are in the catalogue, each with a way to get it', () => {
+  const dir = site();
+  fs.mkdirSync(path.join(dir, 'content', 'curator'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'content', 'curator', 'errands.json'), JSON.stringify({ items: [
+    { id: 'sticker', title: 'Citation needed sticker', description: 'For laptops', words: ['stickers'], routes: [{ how: 'store', store: 'the Wikimedia store', url: 'https://store.wikimedia.org/' }, { how: 'store', store: 'the Wikimedia store', url: 'https://store.wikimedia.org/' }] },
+  ] }));
+  const result = make(dir);
+  const { index } = search.build(result.index, result.fragments, path.join(dir, 'out'), dir);
+  const item = index.entries.find(e => e.k === 'item');
+  assert.deepStrictEqual([item.t, item.w, item.r.length], ['Citation needed sticker', ['stickers'], 1], 'routes are listed once each');
+  assert.ok(JSON.parse(read(dir, 'out', 'search-index.json')).entries.some(e => e.k === 'item'), 'the build passes the content folder along');
+});

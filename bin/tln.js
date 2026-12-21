@@ -51,11 +51,11 @@ function extras(dir, folder, opts = {}) {
 function build(dir = DIR, out = OUT, opts = {}) {
   const started = Date.now();
   const result = buildIndex(dir, opts);
-  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir) }); extras(dir, folder); search.write(result, folder); });
+  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir) }); extras(dir, folder); search.write(result, folder, dir); });
   publishFolder(previewOf(dir), folder => {
     const preview = buildIndex(dir, { ...opts, drafts: true });
     emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }), barn: barn.load(dir) }); extras(dir, folder, { drafts: true });
-    search.write(preview, folder);
+    search.write(preview, folder, dir);
   });
   if (!opts.quiet) {
     const s = result.stats;
