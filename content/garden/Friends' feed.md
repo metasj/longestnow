@@ -11,7 +11,7 @@ News of the neighbourhood: the newest posts, releases and changes from the [[Fri
 
 <!-- feed:start -->
 
-*Gathered 2026-12-21, from 22 of 41 friends; the last 120 days.*
+*Gathered 2026-12-21, from 21 of 41 friends; the last 120 days.*
 
 **2026-12-21** · [LISTEN: Legal Risks in Web Preservation](https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/) (Internet Archive) · [The Igala Wikimedia Community 2026 Year in Review](https://diff.wikimedia.org/2026/12/21/the-igala-wikimedia-community-2026-year-in-review/) (Wikimedia Diff (the Wikimedia blog)) · [Celebrating Wikidata at 14: How the Gurene Wikimedia Community Marked the Birthday](https://diff.wikimedia.org/2026/12/21/celebrating-wikidata-at-14-how-the-gurene-wikimedia-community-marked-the-birthday/) (Wikimedia Diff (the Wikimedia blog)) · [Maintaining Risk Preparedness In a Changing World](https://diff.wikimedia.org/2026/12/21/maintaining-risk-preparedness-in-a-changing-world/) (Wikimedia Diff (the Wikimedia blog)) · [Ultra-processed food industry turns to the courts to delay public health policies in Brazil](https://globalvoices.org/2026/12/21/ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazil/) (Global Voices)
 
