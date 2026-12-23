@@ -28,6 +28,8 @@ Herein lies the dilemma: some great participants can’t come on any given year 
 
 More on unwanted side effects and possible solutions, [after the jump](/e/managing-the-scholarship-dilemma-of-funded-communities/).  
 
+<!--more-->
+
 **Unwanted side effects**
 
 In extreme cases, a majority of conference attendees, or at least all those with valuable things to talk about and show off, come to expect they will be paid to travel and speak.  This starts to separate conference attendees into those who feel they have a *right* to be there, and are effectively paid to do so, and those who schedule vacation and savings to do so.  That doesn’t make for the best events.  Sometimes it means that people who are paid to come feel an obligation to do so, even on years when they don’t want to — so they come in and out as quickly as possible.

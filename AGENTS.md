@@ -18,7 +18,8 @@ A blog and a wiki in one folder of markdown.
 
 Every page is one file: a YAML header, then markdown. Links are `[[Page title]]`; `![[Page title]]`
 transcludes a page; `[^1]` footnotes become marginal notes (Marginalia, in `docs/glossary.md`): use them for asides on blog, wiki and project pages, in place of parentheses that break a sentence's stride. A link in ordinary markdown that begins
-with `/` means the site root.
+with `/` means the site root. A picture takes a width in braces that touch it, `![What it shows](/media/pic.png){size=medium}`
+(`small`, `medium`, `large`, `full`, `40%`, or pixels). The whole dialect is described at `/w/ln-markdown/`.
 
 ## Reading
 
@@ -33,7 +34,7 @@ with `/` means the site root.
 1. **Garden pages (`type: note`) with `llm: open`** — you may edit. This is the default for notes.
 2. **Any page with `llm: closed`**, and every dated post unless its header says otherwise — you may
    not edit. Propose a change instead (see below).
-3. **Sections whose heading ends in `{human}`** — kept by hand. Leave them byte-for-byte as they are,
+3. **Sections whose heading ends in `{manual}`** — kept by hand. Leave them byte-for-byte as they are,
    heading included, down to the next heading of the same or a higher level. An edit that changes one
    is refused whole.
 4. **Headers** — do not change `id`, `date`, `author`, `aliases` or `llm`. To retitle a page use the
@@ -56,6 +57,9 @@ A reviewer sees it as a diff and accepts or rejects it. Do not apply your own su
 
 ## How to write here
 
+- In marks and in the manuals for using this site, visitors and edits are more **manual** or more **agentic** (or
+  automated), by degrees, never "human" and "non-human". Existing posts, notes and comments keep their own words: do not
+  change "human" in them.
 - Add what is true and sourced; say what you are unsure of. Do not invent quotations, dates, people
   or links. A wanted page (`[[Like this]]`, with nothing behind it) is better than a made-up one.
 - Keep the page's voice. Garden prose here runs to long, unhurried sentences; do not flatten it into

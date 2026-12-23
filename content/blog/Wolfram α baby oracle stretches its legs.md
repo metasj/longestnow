@@ -16,6 +16,8 @@ So deep access to public data has been better provided by individuals such as [C
 
 On the other hand, the goal of search engines has always been basic search.  The field, and its developers and system-gamers, have been working with a limited, **transient** concept of what it means to capture the desire for knowledge and provide related resources.
 
+<!--more-->
+
 For instance, while there are millions of excellent **marks** or stamps of data quality and fidelity embodied in the organizations that gathered them, how they are labelled, and how one might verify thatthe digital source you are using is in fact the canonical one for the creating org, none of this has been part of ‘search’.  The fields of data quality and **integrity**, org and host authentication, stamping and **validation** by orgs and evaluating groups and reviewers, and the like have hardly been budged forward over the past decade, despite the tremendous success of ‘search engines’ as a type of service.
 
 So there is no doubt that other essential services are missing, ones which considers ‘providing nuanced answers to questions’ their primary goals, and rely on well-ordered data, on honing in on better answers through collaboration.  Data-focused services should have two-way channels with providers and hosts to help them make their data more accessible, and amplifies quality over popularity for relevance when it comes to resolving or informing nuanced questions.

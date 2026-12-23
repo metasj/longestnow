@@ -35,7 +35,9 @@ The Association of College and Research Libraries notes that both the prosecuti
 
 So how did this come to pass, and what does it mean for the Internet?
 
-Details of the case and public reactions it inspired, **[after the jump](/e/aaron-swartz-v-united-states/)**.
+Details of the case and public reactions it inspired, **[after the jump](/e/aaron-swartz-v-united-states/#more-1813)**.
+
+<!--more-->
 
 <div style="float: left;padding-right: 12px"><a href="/media/archive/2011/07/jstor_logo_medium.gif"><img data-recalc-dims="1" class="aligncenter size-full wp-image-1842" src="/media/archive/2011/07/jstor_logo_medium.gif" alt="" width="102" height="123"></a></div>
 

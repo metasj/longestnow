@@ -116,7 +116,7 @@ export async function gateRoute(request, env, reply, fromSite, { store = d1Gate(
         return reply(200, { comments, suggestions: await store.suggestions(), feedback: await store.feedback(30) });
       }
       if (request.method !== 'POST') return reply(405, { error: 'POST only' });
-      const body = await readJson(request, 500);
+      const body = await readJson(request, 12000);
       const ids = Array.isArray(body.ids) ? body.ids : body.id ? [body.id] : null;
       if (ids && ids.length <= gate.CAPS.waiting && ids.every(id => /^[\w-]{1,40}$/.test(String(id)))) for (const id of ids) await store.remove(String(id));
       else if (Number.isInteger(body.feedback)) await store.dropFeedback(body.feedback);

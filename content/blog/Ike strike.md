@@ -23,6 +23,8 @@ And this is why we went into space 40 years ago: an image of Ike [from the Inter
 
 More below the fold.
 
+<!--more-->
+
 From the coast:
 
 ![Texas windsaw](/media/archive/i0.wp.com/images.theage.com.au/2008/09/13/207350/texas-420x0.jpg)

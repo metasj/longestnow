@@ -26,6 +26,8 @@ Updates as the week progresses.  The large market swings are reminiscent of the
 
 Liquidity pyramid diagrams, fractional reserves, and other comments below the fold.
 
+<!--more-->
+
 Before we continue, you may want to revisit the **origins** of the modern [fractional-reserve banking](http://en.wikipedia.org/wiki/Fractional-reserve_banking) system.  The international banking scene includes an additional layer of **derivatives** (“*Not Your Father’s Financial Calculus”* ), leading to a world with over 15x as many financial tokens as could ever be redeemed for underlying assets.  Here is the liquidity ‘pyramid’ from a few years go; it is twice as top-heavy now :
 
 ![Global liquidity pyramid](/media/archive/i0.wp.com/www.marketoracle.co.uk/images/global_liquidity.gif)

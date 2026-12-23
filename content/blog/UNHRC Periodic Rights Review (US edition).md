@@ -26,6 +26,8 @@ The recs and [responses](http://www.state.gov/j/drl/upr/157986.htm) are worth 
 
 All this gets at my **initial questions** in more detail than I knew how to ask.   Details after the jump.
 
+<!--more-->
+
 <span style="text-decoration: underline">Are we open to including the US in these annual reports</span>?  We said no last year.  But a year earlier, the State Dept  recognized the value in exactly such a change for the biggest sub-report on human rights:  human trafficking.   From the introduction to the 2010 Trafficking In Persons report: “*The Report, for the first time, includes a ranking of the United States based on the same standards to which we hold other countries. The United States takes \[this\] not as a reprieve but as a responsibility to strengthen global efforts against modern slavery, including those within America. This human rights abuse is universal, and no one should claim immunity from its reach or from the responsibility to confront it.*”  One assumes the same holds true for all human rights abuses.  So: maybe-soon-yes?
 
 <span style="text-decoration: underline">Are we still considering setting up an umbrella federal human rights body</span>?  It is a very popular request by our peers, and we’re open to considering it; but have no active plan we hope to implement.

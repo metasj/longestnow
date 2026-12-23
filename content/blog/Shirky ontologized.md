@@ -15,6 +15,8 @@ I am not a fearful person, but I have the sense that we don’t have a great dea
 
 One of these days I hope to see active discussions of the origins of ‘expertise’ and skill, and schools of knowledge-organization that offer apprenticeships to teach their subtleties to all comers.
 
+<!--more-->
+
 Since people still link to [the old essay](http://shirky.com/writings/ontology_overrated.html), and it hasn’t been updated, I’ll list a few of its imprecise statements without commentary in lieu of writing a surrogate.
 
 > A library catalog, for example, assumes that for any new book, its logical place already exists within the system,

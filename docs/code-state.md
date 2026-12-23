@@ -27,7 +27,7 @@ Never touch: `out/`, `out.next/`, `data/`, `node_modules/`, raw archive. Never r
 | Quill (admin in-place edits on any project page, queued) | `theme/quill.js`, `theme/suggest.js` (admin mode) | `theme/trowel.js` (`placeOf`), `lib/projects.js` (`copyFiles`) | `test/gate.test.js`, `test/projects.test.js` |
 | Suggestions (reader edits), editing one's held comment | `theme/suggest.js`, `worker/tally/gate.mjs` (`suggest`, `amend`) | `theme/trowel.js` (`approveComments`, `diffOf`), `theme/site.js` (`attachPuzzle`, `shown`) | `test/gate.test.js` |
 | Puzzles (pictures, word puzzle) | `lib/puzzles.js` | `theme/site.js` (`attachPuzzle`), `theme/style.css` (`.puzzle`) | `test/puzzles.test.js` |
-| Admin/in-place editing, Suggestions | `theme/trowel.js`, `lib/ops.js` (`saveBody`, `applySuggestion`, `humanSections`) | `lib/service.js`, `lib/views.js` | `test/service.test.js` |
+| Admin/in-place editing, Suggestions | `theme/trowel.js`, `lib/ops.js` (`saveBody`, `applySuggestion`, `manualSections`) | `lib/service.js`, `lib/views.js` | `test/service.test.js` |
 | Renames, aliases, redirects, folds | `lib/core.js` (`splitAlias`, `buildResolver`), `lib/ops.js` (`rename`) | — | `test/fold.test.js`, `test/core.test.js` |
 | `/o/` project pages, Members gate | `lib/projects.js`, `theme/projects.css` | `docs/projects.md`, `site.json` | `test/projects.test.js` |
 | Locks, sealed folders | `lib/lock.js`, `theme/lock.js`, `theme/lock-sw.js` | `bin/r2-upload.sh` | `test/lock.test.js` |
@@ -49,9 +49,10 @@ Functions are top-level declarations. Test counts are cases per file.
 
 | File | Functions | Test (cases) |
 |---|---|---|
+| `lib/images.js` | widthOf sizedImages (markdown-it plugin used by core, projects, barn, lock) | images (6) |
 | `lib/core.js` | toPost loadThreads loadUpdates loadVault buildResolver splitAlias makeMarkdown preprocess excerptOf clip buildIndex | core (22), clip (4), fold (5) |
 | `lib/render.js` | emit | via core |
-| `lib/ops.js` | tidy find writePage log nextId create publish rename humanSections saveBody adopt checkSources itemFile addItem setItem applySuggestion diff | service (15) |
+| `lib/ops.js` | tidy find writePage log nextId create publish rename manualSections saveBody adopt checkSources itemFile addItem setItem applySuggestion diff | service (15) |
 | `lib/service.js` | editRights createService | service |
 | `lib/views.js` | frame newPage editPage drafts queue people account | service |
 | `lib/accounts.js` | capabilities hashPassword openAccounts | service |
@@ -64,8 +65,10 @@ Functions are top-level declarations. Test counts are cases per file.
 | `lib/search.js` | projectsOnDisk errandsOf build write | search (5) |
 | `lib/updates.js` | placeOf commitsByDay draftDay draft | none |
 | `lib/puzzles.js` | seeded shuffled odd peak saddle mirror cube spark word seal unseal sample deal judge checkPass | puzzles (10) |
+| `lib/puzzle-table.js` | emit (the `/puzzles/` page; list in PUZZLES) | puzzle-table (3) |
 | `lib/tally.js` | countryOf additions summary hit fileStore | tally (7) |
 | `lib/feedback.js` | clean | feedback (4) |
+| `theme/nym.js`, `bin/nym-words.js` | clean draw keeper start; names wordsFrom | nym (6) |
 | `lib/friends.js` | parseFeed discover | friends (4) |
 | `lib/anchors.js` | mark | none |
 | `bin/tln.js` | publishFolder extras build parseArgs; commands build, serve, lock, barn, updates | none |

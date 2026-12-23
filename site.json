@@ -1,9 +1,10 @@
 {
   "title": "The Longest Now",
   "tagline": "Mulching the present to feed the future",
-  "about": 9002,
+  "about": 4001,
   "repo": "metasj/longestnow",
   "branch": "main",
   "tally": "https://tally.wwsjd.workers.dev/",
-  "gate": "https://tally.wwsjd.workers.dev/gate/"
+  "gate": "https://tally.wwsjd.workers.dev/gate/",
+  "home": 9900
 }

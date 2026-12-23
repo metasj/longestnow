@@ -1,17 +1,18 @@
 ---
 title: Long Now dashboard
-tagline: The Long Now Foundation's projects, where each stands, and what is coming up in San Francisco, Boston and Toronto.
+tagline: Millennium-scale initiatives with a presence on the web, from storage and seed banks to thousand-year music.
 status: snapshot of 20 December 2026
-order: 90
+order: 4
+thumb: thumb.jpg               # the Clock of the Long Now face, from SJ
 links:
   - { label: Long Now projects, href: "https://longnow.org/projects/" }
   - { label: Events, href: "https://longnow.org/events/" }
 related:
-  - longestnow
+  - webthatwas
 tags: [long now, dashboard]
 ---
 
-## Projects
+## Long Now Foundation projects
 
 The ten projects [longnow.org/projects](https://longnow.org/projects/) lists, with where each stood when this page was last gathered. The status column is read from each project's own page.
 
@@ -28,7 +29,7 @@ The ten projects [longnow.org/projects](https://longnow.org/projects/) lists, wi
 | [Long Bets](https://longbets.org/) | Predictions and bets with money for charity at stake | Open. The front page shows no recent entries |
 | [Revive & Restore](https://reviverestore.org/) | An organization started in Long Now's incubator | Graduated, now independent |
 
-## Calendar
+## Long Now calendar
 
 Upcoming events, the soonest first.
 
@@ -42,6 +43,25 @@ Upcoming events, the soonest first.
 
 The most recent past event was Long Now Boston's [field trip to the Weymouth Esker and a 15th-century dugout canoe](https://www.longnowboston.org/events/weymouth-esker-2026) on 12 December 2026.
 
+## Other initiatives
+
+Beyond Long Now's own, each of these runs, or is meant to run, for a century or more. The longest horizon comes first.
+
+| Initiative | What it is | Horizon | Status |
+| --- | --- | --- | --- |
+| [Memory of Mankind](https://www.memory-of-mankind.com/) | Martin Kunze's archive of ceramic tablets, text and pictures fired into stoneware, kept in the salt mine at Hallstatt, Austria | About a million years, the tablets' design life | Begun 2012; more than 500 tablets by 2018 |
+| [Onkalo](https://www.posiva.fi/en/) | Posiva's repository for spent nuclear fuel, bored into bedrock at Olkiluoto, Finland, to be sealed and left | About 100,000 years, until the fuel is no more radioactive than uranium ore | Operating licence granted October 2026; disposal begins once commissioning is approved |
+| [Arctic World Archive](https://arcticworldarchive.org/) | Piql's vault for data written to film, in a former coal mine on Svalbard near the seed vault; GitHub's 2020 snapshot of open source code is there | 500 to 2,000 years, the film's expected life | Open since March 2017, taking deposits |
+| [Longplayer](https://longplayer.org/) | A 1,000-year piece of music at Trinity Buoy Wharf, London, with listening posts and a live stream | 1,000 years | Playing, for nearly 27 years so far |
+| [Thousand Year Trust](https://opencharities.uk/ew/1201579) | A UK charity (no. 1201579) to protect, expand and restore temperate rainforest in Western Europe | 1,000 years | Registered 13 January 2023 |
+| [ORGAN²/ASLSP, Halberstadt](https://www.aslsp.org/) | John Cage's organ piece played as slowly as possible in the Burchardi Church | About 639 years, to 2640 | In its 25th year. The 17th sound change was on 5 August 2026 |
+| [Svalbard Global Seed Vault](https://www.seedvault.no/) | Free long-term storage for duplicate seeds from the world's gene banks | Open-ended | 1,417,799 samples from 135 depositors, 6,587 species |
+| [Internet Archive](https://archive.org/) | A nonprofit library of the web, books, film, sound and software, and the Wayback Machine | Open-ended | Founded 1996; passed one trillion archived web pages in October 2025 |
+| [Future Library](https://www.futurelibrary.no/) | Katie Paterson's artwork: a writer a year gives a text, held unread until 2114, printed on paper from a forest planted near Oslo | 100 years, 2014 to 2114 | Underway |
+| [Century-scale storage](https://lil.law.harvard.edu/century-scale-storage/) | An essay for Harvard Law School's Library Innovation Lab on keeping data for 100 years, by Maxwell Neely-Cohen | 100 years | Published, with prices as of November 2024 |
+| [Quaternary Research Center](https://qrc.uw.edu/about/overview) | The University of Washington's centre for the last 2.6 million years of climate, ecosystems, tectonics and human evolution | 2.6 million years, looking back | Founded 1969, active |
+| [The SCP Foundation](https://scp-wiki.wikidot.com/) | A collaborative fiction wiki: the archive of an imagined organization that contains anomalies | Fiction | Ten numbered series so far |
+
 ## Local groups
 
 - **San Francisco**: Long Now's own [talks](https://longnow.org/talks/), given live on stage in the city, and events at [The Interval](https://longnow.org/interval/).
@@ -50,4 +70,4 @@ The most recent past event was Long Now Boston's [field trip to the Weymouth Esk
 
 ## Keeping it current
 
-This is a snapshot, gathered by hand on 20 December 2026. A page that refreshes itself on every build is the next step: see the open question in `docs/projects.md`.
+This is a snapshot, gathered by hand on 20 December 2026; the other initiatives joined it, from the old Longest Now dashboard, on 23 December. A page that refreshes itself on every build is the next step: see the open question in `docs/projects.md`.

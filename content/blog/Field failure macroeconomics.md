@@ -14,6 +14,8 @@ What does it mean for an entire field to fail?  You can believe that the univer
 
 No field is ever acknowledged as failed within a generation; even when a breakthrough or mistake is so tremendous as to shake it to its foundations.  But individuals do recognize it, and repeated observable failures lead to rapid change and growth of understanding.  Macroeconomics has experienced many minor setbacks and confusions in the past, sometimes written off as a result of the field’s youth.    The differences between different forms of capitalism, or[capitalism v. socialism](http://andrewsullivan.theatlantic.com/the_daily_dish/2008/10/son-of-the-moth.html), or what have you are coming to seem like approaches that are appropriate for different circumstances, not foundational differences between two religions, one of which is Always Right and the other which is Forever Wrong.  
 
+<!--more-->
+
 What have been viewed to date as philosophical differences in approaches to ‘economics’ and ‘growth’ — and I note the notion of philosophy or dogma as a valid determinant of theory (rather than nuanced experiment) may be a characteristic of a field not yet capable of success — are looking less and less that way.
 
 I put ‘economics’ and ‘growth’ in quotes there because the modern concept of economics is generally stripped of much of the social and moral elements that made up its description one or two centuries ago; and as such feels like a regression to me.  Certainly our modern notion of growth is hollow, short-sighted and immature compared to concepts of growth in other places and times; but has been paired with powerful forces of social, communicative, and innovative development so that few would even think to separate one from the other.

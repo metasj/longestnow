@@ -8,3 +8,4 @@ Back to [state](../state.md). Code map: [code-state](../code-state.md).
 - Working from the cloud or VM: build on the Mac or in the cloud container (a full build takes about 2 s); the device mount blocks `rm`, so hand SJK a one-line command (perl or sed) for Mac file steps rather than asking to connect a browser.
 - Lesson: test on a clean clone before pushing.
 - Next: T-02 Seams (slots in `lib/render.js`, feature registry in `bin/tln.js`), T-33 tests for untested modules.
+- Read on (T-39, 2026-12-23): `<!--more-->` folds the rest of a post. A full re-import with `bin/import-archive.js` would drop the 55 cuts and bring `/w/c-and-m/` back as a note, as it would undo any hand edit; import only the missing posts. Moved files are in `tln-original/_transfer/_to_delete/read-on/`. Redirect pages now carry the reader's `#hash` when they have none of their own.

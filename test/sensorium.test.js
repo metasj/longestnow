@@ -47,7 +47,7 @@ const { twinOf } = require('../lib/doors');
 test('the context line names where a post sits, when it changed, and its twin', () => {
   const html = context('e/a-post/', { type: 'post', title: 'A post', date: '2011-05-02', updated: '2012-03-04' }, '../../');
   assert.doesNotMatch(html, /You are at/); assert.match(html, /Home<\/a> \u203a <a href="..\/..\/archive\/">Archive<\/a> \u203a <a href="..\/..\/archive\/2011\/">2011<\/a> \u203a <a href="..\/..\/archive\/2011\/05\/">May<\/a> \u203a A post/);
-  assert.match(html, /last changed 2012-03-04/); assert.match(html, /markdown/);
+  assert.match(html, /last changed 2012-03-04/); assert.match(html, /href="index.md"[^>]*>\.md</); assert.doesNotMatch(html, /Written/);
 });
 
 test('a twin has a plain header, and its wikilinks become links to other twins', () => {
@@ -71,4 +71,14 @@ test('a colophon riddle names a paragraph, a length and the ends of a word found
 test('the page script knows the palettes by name without loading them', () => {
   const names = require('fs').readFileSync(require('path').join(__dirname, '../theme/sensorium.js'), 'utf8').match(/PALETTE_NAMES = (\[[^\]]*\])/)[1];
   assert.deepStrictEqual(JSON.parse(names.replace(/'/g, '"')), Palettes.names);
+});
+
+test('a twin carries the page\u2019s paragraph numbers, its riddle and its LLM permission', () => {
+  const html = `<article class="post" data-riddle='{"p":2,"n":7,"a":"q","z":"y","h":"abc"}'><p id="p1">First words of the page.</p><p id="p2">Then the <em>second</em> paragraph, quietly.</p></article>`;
+  const md = require('../lib/doors').twinOf({ id: '5', title: 'T', url: 'e/t/', type: 'post', date: '2020-01-01', updated: '2020-01-01', tags: [], toc: [], approved: [], llm: 'closed' }, new Map(),
+    '---\nid: 5\n---\nFirst words of the page.\n\nThen the *second* paragraph, quietly.\n', html);
+  assert.match(md, /First words of the page\. \[\u00b61\]\(\/e\/t\/#p1\)/);
+  assert.match(md, /quietly\. \[\u00b62\]\(\/e\/t\/#p2\)/);
+  assert.match(md, /^llm: closed  # kept by hand/m);
+  assert.match(md, /^riddle: .*\u00b62.*abc/m);
 });

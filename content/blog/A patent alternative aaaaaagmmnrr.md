@@ -14,6 +14,8 @@ Hooke liked to note discoveries he had made before he had found time to exlpain 
 
 This code, not decrypted during Hooke’s life, was revealed on his death to anagram to: **Ut pendet continuum flexile, sic stabit contiguum rigidum inversum** — “As hangs a flexible cable, so inverted, stand the touching pieces of an arch”.  The modest original context follows;From an appendix to Hooke’s”Description of Helioscopes”, as [published](http://www.lindahall.org/events_exhib/exhibit/exhibits/civil/hook%27s_anagram.shtml) in <span style="font-family: Times New Roman"><em>Lectiones Cutlerianæ</em>:</span>
 
+<!--more-->
+
 > To fill the vacancy of the ensuing page, I have here added a *decimat* of the *centesme* of the Inventions I intend to publish, though possibly not in the same order, but as I can get opportunity and leasure; most of which, I hope, will be as useful to Mankind, as they are yet unknown and new.
 > 
 > 1\. *A way of Regulating all sorts of Watches or* Timekeepers*, so as to make any way to equalize, if not exceed the* Pendulum-Clocks *now used.*  

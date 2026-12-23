@@ -22,6 +22,8 @@ The work has been translated and interpreted constantly over the past 4 centurie
 
 **3** Four Seas and a Thousand Mountains all bow to submit; From Ninefold Darkness ten species’ names are removed.
 
+<!--more-->
+
 **4** Appointed a BanHorse, could he be content? Named Equal to Heaven, he’s still not appeased.
 
 **5** Disrupting the Peach Festival, the Great Sage steals elixir; With revolt in Heaven, many gods would seize the fiend.

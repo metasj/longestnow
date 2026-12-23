@@ -18,6 +18,8 @@ Amazing and **detailed legislation analysis** from your favorite pundits… *ama
 
 These finds, unexpected gold in a quickly browsed **slurry**, remind me how quickly the news I grew up with is being replaced with something fabulous. Traditional news isn’t dying “because of the internet” or because of “free news reporting” any more than the French ***Quid*** skipped publishing this year “[because of Wikipedia](http://www.independent.co.uk/news/europe/frances-favourite-encyclopaedia-falls-victim-to-wikipedia-784420.html)“… …traditional news offers **poor solutions** (vague, shallow information provided by people ‘too busy doing their jobs’ to maintain a useful or increasingly detailed and nuanced story over time; notoriously fad-prone, imprecise, and simplified). Solutions **looking for problems** they can solve. This lack of purpose leads to news divisions that focus circularly on satisfying readers rather than providing a reliable service, a **distinction** that grows over time.
 
+<!--more-->
+
 These shallow efforts will soon enough be replaced by truly valuable information from collaborations of amateurs who care deeply and develop and sustain expertise.
 
 Don’t misunderstand — shallowness here is not due to lack of talent or love, it is a **design decision** made by these solutions’ architects. But it is outmoded, like using leather strips or individual fibers to tie things together. It seems like the only possible solution until one discovers how to **weave** cord and twine and rope of arbitrary length and strength from [any reasonably good armful](http://www.primitiveways.com/yuccas_and_agaves.html) of strands.

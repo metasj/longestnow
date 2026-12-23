@@ -71,6 +71,23 @@ Before the plain results, the panel now answers three kinds of query itself. The
 
 `errands.json` was made from the shop prototype's item list and should be replaced by the shop's own items once the shop is in tln. Real conversation (Part 3) still needs a model and a server-side endpoint.
 
+## Part 1c: more results, and exact phrases (Day 1, 22 December 2026)
+
+- **Paging.** After the first 40 results a last row offers *Show the next 40* (Enter or a click), and does so again until the list ends. Each page gets a heading (*Results 41–80*), the selection moves to the first new result, and Page Up and Page Down jump ten rows. A new query starts again at 40.
+- **Exact phrases.** Words in quotes, straight or curly, must appear just so, as one run of text: `"how now"` finds only pages that hold *how now*, never *how* here and *now* there. The rest of the query is still searched word by word, so `"free culture" harvard` means that phrase plus that word. Case, accents and curly apostrophes are still ignored, but punctuation inside the phrase counts. A phrase in a title ranks highest, then in a former name, a tag, the description, and the text (a little more for each repeat, up to five).
+
+### How phrase search stays cheap and static
+
+What is built: the browser already holds the plain text of every page (`search-text.json`, 1.4 MB, 580 KB compressed, fetched after the panel first opens), so a phrase is a plain substring scan over it. That is about 1,400 `indexOf` calls a keystroke, a few milliseconds, and the build adds nothing.
+
+When the text outgrows one file (say past 5 MB compressed, about four times today), the options in order of cost are:
+
+1. **Shards by year.** Split `search-text.json` into one file per year; words search the small index as now, and a quoted phrase fetches the year shards (in parallel, newest first, results arriving as each lands). No new index, and only phrase searches pay.
+2. **A positional word index.** The build writes, for each word, the pages and word positions where it occurs, sharded by the word's first two letters. A phrase fetches the shards for its words and keeps pages where the positions run in order. Downloads stay small (a few shards per query) at the price of a larger build output.
+3. **Trigram filter, then check.** The build lists, for each three-letter run, the pages that contain it; a phrase intersects its trigrams' page lists to a few candidates and then fetches only those pages' text to confirm. Good for substrings inside words as well.
+
+The recommendation is to keep the single file until it is too big, then move to shards by year, which needs no new index format.
+
 ## Part 2: welcome and place-finding
 
 - **First visit**: no pop-up. The tab carries a small dot once; opening it shows a three-line introduction to the site and three doors: *the blog*, *the garden*, *the projects*.
@@ -118,7 +135,7 @@ The curator should be as useful to a visiting agent as to a visiting person.
 
 - `/agents.md` already states the rules. Add `/curator.json`: what the curator can do, its endpoints (`search-index.json`, `search-text.json`, `/api/ask`), and their terms.
 - Serve the same catalogue over an MCP server (search, read page, list projects), so an assistant elsewhere can cite the site accurately.
-- The curator can tell a human reader when a page has been tended by an agent, using the change log.
+- The curator can tell a reader when a page has been tended by an agent, using the change log.
 
 ## Visual language
 

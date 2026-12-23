@@ -15,6 +15,8 @@ I’m trying to build support for continual, detailed **statistics generation** 
 
 I am [uncomfortable](/e/wikipedia-researchers-wanted/) with many of the details of said job posting[\*](/e/wikipedia-researchers-wanted/), but as long as its up the best people should apply.
 
+<!--more-->
+
 \* My discomfort stems from a few reasons:
 
 -   The focus on people with a background in commercial website research strikes me as uninportant — this is different enough that it hardly matters.

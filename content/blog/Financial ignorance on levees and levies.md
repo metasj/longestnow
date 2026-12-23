@@ -17,6 +17,8 @@ This is happening all over the world.  It is instructive, for instance, to see 
 
 It’s a bit like being saved from a plague and instantly **relaxing** investment in preventive medical research… we should be better students of history than that.
 
+<!--more-->
+
 Even in science, outside of a very few fields that take long-range planning seriously, we honor and **respect** this kind of intentional blindness to consequence… even to the extent of punishing organizations that focus **too much** on the long-term and rewarding those that build up **risk** for others at their own short-term benefit.
 
 If we don’t find a way out of this conceptual trap, as a society, we are destined to have these little disasters happen to us until one that isn’t so little; perhaps the spur for the next real war or something more permanent.  That we can’t manage to think our way out of a known financial problem suggests we have no idea of what to do about our more serious spiritual, environmental, and nuclear problems.  It’s time we all started doing something about this.

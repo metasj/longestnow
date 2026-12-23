@@ -17,6 +17,8 @@ Google n-grams and other public domain searches suggest *disambiguation* was no
 
 The word’s recent history touches on Rush, Nirvana, Invictus, Larry, and Magnus… and started with a policy page on [Naming conventions/Disambiguating](http://web.archive.org/web/20010409194240/http://www.wikipedia.com/wiki/Naming_conventions/Disambiguating).
 
+<!--more-->
+
 Earlier uses of the term in the 50s are in the context of ‘disambiguation programs’ and ‘automatic word disambiguation’.   Then by 1960 comes Dwight Bolinger, using it boldly and provatively.  “understanding presupposes disambiguation.  Disambiguation presupposes the processes that make it possible”.    This was picked up by literary critics in France, and by other linguists such as Anthony oettinger writing about automatic translation.
 
 Certainly the Wikipedia usage was guided by the linguistic usage before it:  “word sense disambiguation” and disambiguation in semantic analysis were all the rage across linguistics in the 1990s, as the term had moved out of computational linguistics into the field’s mainstream.

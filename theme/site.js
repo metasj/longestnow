@@ -14,6 +14,7 @@
   var main = document.getElementById('main');
   var popup = document.getElementById('popup');
   var accountBox = document.getElementById('account');
+  var nym = window.tlnNym;
   var popupData = {}, me = null, live = false, gate = false, challenge = null, samples = null;
   var pageLayout = root.dataset.pageLayout || '';
 
@@ -130,7 +131,7 @@
       if (ref.dataset.margin) return; // already in the gutter: marginalia() may run again on new text
       ref.dataset.margin = '1';
       var footnote = document.getElementById(ref.getAttribute('href').split('#')[1]);
-      var block = ref.closest('.post > *');
+      var block = ref.closest('.read-on > *') || ref.closest('.post > *');
       if (!footnote || !block) return;
       var copy = footnote.cloneNode(true);
       copy.querySelectorAll('.footnote-backref').forEach(function (back) { back.remove(); });
@@ -154,12 +155,34 @@
 
   // Put each note level with its paragraph, and decide whether the talk column needs its tab.
   function settle() {
-    main.querySelectorAll('.mnote').forEach(function (note) { note.style.top = note.block.offsetTop + 'px'; });
+    main.querySelectorAll('.mnote').forEach(function (note) {
+      note.hidden = !!note.block.closest('.read-on:not([open])'); // its paragraph is still folded away
+      note.style.top = note.block.offsetTop + 'px';
+    });
     var talk = main.querySelector('.talk'), tab = document.getElementById('talk-toggle');
     if (!tab) return;
     var offscreen = !!talk && !root.classList.contains('talk-in') && talk.getBoundingClientRect().right > innerWidth + 4;
     tab.hidden = !talk || !(offscreen || root.classList.contains('talk-in'));
   }
+
+  // ---- Read on: the rest of a post, folded at its <!--more--> (lib/core.js) ----
+  // An address inside the fold (a paragraph, a section, marked words) opens it, for browsers that do not do so
+  // themselves; so does the old blog's own #more-123.
+  function reveal(hash) {
+    var id = String(hash || '').replace(/^#/, ''), opened = null;
+    try { id = decodeURIComponent(id); } catch (e) {}
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target && /^more-\d+$/.test(id)) { target = main.querySelector('.post:not(.stream) .read-on'); if (target) { target.open = true; opened = target; } }
+    for (var n = target && target.parentElement; n; n = n.parentElement) if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = n; }
+    if (opened) { settle(); target.scrollIntoView(); }
+  }
+  addEventListener('hashchange', function () { reveal(location.hash); });
+  document.addEventListener('click', function (e) { // the same address again changes no hash, but should still open the fold
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) setTimeout(function () { reveal(a.getAttribute('href')); }, 0);
+  });
+  main.addEventListener('toggle', settle, true);
 
   // The thumb index: one rail on the right edge for every tab that lives there (style.css, #thumbs).
   // tlnThumb(button, first) files a tab in it; first puts it at the top.
@@ -228,7 +251,8 @@
 
   function account() {
     accountBox.textContent = '';
-    // Without the service there is nothing to sign in to, so the box stays empty (the comment form says why, if asked).
+    if (!me && nym) nym.line(accountBox);   // who this visitor is just now (theme/nym.js)
+    // Without the service there is nothing to sign in to, so the box holds only that line.
     if (!live) return;
     if (!me) {
       var form = el('form'), status = el('p', { 'class': 'quiet' });
@@ -389,6 +413,7 @@
     showAnchor();
 
     form.querySelector('.who').hidden = puzzle.hidden = !!me;
+    if (nym && !me) nym.field(form.author);
     if (me) { result.textContent = 'Signed in as ' + me.name + '.'; send.disabled = false; }
     else if (live || gate) pz.show(challenge);
     else pz.fresh();
@@ -460,13 +485,15 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var author = me ? me.name : form.author.value.trim(), body = form.body.value.trim();
+      var typed = form.author.value.trim(), body = form.body.value.trim();
+      var author = me ? me.name : nym ? nym.sign(typed) : typed;
+      var signed = function () { if (nym && !me) nym.did(typed, form); };   // counts it, and may offer a name to keep
       if (!author || !body) { result.textContent = 'A name and a comment are both needed.'; return; }
-      try { sessionStorage.setItem('tln-name', author); } catch (err) {}   // Feedback (theme/feedback.js) signs with it, this tab only
       if (!live && !gate) {
         shown(author, body, 'held for review, visible only to you', null, pendingAnchor);
         form.body.value = ''; pendingAnchor = null; showAnchor();
         result.textContent = 'This is a demonstration with no service behind it, so nothing was stored.';
+        signed();
         pz.fresh();
         return;
       }
@@ -479,6 +506,7 @@
           shown(author, body, published ? 'published' : 'held for review, visible only to you', held, anchor);
           form.body.value = ''; pendingAnchor = null; showAnchor();
           result.textContent = published ? 'Published.' : 'Thank you. It will appear once someone has read it.';
+          signed();
         },
         function (err) { result.textContent = 'Not sent: ' + err.message + '.'; })
         .then(function () { if (!me) return pz.fresh(); });
@@ -633,6 +661,7 @@
         e.preventDefault();
         var target = document.getElementById(href.slice(1));
         if (target) target.scrollIntoView();
+        reveal(href);
         return;
       }
       var url = new URL(href, here), fragment = url.hash;
@@ -642,11 +671,13 @@
       show(url).then(function () {
         var target = fragment && document.getElementById(fragment.slice(1));
         if (target) target.scrollIntoView();
+        reveal(fragment);
       });
     });
     var first = location.hash.slice(1);
     if (first && first !== routeOf(here)) show(urlOf(first)); else init();
   } else {
     init();
+    reveal(location.hash);
   }
 })();

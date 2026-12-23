@@ -22,6 +22,6 @@ Several people type into one page in the same moment, each seeing the others' cu
 
 ## Gardeners that are not people
 
-A language model may write to the garden and tidy it, as a person may, and two things restrain it. A page may be closed to such edits altogether, as the dated posts are unless someone says otherwise. And any section whose heading ends in `{human}` is kept by hand, so that an edit which disturbs so much as a comma of it is refused entire. [[Mulch]] has one such section, by way of example.
+A language model may write to the garden and tidy it, as a person may, and two things restrain it. A page may be closed to such edits altogether, as the dated posts are unless someone says otherwise. And any section whose heading ends in `{manual}` is kept by hand, so that an edit which disturbs so much as a comma of it is refused entire. [[Mulch]] has one such section, by way of example.
 
 The fields involved are listed in the [[Content model]].

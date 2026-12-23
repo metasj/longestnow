@@ -13,6 +13,8 @@ Chinese philosophers debated for centuries whether one discovers the **nature** 
 
 Sometimes I do that reflexively while thinking, practiving a little **Langerfulness**. So it was that I found myself tonight seven pages into the discussion threads for the YouTube video “*Why Chuck \[Norris\] endorsed Mike \[Huckabee\] – Episode One \[of Five\]*“, where I ran across the following exchange between [BuckDresser](http://www.youtube.com/user/BuckDresser) and [jtm04d](http://www.youtube.com/user/jtm04d); those of you who know my favorite tests of familiarity with good scientific method may appreciate it…
 
+<!--more-->
+
 > **BD** : Being a professional engineer, a nuclear scientist, and an agnostic until age 40 when I “for fun” did the research to realize that the God of the Bible is real…I realize this: “A little science estranges a man from God. A lot of science brings him back.” You don’t need to leave your brain behind to appreciate the Bible – in fact, unless you challenge the conventional wisdom of sound-byte “scientists” you probably never will.
 
 > **jtm**: I doubt any rational scientist would believe the earth is 6000 years old(bible) and evolution is false\[Huckabee :-)\]. The Scientific community is whole heartedly supportive of evolution. I’m a Biology major and we study evidence for evolution on the chromosomal level. On the bible if you want to defend it you have an extremely difficult job ahead of you.

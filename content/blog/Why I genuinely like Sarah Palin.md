@@ -13,4 +13,6 @@ That’s still compatible with being humanly vindictive, devoutly unscientific, 
 
 As for recent embarrassing appearances — conventional wisdom suggests any interviews or public appearances in a major election require extremely careful locution to avoid falling afoul of bad soundbites… something brought to the fore by the fallout from just a few public speeches.  The brilliant **Brian Williams**,  one of the few people I know who grok what it means to give a truly **neutral** description of something, gave a pitch-perfect description of this yesterday night in this [Letterman chat](http://www.youtube.com/watch?v=ZmzeLsj8rbI).
 
+<!--more-->
+
 The funny thing about that conventional wisdom is that we have **so many** modern counter-examples, where speaking one’s heart and mind, being open and even **politically incorrect**, works out in the end — including significantly for McCain himself.   But I’ve noticed that when the stakes rise, and the ‘highest-powered’ consultants step in, even risk-taking projects **turn** conservative.  Not because that is the best strategy, but because our **rudimentary** system of measuring success favors risk-averse consultants (hello, McKinsey) and risk-seeking **dealmakers** (hello, Wall Street).

@@ -13,6 +13,8 @@ source: "https://archive.blogs.harvard.edu/sj/2023/05/08/right-to-the-city-on-co
 
 [People-driven alternatives to an unjust housing system](https://static.sched.com/hosted_files/commonbound2018/98/Communities-Over-Commodities_Full-Report.pdf) (2018) ([local copy](/media/archive/2023/05/Communities-Over-Commodities_Full-Report.pdf))
 
+<!--more-->
+
 Some related reading from the Homes for All campaign over the years:
 
 -   [World Charter on the Right to the City](https://www.uclg-cisdp.org/sites/default/files/documents/files/2021-06/WorldCharterRighttoCity.pdf) (2004-5)

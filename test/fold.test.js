@@ -23,7 +23,10 @@ test('a former name with a section opens at that section, by link, address and n
   assert.match(probe, /href="\.\.\/\.\.\/e\/host\/">Former host</);
   assert.match(read(dir, 'out/e/old-page/index.html'), /url=\.\.\/\.\.\/e\/host\/#9200-old-page/);
   assert.match(read(dir, 'out/id/9201/index.html'), /url=\.\.\/\.\.\/e\/host\/#9200-old-page/);
-  assert.match(read(dir, 'out/e/host/index.html'), /Once called <i>Former host<\/i>\. Gathers in <a href="#9200-old-page"><i>Old page<\/i><\/a>\./);
+  const hostPage = read(dir, 'out/e/host/index.html');
+  assert.doesNotMatch(hostPage, /Once called|Gathers in/);
+  assert.match(hostPage, /<a href="\.\.\/\.\.\/e\/host\/#9200-old-page">Old page<\/a> <span class="ctx">redirected 1 December 2026<\/span>/);
+  assert.match(hostPage, /<a href="\.\.\/\.\.\/e\/host\/">Former host<\/a> <span class="ctx">redirected/);
   assert.deepStrictEqual(splitAlias('A#B'), { name: 'A', section: 'B' });
   assert.deepStrictEqual(splitAlias('Plain'), { name: 'Plain', section: '' });
 });

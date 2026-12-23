@@ -9,7 +9,9 @@ wp_path: "/2013/01/31/value-nan-vignettes-of-pricelessness-in-everyday-science/"
 source: "https://archive.blogs.harvard.edu/sj/2013/01/31/value-nan-vignettes-of-pricelessness-in-everyday-science/"
 ---
 There’s a certain quality to discovery, exploration, and discussion of priceless things.  
-  
+
+<!--more-->
+
 By which I mean things that have clear and articulable value that are simply so great, and so different, that they are classed as inestimable, or priceless, or curiosities or unusual  ideas, that we all hope will someday become part of normal life. They tend to involve significant shifts away from current practice, and estimating their value and impact requires a firm underlying sense of value, not simply a rule of thumb for measuring relative improvement and marginal changes in efficiency.
 
 These ideas and discoveries often have one or two concrete subinstances with known implementations (often where the underlying idea was discovered).  These are themselves valued normally, and comparable to other known techniques or materials or systems.  Often that initial implementation is used to gauge the value of the broader idea.  And when eventually someone uncovers a natural and predictable extension of the idea in a more universal or world-changing direction, they are credited with the innovation and discovery; at which point the ‘priceless’ is given a price, or at least an industry / discipline / noun cluster.

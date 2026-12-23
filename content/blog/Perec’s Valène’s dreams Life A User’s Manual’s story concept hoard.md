@@ -22,6 +22,8 @@ And a second catalog of tales, with fewer interconnections : Valène’s incompl
 
 `6   The puzzlemaker's backgammon game giving him his bad tempers   `
 
+<!--more-->
+
 `7   The concierge watering potted plants for residents when away`
 
 `8   The parents naming their son Gilbert after Bécaud their idol`

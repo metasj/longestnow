@@ -19,6 +19,8 @@ She is among the last of a certain breed of board members who have been strong a
 
 My official statement, and throwback to an earlier era, after the jump.
 
+<!--more-->
+
 Here is what I said in my brief statement, the blurb every candidate offers which is translated into dozens of languages before the election begins
 
 > *Wikimedia should be a model for open, scalable organizations.*

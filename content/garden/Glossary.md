@@ -1,16 +1,23 @@
 ---
 id: 9013
 title: Glossary
-date: 2026-12-20
-tags: [meta, design]
-description: The words this site uses for its own parts, old and newly coined, each with a line on where to find it.
-aliases: [Terms, Terminology]
+date: '2026-12-20'
+tags:
+  - meta
+  - design
+description: >-
+  The words this site uses for its own parts, old and newly coined, each with a
+  line on where to find it.
+aliases:
+  - Terms
+  - Terminology
+updated: '2026-12-23'
 ---
 A place that is being built in the open needs words for its own parts before it has finished making them, and so names are coined here a little ahead of need, the way a path is named before it is paved. This page gathers them, alphabetically, each with a sentence or two on what it is and where it lives. How the parts fit together is told at length in [[How this new site works]]; the keeper's fuller notes, with files and status, are in `docs/glossary.md` in the [repository](https://github.com/metasj/longestnow). Any word missing here is a wanted entry, and the garden is open to whoever would add it.
 
 ## Account
 
-A name, and a password only if one is wanted: see [[How this new site works#A name is enough|A name is enough]]. On the public site a name is asked only when commenting, and remembered for that visit; the fuller account, with roles and a small private tally of its own, lives with the service on the keeper's machine and will follow it out.
+A name, and a password only if one is wanted: see [[How this new site works#A name is enough|A name is enough]]. On the public site no name need be given, since every visitor is dealt one (see *Nyms*); the fuller account, with roles and a small private tally of its own, lives with the service on the keeper's machine and will follow it out.
 
 ## Almanac
 
@@ -34,7 +41,7 @@ A small riddle at the foot of a post, for those who read all the way down: a wor
 
 ## Context line
 
-A line at the top of every page saying, in words, where the page sits (its trail: Home › Archive › 2011 › May), when it was written and last changed, what it draws on, and how it is set for you now. Screen readers always hear it; anyone may choose to see it.
+A small centred line at the top of every page: **.md** opens its plain markdown twin, and **Settings** tells, on hover, how the page is set for you now. Before it, unseen unless you ask, runs the trail of where the page sits (Home › Archive › 2011 › May), which screen readers always hear.
 
 ## Curator
 
@@ -54,7 +61,7 @@ The swag shop, renamed an exchange because it also takes gifts, offers and thing
 
 ## Feedback
 
-"Feedback welcome!" at the foot of the side column opens a small box over the page, so that a thought can be sent without leaving what prompted it. Nothing about the sender is kept but the page they were on and, if they gave one, their name.
+"Feedback welcome!" at the foot of the side column opens a small box over the page, so that a thought can be sent without leaving what prompted it. Nothing about the sender is kept but the page they were on and the name they go by just then, given or dealt (see *Nyms*).
 
 ## Fold
 
@@ -72,9 +79,17 @@ Where a stranger's comment waits. The public site is only files and cannot take 
 
 The changelog of edits to pages, one line for each, committed with the pages themselves so that the record travels with the site. Every way of editing writes the same line.
 
+## LN markdown
+
+The small dialect these pages are written in: ordinary markdown, with a few marks of its own for links between pages, notes in the margin, sections kept by hand, and the size of a picture, which goes in braces beside it, as `{size=medium}`. The whole of it fits on one page, [[LN markdown]].
+
 ## Marginalia
 
 The notes that live in the left margin. A footnote written the ordinary way, `[^name]` in the sentence and `[^name]: …` beneath, rests beside its paragraph as a thin numbered mark, and opens when that paragraph comes up into the part of the window where one reads, or when a hand passes over it; a click pins it open. In a single column, or with scripts turned off, the notes gather at the foot of the page, as footnotes always have. They are where an aside goes when it is worth keeping but would break the stride of the sentence that prompted it.[^gutter] [[How this new site works]] keeps several; so do the [[Flavours]] and the [[Content model]], and any [project](/o/) or [Barn](/barn/) page may.
+
+## Nyms
+
+The names that visitors are dealt at the door, a pattern and a creature, so that one may arrive as a dappled peony or a smoky heron and speak without first having to say who one is. A nym lasts as long as the visit, signs whatever is left behind, a comment, a suggestion, a line of feedback, and keeps a small tally of these, up to ten. At any point it can be traded for a name of one's own choosing, which takes up the tally where the nym set it down, and stays in that browser until it is let go. The creatures come from two long lists, one of [animals](https://gist.github.com/EyeOfMidas/311e77b8b8c2f334fc8bdaf652c1f47f) and one of [plants](https://plants.sc.egov.usda.gov/DocumentLibrary/Txt/plantlst.txt), and most of them are plants, as in the world, though the draw gives each kingdom an even chance.
 
 ## Palettes
 
@@ -95,6 +110,18 @@ Every paragraph has its own address, #p1, #p2 and on, and a ¶ beside it when th
 ## Projects
 
 The showcase at `/o/`: one landing page for each project, with its context and background, a demo where there is one, and its papers, posters, images and poems. A project is a folder, and is updated by dropping files into it.
+
+## Puzzle table
+
+The page of [puzzles](/puzzles/), laid afresh each day: for now a single one, the Longest Meow, set out by our friend Sidecat on its larger board. The Meow's logo in the side column is its *cat flap*, a small door kept on the latch.
+
+## Read on
+
+Where the old blog stopped a post short and left a "(read on…)" at the door, the rest now waits on the same page and opens with a click, as in [Communicating through a sieve](/e/communicating-through-a-sieve/). A link to a paragraph further in opens it on the way.
+
+## Reading the board
+
+How the [Sensorium](/exp/) is laid out: each card is one sense or way in, under a short question. **Live** names what is on the site now, all on one line; anything you can switch has a line of its own, with its choices beside it; **trying** is being built; **ideas** are not yet begun. Each name leads to its own page or its entry here, or tells its story when the pointer rests on it. Whatever you choose stays in your own browser.
 
 ## Recent changes
 

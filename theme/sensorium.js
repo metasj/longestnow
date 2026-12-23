@@ -164,12 +164,23 @@
     h.setAttribute('data-hover', list); h.setAttribute('aria-label', 'Settings: ' + list);
   }
 
+  // ---- Random: the sidebar's die opens a post or note at random, from the site's catalogue ----
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-random]'); if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); cue('sparkle');
+    fetch(SITE + 'search-index.json').then(function (r) { return r.json(); }).then(function (j) {
+      var pool = j.entries.filter(function (x) { return x.k === 'post' || x.k === 'note'; }), x = pool[Math.floor(Math.random() * pool.length)];
+      location.href = SITE + x.u + (get().twins === 'on' ? 'index.md' : '');
+    }).catch(function () { location.href = a.href; });
+  });
+
   // ---- Markdown first: links to posts and notes open their twins ----
   document.addEventListener('click', function (e) {
     if (get().twins !== 'on' || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var u = new URL(a.href, location.href);
     if (u.origin !== location.origin || !/\/(e|w)\/[^/]+\/$/.test(u.pathname)) return;
+    if (u.pathname === location.pathname) return;   // a jump within this page (a \u00b6, a footnote, a riddle's clue) stays here
     e.preventDefault(); location.href = u.pathname + 'index.md' + u.hash;
   });
 
@@ -212,9 +223,28 @@
   var pil = null;
   document.addEventListener('mouseover', function (e) {
     var para = e.target.closest && e.target.closest('article.post p[id^="p"]'); if (!para || (pil && pil.parentNode === para)) return;
-    pil = pil || Object.assign(document.createElement('a'), { className: 'sx-pil', textContent: '\u00b6', title: 'This paragraph\u2019s own address: click to keep it in the address bar, to cite or come back to' });
-    pil.href = '#' + para.id; para.appendChild(pil);
+    if (!pil) {
+      pil = document.createElement('span'); pil.className = 'sx-pils';
+      pil.innerHTML = '<a class="sx-pil" title="This paragraph\u2019s own address: click to keep it in the address bar, to cite or come back to">\u00b6</a>'
+        + '<button type="button" class="sx-copy" title="Copy passage: its link, a few exact words (or what you have selected here) and the date it last changed, to give another reader">copy</button>';
+      pil.querySelector('.sx-copy').addEventListener('click', function (ev) { ev.preventDefault(); copyPassage(pil.parentNode, ev.currentTarget); });
+    }
+    pil.querySelector('.sx-pil').href = '#' + para.id; para.appendChild(pil);
   });
+
+  // ---- Copy passage: link, exact words and last change, ready to hand to another reader ----
+  function copyPassage(para, button) {
+    if (!para) return;
+    var sel = getSelection && String(getSelection()).trim(), own = para.cloneNode(true);
+    own.querySelectorAll('.sx-pils, sup.footnote-ref').forEach(function (n) { n.remove(); });
+    var words = (sel && para.contains(getSelection().anchorNode) ? sel : own.textContent).replace(/\s+/g, ' ').trim().split(' ');
+    var quote = words.slice(0, sel ? 40 : 14).join(' ') + (words.length > (sel ? 40 : 14) ? '\u2026' : '');
+    var changed = (document.querySelector('meta[name="last-modified"]') || {}).content;
+    var title = (document.querySelector('.head h1') || {}).textContent || document.title;
+    var text = '\u201c' + quote + '\u201d \u2014 ' + title.trim() + ', ' + location.origin + location.pathname + '#' + para.id + (changed ? ' (last changed ' + changed + ')' : '');
+    var done = function () { button.textContent = 'copied'; cue('chime'); setTimeout(function () { button.textContent = 'copy'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { prompt('Copy this passage:', text); });
+  }
 
   // ---- WebMCP: tools a browsing agent can call directly (document.modelContext) ----
   function webmcp() {

@@ -30,6 +30,8 @@ This seems to run afoul of a range of ethical, ICANN, ISOC, and non-profit guide
 
 For more backstory, read on…  
 
+<!--more-->
+
 ## A brief history of  .org
 
 *Details via the [Namecheap complaint](https://www.icann.org/en/system/files/files/reconsideration-19-2-namecheap-requestor-rebuttal-board-proposed-determination-18nov19-en.pdf) to ICANN, [Kieren McCarthy](https://www.theregister.co.uk/2019/11/20/org_registry_sale_shambles/)‘s excellent series of articles at [The Register](https://www.theregister.co.uk/2019/11/26/org_selloff_internet/), the [EFF](https://www.eff.org/document/coalition-letter-sale-public-interest-registry) + [ICA](https://domainnamewire.com/wp-content/ICA-Letter-to-ICANN-Board-of-Directors-November-15-2019.pdf) letters, [Jacob Malthouse](https://medium.com/@jacobmalthouse/whos-going-to-run-org-in-a-word-the-gop-8809ef6f9679), the [ICANN](https://icannwiki.org/) and [original](https://en.wikipedia.org/wiki/ICANN) wikis.*  

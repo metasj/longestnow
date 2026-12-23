@@ -56,7 +56,12 @@
   // Pair each markdown section with the article's nodes, walking the children once and starting a new
   // section at each heading. False if the headings do not line up.
   function group(parts) {
-    var kids = Array.prototype.slice.call(article.children).filter(function (n) { return !n.classList.contains('sg-bar'); });
+    var kids = [];
+    Array.prototype.forEach.call(article.children, function (n) {
+      if (n.classList.contains('sg-bar')) return;
+      if (!n.classList.contains('read-on')) { kids.push(n); return; }
+      Array.prototype.forEach.call(n.children, function (c) { if (c.tagName !== 'SUMMARY') kids.push(c); }); // sections go on inside a fold
+    });
     var heads = kids.filter(function (n) { return /^H[1-6]$/.test(n.tagName); });
     if (heads.length !== parts.length - 1) return false;
     for (var i = 0; i < heads.length; i++) {
@@ -123,7 +128,7 @@
   main.addEventListener('dblclick', function (e) {
     if (!on || e.target.closest('.sg-editor, a, button, input, textarea')) return;
     var n = e.target;
-    while (n && n.parentNode !== article) n = n.parentNode;
+    while (n && n !== article && !n.sgSection) n = n.parentNode;
     if (n && n.sgSection) { var s = getSelection(); if (s) s.removeAllRanges(); open(n.sgSection); }
   });
 
@@ -136,7 +141,8 @@
     var line = el('p', { 'class': 'sg-line' });
     var why = el('input', { name: 'summary', maxlength: '300', placeholder: 'What changed, and why (optional)' });
     var who = el('input', { name: 'author', maxlength: '60', autocomplete: 'name', placeholder: 'Your name' });
-    try { who.value = sessionStorage.getItem('tln-name') || ''; } catch (err) {}
+    var nym = admin ? null : window.tlnNym;
+    if (nym) nym.field(who);
     var hp = el('label', { 'class': 'hp', 'aria-hidden': 'true' }, 'Leave this empty ');
     var website = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' });
     hp.appendChild(website);
@@ -173,18 +179,18 @@
     box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
     box.addEventListener('submit', function (e) {
       e.preventDefault();
-      var author = who.value.trim(), next = trimEnd(text.value.replace(/\r\n/g, '\n'));
+      var typed = who.value.trim(), author = nym ? nym.sign(typed) : typed, next = trimEnd(text.value.replace(/\r\n/g, '\n'));
       if (!author) { result.textContent = 'A name is needed.'; who.focus(); return; }
       if (next === base) { result.textContent = 'Nothing has changed yet.'; return; }
-      try { sessionStorage.setItem('tln-name', author); } catch (err) {}
       send.disabled = true; result.textContent = 'Sending…';
       sendSuggestion({
         post: article.dataset.id, page: location.pathname, source: article.dataset.source, section: p.index, heading: p.heading,
         base: base, body: next, summary: why.value.trim(), author: author, website: website.value, pass: pz.pass(),
       }).then(function () {
         close();
-        var note = el('p', { 'class': 'sg-sent' }, admin ? 'Queued: apply it from the Trowel desk with the rest.' : 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
+        var note = el('div', { 'class': 'sg-sent' }, admin ? 'Queued: apply it from the Trowel desk with the rest.' : 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
         p.nodes[0].parentNode.insertBefore(note, p.nodes[p.nodes.length - 1].nextSibling);
+        if (nym) nym.did(typed, note);
       }, function (err) {
         result.textContent = 'Not sent: ' + err.message + '.';
         pz.fresh();

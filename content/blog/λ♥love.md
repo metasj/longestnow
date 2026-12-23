@@ -22,7 +22,9 @@ I’m almost back from 2010… here one more from the road, to make you smile or
 > your features all attract me  
 > we’re such a perfect match, please agree with me  
 > i need to be with you*
-> 
+
+<!--more-->
+
 > *
 > 
 > well i don’t know how to say exactly how i feel about you  

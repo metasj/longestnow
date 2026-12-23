@@ -31,6 +31,8 @@ Here is the head of ISOC, convincing himself and others that a well-meaning priv
 
 This is not so.  Renewal rates are quite price-inelastic (it costs > 100x the annual registration cost to change one’s domain on all sites and materials, and breaks existing links).  Incentivizing people to hurry up and register for 10 years at once would produce a surge of revenue, not a decline.  New domains can have prices raised with no warning, which would simply raise new domain rates for TLDs across the industry: likely bringing in more revenue as well as support from other registries (.org / .net /.com are among the few TLDs that can unilaterally affect industry rates)
 
+<!--more-->
+
 It is *conceivable* that Sullivan believes it to be true, but there is no reason to think so. These dynamics are well modeled and historical examples are common.  So the prospect of outsized margins also clearly inspires falseness and disingenuous engagement, leading to tremendous wasted time all around, in the hopes of 1 time out of 10 getting an unparalleled payout
 
 ## 3\. Past parallels

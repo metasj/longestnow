@@ -7,3 +7,4 @@ Back to [state](../state.md).
 - Folds: aliases like `Old title#Section` redirect to a section.
 - Reader Glossary at `/w/glossary/` (id 9013); keep in step with `docs/glossary.md`.
 - Sensorium has a sidebar link (T-05 done); prune the sidebar when it gets unwieldy. Done T-31: Find and Comments share one right-edge rail as a thumb index. Marginalia (margin notes) now set everywhere markdown is set.
+- Site updates use the relaunch clock: 2026-12-21 is Day 0, 2026-12-22 Day 1; the 18 to 20 Dec entries are testing. Say "Day N" with the date in new entries.

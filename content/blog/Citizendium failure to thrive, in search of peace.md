@@ -17,6 +17,8 @@ I still hope for a proliferation of cousin projects, all competing to find the b
 
 The questions that inspire Citizendium remain:  How can we expand collaborative production of educational works to topics that require rare expertise in a field?  How can we verify new works as quickly as they are produced, and how much does this speed depend on the commonality of the knowledge involved?    
 
+<!--more-->
+
 Verification processes are time-consuming, as the slow but steady output of Nupedia, CZ, and even [Veropedia](http://en.wikipedia.org/wiki/Veropedia) show. Since 2006, CZ has produced roughly 150 verified articles (almost triple Nupedia’s output and, well, 150 more than [Wikipedia’s own](http://en.wikipedia.org/wiki/Wikipedia:Verified_articles)). The [featured article](http://en.wikipedia.org/wiki/Wikipedia:Featured_article_review) and [peer review](http://en.wikipedia.org/wiki/Wikipedia:Peer_review) processes on various language Wikipedias are likewise nororiously slow.
 
 CZ and others try to accomplish this by raising the bar for personal credentials of contributors, and increasing the personal responsibility of a group of meta-editors for the quality of work in a topic.   Some common dilemmas:

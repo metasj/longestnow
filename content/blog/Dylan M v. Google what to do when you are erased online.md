@@ -21,6 +21,8 @@ Naturally, Dylan wanted to know why he was banned.  (Even more naturally, he wa
 
 Since the US Post Office has given up on providing digital mail and addresses for people, we have all lost most of the civil rights that used to apply to our mailing address — the right to maintain an address over time, the right to a system of mail delivery that could not be spied on by other citizens…
 
+<!--more-->
+
 The implicit right to a mail system which will try its best to get anything addressed to you into your hands, including holding on to it for you for a time when you are no longer reachable at your previous address.  The same thing has happened in most countries around the world.
 
 We assume a lot of these rights — they are important in a communicative society.  “*Neither snow, nor rain, nor heat, nor gloom of night*” dates back to [Herodotus](http://en.wikiquote.org/wiki/Herodotus), describing couriers in his Histories.   However, while we have grown ever more reliant on communication as part of everyday life, we have also grown careless in who we let oversee communication channels.  The world has never lived through a major email-provider disappearing, or killing off most of its users; but we can imagine what that would be like, by observing the sometimes capricious application of blacklists and account banning.

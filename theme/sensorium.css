@@ -34,13 +34,18 @@
 @keyframes sx-breathe { 50% { opacity: 0.45; } }
 
 /* ---- Context line: in every page for screen readers and agents; shown to sighted readers who ask ---- */
-.sx-context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
-:root[data-sx-context='show'] .sx-context { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
-  font-size: 0.74rem; line-height: 1.35; color: var(--quiet); margin: 0 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px dotted var(--rule); }
+.sx-context { text-align: center; font-size: 0.74rem; line-height: 1.35; color: var(--quiet); margin: 0 0 0.4rem; }
+.sx-trail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root[data-sx-context='show'] .sx-trail { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+#sidebar .proto .sc { font-variant-caps: small-caps; letter-spacing: 0.08em; font-style: normal; }
+.tags .edit-link { font-variant-caps: small-caps; letter-spacing: 0.05em; }
+.tag-columns ul { columns: 2; column-gap: 2rem; } .tag-columns li { break-inside: avoid; }
 .sx-context a { text-decoration-style: dotted; }
 
 /* ---- Contents up top, Pilcrows, Long descriptions ---- */
 .toc-top { margin: 0.1rem 0 0.2rem; font-size: 0.8rem; line-height: 1.4; } .toc-top a { text-decoration: none; } .toc-top a:hover { text-decoration: underline; }
+.sx-pils { white-space: nowrap; }
+.sx-copy { margin-left: 0.25em; padding: 0 0.3em; font: inherit; font-size: 0.7em; font-variant-caps: all-small-caps; letter-spacing: 0.05em; color: var(--quiet); background: none; border: 1px solid var(--rule); cursor: pointer; opacity: 0.7; } .sx-copy:hover { opacity: 1; color: var(--ink); }
 .sx-pil { margin-left: 0.3em; font-size: 0.8em; color: var(--quiet); text-decoration: none; opacity: 0.6; } .sx-pil:hover { opacity: 1; color: var(--ink); }
 .sx-alt { display: block; margin: 0.15rem 0 0.5rem; font-size: 0.8rem; line-height: 1.4; color: var(--quiet); font-style: italic; }
 :target { scroll-margin-top: 1rem; } article.post p:target { background: var(--wash); }
@@ -61,3 +66,7 @@
   min-width: 12rem; max-width: 22rem; padding: 0.25rem 0.5rem; white-space: normal; text-align: left; font-size: 0.78rem; line-height: 1.35; font-style: normal;
   color: var(--ink); background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
 .hovertext { margin-right: 0.9em; }
+
+.twin-link { font-family: var(--mono); font-size: 0.9em; }
+
+.sx-dot { margin: 0 0.6em; }

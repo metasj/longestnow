@@ -3,7 +3,7 @@ id: 2451
 title: "Metadata (classifications, fauxonomies, etc)"
 slug: "metadata-classifications-fauxonomies-etc"
 date: "2005-03-16"
-tags: ["metrics", "fauxonomy", "etech", "joho"]
+tags: ["metrics", "fauxonomy", "Blogroll", "people"]
 author: "sj"
 wp_path: "/2005/03/16/metadata-classifications-fauxonomies-etc/"
 source: "https://archive.blogs.harvard.edu/sj/2005/03/16/metadata-classifications-fauxonomies-etc/"

@@ -14,6 +14,8 @@ source: "https://archive.blogs.harvard.edu/sj/2018/03/25/in-eternal-rhyme-as-cyb
 -   The poems of *Trurl’s Electronic Bard*, with their exquisite compact wordplay.
 -   <sup><strong><em>(to come!)&nbsp;</em></strong></sup> The story *How the World Was Saved* <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif">&nbsp;— where everything beginning with a single letter is destroyed.&nbsp;</span> <span class="comment-copy" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif">Douglas Hofstadter’s paean to translation,&nbsp;<i>Le Ton Beau de Marot</i>, touches on the challenges with translating this story.</span>  
 
+<!--more-->
+
 ## <span style="color: #33cccc">English</span>
 
 Phlogisticosh. Rhomothriglyph. Floof.

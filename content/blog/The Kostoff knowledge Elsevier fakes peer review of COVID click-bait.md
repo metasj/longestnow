@@ -29,6 +29,8 @@ I want to come back to this, and discuss ways to remedy this, and some current s
 
 The very openness of this data has led to it being widely cited in anti-vax propaganda, misinterpreting VAERS as a catalog of known harms and side-effects. <sup>(“<em><a href="https://www.mcgill.ca/oss/article/covid-19-critical-thinking-health/dont-fall-vaers-scare-tactic">Don’t Fall for VAERS scares</a></em>“)<br></sup>
 
+<!--more-->
+
 -   **1a**: The article mentions that VAERS data is not causal; but then after a brief hand-waving assumes it *is* causal in the calculations. VAERS reports are not causal: most reported events have no connection to getting vaccinated (*this mistake* *inflates their risk calculation by a factor of ~1000*)
 -   **1b**: A 2010 working paper suggested that 1% of all adverse events, and perhaps 3-40% of serious adverse events, temporally following a vaccination, are reported to VAERS. The article cites this to suggest that 1% of causal deaths are reported, although detailed studies show that most potentially-causal deaths are reported. (*this mistake multiplies their calculated risk by a factor of 100*)
 -   **1c**: VAERS reports of all kinds fall off quickly in the days after a vaccine is administered. However the article assumes reporting rates are constant over time, leading to a large undercounting of the base rate of non-causal events, and an overcounting of events in the first week as causal. (*this mistake is used to justify the inflations above*)

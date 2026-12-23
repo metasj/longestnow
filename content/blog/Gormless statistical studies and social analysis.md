@@ -20,6 +20,8 @@ Here is [the original paper](http://vhil.stanford.edu/pubs/2008/yee-proteus-impl
 
 This sort of practice seems commonplace; I do not mean to single out the authors, who for all I know are models of methodology in their subfield.  Doing a study as an excuse to posit a personal opinion can effectively produce centuries of dialectic without furthering our understanding of fundamentals one whit; which may be valuable in its own right and enough for **[certain people](http://nymag.com/arts/books/reviews/39578/)**.  But it is not good for exploring of the boundaries of what is possible, or for discovering deeper truths, and it sure doesn’t satisfy me.  
 
+<!--more-->
+
 Specific failures of this and similar studies, to my lay eyes:
 
 -   Use of citations to back up common sense statements at the beginning… and no citations to back up more dubious claims at the end.  This implies a lack of prioritization of what needs measurement.  It also lends an aura of inevitability to the use of research to validate any statement.   “<span style="font-family: Times New Roman">Research in communication and social psychology has shown that people automatically mimic each other’s speech patterns and posture”</span>

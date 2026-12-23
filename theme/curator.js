@@ -101,18 +101,59 @@
     return total;
   }
 
+  // Words in quotes ("how now", or curly quotes) must appear just so, as one run of text; the rest of the
+  // query is searched word by word as before. The full text is already in the browser, so this costs no index.
+  function quoted(query) {
+    var phrases = [], rest = String(query).replace(/["\u201c\u201d\u201e]([^"\u201c\u201d\u201e]+)["\u201c\u201d\u201e]?/g, function (m, p) {
+      p = norm(p).replace(/\s+/g, ' ').trim();
+      if (p) phrases.push(p);
+      return ' ';
+    });
+    return { phrases: phrases, rest: rest };
+  }
+  var PHRASE_WEIGHT = { nt: 24, na: 14, ng: 10, nx: 8, nb: 4 };
+  function phraseScore(e, phrases, where) {
+    var total = 0;
+    for (var i = 0; i < phrases.length; i++) {
+      var best = 0, field = null;
+      for (var f in PHRASE_WEIGHT) {
+        var hay = e[f];
+        if (!hay) continue;
+        var at = hay.indexOf(phrases[i]);
+        if (at < 0) continue;
+        var s = PHRASE_WEIGHT[f];
+        if (f === 'nb') { var n = 0; while (at >= 0 && n < 5) { n++; at = hay.indexOf(phrases[i], at + 1); } s += n - 1; }   // a little more for saying it often
+        if (s > best) { best = s; field = f.slice(1); }
+      }
+      if (!best) return 0;                           // every quoted phrase must be found
+      total += best;
+      where[field] = true;
+    }
+    return total;
+  }
+
   function find(query, limit) {
-    var terms = words(query);
-    if (!terms.length || !catalogue) return [];
-    var phrase = norm(query).replace(/\s+/g, ' ').trim();
+    var q = quoted(query);
+    var terms = words(q.rest);
+    if ((!terms.length && !q.phrases.length) || !catalogue) return { terms: [], items: [], total: 0 };
+    var phrase = q.phrases.length ? '' : norm(query).replace(/\s+/g, ' ').trim();
     var found = [];
     for (var i = 0; i < catalogue.length; i++) {
-      if (catalogue[i].k === 'item') continue;      // things to get are routed separately (see errands)
-      var s = score(catalogue[i], terms, phrase);
-      if (s) found.push({ e: catalogue[i], s: s, where: catalogue[i]._where });
+      var e = catalogue[i];
+      if (e.k === 'item') continue;                 // things to get are routed separately (see errands)
+      var where = {}, s = 0;
+      if (q.phrases.length) { s = phraseScore(e, q.phrases, where); if (!s) continue; s += KIND_BONUS[e.k] || 0; }
+      if (terms.length) {
+        var t = score(e, terms, phrase);
+        if (!t) continue;
+        s += t;
+        for (var w in e._where) where[w] = true;
+      }
+      found.push({ e: e, s: s, where: where });
     }
     found.sort(function (a, b) { return b.s - a.s || (b.e.d || '').localeCompare(a.e.d || ''); });
-    return { terms: terms, items: found.slice(0, limit || 40), total: found.length };
+    // Phrases are marked whole, and first, so that a snippet opens on them.
+    return { terms: q.phrases.concat(terms), phrases: q.phrases, items: found.slice(0, limit || 40), total: found.length };
   }
 
   // Text with the searched words marked, built from nodes so that nothing from the catalogue is read as markup.
@@ -357,7 +398,9 @@
   // Rows above the results, and a line for the status; nothing when the query is a plain search.
   function concierge(q, found) {
     var lower = norm(q), terms = content(q);
-    var wanting = WANT.test(lower) || terms.some(function (w) { return GOODS[w]; }), asking = QUESTION.test(lower);
+    var wanting = WANT.test(lower) || terms.some(function (w) { return GOODS[w]; });
+    // A question ends in ? or opens with a question word and runs to three words or more ("how now" is a search).
+    var asking = /\?\s*$/.test(lower) || (QUESTION.test(lower) && words(lower).length >= 3);
     var items = terms.length ? errands(terms, wanting) : [];
     var said = '';
     if (items.length) {
@@ -408,6 +451,8 @@
     list.forEach(function (c) { results.appendChild(row({ k: 'action', t: c.t, x: c.x, meta: '', act: c.go }, terms, { t: true })); });
   }
 
+  var PAGE = 40, shown = PAGE, lastQuery = null;
+
   function render() {
     if (!panel) return;
     var q = input.value.trim();
@@ -416,21 +461,34 @@
     if (!catalogue) return;
     if (!q) { welcome(); return; }
     if (q.charAt(0) === '>') { commands(q.slice(1).trim()); select(0, false); return; }
-    var found = find(q, 40);
+    if (q !== lastQuery) { shown = PAGE; lastQuery = q; }
+    var found = find(q, shown);
     var said = concierge(q, found);
     if (!found.items.length) {
-      status.textContent = said ? said : textLoaded ? 'Nothing found for \u201c' + q + '\u201d.' : 'Nothing in the titles yet; still reading the full text\u2026';
+      var exact = quoted(q).phrases;
+      status.textContent = said ? said : !textLoaded ? 'Nothing in the titles yet; still reading the full text\u2026'
+        : exact.length ? 'No page has the exact words \u201c' + exact.join('\u201d and \u201c') + '\u201d.' : 'Nothing found for \u201c' + q + '\u201d.';
       if (!said) results.appendChild(row(askRow('Ask SJ about \u201c' + q + '\u201d', 'Nothing here answers that yet. Send it as a note, and it may become a page.', q), [], null));
       select(0, false);
       return;
     }
-    status.textContent = said || (found.total + (found.total === 1 ? ' match' : ' matches') + (found.total > found.items.length ? ', the best ' + found.items.length + ' shown' : '') + (textLoaded ? '' : ' (titles only so far)'));
+    status.textContent = said || (found.total + (found.total === 1 ? ' match' : ' matches') + (found.phrases.length ? ' for the exact words in quotes' : '') + (found.total > found.items.length ? ', the best ' + found.items.length + ' shown' : '') + (textLoaded ? '' : ' (titles only so far)'));
+    var first = -1;
     found.items.forEach(function (f, i) {
       if (i === 0) results.appendChild(heading(said ? 'On the site' : 'Best match'));
       else if (i === 1 && !said) results.appendChild(heading('More'));
+      else if (i > 1 && i % PAGE === 0) results.appendChild(heading('Results ' + (i + 1) + '\u2013' + Math.min(i + PAGE, found.total)));
+      if (i === shown - PAGE) first = rows.length;
       results.appendChild(row(f.e, found.terms, f.where));
     });
-    select(0, false);
+    // The next page, on request: Enter on this row, a click, or Page Down at the end of the list.
+    if (found.total > found.items.length) {
+      var next = Math.min(PAGE, found.total - found.items.length);
+      results.appendChild(row({ k: 'action', t: 'Show the next ' + next, x: 'Results ' + (found.items.length + 1) + '\u2013' + (found.items.length + next) + ' of ' + found.total, meta: '',
+        act: function () { shown += PAGE; render(); } }, [], null));
+    }
+    var keepAt = shown > PAGE && first >= 0 ? first : 0;
+    select(keepAt, keepAt > 0);
   }
 
   // With nothing typed: where you have been, what is here, what is new.
@@ -465,7 +523,9 @@
   }
 
   function onKey(e) {
-    if (e.key === 'ArrowDown' || (e.ctrlKey && e.key === 'n')) { e.preventDefault(); select(active + 1); }
+    if (e.key === 'PageDown') { e.preventDefault(); select(Math.min(rows.length - 1, active + 10)); }
+    else if (e.key === 'PageUp') { e.preventDefault(); select(Math.max(0, active - 10)); }
+    else if (e.key === 'ArrowDown' || (e.ctrlKey && e.key === 'n')) { e.preventDefault(); select(active + 1); }
     else if (e.key === 'ArrowUp' || (e.ctrlKey && e.key === 'p')) { e.preventDefault(); select(active - 1); }
     else if (e.key === 'Enter') {
       e.preventDefault();

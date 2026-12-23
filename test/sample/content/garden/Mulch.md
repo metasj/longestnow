@@ -10,7 +10,7 @@ The old blog went about under the words "Mulching the present to feed the future
 
 Taken as a rule of design, the phrase suggests that old pages should be left lying where they fell, legible and still linked, and allowed to break down slowly into newer ones. [[Hello again]] points here, and [[Editing together]] explains who may come and turn the heap.
 
-## In the author's words {human}
+## In the author's words {manual}
 
 This section is marked as kept by hand. A language model tending the garden may rework the rest of the page as it sees fit, and must leave these lines exactly as it found them.
 

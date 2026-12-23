@@ -24,6 +24,8 @@ Since then:
 
 Some 3000 people signed the open letter; another ~~4500~~ 6000 signed a letter in support of Stallman. That split is likely to last, and to define the Foundation as it hires new leadership and looks for new Trustees.
 
+<!--more-->
+
 Why was there such a strong response?
 
 1.  No warning or notice; no public discussion of expanding the board; no discussion with staff.

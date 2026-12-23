@@ -1,7 +1,6 @@
 // Feedback: "Feedback welcome!" in the sidebar opens a small box over the page. A reader writes a line
 // and sends it without leaving. The note goes to the Tally Worker on the live site, or to the local
-// service, with the page's address, the time, and the name the reader gave when commenting in this
-// browsing session, if they did. See lib/feedback.js and docs/glossary.md, "Feedback".
+// service, with the page's address, the time, and the reader's nym (theme/nym.js). See lib/feedback.js and docs/glossary.md, "Feedback".
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -12,7 +11,8 @@
   var endpoint = root.dataset.tally
     ? new URL('feedback', new URL(root.dataset.tally))
     : new URL('api/feedback', new URL(root.dataset.service || '.', SITE));
-  var name = function () { try { return sessionStorage.getItem('tln-name') || ''; } catch (e) { return ''; } };
+  var nym = window.tlnNym;
+  var name = function () { return nym ? nym.sign('') : ''; };
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -36,6 +36,8 @@
 
   opener.addEventListener('click', function (e) {
     e.preventDefault();
+    var offered = dialog.querySelector('.nym-invite');
+    if (offered) offered.remove();
     status.textContent = name() ? 'from ' + name() : '';
     send.disabled = false;
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
@@ -55,6 +57,7 @@
     }).then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || 'not accepted'); }); })
       .then(function () {
         text.value = ''; status.textContent = 'Thank you!';
+        if (nym && nym.did('', dialog)) return;   // an invitation to keep a name: leave the box open for it
         setTimeout(function () { if (dialog.open) cancel.click(); }, 1200);
       }, function (err) { send.disabled = false; status.textContent = 'Not sent: ' + err.message + '.'; });
   });

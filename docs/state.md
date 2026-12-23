@@ -2,9 +2,11 @@
 
 The one page to open first. It says where things stand, holds the **one open-tasks checklist** that every thread shares, and tells SJK how to work with many small threads without losing the thread. For the code itself (where to look, function and test catalog) see [code-state.md](code-state.md). Sections that grow past a screen or two move out to `docs/state/<name>.md` and leave a three-line summary and a link behind.
 
-Last touched: 2026-12-21 (consolidated). Keep this line honest; change it with every edit.
+Last touched: 2026-12-23 (T-45 to T-47 and T-50 done; T-52 and T-53 done). Keep this line honest; change it with every edit.
 
 ## Where we are
+
+Relaunch clock: 2026-12-21 was Day 0; the days before (18 to 20 Dec) were testing. Today is Day 2 (2026-12-23); Day 1 items are T-36 to T-44 below.
 
 longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything built on 19 to 21 Dec is committed on `main` (HEAD ff649e4 as of this writing); the tree was clean when checked. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
 
@@ -31,7 +33,7 @@ longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Act
 | Code map | Architecture, function and test catalog, where to look first | [code-state](code-state.md) |
 | Puzzles and Almanac | Word and visual puzzles, logo colours | [puzzles-almanac](state/puzzles-almanac.md) |
 
-Rules that hold everywhere: name every feature and list it in `docs/glossary.md`; be Snug (sparing white space, no one-item lines); asides go in a hover, or in prose a margin note (Marginalia); raw archive and secrets never enter the public repo; `AGENTS.md` governs what agents may edit.
+Rules that hold everywhere: in marks and manuals say manual and agentic (or automated), never "human" and "non-human", and leave the word alone in existing posts and writings (SJ, 2026-12-23; `AGENTS.md`, How to write here); name every feature and list it in `docs/glossary.md`; be Snug (sparing white space, no one-item lines); asides go in a hover, or in prose a margin note (Marginalia); raw archive and secrets never enter the public repo; `AGENTS.md` governs what agents may edit.
 
 **Weekly cruft review** (SJK, 2026-12-21): once a week, a thread weighs every page type (bytes sent, requests, scripts that block the first paint, CSS and JS that most pages never use) and refactors toward the lightest site that still meets the main design rules: Snug, settings applied before first paint, features loaded only where used, reusable parts shared rather than copied. It lists what it cut and what it kept and why, and adds a line under **Done**. Good for a mid-sized model with this file and `code-state.md` as its brief, asking for patches against named files with tests.
 
@@ -55,9 +57,23 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-32 C · Proposal: flatten project folders (awaiting SJ's go in the OVPC thread; do not start before then) · M · SJK decides
 - [ ] T-33 A · Tests for the untested: `lib/barn.js`, `lib/updates.js`, `lib/anchors.js`, `bin/tln.js` commands · S · thread (Sonnet)
 - [ ] T-34 A · Weekly cruft review: page weight, load order, unused CSS/JS, shared parts (first one: compare page sizes before and after the 2026-12-21 Sensorium loading change) · S · thread, weekly
+- [ ] T-37 G · Bug: in Markdown-first mode, a riddle's ¶2 link opens `index.md#p2` with no paragraph marker or riddle; with Markdown first off it finds the passage and keeps the riddle. Want: jumps within a page stay on that page, and each paragraph in the Markdown twins gets a linked ¶ beside it. Repro: https://longestnow.org/e/inviting-readers-to-mercilessly-edit-wikipedia/ · M · thread (Sonnet) · Day 1 (SJK 2026-12-22)
+- [ ] T-38 G · Copy passage: a button giving another reader the link, a few exact words and the last change date · S · thread · Day 1 (SJK 2026-12-22)
+- [ ] T-40 H · Search: page to the next 40 results after the first 40 · S · thread · Day 1 (SJK 2026-12-22)
+- [ ] T-41 H · Search: cheap static support for quoted phrases ("how now" matches pages containing that exact substring, not both words anywhere); likely a phrase index or a second pass over `out/search-text.json` · M · thread (Opus to propose first) · Day 1 (SJK 2026-12-22)
+- [ ] T-42 G · Sound: add an audio instance of the 19-beat concept to descriptions such as `/w/rolling-soughameter/#p2`, as `/exp/sound/score.md` describes sound in words; reverse direction, sound for the words · M · thread · Day 1 (SJK 2026-12-22)
+- [ ] T-43 F · Markdown headers carry the LLM edit permission (`llm: open` or `closed`) the way the HTML pages say it, so readers of either format can respect it; check `AGENTS.md` and the twin writer · S · thread (Haiku or Sonnet) · Day 1 (SJK 2026-12-22)
+- [ ] T-44 G · A tiny visible link from each HTML page to its `.md` twin, in one standard place · S · thread · Day 1 (SJK 2026-12-22)
 
 ### Done
 
+- [x] T-51 E 2026-12-23 (Day 2) · Nyms: every visit is dealt a pattern-and-creature name that signs comments, suggestions and feedback, with a tally to ten that a chosen name carries on (`theme/nym.js`, `bin/nym-words.js`). Uncommitted; needs no Worker deploy.
+- [x] T-50 I 2026-12-23 (Day 2) · The hand-kept mark is `{manual}` (was `{human}`): `lib/core.js`, `lib/ops.js` (`manualSections`), twins, Trowel hint, `AGENTS.md`, README and the wiki manuals. The old mark no longer closes a section, and a test in `test/core.test.js` fails if a heading still carries it. Uncommitted.
+- [x] T-45 G 2026-12-22 (Day 1) · Sidebar links wrap on a phone (`#sidebar ul` in `theme/style.css`), so pages keep to the window. Uncommitted.
+- [x] T-47 G 2026-12-22 (Day 1) · Wander together: a first pass was built and tried, then set aside by SJ the same evening as too complicated. Never committed or deployed; parked in `tln-original/_transfer/wander-together/` (`git apply wander-together.patch` in tln brings it back). T-48 (its Worker redeploy) and T-49 (a daily draw) went with it.
+- [x] T-46 G 2026-12-22 (Day 1) · Puzzle table at `/puzzles/`: the Longest Meow embedded, its logo in the sidebar (Cat flap); on the big board since the same evening. Uncommitted.
+- [x] T-39 G 2026-12-23 · Read on: posts fold at `<!--more-->`; 55 old WordPress cuts restored; Communication and Memory (`/w/c-and-m/`) gathered into `/e/communicating-through-a-sieve/`, ¶ links carried along by redirects. Uncommitted.
+- [x] T-36 G 2026-12-22 (Day 1) · Sized images: `{size=medium}`, `40%` or `320` on any picture (`lib/images.js`), the column cap, and the page `/w/ln-markdown/` with the other dialects compared. Twins now leave code spans as written. Uncommitted. SJ chose: `size` stays, and Pandoc's `{width=50%}` works too.
 - [x] T-00 2026-12-20 This file and the checklist exist.
 - [x] T-01 2026-12-21 A · The 19 to 20 Dec batch is committed and pushed (HEAD ff649e4; deploy fixed by T-26).
 - [x] T-05 G · Sensorium is in the sidebar (`lib/render.js`, line near 140); prune later, as SJK said.
@@ -76,6 +92,8 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [x] T-31 G 2026-12-21 · Thumb-index sidebar: Find and Comments share one rail on the right edge, tabs alike and overlapping (SJK confirmed).
 - [x] T-29 F 2026-12-21 · Quill: admin in-place edits on any page, queued, one Apply commits the batch.
 - [x] T-35 G 2026-12-21 · Year lines under each archive year (`content/years.json`), Quiet years 2025 and 2024 with their GIFs, and three more patterns (roots, cracks, stars) with papers of their own (peat, clay, dusk). Uncommitted.
+- [x] T-52 C 2026-12-23 · Projects: subtitle "Art, engineering, and concepts"; Longest Now dashboard merged into the Long Now dashboard (Memory of Mankind, Onkalo, Arctic World Archive, Internet Archive added; `longestnow` left as a draft); Bongard, Last Chance, bagel slicer, Long Now first; bagel page written with the Ou shell pictures; thumbnails for every project (`thumb.svg` drawn, `.pthumb` class so the thumb-index rail no longer squeezes them). Uncommitted.
+- [x] T-53 C 2026-12-23 · Projects: `content/projects/longestnow` removed by SJK; the Long Now thumbnail is now a local `thumb.jpg` (the Clock face, from SJ).
 
 ## How SJK works with many small threads
 
@@ -104,6 +122,8 @@ Why it fails: no file names, so the thread lists and reads the whole tree (1,300
 If the files are not known, ask first for a *locating* pass with a fixed output: "Find which files render the word puzzle; reply with paths and line numbers only, no edits." That costs a few greps, not a tree.
 
 ## Conventions for this file
+
+- **Day numbering (SJK, 2026-12-22):** 2026-12-21 is **Day 0 of the relaunch**; 2026-12-22 is Day 1, and so on. Earlier days (2026-12-18 to 12-20) were testing. Use "Day N" in logs, notes and Site updates, with the date beside it the first time.
 
 - Keep it under about 250 lines. If a section passes ~40 lines, move it to `docs/state/<name>.md`, leave a three-line summary, and add the link to the table above.
 - New subproject files start with: what it is, where its files are, what is applied vs. uncommitted, what is next (task numbers), and links to its spec and glossary entries.

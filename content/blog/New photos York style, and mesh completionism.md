@@ -36,6 +36,8 @@ One can often have a clear definition of a mesh without having words for some of
 
 (More after the jump…)
 
+<!--more-->
+
 One way to complete a mesh is to identify characteristic concepts that are familiar, then to look for the nearest familiar concepts for each remaining node and to try to imagine something combining their qualities / falling in-between them.   Sometimes new words and imagery need to be defined for concepts that can be conceived but do not have their own common phrase.  Other times, there may be theoretical concepts that ‘exist’ in the synthetic context of a given mesh, but do not match anything that seems real or that one can conceive \[at the moment\].   Identifying and clarifying these concepts can expand ones capacity to differentiate and perceive the surrounding cluster of ideas; can point to a poor choice of facets; and can point to gaps in the language used itself.   To the extent that developing words and phrases for important topics is the fundamental unit of language-building,  creating and completing meshes to describe sets of concepts offers a step towards describing anything truly new.
 
 The practice of picking out facets that seem meaningful in a situation and viewing the situation in terms of them, can be seen as considering a variety of perspectives.   Generalizing from a particular situation and perspective to a related mesh offers a way to characterize different perspectives — even a way to measure their applicability or flexibility in the context of that situation.

@@ -21,6 +21,8 @@ Most disappointing to me is the way this announcement was released: buried in a 
 
 I hope that this obfuscation was an unintentional oversight.  There have been 170 irate replies to that post so far, almost all about the Translate API cancellation.  But it has been three days already without any significant update from Feldman or any mention of the change on the [Google Translate blog](http://googletranslate.blogspot.com/).  Google’s response to a ZDNet inquiry was that they have no further information to provide on why they made this decision.
 
+<!--more-->
+
 I am honestly unsure why they are doing this.  Google used to have guaranteed relevance to many undiscovered future innovations in translation, thanks to their excellent API work and their monopoly on reuse today.  They had a few years’ lead time on Microsoft (for instance), they could see how almost everyone in the world was using their translation tools.  Now they are giving up that guarantee and goodwill, but for what?
 
 What was the extensive abuse?  Spammers and copycats?  What constitutes a substantial economic burden?  I can think of no abuse that could not be effectively stopped by throttling or charging for the service.  Many of the current users asked to be able to pay for their API access, but have received no response.

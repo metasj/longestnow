@@ -25,7 +25,8 @@ One could do the same by moving backwards in the history of mathematics, trying 
 
 So the question is: how do we reframe our development of languages outside of math so that we can start improving them consciously, measuring their effectiveness and acknowledging successes that we have discovered in the past through random-walk exploration? How do we merge the valuable properties of different spoken languages; create new auditory or visual languages; develop better sublanguages for effective communication in negotiation, love, large-scale collaboration? How can we use modern tools (wordnik, ngrams) to take control of the language-creation process, identifying trends and demands, and helping visualize new discoveries across all languages?
 
-  
+<!--more-->
+
 We aren’t *just* creating a linguistic tapestry to satisfy billions of personal whims and aesthetic sensibilities. We are also learning how to solve countless difficult and interesting communications problems, and as with other exploratory fields, we should be able to describe new discoveries in ways that others can share them.
 
 <u>Footnote</u>: My friend Noam made an excellent point in resopnse to Wolfram’s suggestion that other sets of logical axioms might lead to new discoveries:

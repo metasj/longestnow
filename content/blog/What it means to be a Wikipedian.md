@@ -23,6 +23,8 @@ Clearly a fine idea gone wrong.  This didn’t sit well with me, so I started a
 
 This was deeply unsatisfying.  I wanted to fix this right away… it seemed clear this would make everyone better off,  and I had an idea of what to do.   I could imagine a process of replacement running like this:  
 
+<!--more-->
+
 1.  Define a proposal to replace the machines with healthier options
 2.  Find the person in the clinic heirarchy responsible for such things and make the recommendation
 3.  Research alternatives and present a few options with their costs, including the general cost of replacement and of cancelling any existing contracts with the current vending vendor.

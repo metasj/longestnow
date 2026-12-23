@@ -7,7 +7,8 @@ tagline: Douglas Adams narrates his encounters with species on the brink of exti
 year: 1992
 locked: site
 status: published
-order: 30
+order: 2
+thumb: thumb.jpg
 tags: [restoration, biology, books, natural history, sound]
 related:
   - webthatwas

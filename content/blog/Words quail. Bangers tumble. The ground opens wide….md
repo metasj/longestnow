@@ -21,8 +21,8 @@ Eugene comments on the similarity to Fleischbutter — and he is spot on.  The 
 
 Liquid Currywurst on display at the Deutsches Currywurst Museum
 
-  
-  
+<!--more-->
+
 And here is a closeup for their German publicity poster.
 
 [![Einigkeit und Recht und Mahlzeit.](/media/archive/2010/09/currywurst-mahlzeit.jpg)](/media/archive/2010/09/currywurst-mahlzeit.jpg)

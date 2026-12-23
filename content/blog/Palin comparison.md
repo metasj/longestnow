@@ -16,6 +16,8 @@ This week Palin has an uphill road to travel.  National **interviews** can hard
 
 Former fans of hers think she should [excuse herself from her nomination](http://article.nationalreview.com/?q=MDZiMDhjYTU1NmI5Y2MwZjg2MWNiMWMyYTUxZDkwNTE=).  A few think putting Palin in this role so early in her career is [an act of **cruelty**](http://warner.blogs.nytimes.com/2008/09/25/poor-sarah/?em) on the part of McCain, [sacrificing a future star](http://ta-nehisicoates.theatlantic.com/archives/2008/09/sarah_we_are_not_that_different_you_and_i.php) of the **party**.  Others complain of ‘overpreparation’ and want Palin to stop parroting someone else’s **lines** and [just be herself](http://article.nationalreview.com/?q=OTUzNTM3MDk0MmI3ZWM1N2ZkZDAwZTFmMjA5Nzk3MWM=) \[*I cannot disagree –Ed.*\]  on occasion going so far as to take up cries of *“Free Sarah”*.
 
+<!--more-->
+
 As for the world beyond our borders — other countries are starting to notice how embarrassing it is to have a VP nominee with only a rudimentary **grasp** of world politics, history, literature, culture, and economics.  At least the Pakistanis, like some Americans, are [mortified](http://globalvoicesonline.org/2008/09/29/pakistan-zardari/).
 
 For interactive comic relief, now you can [interview Palin yourself](http://interviewpalin.com/n3).

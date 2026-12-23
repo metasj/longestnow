@@ -3,7 +3,7 @@ title: Bongard Atlas
 tagline: Six panels against six, and the one idea that divides them; an atlas of every Bongard problem yet posed, and a forge for those no one has posed.
 year: 2026
 status: in preparation
-order: 30
+order: 1
 thumb: thumb.png
 demo: atlas/index.html
 links:

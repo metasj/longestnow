@@ -3,6 +3,7 @@ title: The Leopard, in one act
 tagline: A one-act reconceptualization of Il Gattopardo, beside an illustrated bilingual presentation of the original.
 status: in preparation
 order: 20
+thumb: thumb.svg
 tags: [theatre, translation]
 ---
 

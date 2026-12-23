@@ -1,0 +1,4 @@
+/* The Puzzle table, /puzzles/ (lib/puzzle-table.js). Loaded by that page only. */
+/* A framed puzzle keeps a pale card of its own: the Longest Meow is dark ink on a clear ground, unreadable on the dark theme. */
+.pt-card { background: #fff; border: 1px solid var(--rule); border-radius: 6px; text-align: center; margin: 0 0 0.7rem; overflow: hidden; }
+.pt-card iframe { display: block; margin: 0 auto; }

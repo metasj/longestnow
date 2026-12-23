@@ -25,6 +25,8 @@ That said, we still have clear **legal standards** for when it is and is not app
 
 Pike violated federal law in his use of [excessive force](http://public.findlaw.com/civil-rights/more-civil-rights-topics/police-misconduct-rights.html), and is [unlikely to be protected](http://ca10.washburnlaw.edu/cases/2002/07/01-2156.htm) by the qualified immunity sometimes granted to officers. Since a number of the students sprayed were injured, some still hospitalized the next day, and this use of pepper spray is usually considered to ‘exceed reasonable bounds’, Pike and his department face significant legal challenges. They will almost certainly try to settle any claims out of court.
 
+<!--more-->
+
 Is there a social advantage to trying to push such a case through to conclusion?  Assuming a student could be found willing to bear the heavy burden of a prolonged case, is this a useful fulcrum for bringing about change across the country?
 
 All of this leaves aside the most extreme claims of abuse: spraying pepper spray directly into students’ mouths. If that truly happened – something unheard of in recent memory – I hope we will see the details brought to light.  

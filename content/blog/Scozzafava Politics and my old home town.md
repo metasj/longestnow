@@ -16,4 +16,6 @@ unknown and inarticulate Conservative candidate started garnering **attention**,
 
 The tireless **[Roy Edroso](http://blogs.villagevoice.com/runninscared/archives/exploring_the_r/)** carefully [charted Scozzafava’s course](http://blogs.villagevoice.com/runninscared/archives/2009/11/rightbloggers_g.php?page=1) from certain frontrunner to maligned by half her party, to a surprise suspension of her campaign and endorsement of her Democratic opponent the weekend before the election.
 
+<!--more-->
+
 My only addition to Roy’s coverage: **everyone**, on both sides of the aisle, keeps misspelling Scozzafava’s fine name.  Scozafaba, Scazzafova, Scozzaua, even Judy.  That’s just wrong, people.  The **great** thing about the Internet is that noone ever needs an excuse to screw up proper names again.

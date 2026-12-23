@@ -14,6 +14,8 @@ A group of old friends of mine (of mixed **Maldenite** religions) are as good at
 > reduces to the (admittedly difficult) problem of figuring out when  
 > Passover begins and ends in other star systems.
 
+<!--more-->
+
 The discussion quickly degenerated in a promising bidirection, into a discussion of time travel around the surface of the Earth… 
 
 > …if the japanese ship attacks the american ship and takes prisoners, then  

@@ -16,6 +16,8 @@ This is like announcing the resolution of an error in a 100-page [angle trisect
 
 From this perspective, I will highlight field failures I imagine as they arise — starting with a branch of economics.
 
+<!--more-->
+
 For a field to fail, a **subset of language** must also fail; the accepted **jargon** for a set of thoughts will not suffice to describe things that contravene the field’s foundation.  And each failure of this form captures some portion of human output, intellectual and physical and social, and turns it on itself.  
 
 So when you find yourself encountering what seems an insurmountable logical disconnect, in family or business or social life, it may not be a lack of eloquence on your part.  The language you are using may not be nuanced enough to express what are straightforward and natural **thoughts**.

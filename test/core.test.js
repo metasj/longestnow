@@ -190,7 +190,7 @@ test('second build renders nothing; one edit re-renders one page; output is swap
 test('LLM edits: closed pages refuse, hand-kept sections must survive untouched, the rest is free', () => {
   const dir = site();
   const body = buildIndex(dir).vault.posts.find(p => p.id === '9007').body;
-  assert.deepStrictEqual(ops.humanSections(body).map(s => s.heading), ["In the author's words"]);
+  assert.deepStrictEqual(ops.manualSections(body).map(s => s.heading), ["In the author's words"]);
   assert.throws(() => ops.saveBody(dir, 'Hello again', 'rewritten', { by: 'bot', agent: true }), /closed to LLM edits/);
   assert.throws(() => ops.saveBody(dir, 'Mulch', body.replace('exactly as it found them', 'more or less as it found them'), { by: 'bot', agent: true }), /hand-kept/);
   assert.throws(() => ops.saveBody(dir, 'Mulch', body.replace(/## In the author[\s\S]*?(?=## Loose)/, ''), { by: 'bot', agent: true }), /hand-kept/);
@@ -202,6 +202,14 @@ test('LLM edits: closed pages refuse, hand-kept sections must survive untouched,
   assert.throws(() => ops.saveBody(dir, 'Mulch', 'stale', { by: 'sj', base: 'not-the-current-hash' }), /changed since/);
 });
 
+test('no page still carries the old {human} mark, which no longer closes a section', () => {
+  const root = path.join(__dirname, '..', 'content'), stale = [];
+  for (const folder of ['blog', 'garden']) for (const name of fs.readdirSync(path.join(root, folder))) {
+    if (name.endsWith('.md') && /^#{1,6}\s.*\{human\}\s*$/m.test(fs.readFileSync(path.join(root, folder, name), 'utf8'))) stale.push(name);
+  }
+  assert.deepStrictEqual(stale, [], 'write {manual} instead');
+});
+
 test('page options reach the page: paper, banner, side image, hand-kept mark, section links', () => {
   const dir = site();
   make(dir);
@@ -210,8 +218,8 @@ test('page options reach the page: paper, banner, side image, hand-kept mark, se
   assert.match(about, /class="bg-banner" style="background-image:url\('\.\.\/\.\.\/assets\/paper-tide\.svg'\)"/);
   assert.match(read(dir, 'out/assets/paper-tide.svg'), /^<svg /);
   assert.match(read(dir, 'out/e/hello-again/index.html'), /<body class="paper-(tide|loam|moss)">/, 'a page that names no paper is dealt one');
-  assert.match(mulch, /class="human"/);
-  assert.ok(!mulch.includes('{human}'));
+  assert.match(mulch, /class="manual"/);
+  assert.ok(!mulch.includes('{manual}'));
   assert.match(about, /<a class="hlink" href="#9002-the-core"/);
   fs.writeFileSync(path.join(dir, 'content/garden/Odd.md'), '---\nid: 9300\npaper: neon\nbanner: mine.svg\nside: edge.svg\n---\nx\n');
   fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ ...JSON.parse(read(dir, 'site.json')), media: 'https://img.example.org/tln' }));

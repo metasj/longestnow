@@ -3,6 +3,7 @@ title: The web that was
 tagline: Single-page snapshots of the early web, kept as they were.
 status: in preparation
 order: 110
+thumb: thumb.svg
 tags: [archive, web history]
 links:
   - { label: Googlish chart, href: googlish/ }

@@ -19,6 +19,8 @@ And the fallacy that high-paying jobs are proportionately valuable to their comm
 
 If we want our best and brightest to work on “*science, public service, and just about everything else*“, we must provide better, clearer, comprehensive prioritization of what is important (whoever **we** are). So how about it, Paul? It will take more than two people, but it will certainly take more than the occasional barb from the sidelines.
 
+<!--more-->
+
 Let me not leave out medical practice, that third siren luring the best and brightest of all backgrounds and natural talents into its grasp. I will say three things for it: where it has been successful, modern medical care is almost miraculous; reverence for the medical profession has held societies in good stead through some of their darkest times; and in my own family tradition, the only decent professions are those that heal and those that teach.
 
 Nevertheless, medicine arose **palpably** out of millennia of superstition\*, some of it still visible in modern practice; and the epidemic **misuse** of statistics in [medical publications](http://www.improvingmedicalstatistics.com/question_checklist.htm) and research is worthy of the scorn of economists. And I was similarly pained when a friend deeply **skilled** in math, physics, and computing chose to enter medicine, and two years later was working on a paper she knew to be unsupported by its data.

@@ -23,6 +23,8 @@ How might we address the issues involved with more clarity?
 
 To start with, this is self-dealing on an astronomical scale: the **300**\+ days spent at his golf clubs and other [properties](https://www.nbcnews.com/politics/donald-trump/how-much-time-trump-spending-trump-properties-n753366) have cost the US government, by conservative estimate, $[**110 million**](https://trumpgolfcount.com/). The cost of encouraging the entire government to stay at Trump properties is greater still, if harder to estimate.
 
+<!--more-->
+
 Most of this money goes to the Trump organization.  Additional funds from events held at these resorts while he is there go directly to him, through presidential fundraisers of one sort or another.
 
 ## Playing up his par lore

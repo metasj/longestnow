@@ -59,6 +59,6 @@ Once a week a small script (`node bin/friends.js`, run by the site's own workflo
 
 <!-- friends:end -->
 
-## How a friend is added {human}
+## How a friend is added {manual}
 
 Add a line to `content/friends.json` with a name, the site, what kind of thing it is (read, listen, watch or test) and a few words on why they belong here; give `feed` if the site hides its feed, and `code` for a repository whose releases or commits should count as news.

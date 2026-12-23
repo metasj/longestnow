@@ -120,12 +120,24 @@ An option (`riddles:on`): at the foot of each post, a riddle for a word found on
 
 ## Context line
 
-At the top of every page, in words: where it sits (the **Trail**: Home › Archive › 2011 › May), when
-it was written and last changed, what live tools or outside data it draws on (the **Tools note**), and how the page is set for this reader now (palette, light,
-type, sound). Always in the page for screen readers and agents; shown to sighted readers who ask.
+At the top of every page, centred and small: `.md · Settings`, the page's markdown twin (its title
+gives the last change) and a Hovertext of how the page is set for this reader now (palette, light, type, sound). Before it, the
+**Trail** (Home › Archive › 2011 › May) and any **Tools note**: always in the source for screen readers and every reader of it,
+shown on the page to those who ask (`context:show`). Dates stay below the title, not here (SJ, Day 2).
 
 - **Where:** `context()` in `lib/sensorium.js`, the live part in `theme/sensorium.js`; pref `context:show`.
 - **Status:** built 2026-12-21, not yet pushed.
+
+## Copy passage
+
+Beside the ¶ of any paragraph, a small **copy**: it puts on the clipboard a few exact words (or what the
+reader has selected in that paragraph), the page's title, the paragraph's own address and the date the
+page last changed, ready to hand to another reader. Twins carry the same paragraph numbers, each
+paragraph ending in a linked ¶ to its place in the HTML, and their header says whether the page is open
+or closed to LLM edits, and gives its Colophon riddle.
+
+- **Where:** `copyPassage()` in `theme/sensorium.js`; twins in `lib/doors.js`.
+- **Status:** built 2026-12-23 (day 1), not yet pushed.
 
 ## Cues
 
@@ -144,8 +156,8 @@ Ask, Annotate, Progress, Errands, Context protocol) are planned in its spec.
 - **Where:** `theme/curator.js`, `theme/curator.css`, `lib/search.js` (writes
   `out/search-index.json` and `out/search-text.json`), the page `/find/`; tests in
   `test/search.test.js`. Spec: `docs/curator.md`.
-- **Parts:** *Finder* (search panel, shipped); the rest as in the spec.
-- **Status:** Finder built 2026-12-19, not yet pushed.
+- **Parts:** *Finder* (search panel, shipped), with *Next forty* (paging past the first 40 results) and *Exact phrase* (words in quotes must appear as one run); *Concierge* (requests for things routed to stores or a note to SJ, best-sentence answers to questions, `>` commands); the rest as in the spec.
+- **Status:** Finder built 2026-12-19, Concierge 2026-12-20, Next forty and Exact phrase on day 1 (2026-12-22).
 
 ## Dials
 
@@ -189,8 +201,8 @@ or are requested as gifts.
 ## Feedback
 
 "Feedback welcome!" at the foot of the sidebar opens a small box over the page, without leaving it.
-A reader writes a note and sends it. Each note keeps the page's address, the time, and the name the
-reader gave when commenting in the same browsing session, if any (sessionStorage, this tab only).
+A reader writes a note and sends it. Each note keeps the page's address, the time, and the reader's
+name or temporary nym (see Nyms).
 No address, cookie or browser string is kept.
 
 - **Where:** `theme/feedback.js` (the box), `lib/feedback.js` (checks a note). On the live site notes go
@@ -227,6 +239,23 @@ to, kept as a reading (and listening, watching, trying) list with each one's fee
   - *Weekly gathering*: `.github/workflows/friends.yml`, Mondays 14:17 UTC; commits only if
     something changed, then runs the pages workflow.
 - **Status:** built 2026-12-20, not yet pushed; feeds are found on the first run with open web.
+
+## Front page
+
+The words at the top of the homepage, kept as an ordinary note so the admin edits them like any other
+page: signed in, double-click it on the homepage to edit a section in place (Suggestions, queued in
+the Gate like any page's edit), or use "Edit this page" for the Trowel's whole-page editor.
+The site's title and tagline above them still come from `site.json`.
+
+- **Where:** `content/garden/Front page.md` (number 9900, closed to LLM edits and comments), named by
+  `"home": 9900` in `site.json`; drawn by the home section of `lib/render.js`, which leaves it out of
+  the homepage's Garden list. Without `home` the homepage falls back to its built-in paragraph.
+  Tests in `test/front-page.test.js`.
+- **Parts:**
+  - *Garden pick*: the homepage's Garden column, 20 wiki pages at random. The build deals them with
+    the day's date as the seed, for readers without scripts; a few lines of script deal a fresh 20 on
+    every visit. The Blog column beside it lists the 20 latest posts. `GARDEN_PICK` in `lib/render.js`.
+- **Status:** built 2026-12-23, not yet pushed. Editing it in place needs the note pushed first.
 
 ## Gatehouse
 
@@ -284,6 +313,21 @@ site's Recent changes for now, until those are designed (that page still reads `
     a log. Full diffs are in git.
 - **Status:** built 2026-12-19, not yet pushed.
 
+## LN markdown
+
+The site's own dialect of markdown: ordinary markdown plus wikilinks, embeds, footnotes as Marginalia,
+`{manual}` headings, the Read on cut and Sized images. Described for readers at `/w/ln-markdown/`
+(`content/garden/LN markdown.md`), which also compares how other dialects size a picture.
+
+- **Where:** `makeMarkdown()` and `preprocess()` in `lib/core.js`; `lib/images.js`; the twins in `lib/doors.js`.
+- **Parts:**
+  - *Sized images*: `{size=...}` touching an image, `![alt](src){size=medium}` or `![[pic.png|alt]]{size=40%}`.
+    `small` 33%, `medium` 50%, `large` 75%, `full` 100%, a percentage of the column, or a number of
+    pixels. Height follows; a percentage never falls below 9rem; an unreadable size stays visible as typed.
+    Works in posts, notes, projects, the Barn and locked pages, not in comments. Tests in `test/images.test.js`.
+  - *Column cap*: no picture in a post, note or comment is wider than its column (`.post img` in `theme/style.css`).
+- **Status:** built 2026-12-22 (Day 1), not yet pushed. SJ, 2026-12-22: `size` stays the house form, and Pandoc's `{width=50%}` is accepted too.
+
 ## Marginalia
 
 Footnotes in the left margin. A markdown footnote (`[^name]`, via markdown-it-footnote) is copied by
@@ -299,6 +343,26 @@ House style (SJK, 2026-12-21): blog and wiki pages use them, and an aside in pro
   `lib/lock.js` (sealed pages). Stream pages (year, month) keep notes at the foot of each post.
   Hand-made HTML pages (the Bongard Atlas) do not have them. Test in `test/projects.test.js`.
 - **Status:** posts and notes since 2026-11; projects, Barn and locks added 2026-12-21, not yet pushed.
+
+## Nyms
+
+A name for everyone, dealt before it is asked for (SJ, 2026-12-22). Each visit gets a temporary nym, a
+pattern and a creature ("dappled peony"), shown at the foot of the sidebar and kept for that tab only.
+Comments, Suggestions and Feedback are signed with it unless the reader writes a name. After each, an
+invitation offers a name of one's own, which may be passed over.
+
+- **Where:** `theme/nym.js` (loaded before `theme/site.js`, which calls it with `suggest.js` and
+  `feedback.js`); words in `theme/nyms.json` (21 patterns, 321 animals, 4,816 plants; about 23 KB
+  compressed, fetched once a visit), built from SJ's two lists by `bin/nym-words.js`, which also holds
+  the few words left out. Tests in `test/nym.test.js`. No Worker change: a nym travels as the `author` or `name`.
+- **Parts:**
+  - *Nym line*: the name in the sidebar's account box; press it to choose another, or to let a chosen one go.
+  - *Nym tally*: things done under a name. A temporary nym counts to ten and stops; a chosen name takes
+    the count over, retires the nym, and goes on. Kept only in the browser, and no kin to the Tally.
+  - *Invitation*: the offer to keep a name, after something signed is sent. A name typed into the form is a choice too.
+- **Kept:** `sessionStorage` `tln-nym` for the temporary nym, `localStorage` `tln-nym` for a chosen one,
+  until *Let it go*. Members signed in to the local service, and the admin's own edits, are left alone.
+- **Status:** built 2026-12-23, not yet committed.
 
 ## Palettes
 
@@ -350,6 +414,23 @@ is published as it is, so a project is updated by dropping files in.
   `status: draft` hides a project and anything else shows it.
 - **History:** 2026-12-19, SJK set out the stages and who sees each (future theory, not v1).
 
+## Puzzle table
+
+The page at `/puzzles/` where the day's puzzles are laid out, ours and our friends' (SJ, 2026-12-22). On it is
+**The Longest Meow**, by Sidecat, in the frame its keeper gave us, set to the big 8×8 board
+(`board=big`). Not to be confused with the Captcha puzzles, which stand before the comment form.
+
+- **Where:** `lib/puzzle-table.js` (the PUZZLES list and the page), `theme/puzzle-table.css`,
+  `theme/meow.svg`; tests in `test/puzzle-table.test.js`.
+- **Parts:** *Cat flap*, the Longest Meow's logo beside **Puzzles** in the sidebar, a small door to the
+  table. It is redrawn from the styles on Sidecat's site (MIT License, credited in the file).
+- **To add a puzzle:** one entry in PUZZLES: `short`, `title`, `text` and `embed` (a friend's
+  frame). A list of what is on the table appears once there are two. To feature one day of the Meow, add
+  `&d=2026-12-22` to the frame's address.
+- **Note:** the frame loads from meow.sidecat.site, so that site sees the visit; its page says it keeps no cookies
+  and does no tracking. It sits on a pale card because it is dark ink on a clear ground.
+- **Status:** built 2026-12-22 (Day 1), not yet pushed.
+
 ## Quill
 
 The admin's in-place editing, queued (SJK, 2026-12-21). Signed in to the Trowel, the admin double-clicks
@@ -363,6 +444,21 @@ commits the whole batch at once.
   Tests in `test/gate.test.js` and `test/projects.test.js`. Spec: `docs/gate.md`, "The Quill".
 - **Parts:** *Quill pill* (the count in the corner, linking to the queue).
 - **Status:** built 2026-12-21.
+
+## Read on
+
+A post folded at its cut. WordPress let a writer stop a post short for the front page and leave a
+"(read on…)" behind; here the cut is the same line of markdown, `<!--more-->`, alone between two blocks.
+What follows it waits behind *Read on…* and opens with a click, on the post's own page and in the archive.
+Addresses reach inside: a link to a ¶, a section or marked words in the folded part opens it, and so does
+the old blog's `#more-123`. The whole text is always in the page, so search, twins and readers without
+scripts lose nothing. Not to be confused with a *Fold*, which is one page gathered into another.
+
+- **Where:** `readOn()` in `lib/core.js`; `reveal()` in `theme/site.js`; `.read-on` in `theme/style.css`;
+  `theme/suggest.js` looks inside the fold; tests in `test/read-on.test.js`.
+- **Parts:** *Cut*: the `<!--more-->` line. Only the first counts, and only if something follows it.
+- **Status:** built 2026-12-23, not yet pushed. 55 cuts restored from the old archive, where WordPress had
+  them; one that fell inside a paragraph now stands at its end, so that ¶ numbers do not move.
 
 ## Sensorium
 
@@ -520,20 +616,26 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Calendar | archive years and months with counts | Calendar |
 | Calendar band | faint wash on every third row | Calendar |
 | Carry | sound that follows from page to page | Sound |
+| Cat flap | the Meow's logo in the sidebar | Puzzle table |
 | Clip | word-break snippets | Clip |
 | Colophon riddles | a hidden-word riddle at the foot of a post | Colophon riddles |
+| Column cap | no picture wider than its column | LN markdown |
+| Concierge | the curator's routing and answers | Curator |
 | Contents | sections listed under the title | Wayfinding |
 | Context line | page state in words, at the top | Context line |
 | Controls | WebMCP tools on every page | Doors |
+| Copy passage | link, words and date of a paragraph | Copy passage |
 | cube, mirror, odd, peak, saddle, spark, word | puzzle kinds | Captcha puzzles |
 | Cues | faint sounds for changed settings | Cues |
 | Curator | site host and search | Curator |
+| Cut | the `<!--more-->` line where a post folds | Read on |
 | Day sway | part of the Year wheel | Almanac |
 | Day wheel | logo hue, one turn in 23 hours | Almanac |
 | Dials | Theme, Columns, Text buttons | Dials |
 | Difficulty rubric | puzzle levels 1 to 6 | Captcha puzzles |
 | Doors | ways in without the frame | Doors |
 | Drift | levels that wander | Sound |
+| Exact phrase | quoted words found as one run | Curator |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
 | Faces | the text's typeface choice | Sensorium |
 | Families | the Atlas's concept groups | Bongard Atlas |
@@ -546,8 +648,10 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Friends | reading list of friends, with feeds | Friends |
 | Friends' feed | weekly news from the friends | Friends |
 | Frisson | faint sound and glint on a Dial | Dials |
+| Front page | homepage's opening words | Front page |
 | Frontiers | media with few or no Bongard problems | Bongard Atlas |
 | Gamut guard | keeps colours displayable | Almanac |
+| Garden pick | homepage's 20 random wiki pages | Front page |
 | Gate caps | limits on the waiting queue | Gatehouse |
 | Gate pass | one-use pass from a solved puzzle | Gatehouse |
 | Gate queue | comments waiting, on the Trowel desk | Gatehouse |
@@ -566,6 +670,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Light | Sunlight and Lamplight | Sensorium |
 | Line count | added/removed lines | Ledger |
 | llms.txt | the site map for language models | Doors |
+| LN markdown | the site's dialect of markdown | LN markdown |
 | Lock | password-sealed project | Projects (/o/) |
 | Long descriptions | full picture descriptions on request | Sensorium |
 | Longer sequences | a rule run for several steps | Bongard Atlas |
@@ -573,6 +678,10 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Markdown first | links open text twins | Doors |
 | Members gate | projects only for the signed in | Projects (/o/) |
 | Moon breath | logo chroma | Almanac |
+| Next forty | the Finder's paging | Curator |
+| Nym line | the visitor's name in the sidebar | Nyms |
+| Nym tally | things done under a name, to ten for a temporary one | Nyms |
+| Nyms | a pattern-and-creature name for every visitor | Nyms |
 | On this day | posts from this date in other years | Sensorium |
 | Page guard | conflict and rename check | Trowel |
 | Palettes | named colour trios | Palettes |
@@ -583,9 +692,13 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Prefs | /exp/prefs/, the board for agents | Doors |
 | Projects | showcase at /o/ | Projects (/o/) |
 | Puzzle mode | rules blurred until hovered | Bongard Atlas |
+| Puzzle table | the day's puzzles at /puzzles/ | Puzzle table |
 | Quiet years | postless years, each a line and a picture | Year lines |
 | Quill | admin's in-place edits, queued | Quill |
 | Quill pill | queued-edit count in the corner | Quill |
+| Random | the sidebar die: a page at random | Sensorium |
+| Read on | the rest of a post, folded until clicked | Read on |
+| Reading the board | how the /exp/ cards are laid out | Sensorium |
 | Role | a place a palette tints | Palettes |
 | Scene | a named sound mix | Sound |
 | Score | the Sound's rules, in words | Sound |
@@ -593,6 +706,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Service tally | the service's own counter | Tally |
 | Site defaults | the three papers dealt to pages | Patterns |
 | Site update | daily note on Recent changes | Site update |
+| Sized images | `{size=...}` on a picture | LN markdown |
 | Sky | the concept graph | Bongard Atlas |
 | Snug | site-wide spacing rule | Snug |
 | Solvers | programs that solve Bongard problems | Bongard Atlas |
@@ -615,9 +729,9 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Trail | where a page sits | Context line |
 | Trowel | admin's in-browser editor | Trowel |
 | Trowel desk | the /trowel/ page | Trowel |
-| Turnover | the mirror puzzle's flipped shape | Captcha puzzles |
 | Trowel key | stored admin sign-in | Trowel |
 | Trowel mark | edit link and admin line | Trowel |
+| Turnover | the mirror puzzle's flipped shape | Captcha puzzles |
 | Umbrella | a problem over problems | Bongard Atlas |
 | Wander | a random door | Sensorium |
 | Wayfinding | choosing before reading | Wayfinding |

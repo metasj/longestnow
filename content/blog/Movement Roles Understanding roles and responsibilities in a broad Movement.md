@@ -21,7 +21,8 @@ The result of this work will be a set of [recommendations](http://meta.wikimedi
 
 I will post a series of updates about the project over the coming weeks, leading up to in-person discussions at Wikimania.  If you have questions about the project or any of its targets, suggestions about important issues we aren’t yet considering, &c – please let me know [on my talk page](http://meta.wikimedia.org/wiki/User_talk:Sj).
 
-  
+<!--more-->
+
 <sup>[1]</sup> The recommendations [initially discussed](http://strategy.wikimedia.org/wiki/Talk:Task_force/Movement_Roles) were:  
 – To stimulate the development of more chapters or chapter-like organizations,  
 – To pursue a cross-project community council to address community-wide issues such as project health  

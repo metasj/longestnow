@@ -19,7 +19,7 @@ Renaming a page is the Title field on its edit page.
     node bin/tln.js rename "Mulch" --title "Compost"       # title, address, file name, links, redirects
     node bin/tln.js adopt ~/notes --base 2000 --type post  # take in a folder of markdown, remembering its source
     node bin/tln.js sources ~/notes                        # what has changed upstream, here, or both
-    node bin/tln.js write "Mulch" new.md --agent gardener  # an LLM edit; {human} sections enforced
+    node bin/tln.js write "Mulch" new.md --agent gardener  # an LLM edit; {manual} sections enforced
     node bin/fetch-archive.js --out archive --media        # copy the old blog from its archive; resumable
     node bin/import-archive.js ~/tln-original/archive      # archive -> content/ (posts, pages, comments, media); re-runnable, keeps numbers
 
@@ -55,7 +55,7 @@ Renaming a page is the Title field on its edit page.
     paper: tide | loam | moss   colour plus pattern; dealt by page number when unset
     banner, side        file names in content/media, shown faintly behind the page; banner replaces the paper's pattern
     layout: 1 | 3       stacked, or three columns with comments below
-    llm: open | closed  notes default to open; a heading ending in {human} is kept by hand
+    llm: open | closed  notes default to open; a heading ending in {manual} is kept by hand
     comments: open | closed
     editors: [names]    restricts direct editing to these accounts
     id                  permanent number: 9000+ made here, 2000+ imported. Never shown on a page.

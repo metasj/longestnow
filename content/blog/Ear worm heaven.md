@@ -16,6 +16,8 @@ Here’s a favorite from one of their albums. I transcribed a bit here, but you 
 > 
 > *‘That decanter and this hat gave us the idea for this little Edwardian song…*
 
+<!--more-->
+
 > *She was young, she was pure, she was new, she was nice.  
 > She was fair, she was sweet seventeen.  
 > He was old, he was vile, and no stranger to vice,  

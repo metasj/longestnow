@@ -21,6 +21,8 @@ A few years ago I wrote about how our civilization was [forfeiting the zeroth AI
 
 <span style="font-weight: 400">What is new in this? Earlier low-tech versions of this required no machine learning or programming: they used the veil of pseudonymity to fake authorship, votes, and small-scale consensus.&nbsp; In response, we developed layers of law and regulation around earlier attacks — fraud, impersonation, and scams are illegal.&nbsp; AI can smoothly scale this to&nbsp;</span> [<span style="font-weight: 400">millions of comments</span>](https://www.buzzfeednews.com/article/jsvine/net-neutrality-fcc-fake-comments-impersonation) <span style="font-weight: 400"> on public bills, and to forging microtargeted social proof in millions of smaller group interactions online. And these scaled attacks are often still legal, or lightly penalized and enforced.</span>  
 
+<!--more-->
+
 ### Scale and speed
 
 Fabricating an alternate [fantastical](https://www.printmag.com/post/how-italian-fascist-propaganda-went-viral) reality, exaggerated and unfalsifiable, is a common tactic in socializing broad reallocations of agency and power. *{cn}*  This *realfabrik* often cannibalizes the knowledge, cooperation, and stability of its surrounding society, in order to build something incompatible with it.

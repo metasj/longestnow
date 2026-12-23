@@ -261,7 +261,7 @@
   function when(t) { return String(t).slice(0, 16).replace('T', ' '); }
   // "/e/a-name-is-enough/" reads as "a name is enough".
   function pageName(c) {
-    var slug = String(c.page || '').split('/').filter(Boolean).pop();
+    var slug = String(c.page || '').split('#')[0].split('/').filter(Boolean).pop();
     try { slug = decodeURIComponent(slug || ''); } catch (e) {}
     return slug ? slug.replace(/-/g, ' ') : 'page ' + c.post;
   }
@@ -417,8 +417,8 @@
         saveDecisions(decided);
         allOk.disabled = false;
         refresh();
-        status.textContent = (approved.length ? approved.length + ' approved in one commit, live after the next build' : '') +
-          (approved.length && dropped.length ? '; ' : '') + (dropped.length ? dropped.length + ' thrown away' : '') + '. ' + status.textContent;
+        status.textContent = [approved.length ? approved.length + ' approved in one commit, live after the next build' : '',
+          dropped.length ? dropped.length + ' thrown away' : ''].filter(Boolean).join('; ') + '. ' + status.textContent;
         if (stale.length) status.textContent += ' ' + stale.length + ' suggestion' + (stale.length === 1 ? ' is' : 's are') + ' stale and left waiting.';
         if (made && made.html_url) { status.appendChild(document.createTextNode(' ')); status.appendChild(el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit')); }
         focus(0);
@@ -638,7 +638,7 @@
       var buttons = el('p'); add(buttons, button, document.createTextNode(' '), cancel);
       add(form, el('h2', {}, title), el('p', { 'class': 'quiet' }, page.source + ' in ' + key.repo + '. Saving commits to ' + key.branch + ' and republishes the site.'),
         body, details, label, buttons, saveStatus,
-        el('p', { 'class': 'quiet' }, 'Links are written [[Page title]]. A heading that ends in {human} marks a section that LLM gardeners leave alone.'));
+        el('p', { 'class': 'quiet' }, 'Links are written [[Page title]]. A heading that ends in {manual} marks a section that LLM gardeners leave alone.'));
       desk.appendChild(form);
       body.focus();
 

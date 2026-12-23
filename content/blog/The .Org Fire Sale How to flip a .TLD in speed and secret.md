@@ -26,6 +26,8 @@ While there is a range of estimates out there for the true value of .**org**, th
 <span style="float: right;padding-left: 5px"><a href="https://lancewiggs.com/2019/12/01/did-isoc-leave-1-billion-on-the-table/"><img data-recalc-dims="1" class="alignright wp-image-4338" style="float: right" src="/media/archive/2019/12/did-isoc-2.jpg" alt="" width="200" height="42"></a></span>  
 Lance Wiggs <small>(investor, consultant, former <a href="https://en.wikipedia.org/wiki/InternetNZ#Current_Councillors">councillor</a> for InternetNZ)</small> **estimates** that the sale [undervalues the registry by $1B-10B](https://lancewiggs.com/2019/12/01/did-isoc-leave-1-billion-on-the-table/), depending on how it is managed, and that the investors are taking almost no risk, for a chance at a 5x return and ample opportunities to flip the registry to a new buyer in the next few years.
 
+<!--more-->
+
 How did this happen?  Among other things:
 
 -   No competitive bid.  (*ISOC suggests that they had at least two bids. But the first public mention of bids was in the minutes of their 10/28 board meeting, and by the next day Sullivan entered into exclusive talks with Ethos. ISOC says they considered a public auction, but Ethos said they would not participate in such an auction(!)* )
