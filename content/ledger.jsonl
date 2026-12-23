@@ -4,3 +4,4 @@
 {"t":"2026-12-23T04:28:53.665Z","id":"9013","title":"Glossary","file":"content/garden/Glossary.md","kind":"llm-edit","by":"claude","via":"agent","added":6,"removed":2}
 {"t":"2026-12-23T04:42:54.891Z","id":"2451","title":"Metadata (classifications, fauxonomies, etc)","file":"content/blog/Metadata (classifications, fauxonomies, etc).md","kind":"llm-edit","by":"claude","via":"agent","note":"For SJ: tags etech → Blogroll (the existing tag), joho → people","added":1,"removed":1}
 {"t":"2026-12-23T05:10:00.000Z","id":"4001","title":"About","file":"content/garden/About.md","kind":"llm-edit","by":"claude","via":"agent","note":"For SJ: new section 2026 site rebuild, linking How this new site works","added":4,"removed":0}
+{"t":"2026-12-23T03:51:33.260Z","id":"9007","title":"Mulch","file":"content/garden/Mulch.md","kind":"edit","by":"metasj","via":"trowel","note":"rewrite","added":5,"removed":5}

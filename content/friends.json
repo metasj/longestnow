@@ -456,41 +456,8 @@
       "why": "named and linked",
       "found": {
         "checked": "2026-12-21",
-        "alive": true,
-        "feed": "https://wetware.blogspot.com/feeds/posts/default",
-        "last": "2014-04-28T16:48:43.424Z",
-        "items": [
-          {
-            "title": "The Missing Economic Model",
-            "link": "https://wetware.blogspot.com/2014/04/the-missing-economic-model.html",
-            "date": "2014-04-28T16:48:43.424Z"
-          },
-          {
-            "title": "Jagdish Bhagwati in the FT",
-            "link": "https://wetware.blogspot.com/2014/04/jagdish-bhagwati-in-ft.html",
-            "date": "2014-04-18T13:59:09.877Z"
-          },
-          {
-            "title": "Are you part of the top 1%?",
-            "link": "https://wetware.blogspot.com/2014/02/are-you-part-of-top-1.html",
-            "date": "2014-02-10T19:37:43.379Z"
-          },
-          {
-            "title": "Ambedkar vs Gandhi on village empowerment",
-            "link": "https://wetware.blogspot.com/2014/02/ambedkar-vs-gandhi-on-village.html",
-            "date": "2014-02-09T09:52:17.907Z"
-          },
-          {
-            "title": "Arun Shourie's Wincott lecture from 2008",
-            "link": "https://wetware.blogspot.com/2014/02/arun-shouries-wincott-lecture-from-2008.html",
-            "date": "2014-02-09T09:50:15.970Z"
-          },
-          {
-            "title": "Car dependency in the US vs Europe",
-            "link": "https://wetware.blogspot.com/2014/02/car-dependency-in-us-vs-europe.html",
-            "date": "2014-02-09T09:48:10.390Z"
-          }
-        ]
+        "alive": false,
+        "error": "HTTP 429"
       }
     },
     {

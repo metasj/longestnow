@@ -33,7 +33,7 @@ Once a week a small script (`node bin/friends.js`, run by the site's own workflo
 | [zdamien](http://mindstalk.livejournal.com) | to read | commented 2012–14 | site gone quiet |
 | [Daf](http://dgh.livejournal.com/) | to read | commented 2009 | site gone quiet |
 | [Chris Ball](http://blog.printf.net/) | to read | linked from three posts; OLPC | [feed](https://blog.printf.net/feed/atom/) · last 2017-08-12 |
-| [Andrew Lih](http://wetware.blogspot.com/) | to read | named and linked | [feed](https://wetware.blogspot.com/feeds/posts/default) · last 2014-04-28 |
+| [Andrew Lih](http://wetware.blogspot.com/) | to read | named and linked | site gone quiet |
 | [Andy Carvin](http://www.andycarvin.com) | to read | named in three posts | no feed found |
 | [David Weinberger](http://www.hyperorg.com/blogger/) | to read | Joho the Blog; the most-linked small site | [feed](https://hyperorg.com/feed/) · last 2025-05-21 |
 | [Ethan Zuckerman](http://www.ethanzuckerman.com/blog/) | to read | commented, and linked from four posts | [feed](https://ethanzuckerman.com/feed/) · last 2026-11-11 |
