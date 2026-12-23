@@ -325,3 +325,14 @@ test('making a page and writing its first text is one entry in the change log, a
   assert.deepStrictEqual(ledger.map(e => [e.kind, e.by, e.via, e.note, e.file, e.added, e.removed]),
     [['edit', 'ann', 'local', 'reworded', 'content/garden/A fresh note.md', 1, 1]]);
 });
+
+test('a site with a repository is written only through the Trowel: the service sends Write, Edit and Drafts there', async t => {
+  const s = await start(t), ann = s.as();
+  fs.writeFileSync(path.join(s.dir, 'site.json'), JSON.stringify({ ...JSON.parse(read(s.dir, 'site.json')), repo: 'metasj/longestnow' }));
+  await ann.api('account', { name: 'ann' });
+  const go = async url => { const res = await ann.form(url, {}); return [res.status, res.headers.get('location')]; };
+  assert.deepStrictEqual(await go('/new'), [303, '/trowel/?new']);
+  assert.deepStrictEqual(await go('/edit/w/mulch/'), [303, '/trowel/?url=w%2Fmulch%2F']);
+  assert.deepStrictEqual(await go('/drafts'), [303, '/trowel/?drafts']);
+  assert.ok(!fs.existsSync(path.join(s.dir, 'content/garden/Anything.md')));
+});

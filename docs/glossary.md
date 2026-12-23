@@ -113,10 +113,15 @@ popups (about 280).
 
 ## Colophon riddles
 
-An option (`riddles:on`): at the foot of each post, a riddle for a word found once on the page, in one paragraph, told by length and first and last letters; ordinary words are preferred to names. The build keeps only `sha256(id:word)`, first 16 hex, in `data-riddle`, so the source does not spoil it; the browser checks a guess with `crypto.subtle`. Solved riddles are kept in `tln-riddles`.
+In the source of each post, never on its face (SJ, Day 2: for agents and other readers of source): an HTML comment at the foot of the
+article, and of its markdown twin. The answer is a word the post uses once (ordinary words before names); the riddle asks for it slantwise,
+as its bones (vowels gone), its letters shelved in order, its letters walked forward by the post's month, or its mirror, and names the
+paragraph in a numeral of its own (Roman, base two, or a sum). Each is written once from the post's words and kept in `content/riddles.json`
+with a hash of those words, so it changes only when the post does; an entry marked `"kept": true` (by hand, or by a model asked to do better)
+is never rewritten. Only `sha256(id:word)`, first 16 hex, is kept, so anyone can check a guess. No reader setting any more.
 
-- **Where:** `riddle()` in `lib/sensorium.js`, `theme/sensorium.js`, `theme/sensorium.css`.
-- **Status:** built 2026-12-21, not yet pushed.
+- **Where:** `lib/riddles.js` (called from `lib/render.js`; opened and saved by the build in `bin/tln.js`), `lib/doors.js` for twins.
+- **Status:** built 2026-12-21; moved into the source 2026-12-23, not yet pushed.
 
 ## Context line
 
@@ -134,7 +139,7 @@ Beside the ¶ of any paragraph, a small **copy**: it puts on the clipboard a few
 reader has selected in that paragraph), the page's title, the paragraph's own address and the date the
 page last changed, ready to hand to another reader. Twins carry the same paragraph numbers, each
 paragraph ending in a linked ¶ to its place in the HTML, and their header says whether the page is open
-or closed to LLM edits, and gives its Colophon riddle.
+or closed to LLM edits; the Colophon riddle comes at the foot, as a comment.
 
 - **Where:** `copyPassage()` in `theme/sensorium.js`; twins in `lib/doors.js`.
 - **Status:** built 2026-12-23 (day 1), not yet pushed.
@@ -185,6 +190,17 @@ agents, at `/exp/prefs/`, settable by address (`?sense=key:value,...`). **Contro
 - **Where:** `lib/doors.js`, `theme/sensorium.js`; spec `docs/sensorium.md`.
 - **Status:** built 2026-12-21, not yet pushed.
 
+## Elements
+
+`/elements/`, one page for the site's raw materials (SJK, 2026-12-23): Patterns first (a swatch of each
+paper, its kind and seed, and a link to the maker at `/patterns/`), then Tags (the cloud, and a link to
+`/t/`). It replaced the separate Patterns and Tags lines in the sidebar; both pages keep their addresses.
+
+- **Where:** the Elements block in `lib/render.js`; `.element-*` styles in `theme/style.css`.
+- **Status:** built 2026-12-23. Same day: sidebar order Find, Archive, Wiki, Glossary, Projects, Recent
+  Changes, Puzzles, Random, Sensorium, Elements, About; no Home link (the logo goes home) and no tagline;
+  the logo is the LN square with THE / LONGEST / NOW stacked to its right in Source Code Pro.
+
 ## Exchange (/x/)
 
 The swag shop, renamed an exchange because it also takes gift, offer and borrow requests. Proposed
@@ -197,6 +213,8 @@ or are requested as gifts.
   https://claude.ai/artifact/4hiJkViMfRHvsvm1zLacxZ
 - **Status:** designed and prototyped; not wired in. Waiting on the item list, stores, gift rules
   and the choice of address.
+- **History:** 2026-12-20, SJ chose `/exchange/`. 2026-12-23, the prototype is its unfinished landing page,
+  served as is at `/exchange/` (`content/projects/exchange/index.html`, noindex) and listed on `/o/` as *Exchange*.
 
 ## Feedback
 
@@ -252,9 +270,9 @@ The site's title and tagline above them still come from `site.json`.
   the homepage's Garden list. Without `home` the homepage falls back to its built-in paragraph.
   Tests in `test/front-page.test.js`.
 - **Parts:**
-  - *Garden pick*: the homepage's Garden column, 20 wiki pages at random. The build deals them with
-    the day's date as the seed, for readers without scripts; a few lines of script deal a fresh 20 on
-    every visit. The Blog column beside it lists the 20 latest posts. `GARDEN_PICK` in `lib/render.js`.
+  - *Garden pick*: the homepage's Garden column, 25 wiki pages at random. The build deals them with
+    the day's date as the seed, for readers without scripts; a few lines of script deal a fresh 25 on
+    every visit. The Blog column beside it lists the 17 latest posts, each with its year. `GARDEN_PICK` in `lib/render.js`.
 - **Status:** built 2026-12-23, not yet pushed. Editing it in place needs the note pushed first.
 
 ## Gatehouse
@@ -295,6 +313,20 @@ rest opens just below it on hover or keyboard focus, and is read in full by scre
 
 - **Where:** `.hovertext` in `theme/sensorium.css`.
 - **Status:** built 2026-12-21, not yet pushed.
+
+## LN Serif Mono
+
+The logo's face (SJK, 2026-12-23): Source Serif 4's own outlines made monospaced, so THE and NOW come out
+the same width with no tracking. Capitals on A-Z in a 600-unit cell (wide ones condensed, and drawn from a
+heavier interpolated weight so their stems keep their weight); small caps on a-z at 0.75 size in a 470 cell;
+figures and some punctuation. SIL OFL 1.1, renamed as the licence requires.
+
+- **Where:** `theme/lnserifmono.woff2`, the `@font-face` and `.site-title` rules in `theme/style.css`
+  (text-transform: lowercase, so the logo is all small caps); the builder, licence and notes in
+  `fonts/ln-serif-mono/`.
+- **Status:** built 2026-12-23; kept on hand. SJK, same night: its M and W are hard, so not for words with them.
+  The logo now uses SJK's own lettering instead: `theme/ln-words.svg`, traced from SJK's image and used as a
+  CSS mask filled with the Almanac's `--ln-3`, so it drifts with the logo's colours.
 
 ## Ledger
 
@@ -364,6 +396,16 @@ invitation offers a name of one's own, which may be passed over.
   until *Let it go*. Members signed in to the local service, and the admin's own edits, are left alone.
 - **Status:** built 2026-12-23, not yet committed.
 
+## Pagekit
+
+The few rules every door that makes a page must agree on (file name, address, next free number, the
+new file's header, putting a section's new text where its old text stands exactly once), in one file
+that runs both in the browser and in Node, so the Trowel and the engine cannot drift apart.
+
+- **Where:** `theme/pagekit.js` (served as `assets/pagekit.js`); checked against `lib/ops.js` and
+  `lib/core.js` in `test/pagekit.test.js`.
+- **Status:** built 2026-12-23, not yet pushed.
+
 ## Palettes
 
 Named trios of colour, after the logo's Fork, carried into the small places where colour is cheap to
@@ -409,6 +451,8 @@ is published as it is, so a project is updated by dropping files in.
   - *Lock*: a project sealed behind a password by `tln lock` from a private folder, opened in the
     reader's browser. `lib/lock.js`, `theme/lock.js`. A web folder is sealed file by file and served
     by a service worker (`theme/lock-sw.js`); its sealed files may live on Cloudflare R2. Since 2026-12-20.
+  - *Own page*: a project folder holding its own `index.html` is listed on `/o/` but keeps that page,
+    unframed, as its landing page; with `address:` it can sit outside `/o/` (the Exchange). Since 2026-12-23.
 - **Status:** built 2026-12-19, not yet pushed. Eight stubs: *bagel*, *leopard*, *publicai*, *wcp*,
   *waikiki*, *wikiusa*, *ideonomy*, *silk*. *Stage* and *Stage gate* are planned, not for v1: today
   `status: draft` hides a project and anything else shows it.
@@ -444,6 +488,16 @@ commits the whole batch at once.
   Tests in `test/gate.test.js` and `test/projects.test.js`. Spec: `docs/gate.md`, "The Quill".
 - **Parts:** *Quill pill* (the count in the corner, linking to the queue).
 - **Status:** built 2026-12-21.
+
+## Random
+
+The sidebar's die. It throws a ten-sided die: on a 1 or a 2, any wiki page, all alike; otherwise an essay from the **essay selector**,
+a list of post numbers in which each post appears W times. W grows with C, the post's approved comments plus backlinks: W = 1 for C = 0,
+C + 2 for C from 1 to 4, and ⌈5 + ln C⌉ above (SJ, Day 2). The selector is a one-time pass kept in `content/essay-selector.json`,
+remade every few months; a post newer than the pass counts once. The browser fetches `random.json` only when the die is thrown.
+
+- **Where:** `lib/random.js`, `bin/essay-selector.js` (remake), the click handler in `theme/sensorium.js`; `data-random` on the link.
+- **Status:** built 2026-12-22; weighted 2026-12-23, not yet pushed.
 
 ## Read on
 
@@ -557,12 +611,25 @@ Pages build republishes the site a minute or two later. No outside service beyon
     "Remember on this device" is ticked, and sent only to api.github.com.
   - *Trowel desk*: the `/trowel/` page: sign in, open a page by address or number, edit, save, and
     the latest Ledger entries.
-  - *Trowel mark*: "Edit this page" at the top of every post and note, and an "Admin" line in the
-    sidebar, shown only when signed in; it also points the page's own "Edit" link at the desk.
+  - *Trowel mark*: points the page's one "edit this page" link (under the title) at the desk, and adds
+    the two-line sidebar box "<name> · log out" / "write · drafts", shown only when signed in.
+  - *Write*: `/trowel/?new`, the one way to make a page. Title, kind (essay at /e/ or wiki page at /w/),
+    text, then Publish or Save as draft; one commit with the file and its Ledger line. Refuses a title
+    that is taken (with a link to that page) and ignores a second click while it saves. Every copy of the
+    site, the local preview included, writes this way: the service's own Write, Edit and Drafts pages
+    redirect here when `site.json` names a repository, so no page exists only on one computer.
+  - *Drafts*: `/trowel/?drafts`, pages with `status: draft`, from the build's `drafts.json` and from
+    Ledger lines newer than the build; each opens in the editor, which has a Publish button for drafts.
+  - *Section save*: the admin's in-place edit of one section (✎ or double-click, `theme/suggest.js`),
+    read fresh through GitHub's API and committed at once. Readers' suggestions still wait in the Gate.
   - *Page guard*: refuses to save if the page changed on GitHub since it was opened, and refuses
     changes to `id`, `title` or `slug` (renames go through `tln rename`, which keeps old addresses).
 - **Tweaking:** token template (name, expiry, permission) is in `signIn()` in `theme/trowel.js`.
-- **Status:** built 2026-12-19, not yet pushed. After a Trowel edit, `git pull` before editing on the Mac.
+- **Tests:** `test/pagekit.test.js`, and the whole path in a browser, `npm run e2e`
+  (`test/e2e/writing.e2e.js`: write, refuse a duplicate, draft, publish, section edits, whole-page edit,
+  a reader's suggestion with a puzzle, Gate apply, for an essay and a wiki page).
+- **Status:** built 2026-12-19; Write, Drafts and Section save 2026-12-23, not yet pushed. After a
+  Trowel edit, `git pull` before editing on the Mac.
 
 ---
 
@@ -618,7 +685,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Carry | sound that follows from page to page | Sound |
 | Cat flap | the Meow's logo in the sidebar | Puzzle table |
 | Clip | word-break snippets | Clip |
-| Colophon riddles | a hidden-word riddle at the foot of a post | Colophon riddles |
+| Colophon riddles | a riddle in each post's source, for readers of source | Colophon riddles |
 | Column cap | no picture wider than its column | LN markdown |
 | Concierge | the curator's routing and answers | Curator |
 | Contents | sections listed under the title | Wayfinding |
@@ -634,7 +701,9 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Dials | Theme, Columns, Text buttons | Dials |
 | Difficulty rubric | puzzle levels 1 to 6 | Captcha puzzles |
 | Doors | ways in without the frame | Doors |
+| Drafts | draft pages list | Trowel |
 | Drift | levels that wander | Sound |
+| Elements | patterns and tags on one page | Elements |
 | Exact phrase | quoted words found as one run | Curator |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
 | Faces | the text's typeface choice | Sensorium |
@@ -651,7 +720,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Front page | homepage's opening words | Front page |
 | Frontiers | media with few or no Bongard problems | Bongard Atlas |
 | Gamut guard | keeps colours displayable | Almanac |
-| Garden pick | homepage's 20 random wiki pages | Front page |
+| Garden pick | homepage's 25 random wiki pages | Front page |
 | Gate caps | limits on the waiting queue | Gatehouse |
 | Gate pass | one-use pass from a solved puzzle | Gatehouse |
 | Gate queue | comments waiting, on the Trowel desk | Gatehouse |
@@ -671,6 +740,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Line count | added/removed lines | Ledger |
 | llms.txt | the site map for language models | Doors |
 | LN markdown | the site's dialect of markdown | LN markdown |
+| LN Serif Mono | the logo's monospaced serif | LN Serif Mono |
 | Lock | password-sealed project | Projects (/o/) |
 | Long descriptions | full picture descriptions on request | Sensorium |
 | Longer sequences | a rule run for several steps | Bongard Atlas |
@@ -683,7 +753,9 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Nym tally | things done under a name, to ten for a temporary one | Nyms |
 | Nyms | a pattern-and-creature name for every visitor | Nyms |
 | On this day | posts from this date in other years | Sensorium |
+| Own page | a project folder that is its own landing page | Projects (/o/) |
 | Page guard | conflict and rename check | Trowel |
+| Pagekit | shared rules for making a page | Pagekit |
 | Palettes | named colour trios | Palettes |
 | Paper | a colour and a pattern behind a page | Patterns |
 | Patterns | backdrop drawings and their maker | Patterns |
@@ -696,12 +768,13 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Quiet years | postless years, each a line and a picture | Year lines |
 | Quill | admin's in-place edits, queued | Quill |
 | Quill pill | queued-edit count in the corner | Quill |
-| Random | the sidebar die: a page at random | Sensorium |
+| Random | the sidebar die: a wiki page one throw in five, else an essay weighted by its talk | Random |
 | Read on | the rest of a post, folded until clicked | Read on |
 | Reading the board | how the /exp/ cards are laid out | Sensorium |
 | Role | a place a palette tints | Palettes |
 | Scene | a named sound mix | Sound |
 | Score | the Sound's rules, in words | Sound |
+| Section save | admin's in-place section edit | Trowel |
 | Sensorium | the /exp/ workboard | Sensorium |
 | Service tally | the service's own counter | Tally |
 | Site defaults | the three papers dealt to pages | Patterns |
@@ -738,5 +811,6 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Weekly gathering | the friends workflow | Friends |
 | Who's who | regulars of the old blog | Who's who |
 | Worlds | the Forge's panel generators | Bongard Atlas |
+| Write | new essay or wiki page | Trowel |
 | Year lines | a few words under each archive year | Year lines |
 | Year wheel | yearly hue (season papers; formerly the logo) | Almanac |

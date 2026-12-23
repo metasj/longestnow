@@ -42,3 +42,6 @@
 #trowel-desk .gq-ins { background: rgba(63, 145, 80, 0.14); }
 #trowel-desk .gq-same, #trowel-desk .gq-fold { color: var(--quiet); }
 #trowel-desk .gq-item.drop .gq-diff { text-decoration: line-through; }
+.sg-was { opacity: 0.45; }
+.trowel-kinds label { display: inline; }
+#trowel-box p + p { margin-top: 0.15rem; }

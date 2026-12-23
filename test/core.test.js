@@ -305,3 +305,13 @@ test('asterisks inside an inline code span render as emphasis', () => {
   const html = require('../lib/core').makeMarkdown().render('`57  Aria from *Orlando* by 2*3*4`');
   assert.match(html, /<code>57\s*Aria from <em>Orlando<\/em>/);
 });
+
+test('a page has one edit link, under its title; the "This page" box no longer repeats it', () => {
+  const dir = site();
+  make(dir);
+  for (const url of ['w/mulch/', 'e/hello-again/']) {
+    const html = read(dir, 'out', url, 'index.html');
+    assert.strictEqual((html.match(/edit\/(e|w)\/[^"]*"/g) || []).length, 1, url);
+    assert.match(html, /<p class="tags">[\s\S]*?class="service-link edit-link"/);
+  }
+});

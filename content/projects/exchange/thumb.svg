@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="#f6eedd"/>
+<g fill="none" stroke="#8a2b1d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M86 120A120 120 0 0 1 300 92"/><path d="M282 64 302 94 268 104"/><path d="M314 180A120 120 0 0 1 100 208"/><path d="M118 236 98 206 132 196"/></g>
+<g transform="rotate(-6 200 150)"><path d="M150 92H250V214H150Z" fill="#fffdf6" stroke="#231c15" stroke-width="5"/><path d="M150 92 162 78H238L250 92" fill="#e9f0e3" stroke="#231c15" stroke-width="5" stroke-linejoin="round"/>
+<path d="M200 196C200 166 200 150 200 132" stroke="#2f5d3a" stroke-width="5" fill="none"/><path d="M200 150C180 146 172 132 174 118 192 120 202 134 200 150Z" fill="#5f8f4e" stroke="#2f5d3a" stroke-width="3"/><path d="M200 140C216 134 226 120 224 106 208 108 198 122 200 140Z" fill="#5f8f4e" stroke="#2f5d3a" stroke-width="3"/>
+<path d="M172 196H228" stroke="#231c15" stroke-width="4"/><text x="200" y="208" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#231c15" letter-spacing="1">EXCHANGE</text></g></svg>

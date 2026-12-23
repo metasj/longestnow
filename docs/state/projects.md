@@ -2,7 +2,7 @@
 Back to [state](../state.md). Spec: `docs/projects.md`. See also [bongard](bongard.md), [gatehouse](gatehouse.md).
 
 - Layout: `content/projects/<short>/index.md` plus files, served at `/o/<short>/`; `lib/projects.js`, `theme/projects.css`, `_template`. Search reads `out/o/projects.json`. Project pages get Marginalia (margin notes) and Quill.
-- Folders now: bagel, bongard, ideonomy, last-chance, leopard, longnow, publicai, silk, waikiki, wcp, webthatwas, wikiusa. Stubs are `status: in preparation`. Source drafts go in `~/Work/longestnow/projects/` (exists; one folder so far, `exchange-zazzle`).
+- Folders now: bagel, bongard, exchange (own page at /exchange/), ideonomy, last-chance, leopard, longnow, publicai, silk, waikiki, wcp, webthatwas, wikiusa. Stubs are `status: in preparation`. Source drafts go in `~/Work/longestnow/projects/` (exists; one folder so far, `exchange-zazzle`).
 - Members gate: projects show only to Trowel-signed-in readers, noindex, soft hide (the repo is public). `site.json "projects":"public"` lifts it. Planned, not built: stage gate stub/start/C/B/A/good/featured.
 - Locks: `node bin/tln.js lock <folder> --short x --password ...` seals into `locked.json`; web-folder locks serve through `theme/lock-sw.js`; the lock box was restyled and shows "Open it" or "Not yet sealed" on a hand-written `locked: site` page. Re-locks are incremental (unchanged files keep names; password and `--base` remembered); `bin/r2-upload.sh` uses `rclone sync` to remote `r2`.
 - Last Chance to See: public page `content/projects/last-chance/index.md`, 712 MB sealed on Cloudflare R2, committed fc5e323, works. Its source `~/Work/last-chance/web` is read-only to Claude; edits go to SJK as a perl one-liner.

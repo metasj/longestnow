@@ -29,6 +29,8 @@ h3 { font-size: 1rem; }
 p { margin: 0.3rem 0; }
 
 .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: baseline; padding: 0.5rem 1rem; background: var(--bg); border-bottom: 3px double var(--rule); }
+.ln { align-self: center; display: inline-block; font-size: 22px; line-height: 1; font-weight: 600; letter-spacing: -0.06em; text-decoration: none; color: var(--ln-logo, var(--ink)); border: 2px solid currentColor; padding: 0.1em 0.22em 0.16em; margin-right: -0.5rem; }
+.ln:hover { background: var(--ink); color: var(--bg); }
 .home { font-variant: small-caps; font-size: 1.25rem; letter-spacing: 0.05em; text-decoration: none; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
 .tabs a { font-variant: small-caps; letter-spacing: 0.04em; text-decoration: none; color: var(--quiet); }

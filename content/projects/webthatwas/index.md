@@ -1,6 +1,6 @@
 ---
 title: The web that was
-tagline: Single-page snapshots of the early web, kept as they were.
+tagline: Snapshots from the early Web.
 status: in preparation
 order: 110
 thumb: thumb.svg

@@ -37,7 +37,7 @@ The small pictures a commenter answers with one click instead of proving their h
 
 ## Colophon riddles
 
-A small riddle at the foot of a post, for those who read all the way down: a word hidden in one paragraph, told only by its length and its first and last letters. The answer is kept as a hash, so even the page's source cannot give it away. Switched on in the [[Sensorium]].
+A riddle kept in the source of every post, never on its face: for those who read pages as source, whoever or whatever they are. It asks slantwise for a word the post uses once (its bones, its letters shelved in order, or walked along the alphabet, or seen in a mirror) and names its paragraph in a numeral of its own. Written once from the post's own words, it changes only when they do; its answer is kept only as a hash, so a guess can be checked and the secret still kept. One of the [[Sensorium]]'s doors.
 
 ## Context line
 
@@ -54,6 +54,10 @@ The three small buttons at the foot of the side column, *Theme*, *Columns* and *
 ## Doors
 
 The ways in that do not need the frame: a plain-markdown twin of every post and note (add `index.md` to its address), a map of the whole at [/llms.txt](/llms.txt), settings that can be given in an address, and tools a browsing agent can call. Told plainly at [Prefs](/exp/prefs/).
+
+## Elements
+
+The site's raw materials, gathered on [one page](/elements/): first the *Papers*, the faint patterns pages are printed on, each with a link to the pattern maker for drawing another; then the tags, every one with its count. It sits near the foot of the side column, where Patterns and Tags each used to have a line of their own.
 
 ## Exchange
 

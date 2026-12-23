@@ -1,6 +1,6 @@
 ---
 title: Möbius bagel slicer
-tagline: A shell and a knife that cut a bagel, in one twisting pass, into two halves linked like a chain.
+tagline: For people who make linked tori before breakfast.
 status: prototype (Ouroboros 0.2), first shells out for printing
 order: 3
 thumb: thumb.jpg

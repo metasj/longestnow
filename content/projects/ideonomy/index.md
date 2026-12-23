@@ -1,6 +1,6 @@
 ---
 title: Ideonomy
-tagline: The topology of ideas.
+tagline: Experiments in the topology of ideas.
 status: in preparation
 order: 70
 thumb: thumb.svg

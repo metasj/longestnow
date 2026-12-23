@@ -13,6 +13,9 @@
 //   Trowel mark   the "Edit this page" link and the sidebar note shown on every page once signed in
 //   Ledger line   the one-line record of an edit, the same shape lib/ledger.js writes locally
 //   Gate queue    readers' comments held by the Gatehouse, approved here as commits (docs/gate.md)
+//   Write         a new essay or wiki page, the same steps for both (theme/pagekit.js), made as one commit
+//   Drafts        pages saved with status: draft, listed from the build's drafts.json and the Ledger
+//   Section save  the admin's in-place edit of one section (theme/suggest.js), committed at once
 (function () {
   'use strict';
   var SITE = new URL('../', document.currentScript.src);
@@ -20,6 +23,7 @@
   var KEY = 'tln-trowel';
   var LEDGER = 'content/ledger.jsonl';
   var GATE = document.documentElement.dataset.gate ? new URL(document.documentElement.dataset.gate, SITE) : null;
+  var kit = window.tlnPagekit;
 
   // ---- the Trowel key: kept for this tab only, or on this device if the admin asks ----
 
@@ -146,7 +150,8 @@
     var desk = new URL('trowel/', SITE);
     if (post) {
       var head = document.querySelector('#main .head');
-      if (head && !head.querySelector('.trowel-edit')) {
+      // The page's own "edit this page" (under the title) is the one link; add one only where a page has none.
+      if (head && !head.querySelector('.trowel-edit, .edit-link')) {
         var p = el('p', { 'class': 'trowel-edit' });
         add(p, el('a', { href: desk.href + '?id=' + encodeURIComponent(post.dataset.id) }, 'Edit this page'));
         head.appendChild(p);
@@ -159,12 +164,16 @@
       });
     }
     if (accountBox && !document.getElementById('trowel-box')) {
+      // Two lines: who, and the way out; then the two things to do.
       var box = el('div', { id: 'trowel-box', 'class': 'box' });
       var line = el('p');
-      add(line, document.createTextNode('Admin: '), el('strong', {}, key.login), document.createTextNode(' · '), el('a', { href: desk.href }, 'Trowel'), document.createTextNode(' · '));
-      var out = el('a', { href: '#' }, 'Sign out');
+      var out = el('a', { href: '#' }, 'log out');
       out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
-      add(box, add(line, out));
+      var who = el('a', { href: desk.href, title: 'The Trowel desk' }); who.appendChild(el('strong', {}, key.login));
+      add(line, who, document.createTextNode(' · '), out);
+      var todo = el('p');
+      add(todo, el('a', { href: desk.href + '?new' }, 'write'), document.createTextNode(' · '), el('a', { href: desk.href + '?drafts' }, 'drafts'));
+      add(box, line, todo);
       accountBox.parentNode.insertBefore(box, accountBox.nextSibling);
       // Comments and notes waiting at the Gatehouse, if any: a link straight to them.
       if (GATE && !document.getElementById('trowel-desk')) gateAsk(key, 'queue').then(function (q) {
@@ -186,6 +195,8 @@
     desk.textContent = '';
     if (!key || key.repo !== repo) return signIn(desk, repo, branch);
     var params = new URLSearchParams(location.search);
+    if (params.has('new')) return writer(desk, key, params);
+    if (params.has('drafts')) return draftsList(desk, key);
     if (params.get('file') || params.get('id') || params.get('url')) return editor(desk, key, params);
     home(desk, key);
   }
@@ -229,7 +240,10 @@
     var form = el('form', { 'class': 'edit' });
     var which = el('input', { name: 'page', placeholder: 'An address such as /e/some-post/, or a page number', required: '' });
     var status = el('p', { 'class': 'quiet', role: 'status' });
-    add(form, el('p', {}, 'Signed in as ' + key.login + ', writing to ' + key.repo + '. On any page, use “Edit this page” at the top; or name a page here.'));
+    var intro = el('p');
+    add(intro, document.createTextNode('Signed in as ' + key.login + ', writing to ' + key.repo + '. '), el('a', { href: '?new' }, 'Write a new page'),
+      document.createTextNode(' · '), el('a', { href: '?drafts' }, 'Drafts'), document.createTextNode('. On any page, “edit this page” under the title opens it here; or name a page:'));
+    add(form, intro);
     var label = el('label', {}, 'Page '); label.appendChild(which);
     add(form, label, el('p'), el('button', {}, 'Open'), status);
     form.addEventListener('submit', function (e) {
@@ -593,8 +607,12 @@
     return fetch(new URL('site-index.json', SITE), { cache: 'no-store' }).then(function (res) { return res.json(); }).then(function (index) {
       var id = params.get('id'), url = params.get('url');
       var page = index.posts.find(function (p) { return id ? p.id === id : p.url === url; });
-      if (!page) throw new Error('no page on the published site matches that');
-      return page;
+      if (page) return page;
+      return siteJson('drafts.json', []).then(function (drafts) {
+        var d = id && drafts.find(function (x) { return x.id === id; });
+        if (!d) throw new Error('no page on the site matches that yet (a page made in the last few minutes may still be building: open it from Drafts, or by its file)');
+        return { source: d.source, id: d.id, title: d.title, url: '' };
+      });
     });
   }
 
@@ -633,9 +651,11 @@
       add(details, el('summary', {}, 'Header (tags, description, paper, comments…)'), header,
         el('p', { 'class': 'quiet' }, 'The number, title and address cannot be changed here: renaming rewrites links across the site, so use “tln rename” on the Mac.'));
       var label = el('label', {}, 'What changed '); label.appendChild(summary);
-      var button = el('button', { type: 'submit' }, 'Save');
+      var button = el('button', { type: 'submit', value: 'save' }, 'Save');
+      var isDraft = field(parts.header, 'status') === 'draft';
+      var publishBtn = isDraft ? el('button', { type: 'submit', value: 'publish' }, 'Publish') : null;
       var cancel = el('a', { href: back }, 'Back to the page');
-      var buttons = el('p'); add(buttons, button, document.createTextNode(' '), cancel);
+      var buttons = el('p'); add(buttons, button, document.createTextNode(' '), publishBtn, publishBtn ? document.createTextNode(' ') : null, cancel);
       add(form, el('h2', {}, title), el('p', { 'class': 'quiet' }, page.source + ' in ' + key.repo + '. Saving commits to ' + key.branch + ' and republishes the site.'),
         body, details, label, buttons, saveStatus,
         el('p', { 'class': 'quiet' }, 'Links are written [[Page title]]. A heading that ends in {manual} marks a section that LLM gardeners leave alone.'));
@@ -648,22 +668,24 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        var publishing = !!(e.submitter && e.submitter.value === 'publish');
         var newHeader = header.value.replace(/\r\n/g, '\n').replace(/\s+$/, '');
+        if (publishing) newHeader = setField(setField(newHeader, 'status', 'published'), 'date', today());
         var newBody = body.value.replace(/\r\n/g, '\n');
         if (!newBody.trim()) { saveStatus.textContent = 'An empty page cannot be saved.'; return; }
         var guarded = ['id', 'title', 'slug'].filter(function (name) { return field(newHeader, name) !== field(parts.header, name); });
         if (guarded.length) { saveStatus.textContent = 'The ' + guarded.join(' and ') + ' cannot be changed here.'; return; }
-        if (newBody.trim() === parts.body.trim() && newHeader === parts.header.replace(/\s+$/, '')) { saveStatus.textContent = 'Nothing has changed.'; return; }
+        if (!publishing && newBody.trim() === parts.body.trim() && newHeader === parts.header.replace(/\s+$/, '')) { saveStatus.textContent = 'Nothing has changed.'; return; }
         if (!/\n$/.test(newBody)) newBody += '\n';
         newBody = lead + newBody;
         var text = '---\n' + setField(newHeader, 'updated', today()) + '\n---\n' + newBody;
         var id = field(parts.header, 'id') || page.id;
-        var entry = { t: new Date().toISOString(), id: String(id), title: title, file: page.source, kind: 'edit', by: key.login, via: 'trowel' };
+        var entry = { t: new Date().toISOString(), id: String(id), title: title, file: page.source, kind: publishing ? 'new' : 'edit', by: key.login, via: 'trowel' };
         if (summary.value.trim()) entry.note = summary.value.trim().slice(0, 200);
         var counts = lineCounts(parts.body, newBody);
         entry.added = counts.added; entry.removed = counts.removed;
-        button.disabled = true;
-        saveStatus.textContent = 'Saving…';
+        button.disabled = true; if (publishBtn) publishBtn.disabled = true;
+        saveStatus.textContent = publishing ? 'Publishing…' : 'Saving…';
         save(text, entry, 0).then(function (made) {
           dirty = false;
           desk.textContent = '';
@@ -673,10 +695,10 @@
             el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit'), document.createTextNode(' · '),
             el('a', { href: 'https://github.com/' + key.repo + '/actions', target: '_blank', rel: 'noopener' }, 'The build'), document.createTextNode(' · '),
             el('a', { href: SITE.href + 'trowel/' }, 'The desk'));
-          add(done, el('h2', {}, 'Saved'), el('p', {}, 'The edit to “' + title + '” is committed and written in the Ledger. The live page changes when the build finishes, usually within two minutes; until then it shows the old text.'), links);
+          add(done, el('h2', {}, publishing ? 'Published' : 'Saved'), el('p', {}, (publishing ? '“' + title + '” is published and written in the Ledger. It appears on the site when the build finishes, usually within two minutes.' : 'The edit to “' + title + '” is committed and written in the Ledger. The live page changes when the build finishes, usually within two minutes; until then it shows the old text.')), links);
           desk.appendChild(done);
         }, function (err) {
-          button.disabled = false;
+          button.disabled = false; if (publishBtn) publishBtn.disabled = false;
           saveStatus.textContent = 'Not saved: ' + err.message + (err.status === 403 || err.status === 404 ? ' (does the token have Contents: read and write on ' + key.repo + '?)' : '') + '.';
         });
       });
@@ -695,13 +717,180 @@
         var files = {};
         files[page.source] = text;
         files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
-        return commit(key, head, files, 'Trowel: edit ' + entry.title + (entry.note ? '\n\n' + entry.note : ''));
+        return commit(key, head, files, 'Trowel: ' + (entry.kind === 'new' ? 'publish ' : 'edit ') + entry.title + (entry.note ? '\n\n' + entry.note : ''));
       }).catch(function (err) {
         // Someone else moved the branch between our read and our write: try once more from the new head.
         if (err.status === 422 && tries < 2) return save(text, entry, tries + 1);
         throw err;
       });
     }
+  }
+
+  // ---- one way to make a page: Write, the same for an essay (/e/) and a wiki page (/w/) ----
+  //
+  // Title, kind and text, then Publish or Save as draft. One commit holds the new file and its Ledger line.
+  // Before anything is written: the title must be free (on the published site, among drafts, and in the
+  // repository), the button stays disabled while it saves, so a second click cannot make a second page.
+
+  function siteJson(name, fallback) {
+    return fetch(new URL(name, SITE), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : fallback; }, function () { return fallback; });
+  }
+  var nameKey = function (s) { return String(s).trim().toLowerCase(); };
+
+  // Everything already taken: titles (and former titles) and numbers, from the site, its drafts, and Ledger
+  // lines written since the last build. Resolves { titles: {key: {title, url|file}}, ids: [] }.
+  function taken(key, head) {
+    return Promise.all([siteJson('site-index.json', { posts: [] }), siteJson('drafts.json', []), readFile(key, LEDGER, head)]).then(function (got) {
+      var titles = {}, ids = [];
+      got[0].posts.forEach(function (p) {
+        ids.push(p.id);
+        [p.title].concat(p.aliases || []).forEach(function (t) { if (!/#/.test(t)) titles[nameKey(t)] = { title: p.title, url: p.url }; });
+      });
+      got[1].forEach(function (d) { ids.push(d.id); titles[nameKey(d.title)] = { title: d.title, file: d.source }; });
+      (got[2] ? got[2].text.split('\n') : []).forEach(function (line) {
+        try { var e = JSON.parse(line); } catch (err) { return; }
+        if (e.kind === 'new' || e.kind === 'draft') { ids.push(e.id); if (e.title) titles[nameKey(e.title)] = titles[nameKey(e.title)] || { title: e.title, file: e.file }; }
+      });
+      return { titles: titles, ids: ids, ledger: got[2] ? got[2].text : '' };
+    });
+  }
+
+  function writer(desk, key, params) {
+    var form = el('form', { 'class': 'edit trowel-writer' });
+    var title = el('input', { name: 'title', required: '', autocomplete: 'off', placeholder: 'The page’s title' });
+    title.value = params.get('title') || '';
+    var kinds = el('p', { 'class': 'trowel-kinds' });
+    [['post', 'Essay', 'at /e/: dated, mostly finished once published, found partly by date; often a longer title'],
+      ['note', 'Wiki page', 'at /w/: undated, tended over time by many hands, found by a short title']].forEach(function (k, i) {
+      var label = el('label', { 'class': 'inline' });
+      var radio = el('input', { type: 'radio', name: 'type', value: k[0] });
+      if ((params.get('type') || 'post') === k[0]) radio.checked = true;
+      add(label, radio, document.createTextNode(' '), el('strong', {}, k[1]), el('span', { 'class': 'ctx' }, ' ' + k[2]));
+      add(kinds, label, i ? null : el('br'));
+    });
+    var body = el('textarea', { name: 'body', rows: '20', spellcheck: 'true', placeholder: 'The text, in markdown. Links are written [[Page title]].' });
+    var publish = el('button', { type: 'submit', name: 'status', value: 'published' }, 'Publish');
+    var draft = el('button', { type: 'submit', name: 'status', value: 'draft' }, 'Save as draft');
+    var status = el('p', { 'class': 'quiet', role: 'status' });
+    var label = el('label', {}, 'Title '); label.appendChild(title);
+    var buttons = el('p'); add(buttons, publish, document.createTextNode(' '), draft, document.createTextNode(' '), el('a', { href: SITE.href + 'trowel/' }, 'Cancel'));
+    add(form, el('h2', {}, 'Write a new page'), label, kinds, body, buttons, status,
+      el('p', { 'class': 'quiet' }, 'Essays and wiki pages are made the same way and edited the same way; only the address differs. A draft is kept out of the public site and listed under Drafts until it is published.'));
+    desk.appendChild(form);
+    title.focus();
+    var busy = false;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var wanted = (e.submitter && e.submitter.value) || 'published';
+      var type = form.querySelector('input[name=type]:checked').value;
+      var made;
+      try { made = kit.newPage({ title: title.value, type: type, body: body.value, id: 0, author: key.login }); } catch (err) { status.textContent = err.message + '.'; return; }
+      busy = true; publish.disabled = draft.disabled = true;
+      status.textContent = 'Checking the title…';
+      var head;
+      gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
+        head = ref.object.sha;
+        return Promise.all([taken(key, head), readFile(key, made.path, head)]);
+      }).then(function (got) {
+        var have = got[0], clash = have.titles[nameKey(title.value)];
+        if (clash || got[1]) {
+          var err = new Error('a page called “' + (clash ? clash.title : title.value.trim()) + '” already exists');
+          err.link = clash && clash.url ? { href: SITE.href + clash.url, text: 'Open it' } : { href: SITE.href + 'trowel/?file=' + encodeURIComponent(clash ? clash.file : made.path), text: 'Edit it' };
+          throw err;
+        }
+        var id = kit.nextId(have.ids);
+        made = kit.newPage({ title: title.value, type: type, body: body.value, id: id, author: key.login, status: wanted });
+        var ledger = have.ledger && !/\n$/.test(have.ledger) ? have.ledger + '\n' : have.ledger;
+        var entry = { t: new Date().toISOString(), id: id, title: title.value.trim(), file: made.path, kind: wanted === 'draft' ? 'draft' : 'new', by: key.login, via: 'trowel' };
+        var files = {}; files[made.path] = made.text; files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
+        status.textContent = 'Saving…';
+        return commit(key, head, files, 'Trowel: ' + (wanted === 'draft' ? 'draft ' : 'new ') + kit.KINDS[type].name + ' ' + entry.title);
+      }).then(function (commitMade) {
+        desk.textContent = '';
+        var done = el('div', { 'class': 'trowel-done' }), links = el('p');
+        var live = SITE.href + made.url;
+        add(links, el('a', { href: SITE.href + 'trowel/?file=' + encodeURIComponent(made.path) }, 'Keep writing'), document.createTextNode(' · '),
+          wanted === 'draft' ? el('a', { href: SITE.href + 'trowel/?drafts' }, 'Drafts') : el('a', { href: live }, 'The page, once built'), document.createTextNode(' · '),
+          el('a', { href: commitMade.html_url, target: '_blank', rel: 'noopener' }, 'The commit'), document.createTextNode(' · '),
+          el('a', { href: SITE.href + 'trowel/' }, 'The desk'));
+        add(done, el('h2', {}, wanted === 'draft' ? 'Saved as a draft' : 'Published'),
+          el('p', {}, '“' + title.value.trim() + '” is in ' + made.path + (wanted === 'draft' ? ', kept out of the public site until you publish it.' : ', and will be at /' + made.url + ' when the build finishes, usually within two minutes.')), links);
+        desk.appendChild(done);
+      }).catch(function (err) {
+        busy = false; publish.disabled = draft.disabled = false;
+        status.textContent = 'Not made: ' + err.message + '. ';
+        if (err.link) status.appendChild(el('a', { href: err.link.href }, err.link.text));
+      });
+    });
+  }
+
+  // Drafts: from the build's drafts.json, and from Ledger lines newer than the build. Each opens in the editor.
+  function draftsList(desk, key) {
+    var section = el('section', { 'class': 'trowel-drafts' });
+    var list = el('ul', { 'class': 'plain' });
+    add(section, el('h2', {}, 'Drafts'), list);
+    var more = el('p'); add(more, el('a', { href: '?new' }, 'Write a new page'), document.createTextNode(' · '), el('a', { href: SITE.href + 'trowel/' }, 'The desk'));
+    add(desk, section, more);
+    gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
+      return Promise.all([siteJson('drafts.json', []), readFile(key, LEDGER, ref.object.sha), siteJson('site-index.json', { posts: [] })]);
+    }).then(function (got) {
+      var byFile = {}, published = {};
+      got[2].posts.forEach(function (p) { published[p.source] = true; });
+      got[0].forEach(function (d) { byFile[d.source] = { title: d.title, type: d.type, date: d.date, file: d.source }; });
+      (got[1] ? got[1].text.split('\n') : []).forEach(function (line) {
+        try { var e = JSON.parse(line); } catch (err) { return; }
+        if (e.kind === 'draft' && !published[e.file]) byFile[e.file] = byFile[e.file] || { title: e.title, type: /\/blog\//.test(e.file) ? 'post' : 'note', date: String(e.t).slice(0, 10), file: e.file };
+        if (e.kind === 'new') delete byFile[e.file];
+      });
+      var rows = Object.keys(byFile).map(function (f) { return byFile[f]; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      if (!rows.length) list.appendChild(el('li', { 'class': 'quiet' }, 'No drafts.'));
+      rows.forEach(function (d) {
+        var li = el('li');
+        add(li, el('a', { href: '?file=' + encodeURIComponent(d.file) }, d.title), el('span', { 'class': 'ctx' }, ' ' + (d.type === 'post' ? 'essay' : 'wiki page') + ', ' + d.date));
+        list.appendChild(li);
+      });
+    }).catch(function (err) { list.appendChild(el('li', { 'class': 'quiet' }, 'Could not list drafts: ' + err.message)); });
+  }
+
+  // ---- for theme/suggest.js: the admin's in-place section edit reads the page fresh and commits at once ----
+
+  function branchHead(key) {
+    return gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) { return ref.object.sha; });
+  }
+
+  // Put new text in place of one section's old text, where it stands exactly once; one commit with its Ledger line.
+  function saveSection(key, x, tries) {
+    var head;
+    return branchHead(key).then(function (sha) {
+      head = sha;
+      return Promise.all([readFile(key, x.source, head), readFile(key, LEDGER, head)]);
+    }).then(function (both) {
+      if (!both[0]) throw new Error(x.source + ' is not in the repository');
+      var text = both[0].text.replace(/\r\n/g, '\n'), next = kit.replaceOnce(text, x.base, x.body);
+      if (next == null) throw new Error('that section has changed since this page was built; reload the page and try again');
+      var parts = split(next);
+      if (parts.header) next = '---\n' + setField(parts.header.replace(/\s+$/, ''), 'updated', today()) + '\n---\n' + parts.body;
+      var ledger = both[1] ? both[1].text : '';
+      if (ledger && !/\n$/.test(ledger)) ledger += '\n';
+      var counts = lineCounts(x.base, x.body);
+      var entry = { t: new Date().toISOString(), id: String(x.post), title: x.title || x.source, file: x.source, kind: 'edit', by: key.login, via: 'section', added: counts.added, removed: counts.removed };
+      if (x.summary) entry.note = String(x.summary).slice(0, 200);
+      var files = {}; files[x.source] = next; files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
+      return commit(key, head, files, 'Trowel: edit ' + entry.title + (x.heading ? ' § ' + x.heading : '') + (entry.note ? '\n\n' + entry.note : ''));
+    }).catch(function (err) {
+      if (err.status === 422 && (tries || 0) < 2) return saveSection(key, x, (tries || 0) + 1);
+      throw err;
+    });
+  }
+
+  var signedIn = loadKey();
+  if (signedIn && signedIn.token) {
+    window.tlnTrowel = {
+      login: signedIn.login,
+      read: function (path) { return branchHead(signedIn).then(function (sha) { return readFile(signedIn, path, sha); }); },
+      saveSection: function (x) { return saveSection(signedIn, x, 0); }
+    };
   }
 
   // ---- start ----

@@ -1,6 +1,6 @@
 ---
 title: Long Now dashboard
-tagline: Millennium-scale initiatives with a presence on the web, from storage and seed banks to thousand-year music.
+tagline: "Millennium-scale preservation, terraforming, and architecture: from species and seed banks to clocks and archives."
 status: snapshot of 20 December 2026
 order: 4
 thumb: thumb.jpg               # the Clock of the Long Now face, from SJ

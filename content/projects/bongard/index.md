@@ -1,6 +1,6 @@
 ---
 title: Bongard Atlas
-tagline: Six panels against six, and the one idea that divides them; an atlas of every Bongard problem yet posed, and a forge for those no one has posed.
+tagline: "Patterns of similarity: an atlas of every known Bongard problem, and tools to cluster them and design new ones."
 year: 2026
 status: in preparation
 order: 1

@@ -7,6 +7,8 @@ const { emit } = require('../lib/render');
 const puzzles = require('../lib/puzzles');
 const ops = require('../lib/ops');
 const search = require('../lib/search');
+const random = require('../lib/random');
+const riddles = require('../lib/riddles');
 const projects = require('../lib/projects');
 const barn = require('../lib/barn');
 const updates = require('../lib/updates');
@@ -54,12 +56,16 @@ function extras(dir, folder, opts = {}) {
 function build(dir = DIR, out = OUT, opts = {}) {
   const started = Date.now();
   const result = buildIndex(dir, opts);
-  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir), years: years.load(dir) }); extras(dir, folder, { gate: result.index.site.gate }); search.write(result, folder, dir); });
+  riddles.open(dir);   // Colophon riddles are written once and kept (lib/riddles.js)
+  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir), years: years.load(dir) }); extras(dir, folder, { gate: result.index.site.gate }); search.write(result, folder, dir);
+    // Drafts are not part of the public site, but the Trowel's Drafts list needs their names and files (the repository is public anyway).
+    fs.writeFileSync(path.join(folder, 'drafts.json'), JSON.stringify(result.vault.posts.filter(p => p.status !== 'published').map(p => ({ id: p.id, title: p.title, type: p.type, date: String(p.date || '').slice(0, 10), source: `content/${p.file.split(path.sep).join('/')}` })))); random.write(result, folder, dir); });
   publishFolder(previewOf(dir), folder => {
     const preview = buildIndex(dir, { ...opts, drafts: true });
     emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }), barn: barn.load(dir), years: years.load(dir) }); extras(dir, folder, { drafts: true });
-    search.write(preview, folder, dir);
+    search.write(preview, folder, dir); random.write(preview, folder, dir);
   });
+  riddles.save();
   if (!opts.quiet) {
     const s = result.stats;
     console.log(`built ${s.pages} pages (${s.rebuilt} rendered, ${s.cached} from cache), ${result.index.redirects.length} redirects, ${Date.now() - started} ms`);

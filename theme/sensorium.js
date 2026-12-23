@@ -77,12 +77,12 @@
   function apply() {
     var s = get();
     paintPalette(s.palette);
-    ['light', 'leading', 'wrap', 'riddles'].forEach(function (k) { if (s[k]) root.dataset['sx' + k[0].toUpperCase() + k.slice(1)] = s[k]; else delete root.dataset['sx' + k[0].toUpperCase() + k.slice(1)]; });
+    ['light', 'leading', 'wrap'].forEach(function (k) { if (s[k]) root.dataset['sx' + k[0].toUpperCase() + k.slice(1)] = s[k]; else delete root.dataset['sx' + k[0].toUpperCase() + k.slice(1)]; });
     if (s.light === 'sun') sun();
     if (s.font && FAMILY[s.font]) { loadFont(s.font); root.style.setProperty('--serif', FAMILY[s.font]); } else root.style.removeProperty('--serif');
     if (MEASURE[s.measure]) root.style.setProperty('--w-text', MEASURE[s.measure]); else root.style.removeProperty('--w-text');
     if (s.context === 'show') root.dataset.sxContext = 'show'; else delete root.dataset.sxContext;
-    if (typeof longAlt === 'function') { longAlt(); riddles(); sayContext(); }
+    if (typeof longAlt === 'function') { longAlt(); sayContext(); }
     if (s.webmcp === 'off' && webmcp.on) { webmcp.on.abort(); webmcp.on = null; } else if (typeof webmcp === 'function') webmcp();
     return s;
   }
@@ -122,7 +122,7 @@
   }
 
   // ---- Settings by address: ?sense=palette:tide,light:lamp (an empty value clears one) ----
-  var KEYS = ['palette', 'light', 'font', 'measure', 'leading', 'wrap', 'context', 'twins', 'alt', 'riddles', 'webmcp'];
+  var KEYS = ['palette', 'light', 'font', 'measure', 'leading', 'wrap', 'context', 'twins', 'alt', 'webmcp'];
   (function byAddress() {
     var q = new URLSearchParams(location.search), sense = q.get('sense');
     if (sense == null) return;
@@ -143,7 +143,6 @@
     var s = get(), out = [];
     out.push(s.palette ? s.palette + ' palette' : 'the site\u2019s own colours');
     if (s.light) out.push(s.light === 'sun' ? 'sunlight on' : 'lamplight on');
-    if (s.riddles === 'on') out.push('colophon riddles on');
     if (s.font) out.push(s.font + ' type');
     if (s.measure) out.push(s.measure + ' lines');
     if (s.leading) out.push(s.leading + ' leading');
@@ -164,13 +163,15 @@
     h.setAttribute('data-hover', list); h.setAttribute('aria-label', 'Settings: ' + list);
   }
 
-  // ---- Random: the sidebar's die opens a post or note at random, from the site's catalogue ----
+  // ---- Random: the sidebar's die opens a wiki page one time in five, else an essay, the talked-of ones more often ----
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-random]'); if (!a || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); cue('sparkle');
-    fetch(SITE + 'search-index.json').then(function (r) { return r.json(); }).then(function (j) {
-      var pool = j.entries.filter(function (x) { return x.k === 'post' || x.k === 'note'; }), x = pool[Math.floor(Math.random() * pool.length)];
-      location.href = SITE + x.u + (get().twins === 'on' ? 'index.md' : '');
+    // a ten-sided die: on a 1 or a 2, any wiki page; otherwise an essay from the selector, weighted by its conversation (lib/random.js)
+    fetch(SITE + 'random.json').then(function (r) { return r.json(); }).then(function (j) {
+      var any = function (xs) { return xs[Math.floor(Math.random() * xs.length)]; };
+      var u = (Math.floor(Math.random() * 10) < 2 && j.wiki.length) ? any(j.wiki) : j.posts[any(j.essay_selector)];
+      location.href = SITE + u + (get().twins === 'on' ? 'index.md' : '');
     }).catch(function () { location.href = a.href; });
   });
 
@@ -196,28 +197,7 @@
     });
   }
 
-  // ---- Colophon riddles: a word hidden in one paragraph, its answer sealed as a hash (lib/sensorium.js) ----
-  function riddles() {
-    var on = get().riddles === 'on', art = document.querySelector('article.post[data-riddle]'), box = document.querySelector('.sx-riddle');
-    if (!on || !art) { if (box) box.remove(); return; }
-    if (box || !window.crypto || !crypto.subtle) return;
-    var r; try { r = JSON.parse(art.dataset.riddle); } catch (e) { return; }
-    var solved = (localStorage.getItem('tln-riddles') || '').split(',').indexOf(art.dataset.id) >= 0;
-    box = document.createElement('p'); box.className = 'sx-riddle' + (solved ? ' solved' : '');
-    box.innerHTML = '<b>Colophon riddle.</b> Somewhere in <a href="#p' + r.p + '">\u00b6' + r.p + '</a> is a word of ' + r.n + ' letters found nowhere else on this page. It begins with \u2018' + r.a + '\u2019 and ends with \u2018' + r.z + '\u2019. <input aria-label="Your answer, then Enter" autocomplete="off" spellcheck="false"><span class="mark" aria-hidden="true">\u2713</span>';
-    art.appendChild(box);
-    var input = box.querySelector('input');
-    input.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter') return;
-      var guess = art.dataset.id + ':' + input.value.trim().toLowerCase();
-      crypto.subtle.digest('SHA-256', new TextEncoder().encode(guess)).then(function (buf) {
-        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 16);
-        var right = hex === r.h;
-        box.classList.toggle('solved', right); box.classList.toggle('wrong', !right);
-        if (right) { cue('sparkle'); try { localStorage.setItem('tln-riddles', ((localStorage.getItem('tln-riddles') || '') + ',' + art.dataset.id).replace(/^,/, '')); } catch (x) {} }
-      });
-    });
-  }
+  // Colophon riddles are in each post's source now, as a comment (lib/riddles.js): nothing to draw here.
 
   // ---- Pilcrows: a \u00b6 beside the paragraph under the pointer, linking to its own address ----
   var pil = null;

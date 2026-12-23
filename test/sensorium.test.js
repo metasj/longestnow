@@ -58,14 +58,17 @@ test('a twin has a plain header, and its wikilinks become links to other twins',
   assert.match(md, /\[the other\]\(\/w\/other-page\/index.md\)/); assert.match(md, /and Nowhere\./); assert.match(md, /contents: \["One"\]/);
 });
 
-const { riddle, seal } = require('../lib/sensorium');
-test('a colophon riddle names a paragraph, a length and the ends of a word found once, and keeps only its hash', () => {
-  const r = JSON.parse(riddle('<p id="p1">The <a href="#">quixotic</a> heron waits.</p><p id="p2">Another heron, waiting quietly.</p>', '42').match(/'(.*)'/)[1]);
+const { riddle, seal, write: writeRiddle } = require('../lib/riddles');
+test('a colophon riddle lives in a source comment, asks slantwise for a word used once, and keeps only its hash', () => {
+  const html = '<p id="p1">The <a href="#">quixotic</a> heron waits.</p><p id="p2">Another heron, waiting quietly.</p>';
+  const r = writeRiddle(html, { id: '42', date: '2011-05-02' });
   const words = { 1: ['quixotic'], 2: ['another', 'waiting', 'quietly'] }[r.p];
   const word = words.find(w => seal('42', w) === r.h);
-  assert.ok(word, 'the hash matches a word of that paragraph'); assert.strictEqual(word.length, r.n); assert.strictEqual(word[0], r.a);
-  assert.ok(!JSON.stringify(r).includes(word), 'the answer is not in the clue');
-  assert.strictEqual(riddle('<p id="p1">tiny</p>', '1'), '');
+  assert.ok(word, 'the hash matches a word of that paragraph');
+  assert.ok(!r.q.toLowerCase().includes(word), 'the answer is not in the clue');
+  const c = riddle(html, { id: '42', date: '2011-05-02' });
+  assert.match(c, /^<!-- Colophon riddle[\s\S]*-->$/); assert.ok(!/--[^>]/.test(c.slice(4, -3)), 'nothing in it closes the comment early');
+  assert.strictEqual(riddle('<p id="p1">tiny</p>', { id: '1' }), '');
 });
 
 test('the page script knows the palettes by name without loading them', () => {
@@ -74,11 +77,18 @@ test('the page script knows the palettes by name without loading them', () => {
 });
 
 test('a twin carries the page\u2019s paragraph numbers, its riddle and its LLM permission', () => {
-  const html = `<article class="post" data-riddle='{"p":2,"n":7,"a":"q","z":"y","h":"abc"}'><p id="p1">First words of the page.</p><p id="p2">Then the <em>second</em> paragraph, quietly.</p></article>`;
+  const html = `<article class="post"><p id="p1">First words of the page.</p><p id="p2">Then the <em>second</em> paragraph, quietly.</p>\n<!-- Colophon riddle, for readers of the source.\n     A riddle. Check a guess: abc. -->\n</article>`;
   const md = require('../lib/doors').twinOf({ id: '5', title: 'T', url: 'e/t/', type: 'post', date: '2020-01-01', updated: '2020-01-01', tags: [], toc: [], approved: [], llm: 'closed' }, new Map(),
     '---\nid: 5\n---\nFirst words of the page.\n\nThen the *second* paragraph, quietly.\n', html);
   assert.match(md, /First words of the page\. \[\u00b61\]\(\/e\/t\/#p1\)/);
   assert.match(md, /quietly\. \[\u00b62\]\(\/e\/t\/#p2\)/);
   assert.match(md, /^llm: closed  # kept by hand/m);
-  assert.match(md, /^riddle: .*\u00b62.*abc/m);
+  assert.match(md, /<!-- Colophon riddle[\s\S]*abc\. -->\n$/); assert.doesNotMatch(md, /^riddle:/m);
+});
+
+const random = require('../lib/random');
+test('the essay selector weighs a post by its comments and backlinks', () => {
+  assert.deepStrictEqual([0, 1, 4, 5, 20, 150].map(random.weight), [1, 3, 6, 7, 8, 11]);
+  const index = { posts: [{ id: '1', type: 'post', approved: [], backlinks: [] }, { id: '2', type: 'post', approved: [{}, {}], backlinks: [{}] }, { id: '3', type: 'note' }] };
+  assert.deepStrictEqual(random.pass(index, 'x').essay_selector, [1, 2, 2, 2, 2, 2]);
 });

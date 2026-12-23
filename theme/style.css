@@ -409,3 +409,47 @@ article > .sg-pen { float: right; margin: 0 0 0 0.4rem; }
 .thumb-word { writing-mode: vertical-rl; font-variant-caps: small-caps; }
 @media (max-width: 700px) { #thumbs { top: auto; bottom: 1.2rem; } .thumb { min-height: 0; padding: 0.5rem 0; } .thumb-word { display: none; } }
 @media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }
+
+/* ---- the logo: the LN square, then THE / LONGEST / NOW to its right, drawn from SJK's lettering (theme/ln-words.svg,
+   traced 2026-12-23) and used as a mask, so it takes the Almanac's third colour and drifts with it. The column
+   keeps its width; LONGEST runs past it. LN Serif Mono (fonts/ln-serif-mono/) is kept on hand, not used here. ---- */
+#sidebar .logo { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+/* LN Serif Mono (fonts/ln-serif-mono/): Source Serif 4's own letters, made monospaced, with small caps on the
+   lower case. Every small cap is one cell wide, so THE and NOW are the same width without any tracking. */
+@font-face { font-family: 'LN Serif Mono'; src: url('lnserifmono.woff2') format('woff2'); font-display: swap; }
+#sidebar .site-title { --logo-h: 31px; display: inline-block; position: relative; top: -1px; margin: 0; width: calc(var(--logo-h) * 1.672); height: var(--logo-h);
+  background-color: var(--ln-3, var(--ink)); -webkit-mask: url('ln-words.svg') no-repeat left center / contain; mask: url('ln-words.svg') no-repeat left center / contain;
+  transition: background-color 2s; overflow: visible; }
+@media (min-width: 1080px) {
+  html:not([data-layout='1']) #sidebar .logo { display: flex; margin-bottom: 0.6rem; }
+  html:not([data-layout='1']) #sidebar .site-title { display: inline-block; margin: 0; --logo-h: 52px; }
+}
+
+/* ---- Elements: papers as swatches, then tags ---- */
+.element-papers { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+.element-papers li { display: flex; align-items: center; gap: 0.5rem; }
+.element-swatch { display: inline-block; width: 3.2rem; height: 2.2rem; border: 1px solid var(--rule); background-color: var(--bg); background-size: cover; }
+
+/* Recent changes in the home page's right column: a point smaller than the other boxes. */
+#recent { font-size: calc(0.8rem - 1pt); }
+#recent .ctx { font-size: calc(0.72rem - 1pt); }
+
+/* Random's dice start where the MEOW picture does after Puzzles: the same small gap after the space. */
+#sidebar .dice { margin-left: 0.2em; }
+
+/* ---- Columns: auto, middle widths. Before the sidebar moves to the top, a two-column stage:
+   the sidebar stays on the left, and the text, its context and the talk run down one column beside it. ---- */
+@media (min-width: 760px) and (max-width: 1079.98px) {
+  html:not([data-layout='1']):not([data-layout='3']) #page { display: grid; max-width: none; width: auto; justify-content: center; align-items: start;
+    column-gap: var(--gap); padding: 1.2rem 1.5rem 3rem; grid-template-columns: var(--w-nav) minmax(0, var(--w-text)); grid-template-areas: 'nav main'; }
+  html:not([data-layout='1']):not([data-layout='3']) main { grid-area: main; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar { grid-area: nav; display: block; align-self: start; border: 0; padding: 0; margin: 0; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar .monogram { font-size: 41px; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar .logo { display: flex; margin-bottom: 0.6rem; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar .site-title { display: inline-block; margin: 0; --logo-h: 52px; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar .proto { display: block; margin: 0.2rem 0 0.6rem; font-size: 0.78rem; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar ul { display: block; border-top: 1px solid var(--rule); margin-bottom: 0.6rem; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar li { border-bottom: 1px solid var(--rule); }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar li a { display: block; padding: 0.16rem 0; }
+  html:not([data-layout='1']):not([data-layout='3']) #account { margin-bottom: 0.5rem; }
+}

@@ -11,7 +11,8 @@
     "test": "node --test test/*.test.js",
     "build": "node bin/tln.js build",
     "serve": "node bin/tln.js serve",
-    "start": "node bin/tln.js serve"
+    "start": "node bin/tln.js serve",
+    "e2e": "node test/e2e/writing.e2e.js"
   },
   "keywords": [],
   "author": "",

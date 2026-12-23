@@ -177,26 +177,6 @@
    ]
   },
   {
-   "id": "pullover",
-   "title": "Putin pullout pullover",
-   "shelf": "Clothes",
-   "description": "A heavy pullover with grisly imagery and a single demand.",
-   "words": [
-    "sweater",
-    "pullover",
-    "clothes",
-    "warm",
-    "winter"
-   ],
-   "routes": [
-    {
-     "how": "store",
-     "store": "the LN shop on Zazzle",
-     "url": "https://www.zazzle.com/store/longestnow"
-    }
-   ]
-  },
-  {
    "id": "slicer",
    "title": "Möbius bagel slicer",
    "shelf": "Objects I made",

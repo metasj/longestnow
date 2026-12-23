@@ -25,13 +25,16 @@ test('without a Front page the homepage keeps its built-in words', () => {
   assert.match(read(dir, 'out/index.html'), /scale model of the rebuilt blog/);
 });
 
-test('the homepage lists the latest posts and a random pick of wiki pages, with every page dealt but only 20 shown', () => {
+test('the homepage lists the latest posts and a random pick of wiki pages, with every page dealt but only 25 shown', () => {
   const dir = site();
   make(dir);
   const home = read(dir, 'out/index.html');
   const pick = home.match(/<ul class="plain garden-pick">([\s\S]*?)<\/ul>/);
   assert.ok(pick, 'the garden pick is there');
   const shown = (pick[1].match(/<li>/g) || []).length, all = (pick[1].match(/<li/g) || []).length;
-  assert.strictEqual(shown, Math.min(20, all));
+  assert.strictEqual(shown, Math.min(25, all));
   assert.match(home, /All \d+ wiki pages/);
+  const blog = home.match(/<section><h2>Blog<\/h2>([\s\S]*?)<\/section>/)[1];
+  assert.ok((blog.match(/<li>/g) || []).length <= 17);
+  assert.match(blog, /<span class="ctx">\d{4}<\/span>/, 'only the year beside each post');
 });

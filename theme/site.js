@@ -268,23 +268,25 @@
       accountBox.appendChild(form);
       return;
     }
-    var links = [['account', me.name]];
-    if (me.can.indexOf('edit-wiki') >= 0) links.push(['new', 'Write']);
-    if (me.can.indexOf('see-drafts') >= 0) links.push(['drafts', 'Drafts']);
-    if (me.can.indexOf('queue') >= 0) links.push(['queue', 'Queue' + (me.waiting ? ' (' + me.waiting + ')' : '')]);
-    if (me.can.indexOf('people') >= 0) links.push(['people', 'People']);
-    links.forEach(function (pair, i) {
-      var line = el('p');
-      var a = el('a', { href: new URL(pair[0], SERVICE).href }, pair[1]);
-      if (i === 0) a.style.fontWeight = '600';
-      line.appendChild(a); accountBox.appendChild(line);
-    });
-    var out = el('a', { href: '#' }, 'Sign out');
+    // Two lines: the name and the way out; then what there is to do. Writing goes through the Trowel, the same
+    // on every copy of the site, so a page made here is in the repository and not only on this computer.
+    var first = el('p');
+    var who = el('a', { href: new URL('account', SERVICE).href }, me.name);
+    who.style.fontWeight = '600';
+    var out = el('a', { href: '#' }, 'log out');
     out.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       call('logout').then(function () { me = null; account(); commentForm(); });
     });
-    var last = el('p'); last.appendChild(out); accountBox.appendChild(last);
+    first.appendChild(who); first.appendChild(document.createTextNode(' \u00b7 ')); first.appendChild(out);
+    accountBox.appendChild(first);
+    if (me.can.indexOf('edit-wiki') >= 0 && !document.getElementById('trowel-box')) {
+      var second = el('p');
+      second.appendChild(el('a', { href: new URL('trowel/?new', SITE).href }, 'write'));
+      second.appendChild(document.createTextNode(' \u00b7 '));
+      second.appendChild(el('a', { href: new URL('trowel/?drafts', SITE).href }, 'drafts'));
+      accountBox.appendChild(second);
+    }
   }
 
   // ---- the puzzle: a strip of picture to click once, or a word to type and Enter. Comments and Suggestions both use it. ----

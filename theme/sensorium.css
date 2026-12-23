@@ -50,12 +50,6 @@
 .sx-alt { display: block; margin: 0.15rem 0 0.5rem; font-size: 0.8rem; line-height: 1.4; color: var(--quiet); font-style: italic; }
 :target { scroll-margin-top: 1rem; } article.post p:target { background: var(--wash); }
 
-/* ---- Colophon riddles ---- */
-.sx-riddle { margin: 1.2rem 0 0.4rem; padding-top: 0.4rem; border-top: 1px dotted var(--rule); font-size: 0.82rem; line-height: 1.45; color: var(--quiet); }
-.sx-riddle b { font-variant-caps: small-caps; letter-spacing: 0.05em; font-weight: 400; color: var(--ink); }
-.sx-riddle input { font: inherit; width: 9em; padding: 0 0.3em; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); }
-.sx-riddle .mark { display: inline-block; width: 1.1em; text-align: center; transform: scale(0.2); opacity: 0; transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s; }
-.sx-riddle.solved .mark { transform: scale(1); opacity: 1; color: var(--ln-1, var(--ink)); } .sx-riddle.wrong input { border-bottom-color: var(--ln-2, var(--ink)); }
 
 /* ---- Hovertext ("here be hovertext"): a word that holds more than it shows. Dotted, with a small mark;
    the rest appears just below it on hover or focus. Reusable anywhere: <span class="hovertext" tabindex="0"

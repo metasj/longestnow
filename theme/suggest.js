@@ -23,7 +23,11 @@
   });
   if (admin && !admin.token) admin = null;
   var GATE = document.documentElement.dataset.gate;
+  // The admin's section edit is saved straight to the repository by the Trowel (window.tlnTrowel, from
+  // theme/trowel.js, which loads first): no puzzle, no queue, no Worker. Readers' suggestions go to the Gate.
+  var trowel = function () { return admin && window.tlnTrowel; };
   function sendSuggestion(body) {
+    if (trowel()) return trowel().saveSection(body);
     if (!admin) return tln.talk('suggest', body);
     return fetch(new URL('suggest', new URL(GATE, location.href)), { method: 'POST', headers: { authorization: 'Bearer ' + admin.token, 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || 'not accepted'); return j; }); });
@@ -82,10 +86,16 @@
     document.documentElement.classList.add('suggesting');
     bar = el('p', { 'class': 'sg-bar', role: 'status' }, 'Reading the page’s text…');
     article.insertBefore(bar, article.firstChild);
-    fetch(article.dataset.src, { cache: 'no-cache' }).then(function (res) {
+    // The admin reads the page through GitHub's API, which is never behind a cache, so a page made or saved a
+    // minute ago is there; readers read the raw file.
+    var reading = trowel() ? trowel().read(article.dataset.source).then(function (f) {
+      if (!f) throw new Error('the page’s text is not in the repository yet (a page made on the local preview is only on that computer until it is pushed)');
+      return f.text;
+    }) : fetch(article.dataset.src, { cache: 'no-cache' }).then(function (res) {
       if (!res.ok) throw new Error('the page’s text could not be read');
       return res.text();
-    }).then(function (text) {
+    });
+    reading.then(function (text) {
       file = text.replace(/\r\n/g, '\n');
       var parts = splitSections(file);
       if (!group(parts)) {                 // the headings do not line up: offer the whole page as one section
@@ -106,8 +116,9 @@
       bar.textContent = '';
       var done = el('button', { type: 'button' }, 'Done');
       done.addEventListener('click', leave);
-      bar.appendChild(document.createTextNode(admin
-        ? 'Editing: double-click a section, or click \u270e. Edits wait in the Gate queue until you apply them together. '
+      bar.appendChild(document.createTextNode(trowel()
+        ? 'Editing: double-click a section, or click \u270e. Each save is a commit; the page shows it after the next build. '
+        : admin ? 'Editing: double-click a section, or click \u270e. Edits wait in the Gate queue until you apply them together. '
         : 'Suggesting: click \u270e by a section, or double-click it, to propose new text. Someone reads each suggestion before it goes in. '));
       bar.appendChild(done);
     }, function (err) {
@@ -162,7 +173,8 @@
     p.editor = box;
     text.focus();
 
-    if (admin) { puzzle.hidden = true; who.value = admin.login || who.value; send.disabled = false; send.textContent = 'Queue edit'; }
+    if (admin) { puzzle.hidden = true; who.value = admin.login || who.value; send.disabled = false; send.textContent = trowel() ? 'Save' : 'Queue edit'; }
+    if (trowel()) who.hidden = true;
     var pz = admin ? { pass: function () { return null; }, fresh: function () {} } : tln.attachPuzzle(puzzle, {
       passed: function () { send.disabled = false; result.textContent = ''; },
       reset: function () { send.disabled = true; },
@@ -182,13 +194,25 @@
       var typed = who.value.trim(), author = nym ? nym.sign(typed) : typed, next = trimEnd(text.value.replace(/\r\n/g, '\n'));
       if (!author) { result.textContent = 'A name is needed.'; who.focus(); return; }
       if (next === base) { result.textContent = 'Nothing has changed yet.'; return; }
-      send.disabled = true; result.textContent = 'Sending…';
+      send.disabled = true; result.textContent = trowel() ? 'Saving…' : 'Sending…';
       sendSuggestion({
         post: article.dataset.id, page: location.pathname, source: article.dataset.source, section: p.index, heading: p.heading,
         base: base, body: next, summary: why.value.trim(), author: author, website: website.value, pass: pz.pass(),
-      }).then(function () {
+        title: (document.querySelector('#main .head h1') || {}).textContent,
+      }).then(function (made) {
         close();
-        var note = el('div', { 'class': 'sg-sent' }, admin ? 'Queued: apply it from the Trowel desk with the rest.' : 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
+        var saved = !!trowel();
+        if (saved) {
+          // The file now holds the new text: shift this section's end, and every later section, so the next edit starts from it.
+          var old = file.slice(p.start, p.end), seg = next + old.slice(trimEnd(old).length), delta = seg.length - old.length;
+          file = file.slice(0, p.start) + seg + file.slice(p.end);
+          p.end += delta;
+          sections.forEach(function (q) { if (q !== p && q.start >= p.start + old.length) { q.start += delta; q.end += delta; } });
+          p.nodes.forEach(function (n) { n.classList.add('sg-was'); });
+        }
+        var note = el('div', { 'class': 'sg-sent' }, saved ? 'Saved as a commit. The page shows the new text after the next build, usually within two minutes; until then the old text stays here, dimmed.'
+          : admin ? 'Queued: apply it from the Trowel desk with the rest.' : 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
+        if (saved && made && made.html_url) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit')); }
         p.nodes[0].parentNode.insertBefore(note, p.nodes[p.nodes.length - 1].nextSibling);
         if (nym) nym.did(typed, note);
       }, function (err) {
@@ -199,5 +223,5 @@
   }
 
   tln.suggest = enter;
-  if (/[?&]suggest\b/.test(location.search) || (admin && GATE)) enter();
+  if (/[?&]suggest\b/.test(location.search) || (admin && (GATE || trowel()))) enter();
 })();

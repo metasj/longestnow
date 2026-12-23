@@ -2,7 +2,7 @@
 
 The one page to open first. It says where things stand, holds the **one open-tasks checklist** that every thread shares, and tells SJK how to work with many small threads without losing the thread. For the code itself (where to look, function and test catalog) see [code-state.md](code-state.md). Sections that grow past a screen or two move out to `docs/state/<name>.md` and leave a three-line summary and a link behind.
 
-Last touched: 2026-12-23 (T-45 to T-47 and T-50 done; T-52 and T-53 done). Keep this line honest; change it with every edit.
+Last touched: 2026-12-23 (T-45 to T-47 and T-50 done; T-52 to T-54 done). Keep this line honest; change it with every edit.
 
 ## Where we are
 
@@ -94,6 +94,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [x] T-35 G 2026-12-21 · Year lines under each archive year (`content/years.json`), Quiet years 2025 and 2024 with their GIFs, and three more patterns (roots, cracks, stars) with papers of their own (peat, clay, dusk). Uncommitted.
 - [x] T-52 C 2026-12-23 · Projects: subtitle "Art, engineering, and concepts"; Longest Now dashboard merged into the Long Now dashboard (Memory of Mankind, Onkalo, Arctic World Archive, Internet Archive added; `longestnow` left as a draft); Bongard, Last Chance, bagel slicer, Long Now first; bagel page written with the Ou shell pictures; thumbnails for every project (`thumb.svg` drawn, `.pthumb` class so the thumb-index rail no longer squeezes them). Uncommitted.
 - [x] T-53 C 2026-12-23 · Projects: `content/projects/longestnow` removed by SJK; the Long Now thumbnail is now a local `thumb.jpg` (the Clock face, from SJ).
+- [x] T-54 C 2026-12-23 · Projects: SJ's taglines for Bongard, bagel, Long Now, Ideonomy, Web that was; *Exchange* listed 5th, its prototype served as its unfinished landing page at `/exchange/` (a folder with its own `index.html` keeps it: *Own page*); Wiki USA thumbnail is the 50-star flag with a W of angular U, S, A; Bongard Atlas header (LN square home, name to the landing page) and new thumb, from the Bongard thread; writing lessons in `docs/skills.md`. Uncommitted.
 
 ## How SJK works with many small threads
 
