@@ -445,7 +445,9 @@
   }
   function commands(q) {
     var terms = words(q);
-    var list = COMMANDS.filter(function (c) { var n = norm(c.t + ' ' + c.x); return terms.every(function (w) { return n.indexOf(w) >= 0; }); });
+    // The list of projects is offered only where the side column offers it.
+    var listed = root.classList.contains('signed-in') || !!document.querySelector('li:not([data-members-only]) > a[href$="o/"]');
+    var list = COMMANDS.filter(function (c) { if (c.t === 'Projects' && !listed) return false; var n = norm(c.t + ' ' + c.x); return terms.every(function (w) { return n.indexOf(w) >= 0; }); });
     status.textContent = list.length ? 'Commands' : 'No command like that.';
     results.appendChild(heading('Commands'));
     list.forEach(function (c) { results.appendChild(row({ k: 'action', t: c.t, x: c.x, meta: '', act: c.go }, terms, { t: true })); });

@@ -447,7 +447,7 @@ is published as it is, so a project is updated by dropping files in.
   - *Stage gate*: who may see a project, from its stage and the reader's standing score *s*. Stubs:
     the admin only. Start: contributors (s > 100). C, B and A: members (s > 10). Good and featured:
     everyone, and only these are listed on `/o/` for the public. Spec in `docs/projects.md`.
-  - *Members gate*: projects are shown only to those signed in; others see a short note, and the
+  - *Members gate*: projects are shown only to those signed in; others are sent to the front page, and the
     pages are kept out of search and search engines. Hides, does not protect. `"projects": "public"`
     in `site.json` lifts it. Since 2026-12-20. Since 2026-12-23 (SJ) only the list is gated, for the admin
     signed in to the Trowel: `/o/`, the Projects link, each page's Other projects box and its "Projects /" crumb.

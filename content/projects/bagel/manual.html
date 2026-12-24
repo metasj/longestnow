@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ou 0.2 manual</title>
+<style>
+:root{--ink:#231C15;--cobalt:#1B3A6B;--lox:#1F4D3A;color-scheme:light}
+*{box-sizing:border-box}html{background:#E4DAC6}
+body{margin:0;background:#E4DAC6;color:var(--ink);font:400 15px/1.45 Helvetica,Arial,sans-serif}
+.page{background:#fff;width:min(210mm,100% - 32px);margin:16px auto;padding:14mm;display:flex;flex-direction:column;gap:9mm}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--ink);padding-bottom:4mm}
+h1{font:800 44px/1 "Arial Black",Arial,sans-serif;margin:0;letter-spacing:-.02em}header span{font-weight:700}
+img{width:100%;height:auto;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10mm}h2{font:700 13px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 3mm}
+ul,ol{margin:0;padding-left:18px}li{margin-bottom:1.5mm}
+.warn{border:3px solid var(--ink);padding:4mm;display:flex;gap:5mm;align-items:center}.warn svg{flex:none}
+footer{font-size:12px;color:#555;display:flex;justify-content:space-between;border-top:1px solid #999;padding-top:3mm}
+.hint{width:min(210mm,100% - 32px);margin:12px auto 0;font-size:14px}a{color:var(--cobalt)}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff}.page{margin:0;width:210mm;min-height:297mm}.hint{display:none}}
+</style>
+</head>
+<body>
+<p class="hint"><a href="./">Back to Ou</a> · Print this page on A4 or Letter (Ctrl or ⌘ + P).</p>
+<div class="page">
+  <header><h1>Ou 0.2</h1><span>Shell + knife · picture manual</span></header>
+  <img src="guide.png" alt="Six numbered drawings showing how to use the Ou shell and knife." width="1848" height="1296">
+  <div class="cols">
+    <div><h2>Steps</h2><ol><li>2 shell halves, 1 knife.</li><li>Set the bagel in one half.</li><li>Press the other on until it clicks.</li><li>Push the knife in until the point docks.</li><li>Sweep along the slit, flip over and sweep again.</li><li>Open the shell, remove bagel. Twist it open, fill, and reclose.</li></ol></div>
+    <div><h2>Fit</h2><ul><li>Thin bagel rattling in the shell: press height inserts into both halves.</li><li>Large bagel keeping the halves apart: loop the o-ring over the two pegs.</li><li>Toast after cutting, not before.</li></ul>
+      <h2 style="margin-top:6mm">Care</h2><ul><li>Rinse the shell; brush crumbs from the slit.</li><li>Dry the blade. Store it in its sleeve.</li></ul></div>
+  </div>
+  <div class="warn"><svg width="54" height="48" viewBox="0 0 54 48" aria-hidden="true"><path d="M27 4 51 44H3Z" fill="#fff" stroke="#231C15" stroke-width="4" stroke-linejoin="round"/><path d="M27 18v13M27 37v1" stroke="#231C15" stroke-width="5" stroke-linecap="round"/></svg>
+    <div><b>The blade is sharp and the point is fine.</b> Keep the holding hand on the outside of the shell, never over the slit. Do not cut without the shell closed.</div></div>
+  <footer><span>Ouroboros 0.2 · prototype manual, draft</span><span>longestnow.org</span></footer>
+</div>
+</body>
+</html>

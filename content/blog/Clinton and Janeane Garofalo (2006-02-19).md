@@ -5,7 +5,8 @@ slug: "clinton-and-janeane-garofalo-2"
 date: "2006-02-19"
 tags: ["popular demand"]
 author: "sj"
-wp_path: "/2006/02/19/clinton-and-janeane-garofalo-2/"
+wp_path: ["/2006/02/19/clinton-and-janeane-garofalo-2/", "/2006/02/19/clinton-and-janeane-garofalo/"]
+aliases: ["clinton-and-janeane-garofalo", "2662"]
 source: "https://archive.blogs.harvard.edu/sj/2006/02/19/clinton-and-janeane-garofalo-2/"
 ---
 So I landed on a random “brushes with celebrity” page while stalking [my favorite American actress](http://www.homunculus.com/eikona/garofalo.html), and found this charming vignette about our Prez– :

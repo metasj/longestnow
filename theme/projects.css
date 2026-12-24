@@ -38,17 +38,13 @@ a.pbtn:hover { background: var(--ink); color: var(--bg); }
 .head .notice { font-size: 0.8rem; font-style: italic; color: var(--quiet); }
 .project-page .hero { margin: 0 0 1.4rem; }
 .project-page img { max-width: 100%; height: auto; }
+.project-page video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 .pdemo iframe { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--rule); background: #fff; }
 .pposter img { display: block; max-width: 100%; border: 1px solid var(--rule); }
 .pgallery .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.8rem; }
 .pgallery figure { margin: 0; }
 .pgallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--rule); display: block; }
 .pgallery figcaption { font-size: 0.74rem; color: var(--quiet); margin-top: 0.25rem; line-height: 1.3; }
-
-/* ---- kept for members: others see a short note instead of the page (lib/projects.js) ---- */
-.members-gate { display: none; }
-html[data-members-only]:not(.signed-in) .members-gate { display: block; grid-column: 3; text-align: center; }
-html[data-members-only]:not(.signed-in) #main > :not(.members-gate) { display: none; }
 
 /* ---- a locked project's password box (theme/lock.js) ---- */
 .lock { text-align: center; margin: 0.8rem auto 0.25rem; }   /* the extra top space makes up for the shorter field */

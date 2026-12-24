@@ -31,8 +31,9 @@ Code: `lib/projects.js`, `theme/projects.css`; tests in `test/projects.test.js`.
 ## Who sees projects now
 
 Since 20 December 2026 projects are kept for those signed in (today, the admin, through the Trowel).
-For everyone else the Projects link is hidden, every page under `/o/` shows only a short note, and the
-pages are left out of search and marked `noindex`. This hides; it does not protect: the repository is
+For everyone else the Projects link is hidden, `/o/` sends them to the front page, and nothing on the
+site speaks of the list. Each project's page opens by its address; unfinished ones are left out of search
+and marked `noindex`. This hides; it does not protect: the repository is
 public and the files are at their addresses. `"projects": "public"` in `site.json` opens them to all.
 
 ## Locked projects
