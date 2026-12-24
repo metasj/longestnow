@@ -173,7 +173,7 @@
     p.editor = box;
     text.focus();
 
-    if (admin) { puzzle.hidden = true; who.value = admin.login || who.value; send.disabled = false; send.textContent = trowel() ? 'Save' : 'Queue edit'; }
+    if (admin) { puzzle.hidden = true; who.value = admin.name || admin.login || who.value; send.disabled = false; send.textContent = trowel() ? 'Save' : 'Queue edit'; }
     if (trowel()) who.hidden = true;
     var pz = admin ? { pass: function () { return null; }, fresh: function () {} } : tln.attachPuzzle(puzzle, {
       passed: function () { send.disabled = false; result.textContent = ''; },

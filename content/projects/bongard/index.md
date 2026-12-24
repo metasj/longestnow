@@ -2,8 +2,9 @@
 title: Bongard Atlas
 tagline: "Patterns of similarity: an atlas of every known Bongard problem, and tools to cluster them and design new ones."
 year: 2026
-status: in preparation
+status: public draft
 order: 1
+public: true             # finished: indexed, named in llms.txt, marked PUBLIC
 thumb: thumb.png
 demo: atlas/index.html
 links:

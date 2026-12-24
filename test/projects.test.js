@@ -55,10 +55,16 @@ test('projects get a showcase at /o/ and a landing page each, with their files b
   assert.ok(!exists(dir, 'out', 'o', 'leopard'));
   assert.ok(exists(dir, '.preview', 'o', 'leopard', 'index.html'), 'the preview shows drafts');
   assert.match(read(dir, 'out', 'index.html'), /<li data-members-only hidden><a href="o\/">Projects</);
-  // Kept for members until site.json opens them: a note for others, no search engines, no listing.
-  assert.match(landing, /<html lang="en" data-members-only/);
+  // Until site.json opens them, the list is the admin's: a note for others on /o/, no search engines.
+  assert.match(showcase, /<html lang="en" data-members-only/);
+  assert.match(showcase, /class="members-gate"/);
+  assert.match(showcase, /<meta name="robots" content="noindex">/);
+  // Each project's page is unlisted: open to anyone with the address, but kept from search engines,
+  // and the links to the list and to other projects are the admin's.
+  assert.doesNotMatch(landing, /<html lang="en" data-members-only|class="members-gate"/);
   assert.match(landing, /<meta name="robots" content="noindex">/);
-  assert.match(landing, /class="members-gate"/);
+  assert.match(landing, /<span data-members-only hidden><a href="\.\.\/\.\.\/o\/">Projects<\/a>/);
+  assert.match(landing, /<div data-members-only hidden><section[^>]*>\s*<h2>Other projects/);
   assert.ok(!exists(dir, 'out', 'o', 'projects.json'));
   assert.ok(!JSON.parse(read(dir, 'out', 'search-index.json')).entries.some(e => String(e.u || '').startsWith('o/')), 'search leaves them out');
 });
@@ -70,6 +76,7 @@ test('with "projects": "public" in site.json, projects are open to everyone', ()
   make(dir);
   const landing = read(dir, 'out', 'o', 'bagel', 'index.html');
   assert.doesNotMatch(landing, /<html lang="en" data-members-only|noindex|class="members-gate"/);
+  assert.doesNotMatch(landing, /data-members-only hidden/, 'the list and its links are open too');
   assert.deepStrictEqual(JSON.parse(read(dir, 'out', 'o', 'projects.json')).map(p => p.short), ['bagel']);
   assert.match(read(dir, 'out', 'index.html'), /<li data-members-only><a href="o\/">Projects</);
 });
@@ -96,4 +103,18 @@ test('with the Gatehouse set, a project\'s own HTML pages carry the Quill for th
   const bare = withProjects();
   make(bare);
   assert.doesNotMatch(read(bare, 'out', 'o', 'bagel', 'demo', 'index.html'), /quill/);
+});
+
+test('a finished project (public: true) is listed for search engines and agents, and marked PUBLIC', () => {
+  const dir = withProjects();
+  const file = path.join(dir, 'content', 'projects', 'bagel', 'index.md');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('title: Bagel slicer', 'title: Bagel slicer\npublic: true'));
+  make(dir);
+  const landing = read(dir, 'out', 'o', 'bagel', 'index.html');
+  assert.doesNotMatch(landing, /noindex/);
+  assert.match(landing, /<span class="sx-now"><\/span><span class="pub-badge"[^>]*>public<\/span>/);
+  assert.match(landing, /<div data-members-only hidden><section[^>]*>\s*<h2>Other projects/, 'the list stays the admin\u2019s');
+  assert.match(read(dir, 'out', 'o', 'index.html'), /class="members-gate"/);
+  assert.match(read(dir, 'out', 'llms.txt'), /## Projects\n- \[Bagel slicer\]\(\/o\/bagel\/\): A cutter\./);
+  assert.ok(JSON.parse(read(dir, 'out', 'search-index.json')).entries.some(e => e.u === 'o/bagel/'), 'search finds it');
 });

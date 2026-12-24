@@ -2,23 +2,25 @@
 
 The one page to open first. It says where things stand, holds the **one open-tasks checklist** that every thread shares, and tells SJK how to work with many small threads without losing the thread. For the code itself (where to look, function and test catalog) see [code-state.md](code-state.md). Sections that grow past a screen or two move out to `docs/state/<name>.md` and leave a three-line summary and a link behind.
 
-Last touched: 2026-12-23 (T-45 to T-47 and T-50 done; T-52 to T-54 done). Keep this line honest; change it with every edit.
+Last touched: 2026-12-23, Day 2 evening (cost review and tonight's plan added; T-45 to T-57 as ticked below). Keep this line honest; change it with every edit.
 
 ## Where we are
 
 Relaunch clock: 2026-12-21 was Day 0; the days before (18 to 20 Dec) were testing. Today is Day 2 (2026-12-23); Day 1 items are T-36 to T-44 below.
 
-longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything built on 19 to 21 Dec is committed on `main` (HEAD ff649e4 as of this writing); the tree was clean when checked. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
+longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything up to Day 1 is committed on `main` (HEAD e5ac16d on 2026-12-23); about two dozen files from Day 2 (projects pages, nyms, Quill and suggest fixes, search, styles) are modified and not yet committed, so run `git status` before assuming anything is live. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
 
 **Deploy rule:** run `npm test` on a clean clone before pushing; Actions runs the same and a red test blocks the deploy. **Worker rule:** changes to `worker/tally/*.mjs`, `lib/gate.js` or `lib/puzzles.js` reach readers only after SJK redeploys the Worker (`lib/puzzles.js` is imported by it).
 
-## Tomorrow (2026-12-22), in the order I'd take it
+## Tonight's round (Day 2 evening, 2026-12-23)
 
-1. T-30 Quill images, which also finishes T-12.
-2. T-02 Seams, now that the sidebar tabs have landed.
-3. T-21 glossary merge and T-33 tests, both small and good for a cheap model.
-4. SJK only: T-03 fetcher re-run on the Mac, T-22 first Friends' feed run, T-04 `cf` decision, T-32 flatten-folders answer, T-19 licence call.
-5. Watch for: Worker redeploy after any `gate.mjs` edit; the owner is shown on the site as "SJ".
+Do not rebuild anything marked done below. Spend so far is in [costs.md](costs.md): about $315 across 36 sessions, half of it in five long Opus threads. Tonight: Sonnet 5.5 by default, one ask per thread by task number, files and tests named.
+
+1. **Commit and push** the Day 2 files after `npm test` on a clean clone (SJK; T-01 pattern). Redeploy the Worker if `lib/gate.js`, `lib/puzzles.js` or `worker/tally/*.mjs` changed in the batch.
+2. **Projects polish** is done (T-58); the showcase thread can close.
+3. **Day 1 asks**: all built and committed (T-36 to T-44, checked against the code on 2026-12-23); nothing to rebuild. Only T-37's paragraph matching is approximate (~96%, matched on opening words), so watch for twins whose ¶ lands on the wrong paragraph.
+4. **Carried over**: T-30 Quill images (also T-12), T-02 Seams, T-21 glossary merge, T-33 tests, T-23 prompt rewriter and catalog script (this cuts cost next round).
+5. **SJK only**: T-03 fetcher re-run, T-22 first Friends' feed run, T-04 `cf` decision, T-32 flatten-folders answer, T-19 licence call, and the essays-and-wiki merge question SJ tabled until the end of the week.
 
 | Part | One line | Detail |
 |---|---|---|
@@ -30,6 +32,8 @@ longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Act
 | Sensorium | `/exp/` workboard, Palettes, Sound, Cues | [sensorium](state/sensorium.md) |
 | Curator, Tally, Feedback | Search, counter, feedback box (Cloudflare Worker) | [cloudflare](state/cloudflare.md) |
 | Friends | Who's who, Friends of the site, Friends' feed | [friends](state/friends.md) |
+| Costs | What the work cost, drivers, how to spend less | [costs](costs.md) |
+| Still | Distilled summaries, briefs, thread length, large corpora (proposal, first version works) | [still](still.md) |
 | Code map | Architecture, function and test catalog, where to look first | [code-state](code-state.md) |
 | Puzzles and Almanac | Word and visual puzzles, logo colours | [puzzles-almanac](state/puzzles-almanac.md) |
 
@@ -57,15 +61,22 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-32 C · Proposal: flatten project folders (awaiting SJ's go in the OVPC thread; do not start before then) · M · SJK decides
 - [ ] T-33 A · Tests for the untested: `lib/barn.js`, `lib/updates.js`, `lib/anchors.js`, `bin/tln.js` commands · S · thread (Sonnet)
 - [ ] T-34 A · Weekly cruft review: page weight, load order, unused CSS/JS, shared parts (first one: compare page sizes before and after the 2026-12-21 Sensorium loading change) · S · thread, weekly
-- [ ] T-37 G · Bug: in Markdown-first mode, a riddle's ¶2 link opens `index.md#p2` with no paragraph marker or riddle; with Markdown first off it finds the passage and keeps the riddle. Want: jumps within a page stay on that page, and each paragraph in the Markdown twins gets a linked ¶ beside it. Repro: https://longestnow.org/e/inviting-readers-to-mercilessly-edit-wikipedia/ · M · thread (Sonnet) · Day 1 (SJK 2026-12-22)
-- [ ] T-38 G · Copy passage: a button giving another reader the link, a few exact words and the last change date · S · thread · Day 1 (SJK 2026-12-22)
-- [ ] T-40 H · Search: page to the next 40 results after the first 40 · S · thread · Day 1 (SJK 2026-12-22)
-- [ ] T-41 H · Search: cheap static support for quoted phrases ("how now" matches pages containing that exact substring, not both words anywhere); likely a phrase index or a second pass over `out/search-text.json` · M · thread (Opus to propose first) · Day 1 (SJK 2026-12-22)
-- [ ] T-42 G · Sound: add an audio instance of the 19-beat concept to descriptions such as `/w/rolling-soughameter/#p2`, as `/exp/sound/score.md` describes sound in words; reverse direction, sound for the words · M · thread · Day 1 (SJK 2026-12-22)
-- [ ] T-43 F · Markdown headers carry the LLM edit permission (`llm: open` or `closed`) the way the HTML pages say it, so readers of either format can respect it; check `AGENTS.md` and the twin writer · S · thread (Haiku or Sonnet) · Day 1 (SJK 2026-12-22)
-- [ ] T-44 G · A tiny visible link from each HTML page to its `.md` twin, in one standard place · S · thread · Day 1 (SJK 2026-12-22)
+- [ ] T-59 A · After each round, add one line per thread (model, reported cost) to `docs/costs.md`; at the next weekly cruft review compare against the 2026-12-23 baseline · S · thread, weekly
+
+- [ ] T-60 A · First full `node bin/still.js run` on the Mac (needs Claude Code signed in), so `bin/`, `theme/` and `worker/` join the Still; see [still](still.md) · S · SJK or thread
+- [ ] T-61 I · Try one whole thread by the rules in [still](still.md) and compare its turn-by-turn usage with the seven-thread baseline there · S · thread
 
 ### Done
+
+- [x] T-37 2026-12-22 (Day 1) · Markdown first keeps a jump on the page it started from; each paragraph in a twin ends with a linked ¶ (`lib/doors.js`). Committed in e117943 (checked 2026-12-23).
+- [x] T-38 2026-12-22 (Day 1) · Copy passage beside each ¶ (`theme/sensorium.js`; glossary: Copy passage). Committed in e117943 (checked 2026-12-23).
+- [x] T-40 2026-12-22 (Day 1) · search shows the best 40, then "Show the next 40" (`theme/curator.js`). Committed in e117943 (checked 2026-12-23).
+- [x] T-41 2026-12-22 (Day 1) · quoted phrases in the finder match the exact run of words (`quoted`, `phraseScore` in `theme/curator.js`). Committed in e117943 (checked 2026-12-23).
+- [x] T-42 2026-12-22 (Day 1) · the rolling soughameter has its sound (`media/soughameter-19.mp3`, made by `bin/soughameter-audio.js`). Committed in e117943 (checked 2026-12-23).
+- [x] T-43 2026-12-22 (Day 1) · twins carry `llm: open` or `closed` in their header (`lib/doors.js`). Committed in e117943 (checked 2026-12-23).
+- [x] T-44 2026-12-22 (Day 1) · a small `.md` link in the This page box (`class="twin-link"`, `lib/render.js`). Committed in e117943 (checked 2026-12-23).
+
+- [x] T-58 C 2026-12-23 (Day 2) · Bongard Atlas status reads "public draft"; the PUBLIC badge is plain green text with no highlight (showcase thread; on the Mac, uncommitted).
 
 - [x] T-51 E 2026-12-23 (Day 2) · Nyms: every visit is dealt a pattern-and-creature name that signs comments, suggestions and feedback, with a tally to ten that a chosen name carries on (`theme/nym.js`, `bin/nym-words.js`). Uncommitted; needs no Worker deploy.
 - [x] T-50 I 2026-12-23 (Day 2) · The hand-kept mark is `{manual}` (was `{human}`): `lib/core.js`, `lib/ops.js` (`manualSections`), twins, Trowel hint, `AGENTS.md`, README and the wiki manuals. The old mark no longer closes a section, and a test in `test/core.test.js` fails if a heading still carries it. Uncommitted.
@@ -95,17 +106,20 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [x] T-52 C 2026-12-23 · Projects: subtitle "Art, engineering, and concepts"; Longest Now dashboard merged into the Long Now dashboard (Memory of Mankind, Onkalo, Arctic World Archive, Internet Archive added; `longestnow` left as a draft); Bongard, Last Chance, bagel slicer, Long Now first; bagel page written with the Ou shell pictures; thumbnails for every project (`thumb.svg` drawn, `.pthumb` class so the thumb-index rail no longer squeezes them). Uncommitted.
 - [x] T-53 C 2026-12-23 · Projects: `content/projects/longestnow` removed by SJK; the Long Now thumbnail is now a local `thumb.jpg` (the Clock face, from SJ).
 - [x] T-54 C 2026-12-23 · Projects: SJ's taglines for Bongard, bagel, Long Now, Ideonomy, Web that was; *Exchange* listed 5th, its prototype served as its unfinished landing page at `/exchange/` (a folder with its own `index.html` keeps it: *Own page*); Wiki USA thumbnail is the 50-star flag with a W of angular U, S, A; Bongard Atlas header (LN square home, name to the landing page) and new thumb, from the Bongard thread; writing lessons in `docs/skills.md`. Uncommitted.
+- [x] T-55 C 2026-12-23 · Projects: Wiki USA, Public AI Network, Waikiki and Wiki Context Protocol pages written from SJ's sources (publicai.network, its seminar and 2026Q1 call, the wikius readme, the early Waikiki page, the AI Guidelines, the Wikimedia MCP Gateway draft), linked to each other; working-note items (open edit link, items marked with "?", dated plans) left out. WCP has a new tagline. Uncommitted.
+- [x] T-56 C 2026-12-23 · Projects: the list (/o/, the Projects link, Other projects boxes, the crumb) is for the admin signed in to the Trowel; each project page is unlisted, open by address but noindex and out of search and agent lists (`lib/projects.js`, `lib/search.js`, tests). Uncommitted.
+- [x] T-57 C 2026-12-23 · Projects: `public: true` marks a finished project (Bongard Atlas, Last Chance, Long Now dashboard): indexed, in search and in llms.txt (## Projects, from `o/public.json`), with a small green PUBLIC beside Settings. Bongard status reads "public draft"; the badge is green text only. Uncommitted.
 
 ## How SJK works with many small threads
 
 The idea: **threads are cheap and disposable; this page is the memory.** A thread does one small thing, then writes down what it did here.
 
-1. **Start a thread by task number.** Say "T-09 and T-10" or paste the line. The thread reads `docs/state.md` plus at most the one subproject file named in its lane, and nothing else until it must.
+1. **Start a thread by task number.** Open with `node bin/still.js brief "T-nn what it is"` ([still](still.md)) when that is enough. Say "T-09 and T-10" or paste the line. The thread reads `docs/state.md` plus at most the one subproject file named in its lane, and nothing else until it must.
 2. **One thread, one lane, a few tasks.** Mixed asks split: unrelated items get their own thread (the coordinator will offer).
 3. **Finish = three edits.** The thread ticks its items (with the date), adds new tasks it discovered as new `T-nn` lines, and updates the matching `docs/state/<name>.md` (what changed, which files, what is next). It then posts a two-line result with patch or PR.
 4. **Where to look.** For "what is open": the checklist. For "what is X like now": its subproject file. For "why": the glossary entry and `docs/<feature>.md` spec. For history: git log and the Ledger.
 5. **Interrupting.** Reply in a thread to redirect it; message the project chat to start a new one. If two threads touch the same file, the later one rebases on the earlier one's patch; say so in the task line (`after T-02`).
-6. **Defaults for who does what.** Names, renames, content moves, copy edits and checklist upkeep go to a small model (Haiku 5.5). Patches against named files with tests go to Sonnet 5.5. Design choices, the Seams refactor and anything spanning three or more files in `lib/` get Opus 5.5, or a Sonnet thread that stops and asks. Anything irreversible (push, DNS, deploys, deleting) waits for SJK.
+6. **Defaults for who does what.** Sonnet 5.5 is the default for names, renames, content moves, copy edits, docs, and patches against named files with tests (SJK, 2026-12-20; it ran at about half the cost of Opus in 2026-12-23's review, see [costs.md](costs.md)). Haiku 5.5 is optional for pure checklist and glossary upkeep. Opus 5.5 only for design (the Seams refactor, the phrase-search design, anything spanning three or more files in `lib/`), and then hand the build to Sonnet. Anything irreversible (push, DNS, deploys, deleting) waits for SJK.
 7. **Don't nag.** SJK answers late and goes back through old specs. A thread leaves a decision card or a note in its state file and moves on.
 
 ### Asking for a patch: a good request

@@ -2,8 +2,12 @@
    They have no talk column, so the text takes a wider measure and the context column sits at its right. */
 @media (min-width: 1080px) {
   html[data-page-layout='showcase']:not([data-layout='1']) #page {
-    grid-template-columns: var(--w-nav) var(--w-gutter) minmax(32rem, 42rem) var(--w-context);
+    /* As wide as every other page (the talk column's room goes to the context), so the left edge holds still between sections. */
+    width: min(100%, calc(var(--w-nav) + var(--w-gutter) + var(--w-text) + var(--w-context) + var(--w-talk) + 4 * var(--gap) + 3rem));
+    grid-template-columns: var(--w-nav) var(--w-gutter) minmax(0, 42rem) minmax(var(--w-context), 1fr);
     grid-template-areas: 'nav gutter head context' 'nav gutter body context'; }
+  html[data-page-layout='showcase'][data-layout='3'] #page {
+    width: min(100%, calc(var(--w-nav) + var(--w-gutter) + var(--w-text) + var(--w-context) + 3 * var(--gap) + 3rem)); }
 }
 
 /* ---- the showcase: a list, a picture beside each entry ---- */
@@ -67,3 +71,6 @@ html[data-members-only]:not(.signed-in) #main > :not(.members-gate) { display: n
 
 /* A tiny mark after a project's title (title_sup: D in its index.md): 6pt beside 28pt, set in full capitals. */
 .head h1 .title-sup { font-size: 0.21em; top: -2.1em; margin-left: 0.08em; font-variant-caps: normal; letter-spacing: 0; }
+/* A finished project's mark, beside Settings at the top of its page (`public: true`). */
+.pub-badge { margin-left: 0.6em; color: #2e7d32; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; }
+:root[data-theme='dark'] .pub-badge { color: #6fbf73; }

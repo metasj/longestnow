@@ -110,7 +110,7 @@
         method: 'POST',
         headers: { 'authorization': 'Bearer ' + key.token, 'content-type': 'application/json' },
         body: JSON.stringify({ post: post && /^\d+$/.test(post.id) ? post.id : '0', page: location.pathname + location.hash, source: scope, section: 0,
-          heading: n.textContent.trim().slice(0, 60), base: tidy(before), body: after, summary: note.value.trim(), author: key.login || 'admin' }),
+          heading: n.textContent.trim().slice(0, 60), base: tidy(before), body: after, summary: note.value.trim(), author: key.name || key.login || 'admin' }),
       }).then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || res.status); return j; }); })
         .then(function () {
           close(true);

@@ -38,6 +38,9 @@
     var s = store(remember ? 'localStorage' : 'sessionStorage');
     if (s) s.setItem(KEY, JSON.stringify(key));
   }
+  // The account's one name: what it signs comments, edits and new pages with. Chosen at sign-in, changed on the desk.
+  function nameOf(key) { return String((key && (key.name || key.login)) || 'admin').replace(/\s+/g, ' ').trim().slice(0, 60); }
+
   function forgetKey() {
     ['sessionStorage', 'localStorage'].forEach(function (kind) { var s = store(kind); if (s) s.removeItem(KEY); });
   }
@@ -169,7 +172,7 @@
       var line = el('p');
       var out = el('a', { href: '#' }, 'log out');
       out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
-      var who = el('a', { href: desk.href, title: 'The Trowel desk' }); who.appendChild(el('strong', {}, key.login));
+      var who = el('a', { href: desk.href, title: 'The Trowel desk' }); who.appendChild(el('strong', {}, nameOf(key)));
       add(line, who, document.createTextNode(' · '), out);
       var todo = el('p');
       add(todo, el('a', { href: desk.href + '?new' }, 'write'), document.createTextNode(' · '), el('a', { href: desk.href + '?drafts' }, 'drafts'));
@@ -210,6 +213,7 @@
     var form = el('form', { 'class': 'edit trowel-signin' });
     var token = el('input', { type: 'password', name: 'token', autocomplete: 'off', spellcheck: 'false', placeholder: 'github_pat_…', required: '' });
     var remember = el('input', { type: 'checkbox', name: 'remember' });
+    var named = el('input', { name: 'name', maxlength: '60', autocomplete: 'nickname', placeholder: 'Your GitHub name, unless you give another' });
     var status = el('p', { 'class': 'quiet', role: 'status' });
     var steps = el('ol');
     var first = el('li');
@@ -218,14 +222,16 @@
     add(steps, first, el('li', {}, 'Copy the token GitHub shows you, once, and paste it here.'));
     add(form, el('p', {}, 'Sign in as the site’s admin. Edits made here are saved as commits to ' + repo + ' and recorded in the Ledger; the site republishes itself a minute or so later.'), steps);
     var label = el('label', {}, 'Token '); label.appendChild(token);
+    var nameLabel = el('label', {}, 'Your name on the site '); nameLabel.appendChild(named);
     var keep = el('label', { 'class': 'inline' }); add(keep, remember, document.createTextNode(' Remember on this device (otherwise only until this tab closes)'));
-    add(form, label, el('p'), keep, el('p'), el('button', {}, 'Sign in'), status);
+    add(form, label, nameLabel, el('p', { 'class': 'quiet' }, 'One account: this name signs your comments, your edits and your new pages, and no other sign-in is needed.'), keep, el('p'), el('button', {}, 'Sign in'), status);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var key = { token: token.value.trim(), repo: repo, branch: branch };
       status.textContent = 'Checking with GitHub…';
       gh(key, 'GET', '/user').then(function (user) {
         key.login = user.login;
+        if (named.value.trim()) key.name = named.value.replace(/\s+/g, ' ').trim().slice(0, 60);
         return gh(key, 'GET', '/repos/' + repo);
       }).then(function (info) {
         if (!info.permissions || !info.permissions.push) throw new Error('this account cannot write to ' + repo);
@@ -241,7 +247,7 @@
     var which = el('input', { name: 'page', placeholder: 'An address such as /e/some-post/, or a page number', required: '' });
     var status = el('p', { 'class': 'quiet', role: 'status' });
     var intro = el('p');
-    add(intro, document.createTextNode('Signed in as ' + key.login + ', writing to ' + key.repo + '. '), el('a', { href: '?new' }, 'Write a new page'),
+    add(intro, document.createTextNode('Signed in as ' + nameOf(key) + ', writing to ' + key.repo + '. '), el('a', { href: '?new' }, 'Write a new page'),
       document.createTextNode(' · '), el('a', { href: '?drafts' }, 'Drafts'), document.createTextNode('. On any page, “edit this page” under the title opens it here; or name a page:'));
     add(form, intro);
     var label = el('label', {}, 'Page '); label.appendChild(which);
@@ -257,7 +263,21 @@
     var out = el('a', { href: '#' }, 'Sign out');
     out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
     var last = el('p'); last.appendChild(out);
-    add(desk, form, last);
+    // The account's name, changed here for everything it signs from now on.
+    var rename = el('form', { 'class': 'trowel-name' });
+    var nameBox = el('input', { name: 'name', maxlength: '60', value: nameOf(key), 'aria-label': 'Your name on the site' });
+    var renamed = el('span', { 'class': 'quiet', role: 'status' });
+    add(rename, document.createTextNode('Your name on the site: '), nameBox, document.createTextNode(' '), el('button', {}, 'Keep'), document.createTextNode(' '), renamed);
+    rename.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = nameBox.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (!v) { nameBox.focus(); return; }
+      key.name = v;
+      var where = store('localStorage') && store('localStorage').getItem(KEY) ? 'localStorage' : 'sessionStorage';
+      try { store(where).setItem(KEY, JSON.stringify(key)); } catch (err) {}
+      renamed.textContent = 'Kept: you sign as ' + v + ' from now on.';
+    });
+    add(desk, form, rename, last);
     if (GATE) queueList(desk, key);
     ledgerList(desk, key);
   }
@@ -467,7 +487,7 @@
   // new text put in its page, where the old text is still there exactly once; and a Ledger line each.
   // Resolves with the commit (null if nothing could be written), and .stale: the Suggestions left out.
   function approveComments(key, list, tries) {
-    var head, by = key.login, t = new Date().toISOString(), files = {}, pages = {};
+    var head, by = nameOf(key), t = new Date().toISOString(), files = {}, pages = {};
     var suggestions = list.filter(function (c) { return c.kind === 'suggest'; });
     var comments = list.filter(function (c) { return c.kind !== 'suggest'; });
     return gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
@@ -680,7 +700,7 @@
         newBody = lead + newBody;
         var text = '---\n' + setField(newHeader, 'updated', today()) + '\n---\n' + newBody;
         var id = field(parts.header, 'id') || page.id;
-        var entry = { t: new Date().toISOString(), id: String(id), title: title, file: page.source, kind: publishing ? 'new' : 'edit', by: key.login, via: 'trowel' };
+        var entry = { t: new Date().toISOString(), id: String(id), title: title, file: page.source, kind: publishing ? 'new' : 'edit', by: nameOf(key), via: 'trowel' };
         if (summary.value.trim()) entry.note = summary.value.trim().slice(0, 200);
         var counts = lineCounts(parts.body, newBody);
         entry.added = counts.added; entry.removed = counts.removed;
@@ -785,7 +805,7 @@
       var wanted = (e.submitter && e.submitter.value) || 'published';
       var type = form.querySelector('input[name=type]:checked').value;
       var made;
-      try { made = kit.newPage({ title: title.value, type: type, body: body.value, id: 0, author: key.login }); } catch (err) { status.textContent = err.message + '.'; return; }
+      try { made = kit.newPage({ title: title.value, type: type, body: body.value, id: 0, author: nameOf(key) }); } catch (err) { status.textContent = err.message + '.'; return; }
       busy = true; publish.disabled = draft.disabled = true;
       status.textContent = 'Checking the title…';
       var head;
@@ -800,9 +820,9 @@
           throw err;
         }
         var id = kit.nextId(have.ids);
-        made = kit.newPage({ title: title.value, type: type, body: body.value, id: id, author: key.login, status: wanted });
+        made = kit.newPage({ title: title.value, type: type, body: body.value, id: id, author: nameOf(key), status: wanted });
         var ledger = have.ledger && !/\n$/.test(have.ledger) ? have.ledger + '\n' : have.ledger;
-        var entry = { t: new Date().toISOString(), id: id, title: title.value.trim(), file: made.path, kind: wanted === 'draft' ? 'draft' : 'new', by: key.login, via: 'trowel' };
+        var entry = { t: new Date().toISOString(), id: id, title: title.value.trim(), file: made.path, kind: wanted === 'draft' ? 'draft' : 'new', by: nameOf(key), via: 'trowel' };
         var files = {}; files[made.path] = made.text; files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
         status.textContent = 'Saving…';
         return commit(key, head, files, 'Trowel: ' + (wanted === 'draft' ? 'draft ' : 'new ') + kit.KINDS[type].name + ' ' + entry.title);
@@ -874,7 +894,7 @@
       var ledger = both[1] ? both[1].text : '';
       if (ledger && !/\n$/.test(ledger)) ledger += '\n';
       var counts = lineCounts(x.base, x.body);
-      var entry = { t: new Date().toISOString(), id: String(x.post), title: x.title || x.source, file: x.source, kind: 'edit', by: key.login, via: 'section', added: counts.added, removed: counts.removed };
+      var entry = { t: new Date().toISOString(), id: String(x.post), title: x.title || x.source, file: x.source, kind: 'edit', by: nameOf(key), via: 'section', added: counts.added, removed: counts.removed };
       if (x.summary) entry.note = String(x.summary).slice(0, 200);
       var files = {}; files[x.source] = next; files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
       return commit(key, head, files, 'Trowel: edit ' + entry.title + (x.heading ? ' § ' + x.heading : '') + (entry.note ? '\n\n' + entry.note : ''));
@@ -884,10 +904,42 @@
     });
   }
 
+  // The admin's own comment: written as an approved comment file, as the Gate queue's Apply writes one, in one
+  // commit with its Ledger line. No puzzle and no queue: the account is the admin's.
+  var q = function (s) { return JSON.stringify(String(s)); };
+  function saveComment(key, c, tries) {
+    var head, t = new Date().toISOString();
+    var id = t.replace(/[-:]/g, '').slice(0, 15) + '-' + Math.random().toString(16).slice(2, 8).padEnd(6, '0');
+    var file = 'content/comments/' + c.post + '/' + id + '.md';
+    var lines = ['author: ' + q(c.author), 'date: ' + q(t), 'status: "approved"', 'via: "trowel"'];
+    if (c.anchor && c.anchor.exact) {
+      lines.push('anchor:', '  exact: ' + q(c.anchor.exact));
+      if (c.anchor.prefix) lines.push('  prefix: ' + q(c.anchor.prefix));
+      if (c.anchor.suffix) lines.push('  suffix: ' + q(c.anchor.suffix));
+    }
+    return branchHead(key).then(function (sha) { head = sha; return readFile(key, LEDGER, head); }).then(function (got) {
+      var ledger = got ? got.text : '';
+      if (ledger && !/\n$/.test(ledger)) ledger += '\n';
+      var files = {};
+      files[file] = '---\n' + lines.join('\n') + '\n---\n' + String(c.body).replace(/\r\n/g, '\n').trim() + '\n';
+      files[LEDGER] = ledger + JSON.stringify({ t: t, id: String(c.post), title: c.page || String(c.post), file: file, kind: 'comment', by: c.author, via: 'trowel' }) + '\n';
+      return commit(key, head, files, 'Trowel: comment by ' + c.author + ' on ' + (c.page || c.post));
+    }).catch(function (err) {
+      if (err.status === 422 && (tries || 0) < 2) return saveComment(key, c, (tries || 0) + 1);
+      throw err;
+    });
+  }
+
   var signedIn = loadKey();
   if (signedIn && signedIn.token) {
     window.tlnTrowel = {
       login: signedIn.login,
+      name: signedIn.name || signedIn.login,
+      comment: function (c) {
+        if (!/^\d{1,6}$/.test(String(c.post || ''))) return Promise.reject(new Error('comments are closed here'));
+        if (!String(c.body || '').trim()) return Promise.reject(new Error('the comment is empty'));
+        return saveComment(signedIn, c, 0);
+      },
       read: function (path) { return branchHead(signedIn).then(function (sha) { return readFile(signedIn, path, sha); }); },
       saveSection: function (x) { return saveSection(signedIn, x, 0); }
     };

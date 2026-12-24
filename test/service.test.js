@@ -328,11 +328,18 @@ test('making a page and writing its first text is one entry in the change log, a
 
 test('a site with a repository is written only through the Trowel: the service sends Write, Edit and Drafts there', async t => {
   const s = await start(t), ann = s.as();
-  fs.writeFileSync(path.join(s.dir, 'site.json'), JSON.stringify({ ...JSON.parse(read(s.dir, 'site.json')), repo: 'metasj/longestnow' }));
   await ann.api('account', { name: 'ann' });
+  fs.writeFileSync(path.join(s.dir, 'site.json'), JSON.stringify({ ...JSON.parse(read(s.dir, 'site.json')), repo: 'metasj/longestnow' }));
   const go = async url => { const res = await ann.form(url, {}); return [res.status, res.headers.get('location')]; };
   assert.deepStrictEqual(await go('/new'), [303, '/trowel/?new']);
   assert.deepStrictEqual(await go('/edit/w/mulch/'), [303, '/trowel/?url=w%2Fmulch%2F']);
   assert.deepStrictEqual(await go('/drafts'), [303, '/trowel/?drafts']);
   assert.ok(!fs.existsSync(path.join(s.dir, 'content/garden/Anything.md')));
+});
+
+test('one account: on a site with a repository the service offers no names or sign-in of its own', async t => {
+  const s = await start(t), bob = s.as();
+  fs.writeFileSync(path.join(s.dir, 'site.json'), JSON.stringify({ ...JSON.parse(read(s.dir, 'site.json')), repo: 'metasj/longestnow' }));
+  for (const call of ['visit', 'account', 'comment', 'challenge']) assert.strictEqual((await bob.api(call, { name: 'bob' })).http, 404, call);
+  assert.ok(!openAccounts(s.dir).get('bob'), 'no account was made');
 });

@@ -3,6 +3,7 @@ title: Long Now dashboard
 tagline: "Millennium-scale preservation, terraforming, and architecture: from species and seed banks to clocks and archives."
 status: snapshot of 20 December 2026
 order: 4
+public: true             # finished: indexed, named in llms.txt, marked PUBLIC
 thumb: thumb.jpg               # the Clock of the Long Now face, from SJ
 links:
   - { label: Long Now projects, href: "https://longnow.org/projects/" }

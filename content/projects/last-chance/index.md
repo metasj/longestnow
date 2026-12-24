@@ -8,6 +8,7 @@ year: 1992
 locked: site
 status: published
 order: 2
+public: true             # finished: indexed, named in llms.txt, marked PUBLIC
 thumb: thumb.jpg
 tags: [restoration, biology, books, natural history, sound]
 related:

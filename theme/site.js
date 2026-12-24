@@ -414,9 +414,13 @@
     showPending = showAnchor;
     showAnchor();
 
-    form.querySelector('.who').hidden = puzzle.hidden = !!me;
+    // The admin, signed in to the Trowel, is the one account: the comment is signed with its name, needs no
+    // puzzle, and is committed at once (window.tlnTrowel.comment), like the admin's own section edits.
+    var admin = nym && nym.account ? nym.now().name : null;
+    form.querySelector('.who').hidden = puzzle.hidden = !!(me || admin);
     if (nym && !me) nym.field(form.author);
-    if (me) { result.textContent = 'Signed in as ' + me.name + '.'; send.disabled = false; }
+    if (admin) { result.textContent = 'Signed in as ' + admin + '.'; send.disabled = false; }
+    else if (me) { result.textContent = 'Signed in as ' + me.name + '.'; send.disabled = false; }
     else if (live || gate) pz.show(challenge);
     else pz.fresh();
 
@@ -500,6 +504,16 @@
         return;
       }
       var anchor = pendingAnchor;
+      if (admin && window.tlnTrowel) {
+        send.disabled = true; result.textContent = 'Saving…';
+        window.tlnTrowel.comment({ post: form.dataset.post, page: location.pathname, author: admin, body: body, anchor: anchor }).then(function () {
+          shown(admin, body, 'published; on the page after the next build', null, anchor);
+          form.body.value = ''; pendingAnchor = null; showAnchor();
+          result.textContent = 'Published as a commit. It shows on the page after the next build.';
+          send.disabled = false;
+        }, function (err) { send.disabled = false; result.textContent = 'Not saved: ' + err.message + '.'; });
+        return;
+      }
       talk('comment', { post: form.dataset.post, page: location.pathname, author: author, body: body, website: form.website.value, pass: pz.pass(), anchor: anchor }).then(
         function (reply) {
           var published = reply.status === 'published';
@@ -511,7 +525,7 @@
           signed();
         },
         function (err) { result.textContent = 'Not sent: ' + err.message + '.'; })
-        .then(function () { if (!me) return pz.fresh(); });
+        .then(function () { if (!me && !admin) return pz.fresh(); });
     });
   }
 

@@ -161,6 +161,7 @@ step('sign in to the Trowel', async () => {
   await admin.click('#trowel-desk button');
   await admin.waitForFunction(() => /Not signed in/.test(document.querySelector('.trowel-signin [role=status]').textContent));
   await admin.fill('#trowel-desk input[name=token]', TOKEN);
+  await admin.fill('#trowel-desk input[name=name]', 'SJ');
   await admin.click('#trowel-desk button');
   await admin.waitForSelector('#trowel-desk a[href="?new"]');
 });
@@ -209,7 +210,8 @@ for (const k of KINDS) {
     const links = await admin.locator('#main a', { hasText: /^edit this page$/i }).count();
     assert.strictEqual(links, 1, 'one edit link');
     const lines = await admin.locator('#trowel-box p').allTextContents();
-    assert.deepStrictEqual(lines.slice(0, 2), ['metasj · log out', 'write · drafts']);
+    assert.deepStrictEqual(lines.slice(0, 2), ['SJ · log out', 'write · drafts']);
+    assert.strictEqual(await admin.locator('#nym').count(), 0, 'one account: no nym beside it');
   });
   step(`${k.label}: edit the second section in place, then the first; each a commit, the second built on the first`, async () => {
     await admin.waitForSelector('#main .sg-pen');
@@ -238,6 +240,20 @@ for (const k of KINDS) {
     await admin.waitForSelector('.trowel-done');
   });
 }
+
+step('the admin comments under the account\'s name: no name box, no puzzle, committed at once', async () => {
+  await admin.goto(BASE + KINDS[0].url);
+  await admin.waitForSelector('#comment-form');
+  assert.ok(await admin.locator('#comment-form .who').isHidden(), 'no name to give');
+  assert.ok(await admin.locator('#comment-form .puzzle').isHidden(), 'no puzzle');
+  await admin.fill('#comment-form textarea[name=body]', 'A comment from the admin, signed once.');
+  await admin.click('#comment-form button[type=submit]');
+  await admin.waitForFunction(() => /Published as a commit/.test(document.querySelector('#comment-form .result').textContent));
+  const file = Object.keys(changed).find(p => /^content\/comments\/\d+\//.test(p) && changed[p].includes('signed once'));
+  assert.ok(file, 'a comment file');
+  assert.match(changed[file], /author: "SJ"\n/);
+  assert.match(changed[file], /status: "approved"/);
+});
 
 step('build', async () => { build(); });
 
@@ -279,6 +295,8 @@ step('build, and the readers\' words are on both live pages', async () => {
     assert.match(await reader.textContent('#main article'), /edited in place/);
     assert.match(await reader.textContent('#main article'), /A last line, from the whole-page editor/);
   }
+  await reader.goto(BASE + KINDS[0].url);
+  assert.match(await reader.textContent('#main'), /A comment from the admin, signed once/);
   const ledger = changed['content/ledger.jsonl'].trim().split('\n').map(l => JSON.parse(l)).filter(e => /Trowel walk/.test(e.title || '') || /Trowel walk/.test(e.file || ''));
   say('Ledger: ' + ledger.map(e => e.kind + '/' + e.via).join(', '));
 });

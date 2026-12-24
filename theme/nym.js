@@ -68,7 +68,31 @@
     };
   }
 
+  // Signed in to the Trowel (theme/trowel.js keeps its key under tln-trowel), the visitor is the admin, and has
+  // one name everywhere: the account's own, which signs comments, suggestions and notes alike. No nym is
+  // dealt, nothing offers another name, and there is nothing to keep track of but the one sign-in.
+  function accountOf(root) {
+    var key = null;
+    ['sessionStorage', 'localStorage'].forEach(function (kind) {
+      try { if (!key && root[kind].getItem('tln-trowel')) key = JSON.parse(root[kind].getItem('tln-trowel')); } catch (e) {}
+    });
+    return key && key.token ? clean(key.name || key.login) || null : null;
+  }
+
+  function signedIn(name) {
+    var r = { name: name, n: 0, chosen: true, account: true };
+    var none = function () {};
+    return {
+      account: true, ready: function () { return Promise.resolve(r); }, now: function () { return r; },
+      sign: function () { return name; },
+      field: function (input) { input.value = name; input.readOnly = true; var who = input.closest && input.closest('.who'); if (who) who.hidden = true; },
+      did: function () { return false; }, line: none, choose: function () { return r; }, release: function () { return Promise.resolve(r); }
+    };
+  }
+
   function start(root) {
+    var account = accountOf(root);
+    if (account) return signedIn(account);
     var doc = root.document, words = new URL('nyms.json', doc.currentScript.src);
     var rules = keeper(slot(root, 'sessionStorage'), slot(root, 'localStorage'));
     var watchers = [], asked = null;
@@ -180,5 +204,5 @@
     return { ready: ready, now: rules.now, sign: sign, field: field, did: did, line: line, choose: choose, release: release };
   }
 
-  return { CAP: CAP, clean: clean, draw: draw, keeper: keeper, start: start };
+  return { CAP: CAP, clean: clean, draw: draw, keeper: keeper, start: start, signedIn: signedIn };
 });

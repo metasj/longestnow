@@ -394,6 +394,8 @@ invitation offers a name of one's own, which may be passed over.
   - *Invitation*: the offer to keep a name, after something signed is sent. A name typed into the form is a choice too.
 - **Kept:** `sessionStorage` `tln-nym` for the temporary nym, `localStorage` `tln-nym` for a chosen one,
   until *Let it go*. Members signed in to the local service, and the admin's own edits, are left alone.
+- **Signed in:** with a Trowel key in the browser there is no nym: the account's name signs everything
+  (theme/nym.js, `signedIn`).
 - **Status:** built 2026-12-23, not yet committed.
 
 ## Pagekit
@@ -447,7 +449,12 @@ is published as it is, so a project is updated by dropping files in.
     everyone, and only these are listed on `/o/` for the public. Spec in `docs/projects.md`.
   - *Members gate*: projects are shown only to those signed in; others see a short note, and the
     pages are kept out of search and search engines. Hides, does not protect. `"projects": "public"`
-    in `site.json` lifts it. Since 2026-12-20.
+    in `site.json` lifts it. Since 2026-12-20. Since 2026-12-23 (SJ) only the list is gated, for the admin
+    signed in to the Trowel: `/o/`, the Projects link, each page's Other projects box and its "Projects /" crumb.
+    Each project page is *unlisted*: open to anyone with its address, kept out of search, search engines and
+    what agents are handed (llms.txt, search-index.json; Curator items drop their project link).
+    *Public*: `public: true` in a project's header marks it finished: indexed, in search and llms.txt, and
+    marked with a small green PUBLIC beside Settings. Since 2026-12-23.
   - *Lock*: a project sealed behind a password by `tln lock` from a private folder, opened in the
     reader's browser. `lib/lock.js`, `theme/lock.js`. A web folder is sealed file by file and served
     by a service worker (`theme/lock-sw.js`); its sealed files may live on Cloudflare R2. Since 2026-12-20.
@@ -607,8 +614,11 @@ Pages build republishes the site a minute or two later. No outside service beyon
 - **Where:** `/trowel/` on the site; `theme/trowel.js`, `theme/trowel.css`; the desk page is written
   by `lib/render.js`; the repository is named in `site.json` (`repo`, `branch`).
 - **Parts:**
-  - *Trowel key*: the stored sign-in (token, GitHub login, repository), kept for the tab only unless
-    "Remember on this device" is ticked, and sent only to api.github.com.
+  - *Trowel key*: the stored sign-in (token, GitHub login, repository, and the account's name), kept for
+    the tab only unless "Remember on this device" is ticked. It is the site's one account: its name signs
+    the admin's comments (committed at once, no puzzle), edits and new pages; no nym is dealt beside it,
+    and the local preview's service offers no sign-in of its own when `site.json` names a repository.
+    The name is given at sign-in and changed on the desk.
   - *Trowel desk*: the `/trowel/` page: sign in, open a page by address or number, edit, save, and
     the latest Ledger entries.
   - *Trowel mark*: points the page's one "edit this page" link (under the title) at the desk, and adds

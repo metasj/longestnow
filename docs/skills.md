@@ -22,3 +22,14 @@ Learned 2026-12-23 from SJ's rewrites of five project taglines on `/o/` (draft â
 - **Frame open work modestly.** "Experiments inâ€¦" for something still being explored.
 - **Shorter wins.** When a phrase can lose words without losing meaning, it loses them.
 - **Spelling:** "the Web" with a capital W as a proper noun.
+
+## Working habits that kept threads cheap (2026-12-23, from [costs.md](costs.md))
+
+Learned from the first week's session costs, not from SJ's rewrites; correct them when SJ says otherwise.
+
+- **Start from the state files, not the tree.** Read `docs/state.md`, one `docs/state/<name>.md` and `docs/code-state.md`; open only the files the table names. Whole-tree reads were the largest cause of cache writes.
+- **Name the files, the test and the output** in the ask. The patch example in [state.md](state.md) is the template.
+- **Sonnet 5.5 by default**; Opus 5.5 to design, then hand the build to Sonnet.
+- **One ask per thread, then resolve it.** Past about 250,000 tokens of context, start fresh and hand over through the state file.
+- **Write down what you did** in the state file and tick the task, so the next thread need not re-read this one.
+- **Say what is measured and what is a guess** whenever reporting cost, time or counts.

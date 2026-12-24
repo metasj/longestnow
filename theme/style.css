@@ -68,7 +68,7 @@ main { display: flex; flex-direction: column; min-width: 0; }
 #sidebar ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; list-style: none; margin: 0; padding: 0; }
 #sidebar li a { text-decoration: none; font-variant-caps: small-caps; letter-spacing: 0.08em; }
 /* Cat flap: the Longest Meow's logo beside Puzzles, a small door to the Puzzle table. */
-#sidebar .cat-flap img { height: 1.2em; width: auto; vertical-align: -0.18em; margin-left: 0.2em; }
+#sidebar .cat-flap img { height: 1.08em; width: auto; vertical-align: -0.18em; margin-left: 0.2em; position: relative; top: 2px; }
 #sidebar .cat-flap:hover img { transform: rotate(-3deg) scale(1.06); }
 #sidebar button, #account input { font-size: 0.74rem; padding: 0.15rem 0.4rem; }
 .controls button { color: var(--quiet); border-color: var(--rule); }
@@ -417,12 +417,12 @@ article > .sg-pen { float: right; margin: 0 0 0 0.4rem; }
 /* LN Serif Mono (fonts/ln-serif-mono/): Source Serif 4's own letters, made monospaced, with small caps on the
    lower case. Every small cap is one cell wide, so THE and NOW are the same width without any tracking. */
 @font-face { font-family: 'LN Serif Mono'; src: url('lnserifmono.woff2') format('woff2'); font-display: swap; }
-#sidebar .site-title { --logo-h: 31px; display: inline-block; position: relative; top: -1px; margin: 0; width: calc(var(--logo-h) * 1.672); height: var(--logo-h);
-  background-color: var(--ln-3, var(--ink)); -webkit-mask: url('ln-words.svg') no-repeat left center / contain; mask: url('ln-words.svg') no-repeat left center / contain;
+#sidebar .site-title { --logo-h: 31.35px; flex: 0 0 auto; display: inline-block; position: relative; top: 0; margin: 0; width: calc(var(--logo-h) * 1.672); height: var(--logo-h);
+  background-color: var(--ln-3, var(--ink)); --ln-words: url('ln-words.svg'); -webkit-mask: var(--ln-words) no-repeat left center / contain; mask: var(--ln-words) no-repeat left center / contain;
   transition: background-color 2s; overflow: visible; }
 @media (min-width: 1080px) {
   html:not([data-layout='1']) #sidebar .logo { display: flex; margin-bottom: 0.6rem; }
-  html:not([data-layout='1']) #sidebar .site-title { display: inline-block; margin: 0; --logo-h: 52px; }
+  html:not([data-layout='1']) #sidebar .site-title { display: inline-block; margin: 0; --logo-h: 52.25px; }
 }
 
 /* ---- Elements: papers as swatches, then tags ---- */
@@ -446,10 +446,23 @@ article > .sg-pen { float: right; margin: 0 0 0 0.4rem; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar { grid-area: nav; display: block; align-self: start; border: 0; padding: 0; margin: 0; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar .monogram { font-size: 41px; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar .logo { display: flex; margin-bottom: 0.6rem; }
-  html:not([data-layout='1']):not([data-layout='3']) #sidebar .site-title { display: inline-block; margin: 0; --logo-h: 52px; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar .site-title { display: inline-block; margin: 0; --logo-h: 52.25px; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar .proto { display: block; margin: 0.2rem 0 0.6rem; font-size: 0.78rem; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar ul { display: block; border-top: 1px solid var(--rule); margin-bottom: 0.6rem; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar li { border-bottom: 1px solid var(--rule); }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar li a { display: block; padding: 0.16rem 0; }
   html:not([data-layout='1']):not([data-layout='3']) #account { margin-bottom: 0.5rem; }
 }
+
+/* ---- Holding still while a page loads: room is kept for what arrives late. ---- */
+/* Where scrollbars take width, short and long pages keep the same centre. */
+html { scrollbar-gutter: stable; }
+@media (min-width: 760px) {
+  /* The visitor's name (theme/nym.js) lands here a moment after the page. */
+  html:not([data-layout='1']) #account { min-height: 1.4em; }
+  /* Signed in, the Trowel's two lines arrive below instead: hold their place until they do. */
+  html.signed-in:not([data-layout='1']) #account:empty { min-height: 0; }
+  html.signed-in:not([data-layout='1']) #account:empty:has(+ .controls)::after { content: ''; display: block; height: 3.7em; }
+}
+/* The members' line in the sidebar (Projects) is there from the first paint for someone signed in. */
+html.signed-in #sidebar li[data-members-only][hidden] { display: list-item !important; }
