@@ -2,25 +2,34 @@
 
 The one page to open first. It says where things stand, holds the **one open-tasks checklist** that every thread shares, and tells SJK how to work with many small threads without losing the thread. For the code itself (where to look, function and test catalog) see [code-state.md](code-state.md). Sections that grow past a screen or two move out to `docs/state/<name>.md` and leave a three-line summary and a link behind.
 
-Last touched: 2026-12-23, Day 2 evening (cost review and tonight's plan added; T-45 to T-57 as ticked below). Keep this line honest; change it with every edit.
+Last touched: 2026-12-25, Day 4 (brought up to date; milestones added with T-62 to T-69). Keep this line honest; change it with every edit.
 
 ## Where we are
 
-Relaunch clock: 2026-12-21 was Day 0; the days before (18 to 20 Dec) were testing. Today is Day 2 (2026-12-23); Day 1 items are T-36 to T-44 below.
+Relaunch clock: 2026-12-21 was Day 0; the days before (18 to 20 Dec) were testing. Today is Day 4 (2026-12-25).
 
-longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything up to Day 1 is committed on `main` (HEAD e5ac16d on 2026-12-23); about two dozen files from Day 2 (projects pages, nyms, Quill and suggest fixes, search, styles) are modified and not yet committed, so run `git status` before assuming anything is live. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
+longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything through e0fb5ce (Day 3) is committed and pushed, the Day 2 projects, nyms, search and styles and the Day 3 bagel page and site update among them. The Day 4 work (the Dials panel, three glossary names, [The Tide Table](next-steps-2026-12-25-tide.md), this page) waits for SJ's push, so run `git status` before assuming anything is live. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
 
 **Deploy rule:** run `npm test` on a clean clone before pushing; Actions runs the same and a red test blocks the deploy. **Worker rule:** changes to `worker/tally/*.mjs`, `lib/gate.js` or `lib/puzzles.js` reach readers only after SJK redeploys the Worker (`lib/puzzles.js` is imported by it).
 
-## Tonight's round (Day 2 evening, 2026-12-23)
+## Milestones (SJ said yes, Day 4)
 
-Do not rebuild anything marked done below. Spend so far is in [costs.md](costs.md): about $315 across 36 sessions, half of it in five long Opus threads. Tonight: Sonnet 5.5 by default, one ask per thread by task number, files and tests named.
+In order, though 2 and 4 run side by side. Why each comes when it does is in [The Tide Table](next-steps-2026-12-25-tide.md), whose three questions (how often the Daybook, who may offer a post, which projects first) still await a plain answer.
 
-1. **Commit and push** the Day 2 files after `npm test` on a clean clone (SJK; T-01 pattern). Redeploy the Worker if `lib/gate.js`, `lib/puzzles.js` or `worker/tally/*.mjs` changed in the batch.
-2. **Projects polish** is done (T-58); the showcase thread can close.
-3. **Day 1 asks**: all built and committed (T-36 to T-44, checked against the code on 2026-12-23); nothing to rebuild. Only T-37's paragraph matching is approximate (~96%, matched on opening words), so watch for twins whose ¶ lands on the wrong paragraph.
-4. **Carried over**: T-30 Quill images (also T-12), T-02 Seams, T-21 glossary merge, T-33 tests, T-23 prompt rewriter and catalog script (this cuts cost next round).
-5. **SJK only**: T-03 fetcher re-run, T-22 first Friends' feed run, T-04 `cf` decision, T-32 flatten-folders answer, T-19 licence call, and the essays-and-wiki merge question SJ tabled until the end of the week.
+| Milestone | Tasks |
+|---|---|
+| **1. Clear the decks** | push what waits (SJ) · T-62 this page |
+| **2. Firm ground** | T-02 Seams · T-33 missing tests · T-21 glossary merge |
+| **3. A site to follow** | T-22 Friends' feed first run (SJ) · T-63 our own feed |
+| **4. The Daybook** | T-64 sources, licences, three issues by hand |
+| **5. An open door** | T-30 pictures in Quill · T-65 offered posts · T-66 morning count |
+| **6. Projects** | T-67 project cards |
+| **7. The Exchange** | T-19 art licence and print rules · T-68 one item through to sale |
+| **8. Agents and thrift** | T-60 full Still run · T-61 one thread by its rules · T-23 rewriter · T-69 a first MCP server |
+
+**Waiting only on SJ:** the push, T-03 (re-run the fetcher), T-04 (the `cf` choice), T-22 (first feed run), T-32 (flatten folders?) and the licence call in T-19. The essays-and-wiki question stays tabled until the end of the week.
+
+Spend up to Day 2 is in [costs.md](costs.md). Sonnet by default, one ask per thread by task number, files and tests named.
 
 | Part | One line | Detail |
 |---|---|---|
@@ -47,7 +56,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 
 ### Open
 
-- [ ] T-02 A · Seams refactor: head/sidebar/pages slots in `lib/render.js`, feature registry in `bin/tln.js`; the sidebar is now where collisions bite most · L · thread (Opus)
+- [ ] T-02 A · (in hand, Day 4) Seams refactor: head/sidebar/pages slots in `lib/render.js`, feature registry in `bin/tln.js`; the sidebar is now where collisions bite most · L · thread (Opus)
 - [ ] T-03 A · Re-run fetcher for 3 wp- posts; recover 2 posts that 404 and 9 images · S · SJK (needs Mac)
 - [ ] T-04 A · Decide on `cf migrate` for `worker/tally` (see [cloudflare](state/cloudflare.md)); the dry run found a `cloudflare.config.ts` that is not in the repo, so check where it lives first · S · SJK
 - [ ] T-12 F · Admin editing with images: finish what Quill started (images by paste or drop), same as T-30 · M · thread
@@ -66,7 +75,17 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-60 A · First full `node bin/still.js run` on the Mac (needs Claude Code signed in), so `bin/`, `theme/` and `worker/` join the Still; see [still](still.md) · S · SJK or thread
 - [ ] T-61 I · Try one whole thread by the rules in [still](still.md) and compare its turn-by-turn usage with the seven-thread baseline there · S · thread
 
+- [ ] T-63 G · A feed of our own (RSS or Atom) for essays and Site updates, later the Daybook · S · thread
+- [ ] T-64 G · The Daybook (working name): check sources, feeds and licences, then three issues written by hand, before any page is built · M · thread (in hand, Day 4)
+- [ ] T-65 E · Offered posts: a *Write with us* page and a third kind in the Gatehouse queue; needs a Worker redeploy · L · thread, then SJ
+- [ ] T-66 E · One morning line at the top of the desk counting what awaits SJ · S · thread
+- [ ] T-67 C · Project cards (`projects/<name>/card.md`) for Wiki Context Protocol, Public AI Network and Wiki USA; their pages already exist · M · thread and SJ
+- [ ] T-68 D · Exchange trial: one item carried all the way to sale; after T-19 · M · SJ and thread
+- [ ] T-69 I · A small first MCP server, so agents can read the site · M · thread
+
 ### Done
+
+- [x] T-62 2026-12-25 (Day 4) · This page brought up to date and the milestones listed. "Uncommitted" notes on earlier items are gone: all of it is in e0fb5ce or before.
 
 - [x] T-37 2026-12-22 (Day 1) · Markdown first keeps a jump on the page it started from; each paragraph in a twin ends with a linked ¶ (`lib/doors.js`). Committed in e117943 (checked 2026-12-23).
 - [x] T-38 2026-12-22 (Day 1) · Copy passage beside each ¶ (`theme/sensorium.js`; glossary: Copy passage). Committed in e117943 (checked 2026-12-23).
@@ -76,15 +95,15 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [x] T-43 2026-12-22 (Day 1) · twins carry `llm: open` or `closed` in their header (`lib/doors.js`). Committed in e117943 (checked 2026-12-23).
 - [x] T-44 2026-12-22 (Day 1) · a small `.md` link in the This page box (`class="twin-link"`, `lib/render.js`). Committed in e117943 (checked 2026-12-23).
 
-- [x] T-58 C 2026-12-23 (Day 2) · Bongard Atlas status reads "public draft"; the PUBLIC badge is plain green text with no highlight (showcase thread; on the Mac, uncommitted).
+- [x] T-58 C 2026-12-23 (Day 2) · Bongard Atlas status reads "public draft"; the PUBLIC badge is plain green text with no highlight (showcase thread).
 
-- [x] T-51 E 2026-12-23 (Day 2) · Nyms: every visit is dealt a pattern-and-creature name that signs comments, suggestions and feedback, with a tally to ten that a chosen name carries on (`theme/nym.js`, `bin/nym-words.js`). Uncommitted; needs no Worker deploy.
-- [x] T-50 I 2026-12-23 (Day 2) · The hand-kept mark is `{manual}` (was `{human}`): `lib/core.js`, `lib/ops.js` (`manualSections`), twins, Trowel hint, `AGENTS.md`, README and the wiki manuals. The old mark no longer closes a section, and a test in `test/core.test.js` fails if a heading still carries it. Uncommitted.
-- [x] T-45 G 2026-12-22 (Day 1) · Sidebar links wrap on a phone (`#sidebar ul` in `theme/style.css`), so pages keep to the window. Uncommitted.
+- [x] T-51 E 2026-12-23 (Day 2) · Nyms: every visit is dealt a pattern-and-creature name that signs comments, suggestions and feedback, with a tally to ten that a chosen name carries on (`theme/nym.js`, `bin/nym-words.js`). Needs no Worker deploy.
+- [x] T-50 I 2026-12-23 (Day 2) · The hand-kept mark is `{manual}` (was `{human}`): `lib/core.js`, `lib/ops.js` (`manualSections`), twins, Trowel hint, `AGENTS.md`, README and the wiki manuals. The old mark no longer closes a section, and a test in `test/core.test.js` fails if a heading still carries it.
+- [x] T-45 G 2026-12-22 (Day 1) · Sidebar links wrap on a phone (`#sidebar ul` in `theme/style.css`), so pages keep to the window.
 - [x] T-47 G 2026-12-22 (Day 1) · Wander together: a first pass was built and tried, then set aside by SJ the same evening as too complicated. Never committed or deployed; parked in `tln-original/_transfer/wander-together/` (`git apply wander-together.patch` in tln brings it back). T-48 (its Worker redeploy) and T-49 (a daily draw) went with it.
-- [x] T-46 G 2026-12-22 (Day 1) · Puzzle table at `/puzzles/`: the Longest Meow embedded, its logo in the sidebar (Cat flap); on the big board since the same evening. Uncommitted.
-- [x] T-39 G 2026-12-23 · Read on: posts fold at `<!--more-->`; 55 old WordPress cuts restored; Communication and Memory (`/w/c-and-m/`) gathered into `/e/communicating-through-a-sieve/`, ¶ links carried along by redirects. Uncommitted.
-- [x] T-36 G 2026-12-22 (Day 1) · Sized images: `{size=medium}`, `40%` or `320` on any picture (`lib/images.js`), the column cap, and the page `/w/ln-markdown/` with the other dialects compared. Twins now leave code spans as written. Uncommitted. SJ chose: `size` stays, and Pandoc's `{width=50%}` works too.
+- [x] T-46 G 2026-12-22 (Day 1) · Puzzle table at `/puzzles/`: the Longest Meow embedded, its logo in the sidebar (Cat flap); on the big board since the same evening.
+- [x] T-39 G 2026-12-23 · Read on: posts fold at `<!--more-->`; 55 old WordPress cuts restored; Communication and Memory (`/w/c-and-m/`) gathered into `/e/communicating-through-a-sieve/`, ¶ links carried along by redirects.
+- [x] T-36 G 2026-12-22 (Day 1) · Sized images: `{size=medium}`, `40%` or `320` on any picture (`lib/images.js`), the column cap, and the page `/w/ln-markdown/` with the other dialects compared. Twins now leave code spans as written. SJ chose: `size` stays, and Pandoc's `{width=50%}` works too.
 - [x] T-00 2026-12-20 This file and the checklist exist.
 - [x] T-01 2026-12-21 A · The 19 to 20 Dec batch is committed and pushed (HEAD ff649e4; deploy fixed by T-26).
 - [x] T-05 G · Sensorium is in the sidebar (`lib/render.js`, line near 140); prune later, as SJK said.
@@ -102,13 +121,13 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [x] T-27 F 2026-12-21 · Marginalia everywhere markdown is set.
 - [x] T-31 G 2026-12-21 · Thumb-index sidebar: Find and Comments share one rail on the right edge, tabs alike and overlapping (SJK confirmed).
 - [x] T-29 F 2026-12-21 · Quill: admin in-place edits on any page, queued, one Apply commits the batch.
-- [x] T-35 G 2026-12-21 · Year lines under each archive year (`content/years.json`), Quiet years 2025 and 2024 with their GIFs, and three more patterns (roots, cracks, stars) with papers of their own (peat, clay, dusk). Uncommitted.
-- [x] T-52 C 2026-12-23 · Projects: subtitle "Art, engineering, and concepts"; Longest Now dashboard merged into the Long Now dashboard (Memory of Mankind, Onkalo, Arctic World Archive, Internet Archive added; `longestnow` left as a draft); Bongard, Last Chance, bagel slicer, Long Now first; bagel page written with the Ou shell pictures; thumbnails for every project (`thumb.svg` drawn, `.pthumb` class so the thumb-index rail no longer squeezes them). Uncommitted.
+- [x] T-35 G 2026-12-21 · Year lines under each archive year (`content/years.json`), Quiet years 2025 and 2024 with their GIFs, and three more patterns (roots, cracks, stars) with papers of their own (peat, clay, dusk).
+- [x] T-52 C 2026-12-23 · Projects: subtitle "Art, engineering, and concepts"; Longest Now dashboard merged into the Long Now dashboard (Memory of Mankind, Onkalo, Arctic World Archive, Internet Archive added; `longestnow` left as a draft); Bongard, Last Chance, bagel slicer, Long Now first; bagel page written with the Ou shell pictures; thumbnails for every project (`thumb.svg` drawn, `.pthumb` class so the thumb-index rail no longer squeezes them).
 - [x] T-53 C 2026-12-23 · Projects: `content/projects/longestnow` removed by SJK; the Long Now thumbnail is now a local `thumb.jpg` (the Clock face, from SJ).
-- [x] T-54 C 2026-12-23 · Projects: SJ's taglines for Bongard, bagel, Long Now, Ideonomy, Web that was; *Exchange* listed 5th, its prototype served as its unfinished landing page at `/exchange/` (a folder with its own `index.html` keeps it: *Own page*); Wiki USA thumbnail is the 50-star flag with a W of angular U, S, A; Bongard Atlas header (LN square home, name to the landing page) and new thumb, from the Bongard thread; writing lessons in `docs/skills.md`. Uncommitted.
-- [x] T-55 C 2026-12-23 · Projects: Wiki USA, Public AI Network, Waikiki and Wiki Context Protocol pages written from SJ's sources (publicai.network, its seminar and 2026Q1 call, the wikius readme, the early Waikiki page, the AI Guidelines, the Wikimedia MCP Gateway draft), linked to each other; working-note items (open edit link, items marked with "?", dated plans) left out. WCP has a new tagline. Uncommitted.
-- [x] T-56 C 2026-12-23 · Projects: the list (/o/, the Projects link, Other projects boxes, the crumb) is for the admin signed in to the Trowel; each project page is unlisted, open by address but noindex and out of search and agent lists (`lib/projects.js`, `lib/search.js`, tests). Uncommitted.
-- [x] T-57 C 2026-12-23 · Projects: `public: true` marks a finished project (Bongard Atlas, Last Chance, Long Now dashboard): indexed, in search and in llms.txt (## Projects, from `o/public.json`), with a small green PUBLIC beside Settings. Bongard status reads "public draft"; the badge is green text only. Uncommitted.
+- [x] T-54 C 2026-12-23 · Projects: SJ's taglines for Bongard, bagel, Long Now, Ideonomy, Web that was; *Exchange* listed 5th, its prototype served as its unfinished landing page at `/exchange/` (a folder with its own `index.html` keeps it: *Own page*); Wiki USA thumbnail is the 50-star flag with a W of angular U, S, A; Bongard Atlas header (LN square home, name to the landing page) and new thumb, from the Bongard thread; writing lessons in `docs/skills.md`.
+- [x] T-55 C 2026-12-23 · Projects: Wiki USA, Public AI Network, Waikiki and Wiki Context Protocol pages written from SJ's sources (publicai.network, its seminar and 2026Q1 call, the wikius readme, the early Waikiki page, the AI Guidelines, the Wikimedia MCP Gateway draft), linked to each other; working-note items (open edit link, items marked with "?", dated plans) left out. WCP has a new tagline.
+- [x] T-56 C 2026-12-23 · Projects: the list (/o/, the Projects link, Other projects boxes, the crumb) is for the admin signed in to the Trowel; each project page is unlisted, open by address but noindex and out of search and agent lists (`lib/projects.js`, `lib/search.js`, tests).
+- [x] T-57 C 2026-12-23 · Projects: `public: true` marks a finished project (Bongard Atlas, Last Chance, Long Now dashboard): indexed, in search and in llms.txt (## Projects, from `o/public.json`), with a small green PUBLIC beside Settings. Bongard status reads "public draft"; the badge is green text only.
 
 ## How SJK works with many small threads
 
