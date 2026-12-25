@@ -1,6 +1,6 @@
 # The Still
 
-*A proposal of Day 2 (2026-12-23), with a first working version. The names Still, Survey and Tidy wait for SJ's nod before they enter the [glossary](glossary.md).*
+*A proposal of Day 2 (2026-12-23), with a first working version. Still, Survey script and Tidy script are in the [glossary](glossary.md) (SJ, 2026-12-25). What comes next: [The Tide Table](next-steps-2026-12-25-tide.md).*
 
 A long thread is a river that must be drunk from the source each time you want a sip. This page is about keeping the sip: what [costs.md](costs.md) measured in dollars is taken apart here turn by turn, and answered with a cabinet of small, checked distillations that any thread can open without reading the river, whether the river is our own docs or a corpus we have never seen.
 
