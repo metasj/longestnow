@@ -8,7 +8,7 @@ Last touched: 2026-12-25, Day 4 (brought up to date; milestones added with T-62 
 
 Relaunch clock: 2026-12-21 was Day 0; the days before (18 to 20 Dec) were testing. Today is Day 4 (2026-12-25).
 
-longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything through e0fb5ce (Day 3) is committed and pushed, the Day 2 projects, nyms, search and styles and the Day 3 bagel page and site update among them. The Day 4 work (the Dials panel, three glossary names, [The Tide Table](next-steps-2026-12-25-tide.md), this page) waits for SJ's push, so run `git status` before assuming anything is live. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
+longestnow.org is live over HTTPS from `metasj/longestnow` (GitHub Pages via Actions, deploys green since T-26). Everything through e0fb5ce (Day 3) is committed and pushed, the Day 2 projects, nyms, search and styles and the Day 3 bagel page and site update among them. The Day 4 work (the Dials panel, three glossary names, [The Tide Table](next-steps-2026-12-25-tide.md), the Seams, this page) waits for SJ's push, so run `git status` before assuming anything is live. The engine and content live together in `~/Work/longestnow/tln`; the old blog is imported (1,333 posts at `/e/`, 54 notes at `/w/`, 851 comments). Every essay and wiki page is open for comments and suggestions, all held for moderation; Quill lets SJ edit text in place anywhere and Apply the batch as one commit.
 
 **Deploy rule:** run `npm test` on a clean clone before pushing; Actions runs the same and a red test blocks the deploy. **Worker rule:** changes to `worker/tally/*.mjs`, `lib/gate.js` or `lib/puzzles.js` reach readers only after SJK redeploys the Worker (`lib/puzzles.js` is imported by it).
 
@@ -56,7 +56,6 @@ Every thread reads this list before starting and edits it before finishing. Form
 
 ### Open
 
-- [ ] T-02 A · (in hand, Day 4) Seams refactor: head/sidebar/pages slots in `lib/render.js`, feature registry in `bin/tln.js`; the sidebar is now where collisions bite most · L · thread (Opus)
 - [ ] T-03 A · Re-run fetcher for 3 wp- posts; recover 2 posts that 404 and 9 images · S · SJK (needs Mac)
 - [ ] T-04 A · Decide on `cf migrate` for `worker/tally` (see [cloudflare](state/cloudflare.md)); the dry run found a `cloudflare.config.ts` that is not in the repo, so check where it lives first · S · SJK
 - [ ] T-12 F · Admin editing with images: finish what Quill started (images by paste or drop), same as T-30 · M · thread
@@ -85,6 +84,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 
 ### Done
 
+- [x] T-02 2026-12-25 (Day 4) · Seams: one file per feature in `lib/features/`, core pages in `lib/pages/`; 186 of 186 tests pass.
 - [x] T-62 2026-12-25 (Day 4) · This page brought up to date and the milestones listed. "Uncommitted" notes on earlier items are gone: all of it is in e0fb5ce or before.
 
 - [x] T-37 2026-12-22 (Day 1) · Markdown first keeps a jump on the page it started from; each paragraph in a twin ends with a linked ¶ (`lib/doors.js`). Committed in e117943 (checked 2026-12-23).
