@@ -168,7 +168,10 @@ Ask, Annotate, Progress, Errands, Context protocol) are planned in its spec.
 
 Theme | Columns | Text at the foot of the sidebar: one line of three small buttons, in three faint
 whites (`#ffffff`, `#fffcf0`, `#fff9f3`; darker equivalents in the dark theme). Each press moves to
-the next setting; pointing at one shows its current setting in a small popover below it.
+the next setting. Pointing at one shades it and opens a panel fixed to the window at that spot: the
+button again, and every choice below it with the current one filled in. A new text size or column count
+moves the page behind while the panel stays under the pointer. It closes when the pointer moves away, on
+a press elsewhere, a scroll or Escape.
 
 - **Where:** markup in `lib/render.js` (`.dials`), `cycler()` in `theme/site.js`, the Dials block at
   the end of `theme/style.css` (`--dial-1..3`).

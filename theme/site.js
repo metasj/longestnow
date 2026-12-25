@@ -45,33 +45,96 @@
   }
 
   // ---- the Dials: Theme | Columns | Text. Each cycles through its choices and remembers the last. ----
-  // The current setting shows in a small popover under the button (CSS, from data-value);
-  // a change is marked by a Frisson: a sound so faint that most will miss it.
+  // Pointing at one opens its panel, fixed to the window where the button was: the button again, and
+  // every choice below it. A new size or column count moves the page behind, and the panel stays under
+  // the pointer to be pressed again. It closes when the pointer moves or presses elsewhere (below).
+  // A change is marked by a Frisson: a sound so faint that most will miss it.
 
   var LABELS = { auto: 'auto', light: 'light', dark: 'dark', 1: 'one', 3: 'three', smaller: 'smaller', larger: 'larger' };
+  var panel = null; // { button, box, head, row }
 
-  function cycler(buttonId, key, attribute, values, label, whenAuto) {
+  function cycler(buttonId, key, attribute, values, label, whenAuto, order) {
     var button = document.getElementById(buttonId), value = store.get(key) || 'auto';
     if (!button) return function () {};
     if (values.indexOf(value) < 0) value = 'auto';
+    function name(v) { return label === 'Text' && v === 'auto' ? 'normal' : LABELS[v]; }
     function apply() {
       var use = value === 'auto' ? whenAuto() : value;
       if (use) root.setAttribute(attribute, use); else root.removeAttribute(attribute);
-      var shown = label === 'Text' && value === 'auto' ? 'normal' : LABELS[value];
       button.textContent = label;
-      button.setAttribute('data-value', shown);
-      button.setAttribute('aria-label', label + ': ' + shown);
+      button.setAttribute('data-value', name(value));
+      button.setAttribute('aria-label', label + ': ' + name(value));
+      mark();
       settle();
     }
-    button.addEventListener('click', function () {
-      value = values[(values.indexOf(value) + 1) % values.length];
+    function mark() {
+      if (!panel || panel.button !== button) return;
+      [].forEach.call(panel.row.children, function (choice) { choice.classList.toggle('on', choice.dataset.choice === value); });
+    }
+    function choose(next) {
+      var changed = next !== value;
+      value = next;
       store.set(key, value);
       apply();
-      frisson(button, label);
-    });
+      if (changed) frisson(panel && panel.button === button ? panel.head : button, label);
+    }
+    function cycle() { choose(values[(values.indexOf(value) + 1) % values.length]); }
+    button.dial = { label: label, order: order || values, name: name, choose: choose, cycle: cycle, mark: mark };
+    button.removeAttribute('title'); // the panel says it all, and a tooltip would sit on top of it
+    button.addEventListener('mousemove', function () { openPanel(button); }); // a real movement, never the page shifting beneath
+    button.addEventListener('focus', function () { if (button.matches(':focus-visible')) openPanel(button); });
+    button.addEventListener('blur', closePanel);
+    button.addEventListener('click', function () { openPanel(button); cycle(); });
     apply();
     return apply;
   }
+
+  function openPanel(button) {
+    if (panel && panel.button === button) return;
+    closePanel();
+    var dial = button.dial, at = button.getBoundingClientRect(), look = getComputedStyle(button);
+    var box = el('div', { 'class': 'dial-panel', 'aria-hidden': 'true' });
+    var head = el('button', { type: 'button', 'class': 'dial-head', tabindex: '-1' }, dial.label);
+    var row = el('div', { 'class': 'dial-row' });
+    box.style.fontSize = look.fontSize; // in pixels, so the panel keeps its size when the text changes
+    head.style.left = at.left + 'px'; head.style.top = at.top + 'px';
+    head.style.width = at.width + 'px'; head.style.height = at.height + 'px';
+    head.addEventListener('click', dial.cycle);
+    dial.order.forEach(function (value) {
+      var choice = el('button', { type: 'button', tabindex: '-1', 'data-choice': value }, dial.name(value));
+      choice.addEventListener('click', function () { dial.choose(value); });
+      row.appendChild(choice);
+    });
+    box.addEventListener('mousedown', function (event) { event.preventDefault(); }); // focus stays where it was
+    box.appendChild(head); box.appendChild(row);
+    document.body.appendChild(box);
+    row.style.top = (at.bottom + 2) + 'px';
+    row.style.left = Math.max(4, Math.min(at.left + at.width / 2 - row.offsetWidth / 2, root.clientWidth - row.offsetWidth - 4)) + 'px';
+    panel = { button: button, box: box, head: head, row: row };
+    dial.mark();
+  }
+
+  function closePanel() {
+    if (!panel) return;
+    panel.box.remove();
+    panel = null;
+  }
+
+  // Away is measured from where the pointer is, so a page that reflows under a still hand closes nothing.
+  document.addEventListener('mousemove', function (event) {
+    if (!panel) return;
+    var a = panel.head.getBoundingClientRect(), b = panel.row.getBoundingClientRect(), slack = 14;
+    if (event.clientX < Math.min(a.left, b.left) - slack || event.clientX > Math.max(a.right, b.right) + slack ||
+        event.clientY < a.top - slack || event.clientY > b.bottom + slack) closePanel();
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (panel && !panel.box.contains(event.target) && event.target !== panel.button) closePanel();
+  });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closePanel(); });
+  root.addEventListener('mouseleave', closePanel);
+  window.addEventListener('wheel', closePanel, { passive: true });
+  window.addEventListener('touchmove', closePanel, { passive: true });
+  window.addEventListener('resize', closePanel);
 
   // Frisson: a shimmer of high bells or a far roll of thunder, at a whisper, only ever after a press.
   // localStorage tln-quiet = 1 silences it.
@@ -108,7 +171,7 @@
     src.connect(low); low.connect(g); g.connect(out); src.start(t); src.stop(t + length);
   }
   cycler('theme-toggle', 'tln-theme', 'data-theme', ['auto', 'light', 'dark'], 'Theme', function () { return ''; });
-  cycler('size-toggle', 'tln-size', 'data-size', ['auto', 'larger', 'smaller'], 'Text', function () { return ''; });
+  cycler('size-toggle', 'tln-size', 'data-size', ['auto', 'larger', 'smaller'], 'Text', function () { return ''; }, ['smaller', 'auto', 'larger']);
   var applyLayout = cycler('layout-toggle', 'tln-layout', 'data-layout', ['auto', '1', '3'], 'Columns', function () { return pageLayout; });
 
   // ---- marginalia ----

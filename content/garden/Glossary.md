@@ -49,7 +49,7 @@ The site's host, a key away on every page (press `/`). For now it is the *Finder
 
 ## Dials
 
-The three small buttons at the foot of the side column, *Theme*, *Columns* and *Text*, set on one line in three faintly different whites. Pointing at one shows what it is set to; pressing it moves to the next setting, with a sound so slight that most will never notice it, a brief shimmer or a far-off roll of thunder.
+The three small buttons at the foot of the side column, *Theme*, *Columns* and *Text*, set on one line in three faintly different whites. Pointing at one lays out all its choices just below, the present one filled in, and they stay where they are while the page rearranges itself behind them; pressing the button moves to the next setting, with a sound so slight that most will never notice it, a brief shimmer or a far-off roll of thunder.
 
 ## Doors
 

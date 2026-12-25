@@ -99,7 +99,7 @@ main { display: flex; flex-direction: column; min-width: 0; }
   html:not([data-layout='1']) #sidebar { grid-area: nav; display: block; align-self: start; border: 0; padding: 0; margin: 0; }
   html:not([data-layout='1']) #sidebar .monogram { font-size: 41px; }
   html:not([data-layout='1']) #sidebar .site-title { display: block; margin: 0.4rem 0 0; }
-  html:not([data-layout='1']) #sidebar .tagline, html:not([data-layout='1']) #sidebar .proto { display: block; margin: 0.2rem 0 0.6rem; font-size: 0.78rem; }
+  html:not([data-layout='1']) #sidebar .tagline, html:not([data-layout='1']) #sidebar .proto { display: block; margin: 1.6rem 0 0.6rem; font-size: 0.78rem; }
   html:not([data-layout='1']) #sidebar ul { display: block; border-top: 1px solid var(--rule); margin-bottom: 0.6rem; }
   html:not([data-layout='1']) #sidebar li { border-bottom: 1px solid var(--rule); }
   html:not([data-layout='1']) #sidebar li a { display: block; padding: 0.16rem 0; }
@@ -329,25 +329,30 @@ mark.anchored.lit, mark.anchored:target { background: var(--wash); border-bottom
 #sidebar .proto a { color: var(--ink); font-style: normal; }
 
 /* ---- the Dials: Theme | Columns | Text, one line of three buttons in three faint whites ----
-   Pointing at one shows its setting just below it; a press glints, and makes a Frisson (theme/site.js). */
-:root { --dial-1: #ffffff; --dial-2: #fffcf0; --dial-3: #fff9f3; }
-:root[data-theme='dark'] { --dial-1: #191919; --dial-2: #1b1a15; --dial-3: #1c1916; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --dial-1: #191919; --dial-2: #1b1a15; --dial-3: #1c1916; } }
+   Pointing at one opens a panel fixed where it stands, with every choice below it; a press glints, and
+   makes a Frisson (theme/site.js). */
+:root { --dial-1: #ffffff; --dial-2: #fffcf0; --dial-3: #fff9f3; --dial-hover: #f1e9d6; }
+:root[data-theme='dark'] { --dial-1: #191919; --dial-2: #1b1a15; --dial-3: #1c1916; --dial-hover: #2e2b22; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --dial-1: #191919; --dial-2: #1b1a15; --dial-3: #1c1916; --dial-hover: #2e2b22; } }
 .dials { display: flex; flex-wrap: nowrap; margin: 0.3rem 0 0.2rem; }
 #sidebar .dials .dial { position: relative; flex: 1 1 auto; margin: 0; padding: 0.12rem 0.3rem; font-size: 0.7rem; letter-spacing: 0.04em; font-variant-caps: small-caps;
-  color: var(--quiet); border: 1px solid var(--rule); border-radius: 0; cursor: pointer; transition: color 0.2s, box-shadow 0.4s; }
+  color: var(--quiet); border: 1px solid var(--rule); border-radius: 0; cursor: pointer; transition: color 0.2s, background-color 0.2s, box-shadow 0.4s; }
 #sidebar .dials .dial + .dial { border-left: 0; }
 #sidebar .dials .dial:first-child { background: var(--dial-1); border-radius: 3px 0 0 3px; }
 #sidebar .dials .dial:nth-child(2) { background: var(--dial-2); }
 #sidebar .dials .dial:last-child { background: var(--dial-3); border-radius: 0 3px 3px 0; }
-#sidebar .dials .dial:hover, #sidebar .dials .dial:focus-visible { color: var(--ink); }
-.dials .dial::after { content: attr(data-value); position: absolute; left: 50%; top: calc(100% + 3px); transform: translate(-50%, -2px); z-index: 9;
-  padding: 0.05rem 0.4rem; font-size: 0.68rem; font-style: italic; font-variant-caps: normal; white-space: nowrap; color: var(--ink);
-  background: var(--bg); border: 1px solid var(--rule); box-shadow: 2px 2px 0 var(--wash); opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s; }
-.dials .dial:hover::after, .dials .dial:focus-visible::after, .dials .dial.glint::after { opacity: 1; transform: translate(-50%, 0); }
-.dials .dial.glint { animation: dial-glint 0.6s ease-out; }
+#sidebar .dials .dial:hover, #sidebar .dials .dial:focus-visible { color: var(--ink); background: var(--dial-hover); }
+.dial-panel { font-variant-caps: small-caps; letter-spacing: 0.04em; line-height: 1.5; }
+.dial-panel button { font: inherit; letter-spacing: inherit; margin: 0; cursor: pointer; border: 1px solid var(--rule); border-radius: 0; background: var(--bg); color: var(--quiet); }
+.dial-panel .dial-head { position: fixed; z-index: 40; padding: 0; font-variant-caps: small-caps; color: var(--ink); background: var(--dial-hover); border-radius: 3px; }
+.dial-panel .dial-row { position: fixed; z-index: 40; display: flex; width: max-content; box-shadow: 2px 2px 0 var(--wash); }
+.dial-panel .dial-row button { padding: 0.1em 0.55em; font-variant-caps: normal; font-style: italic; white-space: nowrap; }
+.dial-panel .dial-row button + button { border-left: 0; }
+.dial-panel .dial-row button:hover { color: var(--ink); background: var(--dial-hover); }
+.dial-panel .dial-row button.on { color: var(--bg); background: var(--ink); }
+.dial.glint, .dial-head.glint { animation: dial-glint 0.6s ease-out; }
 @keyframes dial-glint { 0% { box-shadow: inset 0 0 0 40px rgba(255, 236, 170, 0.35); } 100% { box-shadow: inset 0 0 0 40px rgba(255, 236, 170, 0); } }
-@media (prefers-reduced-motion: reduce) { .dials .dial.glint { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dial.glint, .dial-head.glint { animation: none; } }
 
 /* ---- Site updates among the Recent changes ---- */
 .kind { font-variant-caps: small-caps; letter-spacing: 0.06em; color: var(--quiet); }
@@ -447,7 +452,7 @@ article > .sg-pen { float: right; margin: 0 0 0 0.4rem; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar .monogram { font-size: 41px; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar .logo { display: flex; margin-bottom: 0.6rem; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar .site-title { display: inline-block; margin: 0; --logo-h: 52.25px; }
-  html:not([data-layout='1']):not([data-layout='3']) #sidebar .proto { display: block; margin: 0.2rem 0 0.6rem; font-size: 0.78rem; }
+  html:not([data-layout='1']):not([data-layout='3']) #sidebar .proto { display: block; margin: 1.6rem 0 0.6rem; font-size: 0.78rem; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar ul { display: block; border-top: 1px solid var(--rule); margin-bottom: 0.6rem; }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar li { border-bottom: 1px solid var(--rule); }
   html:not([data-layout='1']):not([data-layout='3']) #sidebar li a { display: block; padding: 0.16rem 0; }
