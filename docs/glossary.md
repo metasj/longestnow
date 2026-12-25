@@ -569,6 +569,12 @@ Binaural), **Bed** (pink noise in ten **Bands**), **Scene**, **Drift**, **Sleep*
 - **Where:** `/exp/sound/`; `theme/sound.js`.
 - **Status:** built 2026-12-20, not yet pushed.
 
+## Still
+
+A cabinet of short, checked summaries of the project's own pages, so a new thread opens with a brief instead of reading everything. Each summary is stored under a hash of its source, so only what changed is distilled again.
+
+- **Where:** `bin/still.js`, `lib/still.js`; store in `~/Work/longestnow/still/`; spec [still.md](still.md).
+
 ## Suggestion
 
 A reader's new text for one section of an essay or wiki page, sent from the live site and held at the
@@ -588,6 +594,12 @@ one commit as the comments.
 - **Status:** built 2026-12-20, not yet deployed (run `schema.sql` again, then `wrangler deploy`).
   Next: admins edit a section in place, with images (the same editor, committing straight away).
 
+## Survey script
+
+One page about a body of files or records before anyone reads it: how many, how big, what fields, what repeats or looks broken, and what reading it all would cost. No model.
+
+- **Where:** `bin/survey.js`; [still.md](still.md), Large corpora.
+
 ## Tally
 
 Visits to the site and the countries they come from, in The site box in the right-hand column
@@ -606,6 +618,12 @@ for it. Readers with Global Privacy Control or Do Not Track on are not counted, 
   - *Service tally*: the same counters kept by the site's own service in `data/tally.json`.
 - **Status:** built 2026-12-19, not yet pushed. Tally Worker deployed 2026-12-20 at
   `https://tally.wwsjd.workers.dev/` (named in `site.json`); counting starts once the site is pushed.
+
+## Tidy script
+
+The common cleaning chores (text, entities, tags, dates, repeats) run in one batch. It never writes over its source, and sets aside what it is unsure of for a closer look.
+
+- **Where:** `bin/tidy.js`; [still.md](still.md), Large corpora.
 
 ## Trowel
 
@@ -801,16 +819,19 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Stage gate | who sees a project at each stage | Projects (/o/) |
 | Stale | a Suggestion whose old text has moved on | Suggestion |
 | Step | one input and what it becomes | Bongard Atlas |
+| Still | checked summaries and briefs | Still |
 | Stranger trial | put two lifted panels back | Bongard Atlas |
 | Suggest mode | a page with a pencil on each section | Suggestion |
 | Suggestion | a reader's new text for one section | Suggestion |
 | Sundial, Tide | dynamic palettes | Palettes |
+| Survey script | first look at a corpus | Survey script |
 | Tag well | suggested concepts for a new problem | Bongard Atlas |
 | Tally | visits and countries in the sidebar | Tally |
 | Tally box | the count in The site box | Tally |
 | Tally rule | what a page view adds | Tally |
 | Tally Worker | counter for the static site | Tally |
 | Text twins | each page as markdown | Doors |
+| Tidy script | batch cleaning | Tidy script |
 | Tools note | what a page draws on | Context line |
 | Trail | where a page sits | Context line |
 | Trowel | admin's in-browser editor | Trowel |

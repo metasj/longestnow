@@ -143,9 +143,21 @@ The house rule for space: white space used sparingly and with thought, no lines 
 
 A [room to read in](/exp/sound/): rain, wind, surf, a brook, a hearth, crickets, birds, far thunder, a bowl, a slow clock, and a bed of noise in ten bands, all made as you listen, after myNoise and Moodist. Its rules are written out as a [score](/exp/sound/score.md).
 
+## Still
+
+A cabinet of short distillations of the project's own pages, so that a helper starting fresh can sip instead of drinking the whole river. It feeds on what the Survey script finds and the Tidy script cleans, when there is a great heap to take in.
+
+## Survey script
+
+A first look at a great heap of files or records: how many, how large, of what shape, and what reading them all would cost, told on a single page before anyone reads a line.
+
 ## Tally
 
 The count of visits, and of the countries they come from, in the side column of the home page. Nothing that could tell one visitor from another is kept, and those who ask not to be counted are not. Not to be confused with the private tally behind an *Account*.
+
+## Tidy script
+
+The small chores of cleaning, gathered into one pass: stray marks, odd dates, repeats. The original stays as it was, and whatever is doubtful is set aside to be looked at.
 
 ## Trowel
 
