@@ -524,6 +524,12 @@ scripts lose nothing. Not to be confused with a *Fold*, which is one page gather
 - **Status:** built 2026-12-23, not yet pushed. 55 cuts restored from the old archive, where WordPress had
   them; one that fell inside a paragraph now stands at its end, so that ¶ numbers do not move.
 
+## Seams
+
+The site's build is split so each feature is one file in `lib/features/` that brings its own links, styles, scripts and pages, and threads stop colliding.
+
+- **Where:** `lib/features/`, core pages in `lib/pages/`; map in [code-state.md](code-state.md).
+
 ## Sensorium
 
 The workboard for how it feels to be on the site, at `/exp/`: eleven lanes (colour, sound, light and
@@ -805,6 +811,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Role | a place a palette tints | Palettes |
 | Scene | a named sound mix | Sound |
 | Score | the Sound's rules, in words | Sound |
+| Seams | one file per feature | Seams |
 | Section save | admin's in-place section edit | Trowel |
 | Sensorium | the /exp/ workboard | Sensorium |
 | Service tally | the service's own counter | Tally |

@@ -131,6 +131,10 @@ How the [Sensorium](/exp/) is laid out: each card is one sense or way in, under 
 
 What has lately been [written, renamed, imported or said](/changes/), the newest first. Among the entries is the *Site update*: one line a day, when something about the site itself changed in a way a reader would notice, with links to the parts that changed.
 
+## Seams
+
+The joins along which the site's build is cut: each feature is one file that brings its own links, styles, scripts and pages, so that two helpers can sew at once without catching each other's thread.
+
 ## Sensorium
 
 The [workboard](/exp/) for how it feels to be here, to any reader of any make: colour, sound, light, type, the flow of lines, chance, company, and the doors and paths for those who come by other senses. Whatever you choose stays in your own browser.

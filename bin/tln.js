@@ -2,17 +2,10 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { buildIndex, paths } = require('../lib/core');
+const { buildIndex } = require('../lib/core');
 const { emit } = require('../lib/render');
-const puzzles = require('../lib/puzzles');
 const ops = require('../lib/ops');
-const search = require('../lib/search');
-const random = require('../lib/random');
-const riddles = require('../lib/riddles');
-const projects = require('../lib/projects');
-const barn = require('../lib/barn');
-const updates = require('../lib/updates');
-const years = require('../lib/years');
+const features = require('../lib/features');
 
 const HOME = path.join(__dirname, '..');
 const DIR = process.env.TLN_DIR || HOME;
@@ -33,39 +26,21 @@ function publishFolder(target, fill) {
   fs.rmSync(old, { recursive: true, force: true });
 }
 
-// Things every copy of the site carries besides its pages.
-function extras(dir, folder, opts = {}) {
-  projects.copyFiles(projects.load(dir, opts), folder, { gate: opts.gate });
-  barn.copyFiles(barn.load(dir), folder);
-  const media = path.join(paths(dir).content, 'media');
-  if (fs.existsSync(media)) fs.cpSync(media, path.join(folder, 'media'), { recursive: true });
-  // A handful of puzzles with their answers in the open, so the comment form can be tried where no service runs.
-  const rnd = puzzles.seeded(2026);
-  const samples = ['odd', 'peak', 'saddle', 'cube', 'spark', 'spark', 'peak', 'cube', 'odd', 'saddle', 'word', 'word', 'word', 'word', 'word', 'word'].map(kind => puzzles.sample(rnd, kind));
-  fs.writeFileSync(path.join(folder, 'assets', 'puzzles.json'), JSON.stringify(samples));
-  // The note to agents travels with the site, at /agents.md.
-  for (const base of [dir, HOME]) {
-    const agents = path.join(base, 'AGENTS.md');
-    if (fs.existsSync(agents)) { fs.copyFileSync(agents, path.join(folder, 'agents.md')); break; }
-  }
-  // Doors: a markdown twin of every page, llms.txt and robots.txt (lib/doors.js).
-  require('../lib/doors').write(dir, folder);
-}
-
 // The public site leaves drafts out. A second copy, with drafts in, is kept beside it for editors.
+// What goes into each copy besides its core pages is each feature's own business (lib/features/).
 function build(dir = DIR, out = OUT, opts = {}) {
   const started = Date.now();
   const result = buildIndex(dir, opts);
-  riddles.open(dir);   // Colophon riddles are written once and kept (lib/riddles.js)
-  publishFolder(out, folder => { emit(result, folder, THEME, { projects: projects.load(dir), barn: barn.load(dir), years: years.load(dir) }); extras(dir, folder, { gate: result.index.site.gate }); search.write(result, folder, dir);
-    // Drafts are not part of the public site, but the Trowel's Drafts list needs their names and files (the repository is public anyway).
-    fs.writeFileSync(path.join(folder, 'drafts.json'), JSON.stringify(result.vault.posts.filter(p => p.status !== 'published').map(p => ({ id: p.id, title: p.title, type: p.type, date: String(p.date || '').slice(0, 10), source: `content/${p.file.split(path.sep).join('/')}` })))); random.write(result, folder, dir); });
-  publishFolder(previewOf(dir), folder => {
-    const preview = buildIndex(dir, { ...opts, drafts: true });
-    emit(preview, folder, THEME, { service: '../', projects: projects.load(dir, { drafts: true }), barn: barn.load(dir), years: years.load(dir) }); extras(dir, folder, { drafts: true });
-    search.write(preview, folder, dir); random.write(preview, folder, dir);
+  features.run('open', dir);
+  const site = (target, index, { drafts, ...extra }) => publishFolder(target, folder => {
+    const data = features.load(dir, { drafts });
+    emit(index, folder, THEME, { ...extra, data });
+    features.run('copy', { dir, home: HOME, folder, data, gate: drafts ? undefined : index.index.site.gate });
+    features.run('after', { dir, result: index, folder, drafts });
   });
-  riddles.save();
+  site(out, result, { drafts: false });
+  site(previewOf(dir), buildIndex(dir, { ...opts, drafts: true }), { drafts: true, service: '../' });
+  features.run('close', dir);
   if (!opts.quiet) {
     const s = result.stats;
     console.log(`built ${s.pages} pages (${s.rebuilt} rendered, ${s.cached} from cache), ${result.index.redirects.length} redirects, ${Date.now() - started} ms`);
@@ -82,12 +57,8 @@ const USAGE = `usage:
   tln adopt <folder> [--base 2000] [--type post]     take in a folder of markdown, remembering its source
   tln sources <folder>                               which adopted pages have changed upstream, or here
   tln write <page> <file> --agent <name>             an LLM edit; hand-kept sections are enforced
-  tln lock <folder> [--short name] [--password ...]  seal a private folder as a password-locked project
-       [--title ...] [--out dir --base url]          a web folder (index.html): its sealed files elsewhere, e.g. R2
-  tln barn [folder]                                  carry the barn folder (default ../barn) into content/barn, then build
-  tln updates [--since 2026-12-18] [--until ...]     draft a site update for each day with commits a reader would notice
-  tln years                                          give each archive year without a line one from its posts (content/years.json)
   tln user <name> [--roles admin,reviewer,author,editor] [--password ...]
+${features.usage.join('\n')}
 
   <page> may be a title, an address such as w/mulch, or a number.`;
 
@@ -153,39 +124,6 @@ const commands = {
     build();
   },
 
-  // Seal a project from a private folder behind a password (lib/lock.js), then build.
-  lock(flags, source) {
-    if (!source) throw new Error('usage: tln lock <folder> [--short name] [--password ...]');
-    return require('../lib/lock').lock(DIR, source, {
-      short: typeof flags.short === 'string' ? flags.short : undefined,
-      password: typeof flags.password === 'string' ? flags.password : undefined,
-      title: typeof flags.title === 'string' ? flags.title : undefined,
-      base: typeof flags.base === 'string' ? flags.base : undefined,
-      out: typeof flags.out === 'string' ? flags.out : undefined,
-    }).then(r => { console.log(`locked ${r.short} into ${path.relative(DIR, r.target)}${r.files ? ` (${r.files} files, ${Math.round(r.bytes / 1e6)} MB, in ${r.sealedDir}: ${r.sealed} sealed now, ${r.unchanged} unchanged, ${r.cleared} old ones cleared)` : ''}; the password is kept in data/locks.json`); build(); });
-  },
-
-  // The Barn: mirror the keeper's barn folder into content/barn/ (lib/barn.js), then build.
-  barn(flags, from) {
-    const r = barn.sync(DIR, from ? path.resolve(from) : undefined);
-    console.log(`barn: ${r.files} files, ${r.copied} copied, ${r.removed} removed`);
-    for (const l of r.left) console.log(`  left behind: ${l.path} (${l.why})`);
-    build();
-  },
-
-  // Site updates: draft content/updates/<day>.md from the day's commits (lib/updates.js), for a person or agent to polish.
-  updates(flags) {
-    for (const d of updates.draft(DIR, { since: flags.since, until: flags.until })) console.log(`${d.written ? 'drafted' : 'kept   '} content/updates/${d.day}.md  (${d.commits} commit(s))`);
-  },
-
-  // Year lines: write down a line for each year that has none yet (lib/years.js), then build.
-  years() {
-    const added = years.keep(DIR, buildIndex(DIR).index);
-    for (const a of added) console.log(`${a.year}: ${a.line}`);
-    if (!added.length) console.log('every year has its line');
-    build();
-  },
-
   user(flags, name) {
     const users = require('../lib/accounts').openAccounts(DIR);
     const password = typeof flags.password === 'string' ? flags.password : undefined;
@@ -199,6 +137,7 @@ const commands = {
 if (require.main === module) {
   const flags = parseArgs(process.argv.slice(2));
   const [name, ...rest] = flags._;
+  for (const [verb, run] of Object.entries(features.commands)) commands[verb] = (f, ...args) => run({ dir: DIR, build }, f, ...args);
   if (!commands[name]) console.log(USAGE);
   else {
     const fail = err => { console.error(`error: ${err.message}`); process.exit(1); };

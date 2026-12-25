@@ -7,8 +7,8 @@ The map of the code, so a small model (or a person in a hurry) can go from a req
 Markdown files in `content/` plus `site.json` go in; a static site in `out/` comes out; a small optional service and a Cloudflare Worker handle writes.
 
 1. **Read** (`lib/core.js`): `loadVault` reads pages (`content/blog` as posts at `/e/`, `content/garden` as notes at `/w/`), `buildResolver` and `splitAlias` turn `[[links]]` and old addresses into targets, `buildIndex` returns everything (pages, links, backlinks, comments). `excerptOf` and `clip` make snippets.
-2. **Add** (`bin/tln.js` `extras`, called after each emit): projects (`lib/projects.js`, `/o/`), Barn (`lib/barn.js`, `/barn/`), Sensorium (`lib/sensorium.js`, `/exp/`), search index (`lib/search.js`), updates (`lib/updates.js`), puzzles.
-3. **Write out** (`lib/render.js` `emit`): templates, head, sidebar, every page. This is the busiest file; features collide here (the Seams refactor, T-02, will split it into slots).
+2. **Features** (`lib/features/`, one file each, found by name): each says which sidebar links, stylesheets, scripts and theme files it brings, what it loads, which pages it writes, what it puts beside them, and any `tln` command. The keys are listed at the top of `lib/features/index.js`.
+3. **Write out** (`lib/render.js` `emit`, a short conductor): `lib/site.js` (what a page writer is handed), `lib/frame.js` (the frame round every page, naming no feature), `lib/pages/` (posts, home, archive, tags, wiki, changes), then each feature's pages.
 4. **Theme** (`theme/`): browser-side JS and CSS, copied to `out/`. Each feature has its own `theme/<name>.js` (and often `.css`). `theme/site.js` is shared boot code.
 5. **Writes**: locally `lib/service.js` (`createService`, `./run`); live through Trowel in the browser (`theme/trowel.js`) committing via the GitHub API; reader input through the Cloudflare Worker (`worker/tally/`: `tally.mjs`, `feedback.mjs`, `gate.mjs`, D1 `schema.sql`).
 6. **Record**: every edit door writes the Ledger (`lib/ledger.js`, `content/ledger.jsonl`).
@@ -19,7 +19,7 @@ Never touch: `out/`, `out.next/`, `data/`, `node_modules/`, raw archive. Never r
 
 | If the request is about… | Open first | Then | Test |
 |---|---|---|---|
-| Page layout, sidebar, head, footer | `lib/render.js` (`emit`) | `theme/style.css`, `theme/site.js` | `test/core.test.js` |
+| Page layout, sidebar, head, footer | `lib/frame.js`, `lib/pages/` | `theme/style.css`, `theme/site.js`, `lib/site.js` | `test/core.test.js` |
 | Colours, palettes, logo drift | `theme/almanac.js`, `theme/palettes.js` | `theme/style.css` (`--ln-*`, `--sx-*`) | `test/almanac.test.js`, `test/sensorium.test.js` |
 | Sound, cues, frisson | `theme/sound.js`, `theme/sensorium.js` | `lib/sensorium.js` | `test/sensorium.test.js` |
 | Word or visual puzzles (captcha, proof of care) | `lib/puzzles.js` (`word`, `odd`, `peak`, `saddle`, `mirror`, `cube`, `judge`) | puzzle UI inside `theme/site.js`; `bin/tln.js` | `test/puzzles.test.js` |
@@ -35,10 +35,10 @@ Never touch: `out/`, `out.next/`, `data/`, `node_modules/`, raw archive. Never r
 | Search and Curator | `lib/search.js`, `theme/curator.js` | `docs/curator.md` | `test/search.test.js` |
 | Visit counter, Feedback box | `lib/tally.js`, `lib/feedback.js`, `worker/tally/*.mjs`, `theme/tally.js`, `theme/feedback.js` | `docs/tally.md` | `test/tally.test.js`, `test/feedback.test.js` |
 | Friends, who's who | `lib/friends.js`, `bin/friends.js`, `bin/whos-who.js`, `content/friends.json` | `.github/workflows/friends.yml` | `test/friends.test.js` |
-| Barn, Site updates | `lib/barn.js`, `lib/updates.js`, `content/updates/` | `bin/tln.js` | none yet |
+| Barn, Site updates | `lib/barn.js`, `lib/updates.js`, `content/updates/` | `lib/features/barn.js`, `lib/features/updates.js` | none yet |
 | Old-blog import and fetch | `bin/import-archive.js`, `bin/fetch-archive.js` | `content/import-map.json` | `test/fetch-archive.test.js` |
 | Hosting, deploy | `.github/workflows/pages.yml`, `site.json` | `worker/tally/wrangler.toml` | none |
-| New feature | `docs/glossary.md` first (name it), then `lib/<name>.js` + `theme/<name>.js` + `test/<name>.test.js` | register in `bin/tln.js` `extras` | write the test first |
+| New feature | `docs/glossary.md` first (name it), then `lib/<name>.js` + `theme/<name>.js` + `test/<name>.test.js` | add `lib/features/<name>.js` (no shared list to edit) | write the test first |
 | Content-only edits (rename, move, copy) | the `content/` file named in the request; use `lib/ops.js` operations | — | `npm test` is enough |
 
 Commands: `npm test` (all, `node --test test/*.test.js`), one file `node --test test/x.test.js`, `npm run build` (about 2 s), `node bin/tln.js serve`.
@@ -51,7 +51,9 @@ Functions are top-level declarations. Test counts are cases per file.
 |---|---|---|
 | `lib/images.js` | widthOf sizedImages (markdown-it plugin used by core, projects, barn, lock) | images (6) |
 | `lib/core.js` | toPost loadThreads loadUpdates loadVault buildResolver splitAlias makeMarkdown preprocess excerptOf clip buildIndex | core (22), clip (4), fold (5) |
-| `lib/render.js` | emit | via core |
+| `lib/render.js` | emit: core pages, features, assets | via core |
+| `lib/site.js`, `lib/frame.js`, `lib/pages/` | makeSite, the frame, the core pages | via core |
+| `lib/features/` | one file per feature; `index.js` gathers slots, hooks, commands | seams |
 | `lib/ops.js` | tidy find writePage log nextId create publish rename manualSections saveBody adopt checkSources itemFile addItem setItem applySuggestion diff | service (15) |
 | `lib/service.js` | editRights createService | service |
 | `lib/views.js` | frame newPage editPage drafts queue people account | service |
@@ -71,7 +73,7 @@ Functions are top-level declarations. Test counts are cases per file.
 | `theme/nym.js`, `bin/nym-words.js` | clean draw keeper start; names wordsFrom | nym (6) |
 | `lib/friends.js` | parseFeed discover | friends (4) |
 | `lib/anchors.js` | mark | none |
-| `bin/tln.js` | publishFolder extras build parseArgs; commands build, serve, lock, barn, updates | none |
+| `bin/tln.js` | publishFolder build parseArgs; core commands (barn, updates, years, lock live in `lib/features/`) | none |
 | `theme/almanac.js` | OKLCH logo colours | almanac (6) |
 | `bin/bongard-*.py`, `bin/arc-data.py` | Bongard data fetch and build | bongard (9) |
 
@@ -83,10 +85,10 @@ Rule: the **second** time a kind of request arrives, add a line here saying how 
 
 - Tune a puzzle's size or look → `lib/puzzles.js` + test asserting on the generated string, no browser → trap: the Worker needs `'utf8'` on `cipher.update`.
 - Change a palette or colour speed → `theme/almanac.js` or `theme/palettes.js` → `test/almanac.test.js` (preview `?almanac=<date>`) → trap: contrast must stay at or above 3:1.
-- Add a link to the sidebar → `lib/render.js` sidebar block only → `npm run build`, grep `out/index.html` → trap: collides with other threads; keep the edit to one line.
+- Add a link to the sidebar → a `nav` entry in the feature's own `lib/features/<name>.js`, with a free `at` number → `npm run build`, grep `out/index.html`.
 - Rename or move a page → use `ops.rename`, never by hand → `test/fold.test.js` → trap: old addresses must keep working.
 - New project page → copy `content/projects/_template` → build → trap: status stub hides it from the public list.
-- Add a link or tab to the sidebar's right-hand edge (Comments, Find, Sensorium) → `lib/render.js` sidebar block and `theme/style.css` → build and look; they share one right-edge rail (thumb index, T-31 done), so keep tabs alike and overlapping about 10%.
+- Add a link or tab to the sidebar's right-hand edge (Comments, Find, Sensorium) → the feature's `nav` entry and `theme/style.css` → build and look; they share one right-edge rail (thumb index, T-31 done), so keep tabs alike and overlapping about 10%.
 - Add a feature name → entry in `docs/glossary.md` (alphabetical) and its Index table, plus the reader copy `content/garden/Glossary.md`.
 
 ## Cheap prompt rewriter (sketch)
