@@ -39,6 +39,7 @@ p { margin: 0.3rem 0; }
 main { padding: 0.4rem 1rem 1rem; max-width: 76rem; margin: 0 auto; }
 .foot { font-size: 0.8rem; color: var(--quiet); padding: 0.6rem 1rem 1.2rem; max-width: 76rem; margin: 0 auto; border-top: 1px solid var(--rule); }
 .lead { font-style: italic; color: var(--quiet); max-width: 46rem; }
+@media (min-width: 60rem) { .lead.intro { max-width: none; columns: 2; column-gap: 2rem; } }
 
 /* Controls row */
 .bar { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; margin: 0.4rem 0; }
