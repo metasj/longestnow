@@ -1,14 +1,11 @@
 # The Longest Now: prototype engine for the future
 
 This latest pass at the longest blog is a prototype, built to be explored, played, debated, added to.
-The first run prints a password for the new admin account, once. After that `./run` alone is enough.
 What it does, for running the steps by hand:
 
-    npm install
-    node bin/tln.js serve --admin sj           # builds content/ -> out/ and .preview/ (with drafts), then serves
     npm test                                   # optional; 49 tests against test/sample, not your content
 
-On the web, once signed in: Write (a new post or wiki page), Drafts, Queue, People, and "Edit" on every page.
+On the web, once signed in: Write (a new post or wiki page), Drafts, Queue, People, and Edit any page.
 Renaming a page is the Title field on its edit page.
 
     node bin/tln.js new "A new post"                       # a draft; `publish` makes it live
@@ -19,7 +16,7 @@ Renaming a page is the Title field on its edit page.
     node bin/fetch-archive.js --out archive --media        # copy the old blog from its archive; resumable
     node bin/import-archive.js ~/tln-original/archive      # archive -> content/ (posts, pages, comments, media); re-runnable, keeps numbers
 
-## Where things are
+## Repo elements
 
     AGENTS.md                         how an LLM or agent should read and contribute (served at /agents.md)
     content/blog/, content/garden/    posts and notes; file name = title, so the folder opens as an Obsidian vault
@@ -41,7 +38,7 @@ Renaming a page is the Title field on its edit page.
     theme/            stylesheet, progressive-enhancement script, and patterns.js (page backdrops; also the /patterns/ tool)
     bin/fetch-archive.js   stand-alone, no dependencies: archive site -> archive/pages, archive/media, manifest.json
 
-## Page header
+## Page header elements
 
     title, slug         slug is optional; former names collect in aliases
     date, updated, tags, description
@@ -56,7 +53,7 @@ Renaming a page is the Title field on its edit page.
     editors: [names]    restricts direct editing to these accounts
     id                  permanent number: 9000+ made here, 2000+ imported. Never shown on a page.
 
-Addresses: /e/<slug>/ for posts (essays), /w/<slug>/ for notes, /t/<tag>/ for tags, /id/<number>/ as a permanent link.
+Addresses: /e/<slug>/ for posts (essays), /w/<slug>/ for notes, (soon to be merged)  /t/<tag>/ for tags, /id/<number>/ as a permanent link.
 `site.json` may set `"media": "https://..."` to serve images from another host once the repository outgrows Pages.
 A markdown link that starts with / means the site root.
 
@@ -89,20 +86,21 @@ Posts are numbered from 2001 in date order, standing pages from 4001. Every old 
 as `/sj/<old path>` and `/<old path>`, each a redirect to `/e/<slug>/` or `/w/<slug>/`. A page saved under
 two addresses (its canonical link says which is real) is imported once and keeps the other as an old path.
 
-## Editing the live site: the Trowel and the Ledger
+## Editing the live site
 
-The live site is static, so the service's sign-in and Edit pages do not exist there. The **Trowel** takes their place
-for the site's admin: open `/trowel/`, follow the link to make a GitHub fine-grained token (only this repository,
-Contents: read and write, 90 days), paste it, and sign in. From then on every page shows "Edit this page". Saving
-makes one commit to `main` that changes the page's markdown and appends a line to the **Ledger**, and the Pages build
-republishes the site a minute or two later. The token stays in that browser (this tab only, unless "Remember" is
-ticked) and is sent only to api.github.com. Titles and addresses are not changed there: use `tln rename`.
-Before editing locally after a Trowel edit, `git pull`.
+Editors granted an edit flag see "Edit this page" on every page. Saving makes a commit to `main` that changes 
+the page's markdown and appends a line to the **Ledger**, and the Pages build republishes the site within 
+a minute or two. Titles and addresses are not changed there: use `tln rename`. Before editing directly locally
+remember to `git pull`.
 
-The Ledger, `content/ledger.jsonl`, is the changelog of page edits: one JSON line each, from every door (Trowel,
-local service, command line, agents, accepted suggestions), with time, page, file, kind, who, which door, a note,
-and lines added and removed. It is committed with the pages. It is not yet shown on Recent changes, which still
-reads `data/changes.jsonl` (publications, comments, imports). Names of features are in `docs/glossary.md`.
+The Ledger, `content/ledger.jsonl`, is a changelog of page edits: one JSON line each, from every source (web, 
+local service, command line, bots, accepted suggestions) with time, page, file, kind, who, which source, a note,
+and lines added and removed. It is committed alongside the pages. This is not yet shown on Recent changes, which 
+only read `data/changes.jsonl` (publications, comments, imports). 
+
+## Glossary 
+
+Names of a range of features are in `docs/glossary.md`.  Suggest any you don't see that seem ambiguous.
 
 ## Publishing
 
