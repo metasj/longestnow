@@ -1,4 +1,4 @@
-# The Longest Now: prototype engine for the future
+# The Longest Now: prototype engine for the Now
 
 This latest pass at the longest blog is a prototype, built to be explored, played, debated, added to.
 What it does, for running the steps by hand:
