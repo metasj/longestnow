@@ -1,10 +1,6 @@
-# The Longest Now: prototype engine
+# The Longest Now: prototype engine for the future
 
-A prototype, built to be argued with. A folder of markdown goes in; static pages come out.
-One small service takes comments, edits and names; if it is off, the site still reads.
-
-    ./run sj                                   # everything: installs on first use, builds, makes sj an admin, serves on :8080
-
+This latest pass at the longest blog is a prototype, built to be explored, played, debated, added to.
 The first run prints a password for the new admin account, once. After that `./run` alone is enough.
 What it does, for running the steps by hand:
 
@@ -111,4 +107,4 @@ reads `data/changes.jsonl` (publications, comments, imports). Names of features 
 ## Publishing
 
 `.github/workflows/pages.yml` tests, builds and deploys `out/` to GitHub Pages on every push to main.
-`data/`, `out/`, `.preview/` and `content/suggestions/` are ignored and must never be committed.
+`data/`, `out/`, `.preview/` and `content/suggestions/` are ignored and should not be committed
