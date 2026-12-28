@@ -11,27 +11,31 @@ News of the neighbourhood: the newest posts, releases and changes from the [[Fri
 
 <!-- feed:start -->
 
-*Gathered 2026-12-21, from 21 of 41 friends; the last 120 days.*
+*Gathered 2026-12-28, from 24 of 41 friends; the last 120 days.*
 
-**2026-12-21** · [LISTEN: Legal Risks in Web Preservation](https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/) (Internet Archive) · [The Igala Wikimedia Community 2026 Year in Review](https://diff.wikimedia.org/2026/12/21/the-igala-wikimedia-community-2026-year-in-review/) (Wikimedia Diff (the Wikimedia blog)) · [Celebrating Wikidata at 14: How the Gurene Wikimedia Community Marked the Birthday](https://diff.wikimedia.org/2026/12/21/celebrating-wikidata-at-14-how-the-gurene-wikimedia-community-marked-the-birthday/) (Wikimedia Diff (the Wikimedia blog)) · [Maintaining Risk Preparedness In a Changing World](https://diff.wikimedia.org/2026/12/21/maintaining-risk-preparedness-in-a-changing-world/) (Wikimedia Diff (the Wikimedia blog)) · [Ultra-processed food industry turns to the courts to delay public health policies in Brazil](https://globalvoices.org/2026/12/21/ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazil/) (Global Voices)
+**2026-12-28** · [ICE’s Website Says It Has Only Arrested Six US Citizens. It Just Told Congress It’s Actually 6,800.](https://www.techdirt.com/2026/12/28/ices-website-says-it-has-only-arrested-six-us-citizens-it-just-told-congress-its-actually-6800/) (Techdirt) · [Who Let The Dogs Out? Why Every AI Agent Needs Someone To Answer For It](https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/) (Techdirt) · [OpenAI’s ‘Rogue’ AI Wedding Looks A Lot Less Rogue In The Details](https://www.techdirt.com/2026/12/28/openais-rogue-ai-wedding-looks-a-lot-less-rogue-in-the-details/) (Techdirt) · [Top 10 Internet Archive News Stories of 2026](https://blog.archive.org/2026/12/28/top-10-2026/) (Internet Archive) · [The urgent need for legal reform, equal protection, and justice for marital rape survivors in Nepal](https://globalvoices.org/2026/12/28/the-urgent-need-for-legal-reform-equal-protection-and-justice-for-marital-rape-survivors-in-nepal/) (Global Voices)
 
-**2026-12-20** · [Bookmarks - ai, music, protocols, internet](https://inkdroid.org/2026/12/20/bookmarks/) (Ed Summers) · [Ecuador led Latin America on food labels; now it's time for the next step](https://globalvoices.org/2026/12/20/ecuador-led-latin-america-on-food-labels-now-its-time-for-the-next-step/) (Global Voices)
+**2026-12-27** · [Metaphors of the week](https://languagelog.ldc.upenn.edu/nll/?p=74779&utm_source=rss&utm_medium=rss&utm_campaign=metaphors-of-the-week) (Language Log) · [AI race and a new alternative for democracy: A Serbian story](https://globalvoices.org/2026/12/27/ai-race-and-a-new-alternative-for-democracy-a-serbian-story/) (Global Voices) · [Bookmarks - data, bittorrent, rust, mcp](https://inkdroid.org/2026/12/27/bookmarks/) (Ed Summers)
 
-**2026-12-19** · [A community project trains women to become grassroots paralegals in Brazil](https://globalvoices.org/2026/12/19/a-project-that-turns-women-into-grassroots-paralegals-in-brazil/) (Global Voices)
+**2026-12-26** · [Q&A: Meet Onyekachi Ogbu, Igbo language activist](https://globalvoices.org/2026/12/26/qa-meet-onyekachi-ogbu-igbo-language-activist/) (Global Voices)
+
+**2026-12-25** · [Wikidata Days in Africa 2026](https://diff.wikimedia.org/2026/12/25/wikidata-days-in-africa-2026/) (Wikimedia Diff (the Wikimedia blog))
+
+**2026-12-24** · [The Wikipedia 25 Final Editathon in Japan!](https://diff.wikimedia.org/2026/12/24/the-wikipedia-25-final-editathon-in-japan/) (Wikimedia Diff (the Wikimedia blog)) · [Three Days of Wikidata: What Ugandan Editors Built at Wikidata Days Uganda 2026.](https://diff.wikimedia.org/2026/12/24/three-days-of-wikidata-what-ugandan-editors-built-at-wikidata-days-uganda-2026/) (Wikimedia Diff (the Wikimedia blog))
+
+**2026-12-23** · [Expand the pull request template with guidance for contributors (#8123).](https://github.com/OpenRefine/OpenRefine/commit/4805d807847a43a0d4b5304fd4b3701cb83ce416) (OpenRefine) · [Keeping the EPA’s Public Record Online: Introducing EPA Archive Search](https://blog.archive.org/2026/12/23/keeping-the-epas-public-record-online-introducing-epa-archive-search/) (Internet Archive) · [Fix test to match POI rounding rules. Fixes #8105](https://github.com/OpenRefine/OpenRefine/commit/b338b9408136ae2bfb7c0a2f1775d23f10a8beb5) (OpenRefine)
+
+**2026-12-21** · [Internet Archive Welcomes Governor Hochul’s Veto of Stealth Crawler Legislation](https://blog.archive.org/2026/12/21/internet-archive-welcomes-governor-hochuls-veto-of-stealth-crawler-legislation/) (Internet Archive) · [OpenRefine in 2026: A Year in Review](https://openrefine.org/blog/2026/12/21/year-in-review-2026) (OpenRefine)
+
+**2026-12-20** · [Bookmarks - ai, music, protocols, internet](https://inkdroid.org/2026/12/20/bookmarks/) (Ed Summers)
 
 **2026-12-17** · [EPA Reading Rooms](https://inkdroid.org/2026/12/17/epa-reading-rooms/) (Ed Summers)
 
 **2026-12-16** · [Good AI predictions](https://languagelog.ldc.upenn.edu/nll/?p=74768&utm_source=rss&utm_medium=rss&utm_campaign=good-ai-predictions) (Language Log)
 
-**2026-12-15** · [indice MCP](https://inkdroid.org/2026/12/15/indice-mcp/) (Ed Summers)
+**2026-12-14** · [Should auld acquaintance be forgot](https://languagelog.ldc.upenn.edu/nll/?p=74760&utm_source=rss&utm_medium=rss&utm_campaign=should-auld-acquaintance-be-forgot) (Language Log)
 
-**2026-12-14** · [Coming January 1: A Culinary Classic Enters the Public Domain](https://blog.archive.org/2026/12/14/coming-january-1/) (Internet Archive) · [Should auld acquaintance be forgot](https://languagelog.ldc.upenn.edu/nll/?p=74760&utm_source=rss&utm_medium=rss&utm_campaign=should-auld-acquaintance-be-forgot) (Language Log)
-
-**2026-12-10** · [Keep facet controls above the horizontal scrollbar (#8090)](https://github.com/OpenRefine/OpenRefine/commit/be82451dd95d445615e57ecaae7c0ad5a6f572b9) (OpenRefine) · ["All things NOUN"](https://languagelog.ldc.upenn.edu/nll/?p=74755&utm_source=rss&utm_medium=rss&utm_campaign=all-things-noun) (Language Log)
-
-**2026-12-09** · [Celebrate “The Joy of the Public Domain” with the Internet Archive in January](https://blog.archive.org/2026/12/09/celebrate-the-joy-of-the-public-domain-with-the-internet-archive-in-january/) (Internet Archive)
-
-**2026-12-07** · [Added translation using Weblate (Croatian)](https://github.com/OpenRefine/OpenRefine/commit/acd66bc568b1644b5b6bff06399fe5eaf64cf623) (OpenRefine)
+**2026-12-10** · [Keep facet controls above the horizontal scrollbar (#8090)](https://github.com/OpenRefine/OpenRefine/commit/be82451dd95d445615e57ecaae7c0ad5a6f572b9) (OpenRefine)
 
 **2026-12-06** · [The three wolves of gossip](https://blog.bl00cyb.org/2026/12/the-three-wolves-of-gossip/) (Willow Brugh) · [Peer Production: The Book!](https://mako.cc/copyrighteous/peer-production-the-book) (Benjamin Mako Hill)
 
@@ -52,8 +56,6 @@ News of the neighbourhood: the newest posts, releases and changes from the [[Fri
 **2026-09-17** · [Do Not Confuse](https://3d.laboratorium.net/2026-09-17-do-not-confuse) (James Grimmelmann)
 
 **2026-09-16** · [What has Athens to do with Palo Alto?](https://tommorris.org/posts/2026/what-has-athens-to-do-with-palo-alto/) (Tom Morris)
-
-**2026-08-24** · [Cult of the Brown](https://eekim.com/2026/08/cult-of-the-brown/) (Eugene Eric Kim)
 
 <!-- feed:end -->
 
