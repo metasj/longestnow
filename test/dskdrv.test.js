@@ -108,9 +108,10 @@ test('the fuel door cuts the disks of the left side only, and each rear window h
 test('the chips and the cat lie flat on the dash, under the windscreen', () => {
   const m = build(), heights = id => m[id].filter((v, i) => i % 6 === 1);
   assert.equal(new Set(heights('dash')).size, 1);
-  assert.ok(Math.max(...heights('cuecat')) - Math.min(...heights('cuecat')) < 10);
-  const across = m.cuecat.filter((v, i) => i % 6 === 2);
-  assert.ok(Math.abs(Math.max(...across) + Math.min(...across)) < 1e-6);
+  // the cat is a little solid thing: a few centimetres tall, resting on the dashboard
+  const tall = Math.max(...heights('cuecat')) - Math.min(...heights('cuecat'));
+  assert.ok(tall > 8 && tall < 20, String(tall));
+  assert.ok(Math.abs(Math.min(...heights('cuecat')) - (880 - 650) * D.S) < 1);
 });
 
 test('the side keeps its lines: the rows of the rear quarter are the rows of the doors', () => {

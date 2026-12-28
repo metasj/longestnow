@@ -48,7 +48,10 @@
     lampRun: [[220, 858], [150, 852], [95, 822], [52, 745], [34, 640], [26, 500], [22, 355]],
     keycap: 30,                                        // the margin of keys round every pane
     screen: [[-575, 1900], [575, 1900], [735, 1205], [-735, 1205]],   // windscreen, [Y, X]
-    rearGlass: [[555, 3225], [-555, 3225], [-690, 3720], [690, 3720]],
+    // the rear window, [Y, X]: its foot bows, furthest back in the middle
+    rearGlass: [[555, 3225], [-555, 3225]].concat([-690, -460, -230, 0, 230, 460, 690].map(y => [y, Math.round(3832 - 65 * (y / 690) ** 2)])),
+    // the trunk lid: half its width, the back edge of its top, and how far forward each of the nine columns of disks sits
+    trunk: { half: 632, back: 4240, gap: 40, forward: [55, 33, 20, 8, 0, 8, 20, 33, 55], side: 138.6 },
     // the front bumper, unrolled: boxes [u, v, width, height] on its 2140 x 690 sheet
     nose: { grille: [700, 112, 740, 112], lamp: [340, 6], plate: [918, 332, 304, 156], sideGrille: [155, 516, 400, 500] },
     // the face of the trunk, in the pixels of the photograph from behind: [x0, y0, x1, y1]

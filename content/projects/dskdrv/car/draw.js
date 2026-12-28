@@ -189,7 +189,8 @@
   function lines(c, id) {                     // where the body opens
     (D.seams[id] || []).forEach(l => {
       c.beginPath(); l.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
-      c.lineJoin = 'round'; c.strokeStyle = '#3b3b42'; c.lineWidth = 5; c.stroke(); c.strokeStyle = '#000'; c.lineWidth = 3; c.stroke();
+      const lid = l.length === 17;            // the fuel door: a fine light line, a rounded square
+      c.lineJoin = 'round'; c.strokeStyle = lid ? '#000' : '#3b3b42'; c.lineWidth = lid ? 3 : 5; c.stroke(); c.strokeStyle = lid ? '#9a9ca4' : '#000'; c.lineWidth = lid ? 1.2 : 3; c.stroke();
     });
   }
   function sideTrim(c, mirrored, round) {            // rub strip, handles and mirror sit on top
@@ -214,7 +215,10 @@
     trunkback(c, p, solid) {
       c.fillStyle = BODY; c.fillRect(0, 0, p.w, p.h);
       const at = (x0, y0, x1, y1) => [(850 + (x0 - 505) * 1.6) * D.S, (y0 - 642) * 1.48 * D.S, (x1 - x0) * 1.6 * D.S, (y1 - y0) * 1.48 * D.S];
-      if (!solid) D.model.tail.lamps.forEach(q => light(c, ...at(...q))); plate(c, ...at(...D.model.tail.plate));
+      if (!solid) D.model.tail.lamps.forEach(q => light(c, ...at(...q)));
+      // the recess that holds the plate, with the little disks either side of it inside
+      rr(c, 158, 37, 194, 60, 9); c.fillStyle = '#0b0b0e'; c.fill(); c.strokeStyle = '#55565e'; c.lineWidth = 2; c.stroke();
+      plate(c, ...at(...D.model.tail.plate));
     },
     rbumper(c, p) { c.fillStyle = BODY; c.fillRect(0, 0, p.w, p.h); },
     fbumper(c, p, solid) {
@@ -272,11 +276,6 @@
     });
     blocks.forEach(b => D.quarters(b).forEach((q, k) => drawPiece(c, q, b.n[0] + k, q.c)));
     lines(c, id);
-    if (id === 'windscreen' && !(design && design.skin)) D.model.wipers.forEach(w => {      // in the round they are solids
-      const [a, b] = w.map(([y, x]) => D.VIEWS.windscreen.to(x, y, 0));
-      c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.lineCap = 'round'; c.strokeStyle = '#08080a'; c.lineWidth = 7; c.stroke(); c.strokeStyle = '#46474f'; c.lineWidth = 2; c.stroke();
-      oval(c, ...a, 7, 7); c.fillStyle = '#141418'; c.fill();
-    });
     if (isSide || isWin) {
       sideTrim(c, mirrored, design && design.skin);
       D.wheels.forEach(w => { const [x, y] = D.VIEWS[mirrored ? 'R' : 'L'].to(w.x, 0, w.z); oval(c, x, y, (D.model.arch - 8) * D.S, (D.model.arch - 8) * D.S); c.fillStyle = '#050506'; c.fill(); });

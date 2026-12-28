@@ -109,6 +109,10 @@
   const arch = (cx, r, a, b) => range(a, b, 12).map(x => [x, 542 - Math.sqrt(Math.max(0, r * r - (x - cx) * (x - cx)))]);
   // the lid of the fuel door, on the left only; disks are cut round it, so that it opens
   const GAS = [1021, 362, 1079, 418];   // M.fuelDoor, in the photograph's pixels
+  const GASLID = [[0, 1, 1, 180], [1, 1, 0, 270], [1, 0, 1, 0], [0, 0, 1, 90]].flatMap(([i, , , from], k) => {
+    const r = 13, cx = k === 0 || k === 3 ? GAS[0] + r : GAS[2] - r, cy = k < 2 ? GAS[1] + r : GAS[3] - r;
+    return [0, 1, 2, 3].map(n => [cx + r * Math.cos((from + n * 30) * Math.PI / 180), cy + r * Math.sin((from + n * 30) * Math.PI / 180)]);
+  }).concat([[GAS[0], GAS[1] + 13]]);
   // what is left of a rectangle after another one, covering a corner of it, is taken out
   function notch([x0, y0, x1, y1], [a, b, c, d]) {
     const pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], out = [];
@@ -147,7 +151,7 @@
     [302, 344, '966,1009,b 1009,1052,B 1052,1095,w 1095,1140,b 1140,1184,B 1184,1227,w'],
     [344, 382, '966,1010,B 1010,1054,w 1054,1098,b 1098,1142,B 1142,1185,w 1185,1229,b'],
     [382, 424, '968,1012,w 1012,1056,b 1056,1100,B 1100,1145,w 1145,1190,k,m 1190,1234,w'],
-    [424, 466, '1058,1102,w 1102,1147,b 1147,1192,B 1192,1236,w'],
+    [424, 466, '968,1012,b 1012,1056,B 1058,1102,w 1102,1147,b 1147,1192,B 1192,1236,w'],
     [466, 508, '1105,1149,B 1149,1194,w 1194,1240,b'],
     [508, 550, '1105,1149,w 1149,1194,b 1194,1240,B'],
       ];
@@ -187,7 +191,12 @@
         [lid, rest].forEach(poly => { if (area(poly) > p.w * p.h * .03) out.push(Object.assign({}, p, { poly })); });
       });
     }));
-    const [cx, cy] = at([978, 231]);
+    if (leftSide) {
+      // no sliver high against the rear window; a corner of a sky disk under the next one down
+      for (let i = out.length - 1; i >= 0; i--) if (out[i].t === 'd5' && out[i].poly && out[i].x > 930 && out[i].x < 960 && out[i].y < 45) out.splice(i, 1);
+      out.push(P('d5', 951, 103, 39, 38, K.b, { poly: [[973, 103], [990, 103], [990, 121]] }));
+    }
+    const [cx, cy] = at([978, 273]);
     out.push(P('chip', cx, cy, 16, 16, 'gold'));
     return out;
   }
@@ -276,12 +285,13 @@
   }
 
   function trunktopPieces() {
-    const regions = [plan('trunktop', [[-640, 3790], [640, 3790], [640, 4262], [-640, 4262]])];
-    // the lid wears the same nine columns as the face behind it; each disk is as deep as it is wide
-    return [0, 1].flatMap(j => COLUMNS.slice(1).flatMap((b, i) => {
-      const a = COLUMNS[i], w = (b - a) * 1.6, [x, y] = VIEWS.trunktop.to(4250 - (2 - j) * 139, (505 - a) * 1.6, 0);
-      return fit('d5', x, y, w * S - .9, w * S - .9, 'silver', regions);
+    const T = M.trunk, out = [];
+    [0, 1].forEach(j => COLUMNS.slice(1).forEach((b, i) => {
+      const a = COLUMNS[i], wide = (b - a) * 1.6, rear = T.back - T.forward[i] - (1 - j) * (T.side + T.gap);
+      const [x, y] = VIEWS.trunktop.to(rear - wide, (505 - a) * 1.6, 0);
+      out.push(P('d5', x, y, wide * S - .9, wide * S - .9, 'silver'));
     }));
+    return out;
   }
 
   // ---- the back, read off the photograph from behind (its own pixels): three rows of disks, a sill of chips ----
@@ -304,6 +314,8 @@
       const [left, right] = +a < 40 ? [x, x + side] : [x0, x1];
       out.push(...fit('d5', x, y0, side, side, c, [[[left, y0], [right, y0], [right, y1], [left, y1]]]));
     }));
+    // the right-hand end has its own black disk, cut as the lamp cut it: the mirror of the white one at the left
+    { const x = 467, y = out.find(p => p.c === 'white' && p.x < 10).y, w = 39; out.push(P('d5', x, y, w, w, 'black', { poly: [[x, y], [x + w - 9, y], [x + w, y + 9], [x + w, y + w], [x, y + w]] })); }
     for (let i = 0; i < 11; i++) out.push(P('chip', BX(322 + i * 32.8) * S, BY(869) * S, 15, 14, i % 2 ? 'silver' : 'gold'));
     return out;
   }
@@ -383,12 +395,12 @@
       [[346, 356], [336, 380], [328, 420], [329, 470], [333, 534]], [[655, 338], [655, 535]],
       [[962, 323], [962, 396], [950, 416], [920, 432], [893, 457], [878, 490], [875, 532]],
       [[333, 534], [875, 532]],
-      [[1021, 374], [1033, 362], [1068, 363], [1079, 375], [1079, 407], [1067, 418], [1033, 418], [1021, 406], [1021, 374]],
+      GASLID,
       [[59, 362], [59, 535]], [[1240, 440], [1270, 436], [1297, 434]], [[1240, 440], [1240, 539]],
       [[337, 340], [378, 340]], [[1112, 299], [1245, 297]]
     ]).map(l => l.map(([x, z]) => VIEWS.L.to(x, 0, z))),
     hood: [plan('hood', M.hoodLid.concat([M.hoodLid[0]]))],
-    trunktop: [[[-648, 3800], [648, 3800], [645, 4270], [-645, 4270], [-648, 3800]]].map(p => plan('trunktop', p))
+    trunktop: [[[-M.trunk.half, 3778]].concat(M.rearGlass.slice(2).map(([y, x]) => [Math.max(-M.trunk.half, Math.min(M.trunk.half, y)), x + 16]), [[M.trunk.half, 3778], [M.trunk.half, 4258], [-M.trunk.half, 4258], [-M.trunk.half, 3778]])].map(p => plan('trunktop', p))
   };
   const gasLine = seams.L[4];
   seams.R = seams.L.filter(l => l !== gasLine).map(l => mirrorPoly(l, VIEWS.L.w));
@@ -399,10 +411,10 @@
   // [a, b, c, d, e, f]: a point (x, y) of a flat view lands at (ax + cy + e, bx + dy + f)
   const turned = (v, at) => [-1, 0, 0, -1, CX + v.w / 2, at];             // half round: the nose end uppermost
   const upright = (v, at) => [1, 0, 0, 1, CX - v.w / 2, at];
-  const tail = TOP + 4290 * S;
+  const tail = TOP + 4390 * S;
   const PLACE = {
     fbumper: turned(FB, FB.h), hood: turned(VIEWS.hood, TOP + 1205 * S), windscreen: turned(VIEWS.windscreen, TOP + 1950 * S),
-    roof: turned(VIEWS.roof, TOP + 3240 * S), rearwindow: upright(VIEWS.rearwindow, TOP + 3160 * S), trunktop: upright(VIEWS.trunktop, TOP + 3760 * S),
+    roof: turned(VIEWS.roof, TOP + 3240 * S), rearwindow: upright(VIEWS.rearwindow, TOP + 3160 * S), trunktop: upright(VIEWS.trunktop, TOP + 3860 * S),
     trunkback: upright(VIEWS.trunkback, tail), rbumper: upright(VIEWS.rbumper, tail + VIEWS.trunkback.h + 6),
     hubcaps: [1, 0, 0, 1, CX - 400, tail + VIEWS.trunkback.h + VIEWS.rbumper.h + 20],
     L: [0, 1, -1, 0, CX - GAP, TOP], R: [0, -1, 1, 0, CX + GAP, TOP + VIEWS.L.w]
@@ -419,7 +431,7 @@
       const v = VIEWS[src], w = v ? v.w : panels[src].w, h = v ? v.h : panels[src].h;
       let y0 = 0, y1 = h;
       if (d.x) {                                                        // keep the stretch of the car that is this panel's
-        const share = { windscreen: [1200, 1920], roof: [1920, 3200], rearwindow: [3200, 3720] }[src] || d.x;
+        const share = { windscreen: [1200, 1920], roof: [1920, 3200], rearwindow: [3200, 3850] }[src] || d.x;
         const ys = share.map(X => (TOP + X * S - PLACE[src][5]) / PLACE[src][3]);
         y0 = Math.max(0, Math.min(...ys)); y1 = Math.min(h, Math.max(...ys));
       }
