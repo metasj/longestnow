@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSKDRV, the disk drive car · The Longest Now</title>
+<meta name="description" content="A 1998 Honda Civic tiled in floppy disks, keyboard keys and processor chips. Turn it round, look closely, spray paint your own disks and deck the car out again.">
+<meta name="claude:search" content="DSKDRV art car webtoy: a 1998 Honda Civic covered in floppy disks, keyboard keys and processor chips. Rotate it in 3D, see each panel's disk layout, spray paint disks on cardboard, and deck out a blank stock car with new panels.">
+<link rel="stylesheet" href="car.css">
+</head>
+<body>
+<header class="top">
+  <a class="ln" href="/" title="The Longest Now, home">LN</a>
+  <a class="home" href="../" title="The project page: the car's story">DSKDRV</a>
+  <nav class="tabs" aria-label="Views">
+    <a href="#car" data-tab="car">The car</a>
+    <a href="#panels" data-tab="panels">Panels</a>
+    <a href="#spray" data-tab="spray">Spray booth</a>
+    <a href="#deck" data-tab="deck">Deck out</a>
+  </nav>
+</header>
+<main>
+  <section id="car" hidden>
+    <p class="lead">Drag to walk round her, scroll to step closer, and rest the pointer on any tile. <span class="quiet">The <a href="#panels">panels</a> lie flat next door.</span></p>
+    <div class="stage"><canvas id="gl" aria-label="The car in three dimensions; arrow keys turn it"></canvas>
+      <figure class="loupe" id="loupe" hidden><canvas width="260" height="260"></canvas><figcaption></figcaption></figure></div>
+    <p class="views" id="views"></p>
+  </section>
+  <section id="panels" hidden>
+    <p class="lead">The car laid flat, nose up; pick a panel by its number to see it alone. Each as she wears it now, read from photographs of her over the years. Lost disks are plain black, lost keys ask <b>?</b>, and where a processor has wandered off a gold Pentium keeps its seat.</p>
+    <div id="sheets"></div>
+  </section>
+  <section id="spray" hidden>
+    <p class="lead">A sheet of cardboard, a blank disk, eight cans. Hold to spray; what misses the disk, or slips through its holes, stays on the cardboard.</p>
+    <div class="booth">
+      <div class="bench">
+        <div class="row" id="types"></div>
+        <div class="row" id="found"></div>
+        <div class="row cans" id="cans"></div>
+        <label class="row">Spread <input type="range" id="spread" min="14" max="70" value="34"></label>
+        <div class="row"><button id="lift">Lift the disk</button><button id="keep" class="go">Keep this disk</button><button id="card">Fresh cardboard</button></div>
+        <p class="quiet">Your shelf <span class="said" id="said" role="status"></span></p>
+        <div class="row" id="shelf"></div>
+        <p class="quiet">Look closely at any disk you have kept by picking it off the shelf. All of them turn up where you <a href="#deck">deck out</a> the car.</p>
+      </div>
+      <canvas id="boothc" width="720" height="560" aria-label="Spray painting table"></canvas>
+    </div>
+  </section>
+  <section id="deck" hidden>
+    <p class="lead">Choose a panel, give it a pattern or paint it tile by tile, keep it, then hang your panels on a bare stock car.</p>
+    <div class="row">
+      <label>Panel <select id="panel"></select></label>
+      <label>Pattern <select id="pattern"></select></label>
+      <button id="again">Lay the pattern</button>
+      <button id="eight" type="button" aria-pressed="false" title="Four 8″ disks take the place of nine smaller ones">8″ block</button>
+    </div>
+    <div class="row" id="palette"></div>
+    <p class="quiet">Pick two or more colours for a pattern, or one and click single tiles. The great 8″ disks go four together, edge to edge, where nine smaller ones were: press <b>8″ block</b> and click the middle of the nine; click a great disk again in the same colour to take the block away.</p>
+    <canvas id="work"></canvas>
+    <div class="row"><input id="name" placeholder="Name this panel design" maxlength="40"><button id="save" class="go">Keep design</button><button id="png">Save as picture</button><span class="said" id="said2" role="status"></span></div>
+    <h2>The stock car</h2>
+    <div class="row" id="slots"></div>
+    <div class="row"><button id="current">All as she is now</button><button id="bare">Strip her bare</button></div>
+    <div class="stage"><canvas id="gl2" aria-label="Your car in three dimensions"></canvas></div>
+  </section>
+</main>
+<dialog id="closeup" aria-labelledby="cu-cap">
+  <img id="cu-img" alt="The painted disk, up close">
+  <p id="cu-cap"></p>
+  <div class="row"><button id="cu-close" type="button">Back to the shelf</button><button id="cu-toss" type="button">Discard this disk</button></div>
+</dialog>
+<footer class="foot">The car is <a href="https://www.instagram.com/_dskdrv_/">@_dskdrv_</a>, a charmer in ASCII armour. A <a href="/o/dskdrv/">project</a> of <a href="/">The Longest Now</a>. The body in three dimensions is simplified from <a href="https://sketchfab.com/3d-models/2000-honda-civic-ee33696a9a8343ac8da48075c023a840">“2000 Honda Civic”</a> by <a href="https://sketchfab.com/5spokehubcap">5spokehubcap</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Your disks and designs are kept in this browser only.</footer>
+<script src="model.js"></script>
+<script src="layout.js"></script>
+<script src="stickers.js"></script>
+<script src="draw.js"></script>
+<script src="mesh.js"></script>
+<script src="view3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

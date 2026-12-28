@@ -11,7 +11,7 @@ description: >-
 aliases:
   - Terms
   - Terminology
-updated: '2026-12-23'
+updated: '2026-12-27'
 ---
 A place that is being built in the open needs words for its own parts before it has finished making them, and so names are coined here a little ahead of need, the way a path is named before it is paved. This page gathers them, alphabetically, each with a sentence or two on what it is and where it lives. How the parts fit together is told at length in [[How this new site works]]; the keeper's fuller notes, with files and status, are in `docs/glossary.md` in the [repository](https://github.com/metasj/longestnow). Any word missing here is a wanted entry, and the garden is open to whoever would add it.
 
@@ -78,6 +78,10 @@ The undated half of the site, where notes are never quite finished and anyone wh
 ## Gatehouse
 
 Where a stranger's comment waits. The public site is only files and cannot take a comment itself, so a small gate beside it holds each one, unread by anyone else, until the keeper approves it from the *Trowel*; then it becomes a file beside the post it answers, and the next build bakes it into the page. See [[How this new site works#Comments, held and baked|Comments, held and baked]].
+
+## Kind line
+
+The first word under a page's title, saying which sort of page you have wandered into: an *essay*, dated and signed, one of the [years](/archive/); or a *wiki page*, still being tended, one of the [garden](/wiki/). Follow the word to meet the rest of its kind.
 
 ## Ledger
 

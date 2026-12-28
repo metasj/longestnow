@@ -315,3 +315,10 @@ test('a page has one edit link, under its title; the "This page" box no longer r
     assert.match(html, /<p class="tags">[\s\S]*?class="service-link edit-link"/);
   }
 });
+
+test('every essay and wiki page says which it is, at its top', () => {
+  const dir = site();
+  make(dir);
+  assert.match(read(dir, 'out/e/comments-held-and-baked/index.html'), /<p class="meta"><a class="kind" href="\.\.\/\.\.\/archive\/"[^>]*>Essay<\/a>/);
+  assert.match(read(dir, 'out/w/mulch/index.html'), /<p class="meta"><a class="kind" href="\.\.\/\.\.\/wiki\/"[^>]*>Wiki page<\/a>/);
+});

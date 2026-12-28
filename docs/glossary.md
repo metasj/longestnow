@@ -193,6 +193,12 @@ agents, at `/exp/prefs/`, settable by address (`?sense=key:value,...`). **Contro
 - **Where:** `lib/doors.js`, `theme/sensorium.js`; spec `docs/sensorium.md`.
 - **Status:** built 2026-12-21, not yet pushed.
 
+## DSKDRV
+
+The art car's webtoy: a 1998 Honda Civic tiled in floppy disks, keys and chips. Four rooms: the car in three dimensions, its flat panels, the spray booth and the deck-out box.
+
+- **Where:** `content/projects/dskdrv/` (page at `/o/dskdrv/`, toy at `car/`); the layout of every disk is in `car/layout.js`; `test/dskdrv.test.js`.
+
 ## Elements
 
 `/elements/`, one page for the site's raw materials (SJK, 2026-12-23): Patterns first (a swatch of each
@@ -316,6 +322,15 @@ rest opens just below it on hover or keyboard focus, and is read in full by scre
 
 - **Where:** `.hovertext` in `theme/sensorium.css`.
 - **Status:** built 2026-12-21, not yet pushed.
+
+## Kind line
+
+"Essay" or "Wiki page", said first in the line under a page's title and linked to `/archive/` or `/wiki/`.
+Read from the kind a page already has (`post` under `/e/`, `note` under `/w/`), so no page file or address
+changes, and a full merge of the two stays open (SJ, 2026-12-27: "name the kind, move nothing").
+
+- **Where:** `headOf` in `lib/pages/posts.js`; test in `test/core.test.js`.
+- **Status:** built 2026-12-27, not pushed.
 
 ## LN Serif Mono
 
@@ -739,7 +754,9 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Difficulty rubric | puzzle levels 1 to 6 | Captcha puzzles |
 | Doors | ways in without the frame | Doors |
 | Drafts | draft pages list | Trowel |
+| Deck-out box | DSKDRV: design panels for the car | DSKDRV |
 | Drift | levels that wander | Sound |
+| DSKDRV | art car webtoy | DSKDRV |
 | Elements | patterns and tags on one page | Elements |
 | Exact phrase | quoted words found as one run | Curator |
 | Exchange | swag shop at /x/ | Exchange (/x/) |
@@ -771,6 +788,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Leading, Measure, Pretty | line and flow settings | Sensorium |
 | Leaf | each page its own tint | Palettes |
 | Leak check | does a plain measure already sort the sides | Bongard Atlas |
+| Kind line | a page saying essay or wiki page | Kind line |
 | Ledger | changelog of page edits | Ledger |
 | Ledger line | one edit's record | Ledger |
 | Light | Sunlight and Lamplight | Sensorium |
@@ -822,6 +840,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Snug | site-wide spacing rule | Snug |
 | Solvers | programs that solve Bongard problems | Bongard Atlas |
 | Sound | background-sound generator | Sound |
+| Spray booth | DSKDRV: spray paint your own disks | DSKDRV |
 | Stage | a project's development stage | Projects (/o/) |
 | Stage gate | who sees a project at each stage | Projects (/o/) |
 | Stale | a Suggestion whose old text has moved on | Suggestion |
