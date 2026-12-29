@@ -178,10 +178,25 @@ test('the hood carries whole disks only, a row longer than before', () => {
   const hood = D.panels.hood.pieces;
   assert.ok(hood.every(p => !p.poly));
   assert.equal(new Set(hood.map(p => Math.round(p.y))).size, 8);
+  // the row at the nose is two short: the headlamps stand on those corners
+  const nose = Math.max(...hood.map(p => p.y));
+  assert.equal(hood.filter(p => p.y === nose).length, 6);
 });
 
 test('the right wing has its front disks under the lamp line, one of them lost', () => {
   const R = D.flat[3].items.map(o => D.panels[o.src].pieces[o.i]);
   assert.ok(R.filter(p => p.t === 'd5' && p.m).length === 1);
   for (const p of R.filter(p => p.t === 'd5' && p.poly && p.y === R[0].y && p.x < 860)) assert.ok(D.area(p.poly) > p.w * p.h * .3);
+});
+
+test('the trunk opening clears all eighteen lid disks', () => {
+  const lid = D.panels.trunktop.pieces, half = D.model.trunk.half;
+  assert.equal(lid.length, 18);
+  // across the flat view 700 - x / S is the distance from the car's middle line, in mm
+  assert.ok(lid.every(p => Math.abs(700 - p.x / D.S) < half && Math.abs(700 - (p.x + p.w) / D.S) < half));
+});
+
+test('rear bumper disks are the common size', () => {
+  const big = D.panels.rbumper.pieces.filter(p => p.t === 'd5'), lid = D.panels.trunktop.pieces[0];
+  assert.ok(big.every(p => Math.abs(p.w - lid.w) < 1 && p.w === p.h && p.x >= 0 && p.x + p.w <= D.panels.rbumper.w));
 });

@@ -87,7 +87,7 @@
   const VIEWS = {
     L: view(4400, 1520, (X, Y, Z) => [X, 1520 - Z]),
     R: view(4400, 1520, (X, Y, Z) => [4400 - X, 1520 - Z]),
-    hood: view(1700, 1180, (X, Y) => [Y + 850, 1205 - X]),
+    hood: view(1700, 1210, (X, Y) => [Y + 850, 1205 - X]),
     windscreen: view(1700, 850, (X, Y) => [Y + 850, 1950 - X]),
     roof: view(1100, 1300, (X, Y) => [Y + 550, 3240 - X]),
     rearwindow: view(1500, 700, (X, Y) => [750 - Y, X - 3160]),
@@ -233,6 +233,7 @@
   // ---- hood and fender tops, seen from the front: rows run from the windscreen down ----
   // the one size of a 5¼″ disk on the flat tops: the trunk's, and the step from one to the next
   const PITCH = 139.2, SIDE5 = PITCH * S - .9;
+  const SLIDE = 45;   // how far the hood's disks sit down towards the nose
   function hoodPieces() {
     // whole disks only, inside the lid; the bare metal of its arcing edges shows round them
     const lid = plan('hood', M.hoodLid.map(([y, x]) => [y, x]));
@@ -250,9 +251,11 @@
     ].map(c => c.split(' '));
     const out = [];
     for (let i = 0; i < 10; i++) for (let j = 0; j < 8; j++) {
+      // the two ends of the row at the nose are not there: the headlamps take those corners
+      if (j === 7 && (i === 1 || i === 8)) continue;
       const [x, y] = VIEWS.hood.to(1166 - j * PITCH, -5 * PITCH + i * PITCH, 0);
       const whole = [[x, y], [x + SIDE5, y], [x + SIDE5, y + SIDE5], [x, y + SIDE5]].every(([px, py]) => inside2(lid, px, py));
-      if (whole) out.push(P('d5', x, y, SIDE5, SIDE5, cols[i][j]));
+      if (whole) out.push(P('d5', x, y + SLIDE * S, SIDE5, SIDE5, cols[i][j]));
     }
     return out;
   }
@@ -325,9 +328,9 @@
   function rbumperPieces() {
     const u = x => 925 + (x - 505) * 1.6;
     return [].concat(
-      // eleven across the back, and one more round each corner (the left one has fallen off)
+      // eleven across the back, and one more round each corner (the left one has fallen off): the common 5¼″ size, spread to wrap the edges
       'maroon rust maroon rust maroon rust maroon rust maroon rust maroon rust maroon'.split(' ').map((c, i) =>
-        at3('d5', 925 - 870.5 + i * 134, 145, 131, 131, c, i === 0 ? { m: true } : null)),
+        at3('d5', 925 - (12 * 138.6 + SIDE5 / S) / 2 + i * 138.6, 142, SIDE5 / S, SIDE5 / S, c, i === 0 ? { m: true } : null)),
       [[95, 3], [260, 3], [420, 6], [682, 3], [838, 3]].flatMap(([x, n], g) => [0, 1].flatMap(j =>
         Array.from({ length: n }, (_, i) => at3('chip', u(x + i * 32.6), 12 + j * 52, 49, 46, (i + j + g) % 2 ? 'silver' : 'green')))),
       [[196, 'red'], [353, 'purple'], [618, 'pink'], [781, 'grey']].map(([x, c]) => at3('d35', u(x), 14, 90, 94, c))

@@ -19,7 +19,7 @@
   const BELT = [[200, 690], [450, 775], [600, 800], [900, 845], [1270, 880], [2400, 890], [3300, 940], [3700, 985], [3900, 995], [4180, 975]];   // the sill of the windows
   const RIM = [[200, 690], [900, 845], [1150, 885], [1600, 1150], [1950, 1268], [2300, 1305], [2750, 1312], [3100, 1292], [3300, 1235], [3700, 1050], [3900, 1000], [4180, 975]];   // where the side turns over
   const RIM_HALF = [[1150, 815], [1600, 690], [2000, 578], [2900, 562], [3300, 590], [3700, 715], [3900, 800]];
-  const CROWN = [[115, 705], [300, 741], [450, 778], [600, 804], [750, 829], [900, 851], [1100, 880], [1250, 935], [1500, 1065], [1950, 1308], [2100, 1330], [2550, 1354], [3000, 1348], [3150, 1336], [3850, 1018], [4050, 1002], [4200, 992], [4365, 985]];   // the middle line, seen from the side
+  const CROWN = [[115, 694], [300, 722], [450, 766], [600, 818], [750, 856], [900, 878], [1100, 894], [1250, 935], [1500, 1065], [1950, 1308], [2100, 1330], [2550, 1354], [3000, 1348], [3150, 1336], [3850, 1018], [4050, 1002], [4200, 992], [4365, 985]];   // the middle line, seen from the side
   // the ends in plan, [half width, X]
   const NOSE = [[0, -55], [250, -40], [450, 0], [640, 80], [760, 200], [815, 340], [835, 455]];
   const TAIL = [[0, 4365], [420, 4355], [650, 4332], [776, 4290], [830, 4235], [845, 4180]];
@@ -28,6 +28,11 @@
   // half the width of the flank at a height
   function flank(X, Z) {
     const w = wide(X), b = belt(X), r = rim(X);
+    // over the rear quarter the side does not meet the lid at a sharp edge: it rolls over, and the top row of disks with it
+    const roll = Math.max(0, Math.min(1, (X - 3640) / 180)), up = Math.max(0, Math.min(1, (Z - (r - 120)) / 120));
+    return flat(X, Z, w, b, r) - 85 * roll * (1 - Math.sqrt(1 - .96 * up * up));
+  }
+  function flat(X, Z, w, b, r) {
     const low = w - 22 * Math.pow(Math.min(1, Math.abs(Z - 600) / 370), 2);
     if (Z <= b || r - b < 1) return low;
     const top = Math.min(w - 25, L(RIM_HALF, X)), f = Math.min(1, (r - b) / 90), t = Math.min(1, (Z - b) / (r - b));
@@ -43,8 +48,9 @@
   const ends = plan => { const s = tape(plan); return { plan, arc: y => L(plan.map((p, i) => [p[0], s[i]]), y), half: a => L(plan.map((p, i) => [s[i], p[0]]), a), x: y => L(plan, y), all: s[s.length - 1] }; };
   const nose = ends(NOSE), tail = ends(TAIL);
   // the faces, row by row: [height on the flat panel, height on the model, how far in from the outline]
-  const FRONT = [[120, 200, 40], [318, 250, 12], [412, 355, 2], [506, 462, 0], [524, 482, 8], [575, 506, 60], [600, 520, 90], [700, 610, 115], [760, 660, 135], [810, 705, 170]];
-  const REAR = [[380, 255, 30], [474, 340, 0], [610, 540, 0], [640, 580, 14], [750, 600, 80]];
+  const FRONT = [[120, 200, 40], [318, 250, 12], [412, 355, 2], [506, 462, 0], [524, 482, 8], [575, 506, 60], [600, 520, 90], [700, 610, 98], [760, 660, 108], [810, 692, 125]];
+  // the bumper's disks, 472 to 608 on the flat, stand as tall on the car as they are wide
+  const REAR = [[380, 255, 30], [472, 372, 0], [608, 508, 0], [645, 578, 14], [750, 600, 80]];
   const BACK = [[626, 600, 80], [770, 730, 90], [907, 860, 96], [1046, 990, 112]];
   const fade = y => Math.max(0, 1 - Math.pow(y / 838, 6));
 
@@ -84,20 +90,21 @@
       const column = X => {
         const low = X < 450 ? 516 : archM(X), b = Math.max(belt(X), low + 10), r = Math.max(rim(X), b);
         const bf = beltF(X), up = [[232, 214], [belt(X), bf], [Math.max(rim(X), belt(X) + 1), Math.max(rimF(X), bf)]];
-        return range(low, b, 14).concat(range(b, r, 12).slice(1)).map(Z => ({ p: [X, s * flank(X, Z), Z], t: on(s > 0 ? 'L' : 'R', X, 0, L(up, Z)) }));
+        const near = Math.max(low, b - 140);   // close rows under the shoulder, where the side rolls over
+        return range(low, near, 10).concat(range(near, b, 8).slice(1), range(b, r, 12).slice(1)).map(Z => ({ p: [X, s * flank(X, Z), Z], t: on(s > 0 ? 'L' : 'R', X, 0, L(up, Z)) }));
       };
       sheet(s > 0 ? 'L' : 'R', xs.map(column), [0, s, 0]);
     });
 
     // ---- the top: hood, windscreen, roof, rear window and trunk, one sheet cut along their edges ----
-    const lidHalf = X => L([[40, 600], [170, 668], [360, 704], [600, 722], [900, 735], [1205, 735]], X);
+    const lidHalf = X => L([[0, 600], [40, 600], [170, 668], [360, 704], [600, 722], [900, 735], [1205, 735]], X);
     const TOPS = [
       // model X from, to; the flat view; its X from, to; half width on the flat
-      { id: 'hood', x: [150, 1150], f: [40, 1205], half: X => lidHalf(X) + 40 },
+      { id: 'hood', x: [150, 1150], f: [0, 1205], half: X => lidHalf(X) + 40 },
       { id: 'windscreen', x: [1150, 2060], f: [1188, 1925], half: X => L([[1205, 780], [1900, 620]], X) },
       { id: 'roof', x: [2060, 3180], f: [1925, 3200], half: () => 515 },
       { id: 'rearwindow', x: [3180, 3850], f: [3205, 3850], half: X => L([[3225, 600], [3720, 735]], X) },
-      { id: 'trunktop', x: [3850, 4260], f: [3850, 4260], half: () => 660 }
+      { id: 'trunktop', x: [3850, 4260], f: [3850, 4260], half: X => half(X) }   // one to one: the lid's disks keep their size, inside the opening
     ];
     const ts = range(-1, 1, 36);
     const half = X => X < 200 ? 760 : flank(Math.min(X, 4180), rim(Math.min(X, 4180)));
@@ -111,7 +118,7 @@
         if (part.id === 'rearwindow') X = at - bow(t) * s;
         if (part.id === 'trunktop') X = at - bow(t) * Math.max(0, (4000 - at) / (4000 - a));
         const yn = t * 760, yt = t * 845;
-        const x0 = nose.x(Math.abs(yn)) + 170 * fade(yn), x1 = tail.x(Math.abs(yt)) - 112 * fade(yt);
+        const x0 = nose.x(Math.abs(yn)) + 125 * fade(yn), x1 = tail.x(Math.abs(yt)) - 112 * fade(yt);
         if (k === 0) X = at + (x0 - a) * Math.max(0, (450 - at) / (450 - a));
         if (k === TOPS.length - 1) X += (x1 - b) * Math.max(0, (at - 4000) / (b - 4000));
         const E = half(X), e = X < 200 ? 690 : X > 4180 ? 975 : rim(X), c = Math.max(L(CROWN, X), e);
@@ -132,17 +139,19 @@
       return { p: [x + dx * k, y, Z], t: [(1070 + a) * D.S / V.fbumper.w, (810 - zf) * D.S / V.fbumper.h] };
     })), [-1, 0, .5]);
     // the whole back is as wide, at each height, as the flanks it meets
-    const narrow = Z => flank(4180, Math.max(340, Math.min(975, Z))) / 845;
+    const narrow = Z => flank(4180, Math.max(340, Math.min(840, Z))) / 845;
+    // on the back face the rolled shoulder takes in only the corners, so the columns of disks stay in line with the lid's
+    const backW = (y, Z) => { const a = Math.abs(y), k = narrow(Z), w = flank(4180, Math.min(975, Math.max(340, Z))); return Math.sign(y) * (a <= 650 || Z <= 840 ? a * (Z <= 840 ? k : 1) : 650 + (a - 650) * (w - 650) / 195); };
     sheet('rbumper', REAR.map(([zf, Z, dx]) => across.map(t => {
       const a = t * Math.min(tail.all, 925), [x, y, k] = row(tail, Z, dx, a);
       return { p: [x - dx * k, y * narrow(Z), Z], t: [(925 - a) * D.S / V.rbumper.w, (750 - zf) * D.S / V.rbumper.h] };
     })), [1, 0, .5]);
     // a point of the back face: y as on the plan, before narrowing
-    const backAt = (y, Z, lift) => [tail.x(Math.abs(y)) - L(BACK.map(r => [r[1], r[2]]), Z) * fade(y) + lift, y * narrow(Z), Z];
+    const backAt = (y, Z, lift) => [tail.x(Math.abs(y)) - L(BACK.map(r => [r[1], r[2]]), Z) * fade(y) + lift, backW(y, Z), Z];
     sheet('trunkback', BACK.map(([zf, Z, dx], i) => across.map(t => {
       const top = i === BACK.length - 1, z = top ? 975 + (Z - 975) * (1 - Math.pow(Math.abs(t), 2.6)) : Z;
       const y = t * 845;
-      return { p: [tail.x(Math.abs(y)) - dx * fade(y), y * narrow(z), z], t: on('trunkback', 0, y, zf) };
+      return { p: [tail.x(Math.abs(y)) - dx * fade(y), backW(y, z), z], t: on('trunkback', 0, y, zf) };
     })), [1, 0, .4]);
 
     // ---- lamps, laid over the corners ----
@@ -157,11 +166,21 @@
       return { p, t: [a, v], full: true };
     };
     [1, -1].forEach(s => sheet('headlamp', range(0, 1, 6).map(v => range(0, 1, 40).map(a => lampAt(s, a, v))), [-1, s * .7, .3]));
+    // and they stand up onto the corners of the hood: [share along the lamp, half width, X] of their back edge
+    const CROWNS = [[0, 815, 340], [.2, 740, 312], [.4, 645, 268], [.6, 565, 262], [.75, 522, 215], [.9, 495, 150], [1, 430, 122]];
+    const hoodZ = (X, y) => { const E = half(X), e = X < 200 ? 690 : rim(X), c = Math.max(L(CROWN, X), e); return e + (c - e) * (1 - Math.pow(Math.min(1, Math.abs(y) / E), 2.6)); };
+    const capAt = (s, a, w) => {
+      const p = lampAt(s, a, 0).p, y = L(CROWNS.map(q => [q[0], q[1]]), a), X = L(CROWNS.map(q => [q[0], q[2]]), a);
+      const end = [X, s * Math.min(y, half(X) + 2), hoodZ(X, y) + 3], swell = Math.sin(Math.PI * w) * 38 * Math.sin(Math.PI * (.08 + .84 * a));
+      return { p: p.map((q, i) => q + (end[i] - q) * w + (i === 2 ? swell : 0)), t: [a, .22 * w] };
+    };
+    [1, -1].forEach(s => sheet('headlamp', range(0, 1, 8).map(w => range(0, 1, 40).map(a => capAt(s, a, w))), [-.2, s * .3, 1]));
 
     // the trunk's opening: down each side of the lid and on down the back face
-    const OPEN = [[992, 632], [905, 632], [868, 592], [716, 586]];      // [height, half width]
+    const OPENING = D.model.trunk.half;
+    const OPEN = [[992, OPENING], [905, OPENING], [868, 600], [716, 590]];      // [height, half width]
     [1, -1].forEach(s => {
-      const lid = range(3784, 4146, 12).map(X => { const e = half(X), c = Math.max(L(CROWN, X), rim(X)), t = 632 / e; return [X, s * 632, rim(X) + (c - rim(X)) * (1 - Math.pow(t, 2.6)) + 3]; });
+      const lid = range(3770, 4200, 14).map(X => { const e = half(X), c = Math.max(L(CROWN, X), rim(X)), t = OPENING / e; return [X, s * OPENING, rim(X) + (c - rim(X)) * (1 - Math.pow(t, 2.6)) + 3]; });
       const down = range(0, 1, 16).map(f => { const Z = 992 - 276 * f, y = L(OPEN.map(q => [q[0], q[1]]).reverse(), Z); return backAt(s * y, Z, 4); });
       const path = lid.concat(down);
       path.slice(1).forEach((q, i) => {

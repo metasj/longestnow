@@ -41,7 +41,7 @@
     fuelDoor: [3486,680,3669,856],
     antenna: { x: 2060, y: 545, z: 1350, tip: [2540, 570, 1800] },
     // the hood lid from above, [Y, X]: it narrows and arcs towards the nose, and scoops back in the middle of its far edge for the wipers
-    hoodLid: [[-735, 1205], [-420, 1180], [0, 1172], [420, 1180], [735, 1205], [735, 900], [722, 600], [704, 360], [668, 170], [600, 40], [-600, 40], [-668, 170], [-704, 360], [-722, 600], [-735, 900]],
+    hoodLid: [[-735, 1205], [-420, 1180], [0, 1172], [420, 1180], [735, 1205], [735, 900], [722, 600], [704, 360], [668, 170], [600, 0], [-600, 0], [-668, 170], [-704, 360], [-722, 600], [-735, 900]],
     // the wipers as they rest, each from its pivot to its tip, [Y, X]
     wipers: [[[560, 1222], [-90, 1300]], [[-70, 1218], [-640, 1288]]],
     // each headlamp round its corner, [X, Y], from the flank to the grille
@@ -51,7 +51,7 @@
     // the rear window, [Y, X]: its foot bows, furthest back in the middle
     rearGlass: [[555, 3225], [-555, 3225]].concat([-690, -460, -230, 0, 230, 460, 690].map(y => [y, Math.round(3832 - 65 * (y / 690) ** 2)])),
     // the trunk lid: half its width, the back edge of its top, and how far forward each of the nine columns of disks sits
-    trunk: { half: 632, back: 4240, gap: 40, forward: [55, 33, 20, 8, 0, 8, 20, 33, 55], side: 138.6 },
+    trunk: { half: 645, back: 4240, gap: 40, forward: [55, 33, 20, 8, 0, 8, 20, 33, 55], side: 138.6 },
     // the front bumper, unrolled: boxes [u, v, width, height] on its 2140 x 690 sheet
     nose: { grille: [700, 112, 740, 112], lamp: [340, 6], plate: [918, 332, 304, 156], sideGrille: [155, 516, 400, 500] },
     // the face of the trunk, in the pixels of the photograph from behind: [x0, y0, x1, y1]
@@ -60,7 +60,7 @@
     panels: [
       { n: 1, name: 'Front bumper', src: ['fbumper'] },
       { n: 2, name: 'Left hood side', side: 'L', bounds: [[210,1525],[1281,1525],[1281,876],[1248,800],[1222,674],[1225,517],[1238,186],[210,186]] },
-      { n: 3, name: 'Hood', src: ['hood'], x: [25, 1205], width: 1700 },
+      { n: 3, name: 'Hood', src: ['hood'], x: [-5, 1205], width: 1700 },
       { n: 4, name: 'Right hood side', side: 'R', like: 2 },
       { n: 5, name: 'Left front door', side: 'L', bounds: [[1281,1525],[2291,1525],[2291,186],[1238,186],[1225,517],[1222,674],[1248,800],[1281,876]] },
       { n: 6, name: 'Roof and glass', src: ['windscreen', 'roof', 'rearwindow'], x: [1200, 3720], width: 1500 },
