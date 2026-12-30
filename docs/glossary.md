@@ -225,6 +225,13 @@ or are requested as gifts.
 - **History:** 2026-12-20, SJ chose `/exchange/`. 2026-12-23, the prototype is its unfinished landing page,
   served as is at `/exchange/` (`content/projects/exchange/index.html`, noindex) and listed on `/o/` as *Exchange*.
 
+## Feed
+
+The newest thirty essays, in full, and the latest Site updates, as one Atom file at `/feed.xml`, for readers and agents who would rather be told than remember to return.
+
+- **Where:** `lib/feed.js`, `lib/features/feed.js`; needs `url` in `site.json`. Tests in `test/front-door.test.js`.
+- **Status:** built 2026-12-30, not yet pushed.
+
 ## Feedback
 
 "Feedback welcome!" at the foot of the sidebar opens a small box over the page, without leaving it.
@@ -237,6 +244,13 @@ No address, cookie or browser string is kept.
   read them with `npx wrangler d1 execute tally --remote --command "SELECT * FROM feedback ORDER BY t DESC"`.
   With the local service they go to `data/feedback.jsonl`. Tests in `test/feedback.test.js`.
 - **Status:** built 2026-12-20, not yet pushed. Needs the new table and a Worker deploy.
+
+## Floppy
+
+A tangerine 3.5-inch disk, the site's mark in a browser tab.
+
+- **Where:** `theme/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`; `lib/features/favicon.js` sets them at the root.
+- **Status:** built 2026-12-30, not yet pushed.
 
 ## Fold
 
@@ -570,6 +584,13 @@ changed and a "more ›" list. One file a day, `content/updates/<YYYY-MM-DD>.md`
   `status: published`. It never overwrites an existing day.
 - **Status:** built 2026-12-20, with hand-written entries for 18-20 December; not yet pushed.
 
+## Sitemap
+
+Every page a visitor may find, at `/sitemap.xml`, each dated by its last change where it has one. Redirects, unlisted pages and the site's tools are left out; under `/o/`, only finished projects are listed.
+
+- **Where:** `lib/sitemap.js`, `lib/features/sitemap.js`; `robots.txt` points to it. Tests in `test/front-door.test.js`.
+- **Status:** built 2026-12-30, not yet pushed.
+
 ## Snug
 
 The site-wide spacing rule (SJK, 2026-12-20): use white space thoughtfully and sparingly, avoid
@@ -762,8 +783,10 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Exchange | swag shop at /x/ | Exchange (/x/) |
 | Faces | the text's typeface choice | Sensorium |
 | Families | the Atlas's concept groups | Bongard Atlas |
+| Feed | essays and site updates as Atom | Feed |
 | Feedback | reader notes from the sidebar | Feedback |
 | Finder | the curator's search | Curator |
+| Floppy | the tab icon | Floppy |
 | Fold | a page gathered into another as a section | Fold |
 | Forge | making and testing new Bongard problems | Bongard Atlas |
 | Fork | split-complement colours | Almanac |
@@ -835,6 +858,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Service tally | the service's own counter | Tally |
 | Site defaults | the three papers dealt to pages | Patterns |
 | Site update | daily note on Recent changes | Site update |
+| Sitemap | every findable page, for crawlers and agents | Sitemap |
 | Sized images | `{size=...}` on a picture | LN markdown |
 | Sky | the concept graph | Bongard Atlas |
 | Snug | site-wide spacing rule | Snug |

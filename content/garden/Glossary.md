@@ -63,9 +63,17 @@ The site's raw materials, gathered on [one page](/elements/): first the *Papers*
 
 The swag shop, renamed an exchange because it also takes gifts, offers and things to borrow. Planned for `/x/`, and not yet open.
 
+## Feed
+
+The newest thirty essays, in full, and the latest Site updates, as one Atom file at /feed.xml, for readers and agents who would rather be told than remember to return.
+
 ## Feedback
 
 "Feedback welcome!" at the foot of the side column opens a small box over the page, so that a thought can be sent without leaving what prompted it. Nothing about the sender is kept but the page they were on and the name they go by just then, given or dealt (see *Nyms*).
+
+## Floppy
+
+A tangerine 3.5-inch disk, the site's mark in a browser tab.
 
 ## Fold
 
@@ -142,6 +150,10 @@ The joins along which the site's build is cut: each feature is one file that bri
 ## Sensorium
 
 The [workboard](/exp/) for how it feels to be here, to any reader of any make: colour, sound, light, type, the flow of lines, chance, company, and the doors and paths for those who come by other senses. Whatever you choose stays in your own browser.
+
+## Sitemap
+
+Every page a visitor may find, at /sitemap.xml, each dated by its last change where it has one. Redirects, unlisted pages and the site's tools are left out; under /o/, only finished projects are listed.
 
 ## Snug
 

@@ -74,7 +74,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 - [ ] T-60 A · First full `node bin/still.js run` on the Mac (needs Claude Code signed in), so `bin/`, `theme/` and `worker/` join the Still; see [still](still.md) · S · SJK or thread
 - [ ] T-61 I · Try one whole thread by the rules in [still](still.md) and compare its turn-by-turn usage with the seven-thread baseline there · S · thread
 
-- [ ] T-63 G · A feed of our own (RSS or Atom) for essays and Site updates, later the Daybook · S · thread
+- [ ] T-70 G · Week 1 review, the rest of its list (counter on hand-made pages, daily counts, share cards, Start here shelf, code tidying): SJ picks · M · SJ + thread
 - [ ] T-64 G · The Daybook (working name): check sources, feeds and licences, then three issues written by hand, before any page is built · M · thread (in hand, Day 4)
 - [ ] T-65 E · Offered posts: a *Write with us* page and a third kind in the Gatehouse queue; needs a Worker redeploy · L · thread, then SJ
 - [ ] T-66 E · One morning line at the top of the desk counting what awaits SJ · S · thread
@@ -84,6 +84,7 @@ Every thread reads this list before starting and edits it before finishing. Form
 
 ### Done
 
+- [x] T-63 2026-12-30 (Day 9) · Week 1 front door: our own Atom feed (`/feed.xml`), `/sitemap.xml`, the Floppy favicon, and hover previews only for the links on a page (home 172 KB to 15 KB compressed). The Daybook can join the feed when it has pages.
 - [x] T-02 2026-12-25 (Day 4) · Seams: one file per feature in `lib/features/`, core pages in `lib/pages/`; 186 of 186 tests pass.
 - [x] T-62 2026-12-25 (Day 4) · This page brought up to date and the milestones listed. "Uncommitted" notes on earlier items are gone: all of it is in e0fb5ce or before.
 
