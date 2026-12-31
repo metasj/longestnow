@@ -1,7 +1,7 @@
 // Suggestions: any reader may propose new text for one section of a page, on the live site.
 //
 // "Edit, or suggest an edit" (or "Edit this page") turns the page into suggest mode. Each section, split at
-// its headings, gets a pencil; the pencil or a double-click opens that section's markdown in place, with a
+// its headings, gets a pencil at once, before the text has arrived; the pencil or a double-click opens that section's markdown in place, with a
 // short note of what changed, a name, and the same puzzle comments use. Send holds it at the Gatehouse
 // (POST /gate/suggest); the admin reads it in the Trowel's Gate queue beside comments, and applying it
 // commits the new text, only if the old text is still in the page, exactly once.
@@ -14,7 +14,7 @@
   var tln = window.tln;
   if (!tln) return;
   var el = tln.el, main = document.getElementById('main');
-  var on = false, article = null, bar = null, sections = [], file = null;
+  var on = false, article = null, bar = null, quiet = null, sections = [], file = null, loaded = null;
   // Signed in to the Trowel: the admin's own edits skip the puzzle and wait in the queue all the same, so a
   // day's edits are read together and applied in one commit. The pencils are there from the start.
   var admin = null;
@@ -62,7 +62,7 @@
   function group(parts) {
     var kids = [];
     Array.prototype.forEach.call(article.children, function (n) {
-      if (n.classList.contains('sg-bar')) return;
+      if (/(^| )sg-(bar|quiet|pen|sent)( |$)/.test(n.className)) return;
       if (!n.classList.contains('read-on')) { kids.push(n); return; }
       Array.prototype.forEach.call(n.children, function (c) { if (c.tagName !== 'SUMMARY') kids.push(c); }); // sections go on inside a fold
     });
@@ -78,16 +78,32 @@
     return true;
   }
 
-  function enter() {
-    article = main.querySelector('.post:not(.stream)[data-src]');
-    if (!article) return false;
-    if (on) { bar.scrollIntoView({ block: 'nearest' }); return true; }
-    on = true;
-    document.documentElement.classList.add('suggesting');
-    bar = el('p', { 'class': 'sg-bar', role: 'status' }, 'Reading the page’s text…');
-    article.insertBefore(bar, article.firstChild);
-    // The admin reads the page through GitHub's API, which is never behind a cache, so a page made or saved a
-    // minute ago is there; readers read the raw file.
+  function headingsOf() {
+    var found = article.querySelectorAll(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6, :scope > .read-on > h1, :scope > .read-on > h2, :scope > .read-on > h3, :scope > .read-on > h4, :scope > .read-on > h5, :scope > .read-on > h6');
+    return Array.prototype.map.call(found, function (h) { return { heading: h.textContent }; });
+  }
+
+  // The whole page as one section, for when the headings and the markdown do not line up.
+  function wholeOf(start) {
+    var whole = { start: start, end: file.length, heading: '', nodes: [] };
+    Array.prototype.forEach.call(article.children, function (n) { if (!/(^| )sg-(bar|quiet|pen|sent)( |$)/.test(n.className)) whole.nodes.push(n); });
+    return whole;
+  }
+
+  function pencil(p, i, many) {
+    p.nodes.forEach(function (n) { n.sgSection = p; });
+    var pen = el('button', { type: 'button', 'class': 'sg-pen', title: (admin ? 'Edit ' : 'Suggest new text for ') + (p.heading ? '“' + p.heading.replace(/✎/g, '').trim() + '”' : many ? 'the opening' : 'this page') }, '✎');
+    pen.addEventListener('click', function () { open(p); });
+    var first = p.nodes[0];
+    if (/^H[1-6]$/.test(first.tagName)) first.appendChild(pen); else first.parentNode.insertBefore(pen, first);
+    p.pen = pen;
+  }
+
+  function clearPencils() { sections.forEach(function (p) { if (p.pen) p.pen.remove(); }); sections = []; }
+
+  // The page's markdown, asked for once. The admin reads it through GitHub's API, which is never behind a
+  // cache, so a page made or saved a minute ago is there; readers read the raw file.
+  function read() {
     var reading = trowel() ? trowel().read(article.dataset.source).then(function (f) {
       if (!f) throw new Error('the page’s text is not in the repository yet (a page made on the local preview is only on that computer until it is pushed)');
       return f.text;
@@ -95,56 +111,116 @@
       if (!res.ok) throw new Error('the page’s text could not be read');
       return res.text();
     });
-    reading.then(function (text) {
+    return reading.then(function (text) {
       file = text.replace(/\r\n/g, '\n');
       var parts = splitSections(file);
       if (!group(parts)) {                 // the headings do not line up: offer the whole page as one section
-        var whole = { start: parts[0].start, end: file.length, heading: '', nodes: [] };
-        Array.prototype.forEach.call(article.children, function (n) { if (n !== bar) whole.nodes.push(n); });
-        parts = [whole];
+        clearPencils();
+        var whole = wholeOf(parts[0].start);
+        whole.index = 0;
+        sections = [whole];
+        if (on) pencil(whole, 0, false); else whole.nodes.forEach(function (n) { n.sgSection = whole; });
+        return;
       }
-      sections = parts.filter(function (p) { return file.slice(p.start, p.end).trim() && p.nodes.length; });
-      sections.forEach(function (p, i) {
-        p.index = parts.indexOf(p);
-        p.nodes.forEach(function (n) { n.sgSection = p; });
-        var pen = el('button', { type: 'button', 'class': 'sg-pen', title: 'Suggest new text for ' + (p.heading ? '“' + p.heading + '”' : parts.length > 1 ? 'the opening' : 'this page') }, '\u270e');
-        pen.addEventListener('click', function () { open(p); });
-        var first = p.nodes[0];
-        if (/^H[1-6]$/.test(first.tagName)) first.appendChild(pen); else first.parentNode.insertBefore(pen, first);
-        p.pen = pen;
+      // The pencils already stand by the right words; give each its place in the file.
+      sections.forEach(function (s) {
+        var p = parts[s.index];
+        s.start = p.start; s.end = p.end; s.heading = p.heading;
       });
-      bar.textContent = '';
-      var done = el('button', { type: 'button' }, 'Done');
-      done.addEventListener('click', leave);
-      bar.appendChild(document.createTextNode(trowel()
-        ? 'Editing: double-click a section, or click \u270e. Each save is a commit; the page shows it after the next build. '
-        : admin ? 'Editing: double-click a section, or click \u270e. Edits wait in the Gate queue until you apply them together. '
-        : 'Suggesting: click \u270e by a section, or double-click it, to propose new text. Someone reads each suggestion before it goes in. '));
-      bar.appendChild(done);
-    }, function (err) {
-      bar.textContent = 'Suggestions are not open here: ' + err.message + '.';
     });
+  }
+
+  function enter() {
+    article = main.querySelector('.post:not(.stream)[data-src]');
+    if (!article) return false;
+    if (on) { bar.scrollIntoView({ block: 'nearest' }); return true; }
+    on = true;
+    document.documentElement.classList.add('suggesting');
+    if (quiet) { quiet.remove(); quiet = null; }
+    bar = el('p', { 'class': 'sg-bar', role: 'status' });
+    article.insertBefore(bar, article.firstChild);
+    var done = el('button', { type: 'button' }, 'Hide pencils');
+    done.addEventListener('click', leave);
+    bar.appendChild(document.createTextNode(trowel()
+      ? 'Editing: double-click a section, or click ✎. Save commits to the site, which shows it after the next build, in a minute or two. '
+      : admin ? 'Editing: double-click a section, or click ✎. Edits wait in the Gate queue until you apply them together. '
+      : 'Suggesting: click ✎ by a section, or double-click it, to propose new text. Someone reads each suggestion before it goes in. '));
+    bar.appendChild(done);
+    // Pencils first, by the headings on the page; the text follows.
+    var parts = [{ heading: '' }].concat(headingsOf());
+    if (file === null && group(parts)) {
+      sections = parts.filter(function (p, i) { p.index = i; return p.nodes.length; });
+    } else if (file !== null) {
+      var real = splitSections(file);
+      if (group(real)) sections = real.filter(function (p, i) { p.index = i; return p.nodes.length && file.slice(p.start, p.end).trim(); });
+      else { var whole = wholeOf(real[0].start); whole.index = 0; sections = [whole]; }
+    }
+    sections.forEach(function (p, i) { pencil(p, i, sections.length > 1); });
+    if (!loaded) loaded = read().catch(function (err) {
+      loaded = null;
+      clearPencils();
+      bar.textContent = (admin ? 'Editing is' : 'Suggestions are') + ' not open here: ' + err.message + '.';
+      throw err;
+    });
+    loaded.catch(function () {});
     return true;
   }
 
+  // Put the pencils away; a quiet link stays, to bring them back.
   function leave() {
-    if (document.querySelector('.sg-editor textarea')) { var t = document.querySelector('.sg-editor'); t.scrollIntoView({ block: 'center' }); return; }
+    var t = document.querySelector('.sg-editor');
+    if (t) { t.scrollIntoView({ block: 'center' }); return; }
     on = false;
     document.documentElement.classList.remove('suggesting');
-    sections.forEach(function (p) { if (p.pen) p.pen.remove(); });
-    sections = [];
+    clearPencils();
     if (bar) bar.remove();
+    quietLink();
   }
 
-  main.addEventListener('dblclick', function (e) {
-    if (!on || e.target.closest('.sg-editor, a, button, input, textarea')) return;
+  function quietLink() {
+    quiet = el('p', { 'class': 'sg-quiet' });
+    var link = el('button', { type: 'button' }, admin ? '✎ edit' : '✎ suggest an edit');
+    link.addEventListener('click', enter);
+    quiet.appendChild(link);
+    article.insertBefore(quiet, article.firstChild);
+  }
+
+  // The section under a double-click: the one holding the target, or else (a gap between blocks, loose text)
+  // the last one that starts above the pointer.
+  function sectionAt(e) {
     var n = e.target;
     while (n && n !== article && !n.sgSection) n = n.parentNode;
-    if (n && n.sgSection) { var s = getSelection(); if (s) s.removeAllRanges(); open(n.sgSection); }
+    if (n && n.sgSection) return n.sgSection;
+    var hit = sections[0];
+    sections.forEach(function (p) { if (p.nodes[0].getBoundingClientRect().top <= e.clientY) hit = p; });
+    return hit;
+  }
+
+  // The admin may double-click at any time, pencils shown or not.
+  main.addEventListener('dblclick', function (e) {
+    if (!on && !admin) return;
+    var post = main.querySelector('.post:not(.stream)[data-src]');
+    if (!post || !post.contains(e.target) || e.target.closest('.sg-editor, .sg-bar, .sg-quiet, .sg-sent, a, button, input, textarea, summary')) return;
+    if (!on && !enter()) return;
+    var p = sectionAt(e);
+    if (p) { var s = getSelection(); if (s) s.removeAllRanges(); open(p); }
   });
 
   function open(p) {
     if (p.editor) { p.editor.querySelector('textarea').focus(); return; }
+    if (p.start === undefined) {
+      var node = p.nodes[0];
+      if (p.opening) return;
+      p.opening = true;
+      if (p.pen) p.pen.textContent = '…';
+      loaded.then(function () {
+        p.opening = false;
+        if (p.pen) p.pen.textContent = '✎';
+        var q = node.sgSection;
+        if (on && q && q.start !== undefined) open(q);
+      }, function () {});
+      return;
+    }
     var base = trimEnd(file.slice(p.start, p.end));
     var box = el('form', { 'class': 'sg-editor', novalidate: '' });
     var text = el('textarea', { name: 'body', rows: String(Math.min(24, Math.max(4, base.split('\n').length + 1))), spellcheck: 'true', 'aria-label': 'New text, in markdown' });

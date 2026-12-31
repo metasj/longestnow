@@ -516,17 +516,16 @@ The page at `/puzzles/` where the day's puzzles are laid out, ours and our frien
 
 ## Quill
 
-The admin's in-place editing, queued (SJK, 2026-12-21). Signed in to the Trowel, the admin double-clicks
-text on a project page, a standalone page such as the Bongard Atlas, or a restored old site, edits it where
-it stands, and queues it; essays and wiki pages open in section-edit mode by themselves, with no puzzle.
-Nothing is committed until the Gate queue's Apply, which finds the old text in the project's files and
-commits the whole batch at once.
+The admin's in-place editing (SJK, 2026-12-21; saving straight to a commit since 2026-12-30). Signed in to
+the Trowel, the admin double-clicks text on a project page, a standalone page such as the Bongard Atlas, or
+a restored old site, edits it where it stands, and saves it; essays and wiki pages open in section-edit mode
+by themselves, with no puzzle. Each save finds the old text in the project's files and commits the new.
 
-- **Where:** `theme/quill.js`, admin mode in `theme/suggest.js`, `placeOf` in `theme/trowel.js`, the reviewer
-  path of `POST /gate/suggest` in `worker/tally/gate.mjs`, `copyFiles` in `lib/projects.js` (adds the script).
-  Tests in `test/gate.test.js` and `test/projects.test.js`. Spec: `docs/gate.md`, "The Quill".
-- **Parts:** *Quill pill* (the count in the corner, linking to the queue).
-- **Status:** built 2026-12-21.
+- **Where:** `theme/quill.js`, admin mode in `theme/suggest.js`, `saveQuill` and `placeOf` in
+  `theme/trowel.js`, `copyFiles` in `lib/projects.js` (adds the script). Tests in `test/projects.test.js`.
+  Spec: `docs/gate.md`, "The Quill".
+- **Parts:** *Quill pill* (the note in the corner that the page can be edited, linking to the desk).
+- **Status:** built 2026-12-21; direct saving 2026-12-30.
 
 ## Random
 
@@ -844,8 +843,8 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Puzzle mode | rules blurred until hovered | Bongard Atlas |
 | Puzzle table | the day's puzzles at /puzzles/ | Puzzle table |
 | Quiet years | postless years, each a line and a picture | Year lines |
-| Quill | admin's in-place edits, queued | Quill |
-| Quill pill | queued-edit count in the corner | Quill |
+| Quill | admin's in-place edits | Quill |
+| Quill pill | corner note that a page can be edited | Quill |
 | Random | the sidebar die: a wiki page one throw in five, else an essay weighted by its talk | Random |
 | Read on | the rest of a post, folded until clicked | Read on |
 | Reading the board | how the /exp/ cards are laid out | Sensorium |

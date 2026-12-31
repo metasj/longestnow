@@ -368,10 +368,12 @@ li.site-update .kind { color: var(--ln-1, var(--quiet)); }
 
 /* ---- Suggestions (theme/suggest.js): new text for one section, held at the Gatehouse ---- */
 .sg-bar { margin: 0 0 0.6rem; padding: 0.3rem 0.5rem; background: var(--wash); font-size: 0.85rem; }
+.sg-quiet { margin: 0; text-align: right; font-size: 0.75rem; }
+.sg-quiet button { border: 0; background: none; padding: 0; color: var(--quiet); cursor: pointer; }
 .sg-bar button { font-size: 0.75rem; padding: 0 0.4rem; margin-left: 0.3rem; }
 .sg-pen { font-size: 0.75rem; line-height: 1; padding: 0.05rem 0.3rem; margin-left: 0.4rem; vertical-align: middle; color: var(--quiet); border-color: var(--rule); font-weight: normal; }
 article > .sg-pen { float: right; margin: 0 0 0 0.4rem; }
-.suggesting article.post > :not(.sg-bar):not(.sg-editor):not(.sg-pen):hover { outline: 1px dashed var(--rule); outline-offset: 3px; cursor: text; }
+.suggesting article.post > :not(.sg-bar):not(.sg-quiet):not(.sg-editor):not(.sg-pen):hover { outline: 1px dashed var(--rule); outline-offset: 3px; cursor: text; }
 .suggesting article.post > .read-on:hover { outline: 0 !important; }
 .suggesting article.post > .read-on > :not(summary):not(.sg-editor):not(.sg-pen):hover { outline: 1px dashed var(--rule); outline-offset: 3px; cursor: text; }
 .sg-hidden { display: none !important; }

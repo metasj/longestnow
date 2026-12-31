@@ -524,14 +524,14 @@
         pages[place.path] = files[place.path] = text;
         var counts = lineCounts(place.base, place.body), quill = /\/$/.test(x.source);
         ledger += JSON.stringify({ t: t, id: String(x.post), title: x.page || String(x.post), file: place.path, kind: 'edit', by: x.author, via: quill ? 'quill' : 'suggestion',
-          note: ((quill ? 'queued' : 'suggested') + (x.summary ? ': ' + x.summary : '') + '; applied by ' + by).slice(0, 300), added: counts.added, removed: counts.removed }) + '\n';
+          note: (x.direct ? x.summary || '' : (quill ? 'queued' : 'suggested') + (x.summary ? ': ' + x.summary : '') + '; applied by ' + by).slice(0, 300), added: counts.added, removed: counts.removed }) + '\n';
         applied.push(x);
       });
       var done = comments.concat(applied);
       if (!done.length) return { stale: stale };
       files[LEDGER] = ledger;
       var name = function (c) { return (c.kind !== 'suggest' ? 'comment by ' : /\/$/.test(c.source) ? 'edit by ' : 'suggestion by ') + c.author + ' on ' + (c.page || c.post); };
-      var message = done.length === 1 ? 'Gatehouse: ' + name(done[0])
+      var message = done.length === 1 ? (done[0].direct ? 'Trowel: ' : 'Gatehouse: ') + name(done[0])
         : 'Gatehouse: ' + [comments.length ? comments.length + ' comment' + (comments.length === 1 ? '' : 's') : '', applied.length ? applied.length + ' suggestion' + (applied.length === 1 ? '' : 's') : ''].filter(Boolean).join(' and ') + ' approved\n\n' +
           done.map(function (c) { return '- ' + name(c); }).join('\n');
       return commit(key, head, files, message).then(function (made) { made.stale = stale; return made; });
@@ -940,8 +940,16 @@
         if (!String(c.body || '').trim()) return Promise.reject(new Error('the comment is empty'));
         return saveComment(signedIn, c, 0);
       },
-      read: function (path) { return branchHead(signedIn).then(function (sha) { return readFile(signedIn, path, sha); }); },
-      saveSection: function (x) { return saveSection(signedIn, x, 0); }
+      // One request, not two: saving reads the branch's head afresh, so a read by branch name is enough here.
+      read: function (path) { return readFile(signedIn, path, signedIn.branch); },
+      saveSection: function (x) { return saveSection(signedIn, x, 0); },
+      // The Quill's edit, committed at once: the old text is looked for in its project folder, as Apply does.
+      saveQuill: function (x) {
+        return approveComments(signedIn, [Object.assign({ kind: 'suggest', direct: true }, x)], 0).then(function (made) {
+          if (made.stale.length) throw new Error('the old text is not in this page’s files exactly once (a script may build it, or it has changed since the page was built)');
+          return made;
+        });
+      }
     };
   }
 
