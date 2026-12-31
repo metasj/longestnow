@@ -3,6 +3,10 @@
 .trowel-edit a { text-decoration-color: var(--ink); }
 #trowel-box p { margin: 0; font-size: 0.8rem; }
 #trowel-desk form.edit { display: block; }
+/* "Edit a page:", its box and Open, on one line while there is room. */
+#trowel-desk .trowel-open { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+#trowel-desk .trowel-open label { display: flex; flex: 1 1 18rem; align-items: center; gap: 0.5rem; margin: 0; white-space: nowrap; }
+#trowel-desk .trowel-open input { flex: 1; min-width: 0; }
 #trowel-desk label { display: block; margin: 0.6rem 0; }
 #trowel-desk label.inline { display: inline; }
 #trowel-desk input:not([type]), #trowel-desk input[type='password'] { width: 100%; box-sizing: border-box; }

@@ -124,6 +124,8 @@ async function gatehouse(route) {
   const { d1Keys } = await import(path.join(ROOT, 'worker/tally/keys.mjs'));
   const req = route.request(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST' };
   if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+  // Playwright skips the preflight, so refuse here what the Worker's would (tally.mjs): the browser's "Failed to fetch".
+  if ('x-github-api-version' in req.headers()) return route.abort();
   let body = req.postData() || '';
   // The reader in this test clicks anywhere on the puzzle; the click is moved onto the answer, as a careful reader's would be.
   if (/\/gate\/puzzle$/.test(req.url())) { const b = JSON.parse(body), a = answerOf(b.token); if (typeof a.text === 'string') b.text = a.text; else { b.x = a.x; b.y = a.y; } body = JSON.stringify(b); }
@@ -354,6 +356,10 @@ step('the moderator makes a passkey and is signed in for 60 days', async () => {
   await modPage.fill('.trowel-signin input[name=name]', 'Ada');
   await modPage.click('.trowel-signin button');
   await modPage.waitForSelector('#trowel-desk a[href="?new"]');
+  assert.match(await modPage.textContent('.trowel-welcome'), /^Welcome Ada, you are writing to \S+\/longestnow\. sign out$/);
+  assert.strictEqual(await modPage.textContent('#trowel-box strong'), 'Ada', 'the sidebar names the same account');
+  await modPage.waitForSelector('.trowel-recent li button');
+  await modPage.waitForSelector('.trowel-ledger li a');
   const key = await modPage.evaluate(() => JSON.parse(localStorage.getItem('tln-trowel')));
   assert.ok(key.token.startsWith('gk_') && Math.round((key.expires - Date.now()) / 864e5) === 60);
   assert.strictEqual(await modPage.locator('.trowel-people').count(), 0, 'a moderator does not invite');

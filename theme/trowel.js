@@ -28,10 +28,10 @@
 
   function store(kind) { try { return window[kind]; } catch (e) { return null; } }
   function loadKey() {
-    var raw = null;
-    ['sessionStorage', 'localStorage'].forEach(function (kind) { var s = store(kind); if (!raw && s) raw = s.getItem(KEY); });
-    var key = null;
-    try { key = raw ? JSON.parse(raw) : null; } catch (e) {}
+    var read = function (kind) { var s = store(kind); try { return s ? JSON.parse(s.getItem(KEY)) : null; } catch (e) { return null; } };
+    var tab = read('sessionStorage'), kept = read('localStorage'), key = tab || kept;
+    // One account: a passkey sign-in replaces a token this tab still holds from before.
+    if (tab && !tab.session && kept && kept.session) { store('sessionStorage').removeItem(KEY); key = kept; }
     if (key && key.expires && key.expires <= Date.now()) { forgetKey(); return null; }
     return key;
   }
@@ -67,9 +67,12 @@
   function gh(key, method, url, body) {
     var at = API + url;
     if (key.session) at = new URL('repo/' + url.replace('/repos/' + key.repo + '/', ''), gateOf(key));
+    var headers = { 'accept': 'application/vnd.github+json', 'authorization': 'Bearer ' + key.token, 'content-type': 'application/json' };
+    // Only GitHub is told the API version. The Gatehouse adds its own, and its preflight refuses the header.
+    if (!key.session) headers['x-github-api-version'] = '2022-11-28';
     return fetch(at, {
       method: method,
-      headers: { 'accept': 'application/vnd.github+json', 'authorization': 'Bearer ' + key.token, 'x-github-api-version': '2022-11-28', 'content-type': 'application/json' },
+      headers: headers,
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store'
     }).then(function (res) {
@@ -241,7 +244,7 @@
   function started(session, repo, branch) {
     saveKey({ token: session.token, session: true, name: session.name, role: session.role, expires: session.expires, repo: repo, branch: branch, gate: GATE.href }, true);
     history.replaceState(null, '', location.pathname);
-    deskPage(document.getElementById('trowel-desk'));
+    location.reload();   // the sidebar and the desk are both drawn from the new key
   }
 
   function createPasskey(invite, name) {
@@ -314,7 +317,7 @@
     var keep = el('label', { 'class': 'inline' }); add(keep, owner, document.createTextNode(' an owner, who may invite and remove'));
     var out = el('p', { role: 'status' });
     add(form, document.createTextNode('Invite: '), who, document.createTextNode(' '), keep, document.createTextNode(' '), el('button', {}, 'Make an invitation'));
-    add(section, el('h2', {}, 'Moderators'), list, form, out);
+    add(section, el('h2', {}, 'Site moderators'), list, form, out);
     function draw() {
       gateAsk(key, 'key/people').then(function (got) {
         list.textContent = '';
@@ -438,7 +441,7 @@
       }).then(function (info) {
         if (!info.permissions || !info.permissions.push) throw new Error('this account cannot write to ' + repo);
         saveKey(key, remember.checked);
-        deskPage(document.getElementById('trowel-desk'));
+        location.reload();
       }).catch(function (err) { status.textContent = 'Not signed in: ' + err.message + '.'; });
     });
     add(desk, form, el('p', { 'class': 'quiet' }, 'The token is kept in this browser and sent to api.github.com, and to the site’s Gatehouse, which asks GitHub whether it may read the comment queue and keeps nothing. Revoke it on GitHub at any time; signing out here forgets it.'));
@@ -446,14 +449,18 @@
 
   function home(desk, key) {
     var form = el('form', { 'class': 'edit' });
-    var which = el('input', { name: 'page', placeholder: 'An address such as /e/some-post/, or a page number', required: '' });
+    var which = el('input', { name: 'page', placeholder: '/e/post-title/, or a page number', required: '' });
     var status = el('p', { 'class': 'quiet', role: 'status' });
-    var intro = el('p');
-    add(intro, document.createTextNode('Signed in as ' + nameOf(key) + ', writing to ' + key.repo + '. '), el('a', { href: '?new' }, 'Write a new page'),
-      document.createTextNode(' · '), el('a', { href: '?drafts' }, 'Drafts'), document.createTextNode('. On any page, “edit this page” under the title opens it here; or name a page:'));
-    add(form, intro);
-    var label = el('label', {}, 'Page '); label.appendChild(which);
-    add(form, label, el('p'), el('button', {}, 'Open'), status);
+    var out = el('a', { href: '#' }, 'sign out');
+    out.addEventListener('click', function (e) { e.preventDefault(); signOut(key); });
+    var welcome = el('p', { 'class': 'trowel-welcome' });
+    add(welcome, document.createTextNode('Welcome ' + nameOf(key) + ', you are writing to ' + key.repo + '. '), out);
+    var writeNew = el('p'), drafts = el('p');
+    writeNew.appendChild(el('a', { href: '?new' }, 'Write a new page'));
+    drafts.appendChild(el('a', { href: '?drafts' }, 'Browse drafts'));
+    var label = el('label', {}, 'Edit a page: '); label.appendChild(which);
+    var row = el('p', { 'class': 'trowel-open' }); add(row, label, el('button', {}, 'Open'));
+    add(form, row, status);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = which.value.trim(), q = new URLSearchParams();
@@ -462,9 +469,6 @@
       else q.set('url', v.replace(/^https?:\/\/[^/]+/, '').replace(/^\/+/, '').replace(/\/?$/, '/'));
       location.search = q.toString();
     });
-    var out = el('a', { href: '#' }, 'Sign out');
-    out.addEventListener('click', function (e) { e.preventDefault(); signOut(key); });
-    var last = el('p'); last.appendChild(out);
     // The account's name, changed here for everything it signs from now on.
     var rename = el('form', { 'class': 'trowel-name' });
     var nameBox = el('input', { name: 'name', maxlength: '60', value: nameOf(key), 'aria-label': 'Your name on the site' });
@@ -480,7 +484,7 @@
       renamed.textContent = 'Kept: you sign as ' + v + ' from now on.';
     });
     // A passkey session signs with the name the Gatehouse knows.
-    add(desk, form, key.session ? null : rename, last);
+    add(desk, welcome, writeNew, drafts, form, key.session ? null : rename);
     if (GATE) queueList(desk, key);
     recentSaves(desk, key);
     ledgerList(desk, key);

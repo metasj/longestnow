@@ -81,7 +81,7 @@ Worker var of that name). Code: `worker/tally/keys.mjs`; tables `gate_keepers`, 
 
    Then delete the `.pem`.
 3. Commit and push the site.
-4. At `/gatehouse/`, signed in with your token, find *Moderators*, invite yourself with *an owner* ticked,
+4. At `/gatehouse/`, signed in with your token, find *Site moderators*, invite yourself with *an owner* ticked,
    open the link and save your passkey.
 
 ## Which pages take comments
