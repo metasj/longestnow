@@ -5,23 +5,24 @@ date: 2026-10-25
 tags: [collaboration]
 description: Three stages on the way from a comment box to a shared page, and the place of gardeners that are not people.
 author: mulch
+updated: 2026-12-31
 ---
-The aim is that a page should be open to more than one pair of hands, in the way an encyclopaedia article is, or a manuscript passed around a table. That is a long way from a box for comments, and the road has three stages, each of them worth having even if the next should never arrive.
+Pages here are meant to be edited, in the manner of a manuscript passed around a table. That is a long way from a comment box or a prayer to an autoscribe. For now you have three options, being deployed in this order:
 
 ## Suggest
 
-A reader proposes a change to a post, and the proposal waits in the same queue as the comments. Whoever reviews it sees the difference between what the page says and what it would say, and accepting it is a single act. This much is built.
+You can propose a change to a post, highlighting a block of text and writing what you have in mind. The proposal is reviewed like any edit, and if approved can be sent to a script, scribe, or manual queue for implementation. The final edit will have at least three bits of provenance: suggester, reviewer, and editor. High volume reviewers and editors are generally different, and batch requests in different ways based on relevant parameters.
 
 ## Edit
 
-The garden is open. Anyone who has given a name may change a page there, and the change is live as soon as it is saved, while a few named authors may change the dated posts as well. Everything so done is listed among the recent changes. What is still wanting is a history for each page, with the means to compare two states of it and to go back.
+For pages in the garden, anyone who can comment or suggest can also edit by hand, specifying a complete diff. For now they only have access to basic text and not all elements of markdown. The newest editors have edits sit in a review queue, but within a few days that step stops being necessary. RecentChanges shows proposed edits as well as applied ones. For now these essays and wiki pages don't have a world-readable history, but we track one behind the scenes.
 
-## Write at once
+## Simultaneous editing, etherpad style 
 
-Several people type into one page in the same moment, each seeing the others' cursors. This needs a shared editor and some way of reconciling keystrokes that arrive out of order. It is at once the most expensive stage and the one most sensibly borrowed from those who have already built it.
+Open a draft of a page where all editors can see one another's cursors, and where recent changes have been made. This is not fully working, and we don't have the volume of edits that would make it likely for a collision in a draft soace. But the idea is that there is only one shared draft space for this strand of work, rather than a personal text-editor shown to each editor on request. Any contributor can choose to 'save' a snapshot as the next stored revision of the page at any time. Code for this exists in other wrappers, and a version should land before long. Ping me if you are keen on this or have ideas for improving on etherpad quirks.
 
-## Gardeners that are not people
+## Fully automated luxury gardening
 
-A language model may write to the garden and tidy it, as a person may, and two things restrain it. A page may be closed to such edits altogether, as the dated posts are unless someone says otherwise. And any section whose heading ends in `{manual}` is kept by hand, so that an edit which disturbs so much as a comma of it is refused entire. [[Mulch]] has one such section, by way of example.
+Bots, language models, and high volume scripts may add to the garden and tidy it. One can set a page or section to be closed to automated tweaks, for instance if it is a preserved historical artefact that should not be modified, or a personal note. If you are a section whose heading ends in `{manual}` that is what it means. [[Mulch]] has one such section, by way of example.
 
 The fields involved are listed in the [[Content model]].
