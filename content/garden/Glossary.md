@@ -85,7 +85,9 @@ The undated half of the site, where notes are never quite finished and anyone wh
 
 ## Gatehouse
 
-Where a stranger's comment waits. The public site is only files and cannot take a comment itself, so a small gate beside it holds each one, unread by anyone else, until the keeper approves it from the *Trowel*; then it becomes a file beside the post it answers, and the next build bakes it into the page. See [[How this new site works#Comments, held and baked|Comments, held and baked]].
+Where a stranger's comment waits. The public site is only files and cannot take a comment itself, so a small gate beside it holds each one, unread by anyone else, until the keeper approves it with one press; then it becomes a file beside the post it answers, and the next build bakes it into the page. See [[How this new site works#Comments, held and baked|Comments, held and baked]].
+
+It is also the keeper's door. At `/gatehouse/` a moderator touches a finger to the glass, a passkey opening where a long token once was pasted, and mends the site where it stands. Each save is a single commit with its line in the *Ledger*, so nothing is lost and anything can be undone.
 
 ## Kind line
 
@@ -178,10 +180,6 @@ The count of visits, and of the countries they come from, in the side column of 
 ## Tidy script
 
 The small chores of cleaning, gathered into one pass: stray marks, odd dates, repeats. The original stays as it was, and whatever is doubtful is set aside to be looked at.
-
-## Trowel
-
-The keeper's editor on the live site, at `/trowel/`. Signed in once with a key to the repository, it saves each edit as a single commit, writes the *Ledger* line in the same breath, and holds the *Gatehouse* queue for moderation.
 
 ## Wayfinding
 

@@ -1,21 +1,20 @@
-// The Trowel: the site admin's editor on the live, static site.
+// The Gatehouse's editor: moderators edit the live, static site. (The file keeps its first name, trowel.js.)
 //
-// GitHub Pages serves only files, so there is no service here to sign in to. Instead the admin signs
-// in once, at /trowel/, with a GitHub fine-grained token that can write to this site's repository.
-// The token stays in this browser and is sent to api.github.com, and to the Gatehouse (worker/tally/gate.mjs),
-// which shows it to GitHub to check that it can write here and keeps nothing. Saving a page makes one commit
-// that changes the page's markdown and appends a line to the Ledger (content/ledger.jsonl); the usual
-// Pages build then republishes the site, about a minute later.
+// GitHub Pages serves only files, so signing in happens at the Gatehouse (the Worker, worker/tally/keys.mjs).
+// A moderator signs in at /gatehouse/ with a passkey; the Gatehouse holds the one key to the repository and
+// makes each save a commit under content/. The spare key is a GitHub fine-grained token, kept in the browser
+// and sent to api.github.com. Either way a save changes the page's markdown and appends a line to the Ledger
+// (content/ledger.jsonl), and the usual Pages build republishes the site about a minute later.
 //
-// Parts, named for the glossary (docs/glossary.md):
-//   Trowel key    the stored sign-in: token, GitHub login, repository
-//   Trowel desk   the page at /trowel/: sign in, open a page, edit, save
-//   Trowel mark   the "Edit this page" link and the sidebar note shown on every page once signed in
-//   Ledger line   the one-line record of an edit, the same shape lib/ledger.js writes locally
-//   Gate queue    readers' comments held by the Gatehouse, approved here as commits (docs/gate.md)
-//   Write         a new essay or wiki page, the same steps for both (theme/pagekit.js), made as one commit
-//   Drafts        pages saved with status: draft, listed from the build's drafts.json and the Ledger
-//   Section save  the admin's in-place edit of one section (theme/suggest.js), committed at once
+// Parts, named for the glossary (docs/glossary.md), all under "Gatehouse":
+//   the key      the stored sign-in: a 60-day session (or the token), the name, the repository
+//   the desk     the page at /gatehouse/: sign in, open a page, edit, save, undo, moderate
+//   the mark     the "Edit this page" link and the sidebar note shown on every page once signed in
+//   Ledger line  the one-line record of an edit, the same shape lib/ledger.js writes locally
+//   the queue    readers' comments and suggestions, approved here as commits (docs/gate.md)
+//   Write        a new essay or wiki page, the same steps for both (theme/pagekit.js), made as one commit
+//   Drafts       pages saved with status: draft, listed from the build's drafts.json and the Ledger
+//   Section save the in-place edit of one section (theme/suggest.js), committed at once
 (function () {
   'use strict';
   var SITE = new URL('../', document.currentScript.src);
@@ -25,13 +24,23 @@
   var GATE = document.documentElement.dataset.gate ? new URL(document.documentElement.dataset.gate, SITE) : null;
   var kit = window.tlnPagekit;
 
-  // ---- the Trowel key: kept for this tab only, or on this device if the admin asks ----
+  // ---- the key: kept for this tab only, or on this device if the admin asks ----
 
   function store(kind) { try { return window[kind]; } catch (e) { return null; } }
   function loadKey() {
     var raw = null;
     ['sessionStorage', 'localStorage'].forEach(function (kind) { var s = store(kind); if (!raw && s) raw = s.getItem(KEY); });
-    try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    var key = null;
+    try { key = raw ? JSON.parse(raw) : null; } catch (e) {}
+    if (key && key.expires && key.expires <= Date.now()) { forgetKey(); return null; }
+    return key;
+  }
+  // The Gatehouse's address travels with a session: a project's own page does not name it.
+  function gateOf(key) { return key && key.gate ? new URL(key.gate) : GATE; }
+  function signOut(key) {
+    var done = function () { forgetKey(); location.reload(); };
+    var out = function () { if (key.session) gateAsk(key, 'key/signout', {}).then(done, done); else done(); };
+    if (marked()) writeMarks(key).then(out, function (err) { alert('Your marks could not be committed, so you are still signed in: ' + err.message); }); else out();
   }
   function saveKey(key, remember) {
     forgetKey();
@@ -56,7 +65,9 @@
   // ---- GitHub, through its REST API ----
 
   function gh(key, method, url, body) {
-    return fetch(API + url, {
+    var at = API + url;
+    if (key.session) at = new URL('repo/' + url.replace('/repos/' + key.repo + '/', ''), gateOf(key));
+    return fetch(at, {
       method: method,
       headers: { 'accept': 'application/vnd.github+json', 'authorization': 'Bearer ' + key.token, 'x-github-api-version': '2022-11-28', 'content-type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
@@ -65,8 +76,10 @@
       return res.text().then(function (text) {
         var json = null;
         try { json = text ? JSON.parse(text) : null; } catch (e) {}
+        // A session that has ended, or been removed, is forgotten: the next page shows the way back in.
+        if (res.status === 401 && key.session) forgetKey();
         if (!res.ok) {
-          var err = new Error((json && json.message) || ('GitHub answered ' + res.status));
+          var err = new Error((json && (json.message || json.error)) || ('GitHub answered ' + res.status));
           err.status = res.status;
           throw err;
         }
@@ -78,13 +91,16 @@
   // ---- the Gatehouse: comments waiting, asked for with the same key ----
 
   function gateAsk(key, step, body) {
-    return fetch(new URL(step, GATE), {
+    var headers = { 'content-type': 'application/json' };
+    if (key) headers.authorization = 'Bearer ' + key.token;
+    return fetch(new URL(step, gateOf(key)), {
       method: body ? 'POST' : 'GET',
-      headers: { 'authorization': 'Bearer ' + key.token, 'content-type': 'application/json' },
+      headers: headers,
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store'
     }).then(function (res) {
       return res.json().then(function (json) {
+        if (res.status === 401 && key && key.session) forgetKey();
         if (!res.ok) { var err = new Error(json.error || ('the Gatehouse answered ' + res.status)); err.status = res.status; throw err; }
         return json;
       });
@@ -109,8 +125,13 @@
 
   // One commit holding every file in `files` ({path: text}), on top of `head`. Refuses to move the branch backwards.
   function commit(key, head, files, message) {
+    if (key.session) return gateAsk(key, 'repo/commit', { head: head, files: files, message: message });
     return gh(key, 'GET', '/repos/' + key.repo + '/git/commits/' + head).then(function (parent) {
-      var tree = Object.keys(files).map(function (path) { return { path: path, mode: '100644', type: 'blob', content: files[path] }; });
+      var tree = Object.keys(files).map(function (path) {
+        var entry = { path: path, mode: '100644', type: 'blob' };
+        if (files[path] === null) entry.sha = null; else entry.content = files[path];   // null takes the file away
+        return entry;
+      });
       return gh(key, 'POST', '/repos/' + key.repo + '/git/trees', { base_tree: parent.tree.sha, tree: tree });
     }).then(function (tree) {
       return gh(key, 'POST', '/repos/' + key.repo + '/git/commits', { message: message, tree: tree.sha, parents: [head] });
@@ -145,12 +166,12 @@
     return { added: added, removed: removed };
   }
 
-  // ---- the Trowel mark: on every page, once signed in ----
+  // ---- the mark: on every page, once signed in ----
 
   function mark(key) {
     var accountBox = document.getElementById('account');
     var post = document.querySelector('#main .post:not(.stream)[data-id]');
-    var desk = new URL('trowel/', SITE);
+    var desk = new URL('gatehouse/', SITE);
     if (post) {
       var head = document.querySelector('#main .head');
       // The page's own "edit this page" (under the title) is the one link; add one only where a page has none.
@@ -171,32 +192,39 @@
       var box = el('div', { id: 'trowel-box', 'class': 'box' });
       var line = el('p');
       var out = el('a', { href: '#' }, 'log out');
-      out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
-      var who = el('a', { href: desk.href, title: 'The Trowel desk' }); who.appendChild(el('strong', {}, nameOf(key)));
+      out.addEventListener('click', function (e) { e.preventDefault(); signOut(key); });
+      var who = el('a', { href: desk.href, title: 'The Gatehouse desk' }); who.appendChild(el('strong', {}, nameOf(key)));
       add(line, who, document.createTextNode(' · '), out);
       var todo = el('p');
       add(todo, el('a', { href: desk.href + '?new' }, 'write'), document.createTextNode(' · '), el('a', { href: desk.href + '?drafts' }, 'drafts'));
       add(box, line, todo);
       accountBox.parentNode.insertBefore(box, accountBox.nextSibling);
+      var say = function (result) { if (result && saidOf(result)) { var p = el('p', { 'class': 'gq-applied', role: 'status' }); sayInto(p, result); box.appendChild(p); } };
       // Comments and notes waiting at the Gatehouse, if any: a link straight to them.
-      if (GATE && !document.getElementById('trowel-desk')) gateAsk(key, 'queue').then(function (q) {
+      if (gateOf(key) && !document.getElementById('trowel-desk')) { say(takeSaid()); finishMarks(key).then(say, function () {}).then(function () { return gateAsk(key, 'queue'); }).then(function (q) {
         var n = q.comments.length, x = (q.suggestions || []).length, f = q.feedback.length;
         if (!n && !x && !f) return;
         var plural = function (k, word) { return k ? k + ' ' + word + (k === 1 ? '' : 's') : ''; };
         var waiting = el('p');
         add(waiting, el('a', { href: desk.href + '#queue' }, [plural(n, 'comment'), plural(x, 'suggestion'), plural(f, 'note')].filter(Boolean).join(', ') + ' waiting'));
         box.appendChild(waiting);
-      }, function () {});
+      }, function () {}); }
     }
   }
 
-  // ---- the Trowel desk: /trowel/ ----
+  // ---- the desk: /gatehouse/ ----
 
   function deskPage(desk) {
     var repo = desk.dataset.repo, branch = desk.dataset.branch || 'main';
     var key = loadKey();
     desk.textContent = '';
-    if (!key || key.repo !== repo) return signIn(desk, repo, branch);
+    // An invitation is opened even by someone already signed in: the owner adding their own passkey.
+    var invite = (location.hash.match(/^#invite=([\w-]+)$/) || [])[1];
+    if (invite && GATE) return enrol(desk, repo, branch, invite);
+    if (!key || key.repo !== repo) return doors(desk, repo, branch);
+    // What was committed on the way here is said at the top of whichever view this is.
+    var earlier = takeSaid();
+    if (earlier && saidOf(earlier)) { var note = el('p', { 'class': 'gq-applied', role: 'status' }); sayInto(note, earlier); desk.appendChild(note); }
     var params = new URLSearchParams(location.search);
     if (params.has('new')) return writer(desk, key, params);
     if (params.has('drafts')) return draftsList(desk, key);
@@ -204,10 +232,184 @@
     home(desk, key);
   }
 
+  // ---- passkeys (worker/tally/keys.mjs) ----
+
+  var b64u = function (buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  var unb64u = function (s) { return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); };
+  var rpId = location.hostname.replace(/^www\./, '');
+
+  function started(session, repo, branch) {
+    saveKey({ token: session.token, session: true, name: session.name, role: session.role, expires: session.expires, repo: repo, branch: branch, gate: GATE.href }, true);
+    history.replaceState(null, '', location.pathname);
+    deskPage(document.getElementById('trowel-desk'));
+  }
+
+  function createPasskey(invite, name) {
+    return gateAsk(null, 'key/challenge', {}).then(function (c) {
+      return navigator.credentials.create({ publicKey: {
+        challenge: unb64u(c.challenge), rp: { id: rpId, name: 'The Longest Now' },
+        user: { id: crypto.getRandomValues(new Uint8Array(16)), name: name, displayName: name },
+        pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+        authenticatorSelection: { residentKey: 'required', userVerification: 'required' }, attestation: 'none'
+      } });
+    }).then(function (cred) {
+      var r = cred.response;
+      return gateAsk(null, 'key/enrol', { invite: invite, name: name, credential: b64u(cred.rawId), publicKey: b64u(r.getPublicKey()),
+        clientData: b64u(r.clientDataJSON), authData: b64u(r.getAuthenticatorData()) });
+    });
+  }
+
+  function usePasskey() {
+    return gateAsk(null, 'key/challenge', {}).then(function (c) {
+      return navigator.credentials.get({ publicKey: { challenge: unb64u(c.challenge), rpId: rpId, userVerification: 'required' } });
+    }).then(function (cred) {
+      var r = cred.response;
+      return gateAsk(null, 'key/signin', { credential: b64u(cred.rawId), clientData: b64u(r.clientDataJSON), authData: b64u(r.authenticatorData), signature: b64u(r.signature) });
+    });
+  }
+
+  var refused = function (err) { return err.name === 'NotAllowedError' ? 'the passkey was not given' : err.message; };
+
+  function enrol(desk, repo, branch, invite) {
+    var form = el('form', { 'class': 'edit trowel-signin' });
+    var named = el('input', { name: 'name', maxlength: '60', autocomplete: 'nickname', required: '', placeholder: 'As your edits should be signed' });
+    var status = el('p', { 'class': 'quiet', role: 'status' });
+    var label = el('label', {}, 'Your name on the site '); label.appendChild(named);
+    add(form, el('p', {}, 'Welcome, moderator. Choose a name and save a passkey: from then on a touch, a face or your device’s PIN signs you in.'), label, el('p'), el('button', {}, 'Create my passkey'), status);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.textContent = 'Waiting for your device…';
+      createPasskey(invite, named.value.replace(/\s+/g, ' ').trim()).then(function (s) { started(s, repo, branch); })
+        .catch(function (err) { status.textContent = 'Not yet: ' + refused(err) + '.'; });
+    });
+    desk.appendChild(form);
+  }
+
+  // The way in: a passkey where the Gatehouse has them set up, with the token folded away as the spare key.
+  function doors(desk, repo, branch) {
+    var spare = function () { signIn(desk, repo, branch); };
+    if (!GATE || !window.PublicKeyCredential) return spare();
+    gateAsk(null, 'key/status').then(function (s) {
+      if (!s.ready) return spare();
+      var status = el('p', { 'class': 'quiet', role: 'status' });
+      var go = el('button', { type: 'button', 'class': 'trowel-passkey' }, 'Sign in with your passkey');
+      go.addEventListener('click', function () {
+        status.textContent = 'Waiting for your device…';
+        usePasskey().then(function (got) { started(got, repo, branch); }, function (err) { status.textContent = 'Not signed in: ' + refused(err) + '.'; });
+      });
+      var other = el('details');
+      add(other, el('summary', {}, 'Use the spare key: a GitHub token'));
+      add(desk, el('p', {}, 'Moderators sign in here. New to it? Ask SJ for an invitation.'), go, status, other);
+      signIn(other, repo, branch);
+    }, spare);
+  }
+
+  // Who holds a key, for the owner to see, invite and remove.
+  function people(desk, key) {
+    var section = el('section', { 'class': 'trowel-people' });
+    var list = el('ul', { 'class': 'plain' });
+    var form = el('form', { 'class': 'trowel-name' });
+    var who = el('input', { maxlength: '60', required: '', placeholder: 'Their name', 'aria-label': 'Name of the person to invite' });
+    var owner = el('input', { type: 'checkbox' });
+    var keep = el('label', { 'class': 'inline' }); add(keep, owner, document.createTextNode(' an owner, who may invite and remove'));
+    var out = el('p', { role: 'status' });
+    add(form, document.createTextNode('Invite: '), who, document.createTextNode(' '), keep, document.createTextNode(' '), el('button', {}, 'Make an invitation'));
+    add(section, el('h2', {}, 'Moderators'), list, form, out);
+    function draw() {
+      gateAsk(key, 'key/people').then(function (got) {
+        list.textContent = '';
+        if (!got.people.length) list.appendChild(el('li', { 'class': 'quiet' }, 'Nobody holds a passkey yet. Invite yourself first, as an owner.'));
+        got.people.forEach(function (p) {
+          var li = el('li');
+          var out = el('button', { type: 'button' }, 'Remove');
+          add(li, el('strong', {}, p.name), el('span', { 'class': 'ctx' }, ' ' + p.role + ' since ' + String(p.t).slice(0, 10) + (p.id === got.you ? ' (you)' : '') + ' '), p.id === got.you ? null : out);
+          out.addEventListener('click', function () {
+            if (out.textContent === 'Remove') { out.textContent = 'Remove ' + p.name + '?'; return; }
+            out.disabled = true;
+            gateAsk(key, 'key/remove', { id: p.id }).then(draw, function (err) { out.textContent = err.message; });
+          });
+          list.appendChild(li);
+        });
+      }, function (err) { list.textContent = 'Could not read the list: ' + err.message; });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      out.textContent = 'Making…';
+      gateAsk(key, 'key/invite', { name: who.value, role: owner.checked ? 'owner' : 'moderator' }).then(function (got) {
+        var link = location.origin + location.pathname + '#invite=' + got.code;
+        var copy = el('button', { type: 'button' }, 'Copy');
+        copy.addEventListener('click', function () { navigator.clipboard.writeText(link).then(function () { copy.textContent = 'Copied'; }); });
+        out.textContent = 'Send this to ' + who.value + '. It works once, within ' + got.days + ' days: ';
+        add(out, el('a', { href: link, 'class': 'trowel-invite' }, link), document.createTextNode(' '), copy);
+        out.querySelector('a').addEventListener('click', function () { setTimeout(function () { location.reload(); }, 0); });
+        who.value = '';
+      }, function (err) { out.textContent = 'Not made: ' + err.message; });
+    });
+    // With the token, only offered once the Gatehouse can take passkeys.
+    gateAsk(null, 'key/status').then(function (s) { if (s.ready) { desk.appendChild(section); draw(); } }, function () {});
+  }
+
+  // ---- recent saves, each with its Undo ----
+
+  var TEXT_FILE = /\.(md|jsonl|json|html?|js|css|txt|svg|ya?ml)$/i;
+
+  // Put every file a commit changed back as it was, in one new commit; refused if any has changed since.
+  function undo(key, sha, subject, tries) {
+    var head, files = {};
+    return branchHead(key).then(function (h) {
+      head = h;
+      return gh(key, 'GET', '/repos/' + key.repo + '/commits/' + sha);
+    }).then(function (c) {
+      var changed = c.files.filter(function (f) { return f.filename !== LEDGER; });
+      if (c.parents.length !== 1 || !changed.length || changed.some(function (f) { return f.status === 'renamed' || f.filename.indexOf('content/') !== 0 || !TEXT_FILE.test(f.filename); })) {
+        throw new Error('this one is not a plain page edit; undo it on GitHub');
+      }
+      return changed.reduce(function (before, f) {
+        return before.then(function () {
+          return Promise.all([readFile(key, f.filename, head), readFile(key, f.filename, sha), readFile(key, f.filename, c.parents[0].sha)]).then(function (v) {
+            if ((v[0] && v[0].text) !== (v[1] && v[1].text)) throw new Error(f.filename + ' has changed since; edit it by hand');
+            files[f.filename] = v[2] ? v[2].text : null;
+          });
+        });
+      }, Promise.resolve());
+    }).then(function () { return readFile(key, LEDGER, head); }).then(function (got) {
+      var ledger = got ? got.text : '';
+      if (ledger && !/\n$/.test(ledger)) ledger += '\n';
+      var first = Object.keys(files)[0];
+      files[LEDGER] = ledger + JSON.stringify({ t: new Date().toISOString(), id: '0', title: subject, file: first, kind: 'undo', by: nameOf(key), via: 'undo' }) + '\n';
+      return commit(key, head, files, 'Gatehouse: undo “' + subject + '”');
+    }).catch(function (err) {
+      if (err.status === 422 && (tries || 0) < 2) return undo(key, sha, subject, (tries || 0) + 1);
+      throw err;
+    });
+  }
+
+  function recentSaves(desk, key) {
+    var section = el('section', { 'class': 'trowel-recent' });
+    var list = el('ul', { 'class': 'plain' });
+    add(section, el('h2', {}, 'Recent saves'), list);
+    desk.appendChild(section);
+    gh(key, 'GET', '/repos/' + key.repo + '/commits?path=content&per_page=10').then(function (commits) {
+      commits.forEach(function (c) {
+        var subject = c.commit.message.split('\n')[0].replace(/^(Gatehouse|Trowel): /, '');
+        var li = el('li');
+        var back = el('button', { type: 'button' }, 'Undo');
+        add(li, el('a', { href: c.html_url, target: '_blank', rel: 'noopener' }, subject),
+          el('span', { 'class': 'ctx' }, ' ' + c.commit.author.name + ', ' + when(c.commit.author.date) + ' '), back);
+        back.addEventListener('click', function () {
+          back.disabled = true; back.textContent = 'Undoing…';
+          undo(key, c.sha, subject).then(function () { back.textContent = 'Undone'; },
+            function (err) { back.textContent = 'Not undone'; li.appendChild(el('span', { 'class': 'quiet' }, ' ' + err.message)); });
+        });
+        list.appendChild(li);
+      });
+    }).catch(function (err) { list.appendChild(el('li', { 'class': 'quiet' }, 'Could not read the saves: ' + err.message)); });
+  }
+
   function signIn(desk, repo, branch) {
     var owner = repo.split('/')[0];
     var template = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({
-      name: 'Trowel for ' + location.host, description: 'Edit pages of ' + location.host + ' from the browser',
+      name: 'Gatehouse spare key for ' + location.host, description: 'Edit pages of ' + location.host + ' from the browser',
       target_name: owner, expires_in: '90', contents: 'write'
     }).toString();
     var form = el('form', { 'class': 'edit trowel-signin' });
@@ -220,7 +422,7 @@
     add(first, document.createTextNode('Make a key on GitHub: '), el('a', { href: template, target: '_blank', rel: 'noopener' }, 'open the token form, already filled in'),
       document.createTextNode('. Under Repository access choose "Only select repositories" and pick ' + repo + '. Contents is already set to read and write; leave everything else as it is.'));
     add(steps, first, el('li', {}, 'Copy the token GitHub shows you, once, and paste it here.'));
-    add(form, el('p', {}, 'Sign in as the site’s admin. Edits made here are saved as commits to ' + repo + ' and recorded in the Ledger; the site republishes itself a minute or so later.'), steps);
+    add(form, el('p', {}, 'Sign in with a GitHub token. Edits made here are saved as commits to ' + repo + ' and recorded in the Ledger; the site republishes itself a minute or so later.'), steps);
     var label = el('label', {}, 'Token '); label.appendChild(token);
     var nameLabel = el('label', {}, 'Your name on the site '); nameLabel.appendChild(named);
     var keep = el('label', { 'class': 'inline' }); add(keep, remember, document.createTextNode(' Remember on this device (otherwise only until this tab closes)'));
@@ -261,7 +463,7 @@
       location.search = q.toString();
     });
     var out = el('a', { href: '#' }, 'Sign out');
-    out.addEventListener('click', function (e) { e.preventDefault(); forgetKey(); location.reload(); });
+    out.addEventListener('click', function (e) { e.preventDefault(); signOut(key); });
     var last = el('p'); last.appendChild(out);
     // The account's name, changed here for everything it signs from now on.
     var rename = el('form', { 'class': 'trowel-name' });
@@ -277,20 +479,95 @@
       try { store(where).setItem(KEY, JSON.stringify(key)); } catch (err) {}
       renamed.textContent = 'Kept: you sign as ' + v + ' from now on.';
     });
-    add(desk, form, rename, last);
+    // A passkey session signs with the name the Gatehouse knows.
+    add(desk, form, key.session ? null : rename, last);
     if (GATE) queueList(desk, key);
+    recentSaves(desk, key);
     ledgerList(desk, key);
+    if (GATE && (!key.session || key.role === 'owner')) people(desk, key);
   }
 
   // ---- the Gate queue: readers' comments and Suggestions held by the Gatehouse, moderated down a list ----
   //
-  // Each comment is decided with one key (a approve, x throw away, u undecided), and nothing is written until
-  // "Apply": then every approval goes into ONE commit (the comment files and their Ledger lines), and the
-  // Gatehouse forgets everything decided. Decisions wait in this tab (sessionStorage) until applied.
+  // ✓ and ✗ only mark a row, so that a sitting of moderation costs one commit, not one for each press. The marks
+  // are written together: once every row has one, on leaving the page, or five minutes after the last mark.
+  // Until then they are kept in this browser, so a tab closed too soon is finished by the next signed-in page.
 
-  var DECIDED = 'tln-gate-decided';
-  function loadDecisions() { try { return JSON.parse(sessionStorage.getItem(DECIDED) || '{}'); } catch (e) { return {}; } }
-  function saveDecisions(d) { try { sessionStorage.setItem(DECIDED, JSON.stringify(d)); } catch (e) {} }
+  var PENDING = 'tln-gate-pending';    // { id: { what: 'approve' | 'drop', body, written } }
+  var APPLIED = 'tln-gate-applied';    // what the last write did, to be said on the next page
+  var IDLE = 5 * 60 * 1000;
+
+  function loadPending() { try { return JSON.parse(localStorage.getItem(PENDING) || '{}'); } catch (e) { return {}; } }
+  function savePending(p) { try { if (Object.keys(p).length) localStorage.setItem(PENDING, JSON.stringify(p)); else localStorage.removeItem(PENDING); } catch (e) {} }
+  var marked = function () { return Object.keys(loadPending()).length; };
+
+  // Web Locks keep two tabs from writing, or taking over, the same marks. A browser without them does its best.
+  function locked(name, work) { return navigator.locks ? navigator.locks.request(name, work) : work(); }
+
+  // Held by the desk while it has marks of its own, so another tab does not publish them under its hands.
+  var letGo = null;
+  function holdMarks() {
+    if (letGo || !navigator.locks) return;
+    var free = new Promise(function (ok) { letGo = ok; });
+    navigator.locks.request('tln-gate-reviewing', function () { return free; });
+  }
+  function freeMarks() { if (letGo) { letGo(); letGo = null; } }
+
+  // Write every mark: the approvals as one commit, then the Gatehouse forgets all that was decided.
+  // Resolves with { published, dropped, stale: [ids], url }.
+  function writeMarks(key) {
+    return locked('tln-gate-flush', function () {
+      var pending = loadPending(), result = { published: 0, dropped: 0, stale: [], url: '' };
+      if (!Object.keys(pending).length) return Promise.resolve(result);
+      return gateAsk(key, 'queue').then(function (q) {
+        var items = q.comments.concat((q.suggestions || []).map(function (x) { x.kind = 'suggest'; return x; }));
+        var here = items.filter(function (c) { return pending[c.id]; });
+        here.forEach(function (c) { if (pending[c.id].body != null) c.body = pending[c.id].body; });
+        // Already committed, but the Gatehouse was not told: do not write it twice.
+        var approve = here.filter(function (c) { return pending[c.id].what === 'approve' && !pending[c.id].written; });
+        return (approve.length ? approveComments(key, approve, 0) : Promise.resolve(null)).then(function (made) {
+          var stale = made && made.stale || [];
+          result.stale = stale.map(function (c) { return c.id; });
+          result.url = made && made.html_url || '';
+          var kept = loadPending();
+          approve.forEach(function (c) { if (stale.indexOf(c) < 0 && kept[c.id]) kept[c.id].written = true; });
+          savePending(kept);
+          var done = here.filter(function (c) { return stale.indexOf(c) < 0; });
+          done.forEach(function (c) { if (pending[c.id].what === 'approve') result.published++; else result.dropped++; });
+          if (!done.length) return null;
+          return gateAsk(key, 'done', { ids: done.map(function (c) { return c.id; }) });
+        }).then(function () {
+          var kept = loadPending();
+          Object.keys(pending).forEach(function (id) { delete kept[id]; });
+          savePending(kept);
+          return result;
+        });
+      });
+    });
+  }
+
+  function saidOf(result) {
+    var parts = [];
+    if (result.published) parts.push(result.published + ' published in one commit, live after the next build');
+    if (result.dropped) parts.push(result.dropped + ' thrown away');
+    if (result.stale.length) parts.push(result.stale.length + ' stale and left waiting');
+    return parts.length ? 'Applied: ' + parts.join('; ') + '.' : '';
+  }
+  function keepSaid(result) { try { sessionStorage.setItem(APPLIED, JSON.stringify(result)); } catch (e) {} }
+  function takeSaid() {
+    try { var r = JSON.parse(sessionStorage.getItem(APPLIED)); sessionStorage.removeItem(APPLIED); return r; } catch (e) { return null; }
+  }
+  function sayInto(node, result) {
+    node.textContent = saidOf(result);
+    if (result.url) add(node, document.createTextNode(' '), el('a', { href: result.url, target: '_blank', rel: 'noopener' }, 'The commit'));
+  }
+
+  // Marks left by a page that was closed before they were written.
+  function finishMarks(key) {
+    if (!marked() || !gateOf(key)) return Promise.resolve(null);
+    var go = function (lock) { return lock === null ? null : writeMarks(key); };
+    return Promise.resolve(navigator.locks ? navigator.locks.request('tln-gate-reviewing', { ifAvailable: true }, go) : go());
+  }
 
   function when(t) { return String(t).slice(0, 16).replace('T', ' '); }
   // "/e/a-name-is-enough/" reads as "a name is enough".
@@ -318,23 +595,25 @@
     var section = el('section', { 'class': 'trowel-queue', id: 'queue' });
     var heading = el('h2', {}, 'Waiting for review');
     var bar = el('p', { 'class': 'gq-bar' });
-    var apply = el('button', { type: 'button', disabled: '' }, 'Apply');
-    var allOk = el('button', { type: 'button', title: 'Mark everything undecided approved (Shift-A)' }, 'Approve the rest');
+    var allOk = el('button', { type: 'button', hidden: '', title: 'Approve everything not yet marked, and commit (Shift-A)' }, 'Approve all');
     var status = el('span', { 'class': 'quiet', role: 'status' }, 'Asking the Gatehouse…');
-    add(bar, apply, document.createTextNode(' '), allOk, document.createTextNode(' '), status);
+    var applied = el('p', { 'class': 'gq-applied', role: 'status' });
+    add(bar, allOk, document.createTextNode(' '), status);
     var list = el('ol', { 'class': 'gq plain' });
-    var keys = el('p', { 'class': 'quiet gq-keys' }, 'Keys: j / k move · a approve · x throw away · u undecided · e edit · Shift-A approve the rest · Enter apply');
-    add(section, heading, bar, list, keys);
+    var keys = el('p', { 'class': 'quiet gq-keys' }, 'Keys: j / k move · a approve · x throw away · u unmark · e edit · Shift-A approve all. Marks are committed together: when every row has one, when you leave, or after five quiet minutes.');
+    add(section, heading, applied, bar, list, keys);
     desk.appendChild(section);
 
-    var items = [], rows = [], at = 0, decided = loadDecisions(), notes = el('ul', { 'class': 'plain' });
+    var items = [], rows = [], at = 0, timer = null, writing = null, notes = el('ul', { 'class': 'plain' });
 
-    gateAsk(key, 'queue').then(function (q) {
+    // Anything marked on an earlier visit is written first, so the list shows only what still waits.
+    finishMarks(key).then(function (result) { if (result && saidOf(result)) sayInto(applied, result); }, function (err) { applied.textContent = 'Your earlier marks are not yet written: ' + err.message + '.'; })
+      .then(function () { return gateAsk(key, 'queue'); }).then(function (q) {
       // Comments and Suggestions in one list, oldest first. A Suggestion carries kind 'suggest'.
       items = q.comments.concat((q.suggestions || []).map(function (x) { x.kind = 'suggest'; return x; }))
         .sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
-      Object.keys(decided).forEach(function (id) { if (!items.some(function (c) { return c.id === id; })) delete decided[id]; });
-      items.forEach(function (c) { var row = waitingRow(c); rows.push(row); list.appendChild(row); });
+      var pending = loadPending();
+      items.forEach(function (c) { if (pending[c.id] && pending[c.id].body != null) c.body = pending[c.id].body; var row = waitingRow(c); rows.push(row); list.appendChild(row); });
       refresh();
       if (rows.length) focus(0);
       if (q.feedback.length) {
@@ -376,32 +655,85 @@
       rows[at].scrollIntoView({ block: 'nearest' });
     }
 
-    function decide(what, next) {
+    // Mark one row; the same mark again, or u, takes it off.
+    function decide(what) {
       var row = rows[at];
-      if (!row) return;
-      if (what) decided[row.item.id] = what; else delete decided[row.item.id];
-      saveDecisions(decided);
+      if (!row || writing) return;
+      var pending = loadPending(), id = row.item.id;
+      if (!what || (pending[id] && pending[id].what === what)) delete pending[id];
+      else pending[id] = { what: what, body: row.item.body };
+      savePending(pending);
+      var on = !!pending[id];
       refresh();
-      if (next !== false && what) focus(at + 1);
+      if (on) focus(at + 1);
+      settle();
+    }
+
+    // After a mark: write now if nothing is left to decide, or else start the five quiet minutes over.
+    function settle() {
+      clearTimeout(timer);
+      var pending = loadPending();
+      if (!rows.some(function (r) { return pending[r.item.id]; })) { freeMarks(); return; }
+      holdMarks();
+      if (rows.every(function (r) { return pending[r.item.id]; })) flush();
+      else timer = setTimeout(flush, window.tlnGateIdle || IDLE);
+    }
+
+    function flush() {
+      if (writing) return writing;
+      clearTimeout(timer);
+      status.textContent = 'Committing…';
+      section.classList.add('gq-writing');
+      var sent = loadPending();
+      writing = writeMarks(key).then(function (result) {
+        rows.slice().forEach(function (r) {
+          if (!sent[r.item.id]) return;
+          if (result.stale.indexOf(r.item.id) < 0) { rows.splice(rows.indexOf(r), 1); r.remove(); }
+          else if (!r.querySelector('.gq-stale')) r.querySelector('.gq-meta').appendChild(el('span', { 'class': 'gq-flag gq-stale', title: 'The page has changed since: the old text is not in it exactly once. Edit the page by hand, or throw this away.' }, 'stale'));
+        });
+        writing = null; section.classList.remove('gq-writing'); freeMarks();
+        refresh();
+        if (saidOf(result)) sayInto(applied, result);
+        focus(at);
+        return result;
+      }, function (err) {
+        writing = null; section.classList.remove('gq-writing');
+        refresh();
+        status.textContent = 'Not committed: ' + err.message + '. Your marks are kept; it will try again in five minutes.';
+        timer = setTimeout(flush, window.tlnGateIdle || IDLE);
+        throw err;
+      });
+      writing.catch(function () {});
+      return writing;
     }
 
     function refresh() {
-      var ok = 0, drop = 0;
+      var pending = loadPending(), left = 0, done = 0;
       rows.forEach(function (r) {
-        var d = decided[r.item.id];
+        var d = pending[r.item.id] && pending[r.item.id].what;
         r.classList.toggle('approve', d === 'approve');
         r.classList.toggle('drop', d === 'drop');
         r.querySelector('.gq-mark').textContent = d === 'approve' ? 'approve · ' : d === 'drop' ? 'throw away · ' : '';
-        if (d === 'approve') ok++; else if (d === 'drop') drop++;
+        if (d) done++; else left++;
       });
       heading.textContent = rows.length ? 'Waiting for review (' + rows.length + ')' : 'Waiting for review';
-      apply.disabled = !(ok + drop);
-      apply.textContent = ok + drop ? 'Apply: ' + [ok ? ok + ' approve' : '', drop ? drop + ' throw away' : ''].filter(Boolean).join(', ') : 'Apply';
-      allOk.hidden = !rows.some(function (r) { return !decided[r.item.id]; });
-      if (!rows.length) status.textContent = 'Nothing waiting.';
-      else if (!(ok + drop)) status.textContent = (rows.length - ok - drop) + ' to decide. Nothing is written until Apply.';
-      else status.textContent = (rows.length - ok - drop) + ' undecided.';
+      allOk.hidden = left < 2;
+      status.textContent = !rows.length ? 'Nothing waiting.' : done ? done + ' marked, ' + left + ' still to decide. Not yet committed.' : '';
     }
+
+    // Leaving by a link on this page: ask while some rows are undecided, write the marks, then go.
+    function left() { var p = loadPending(); return rows.filter(function (r) { return !p[r.item.id]; }).length; }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+      if (a.getAttribute('href').charAt(0) === '#' || !marked()) return;
+      e.preventDefault();
+      var n = left(), m = marked();
+      if (n && !confirm(n + (n === 1 ? ' item is' : ' items are') + ' still waiting. Leave before finishing? Your ' + m + (m === 1 ? ' mark is' : ' marks are') + ' committed first.')) return;
+      flush().then(function (result) { keepSaid(result); location.href = a.href; }, function () {});
+    });
+    // Closing or reloading: a browser shows only its own words here, so the count stands on the page above.
+    window.addEventListener('beforeunload', function (e) { if (marked() && rows.length) { e.preventDefault(); e.returnValue = ''; } });
 
     function edit() {
       var row = rows[at];
@@ -415,6 +747,8 @@
         if (keep && box.value.trim()) row.item.body = row.item.kind === 'suggest' ? box.value.replace(/\r\n/g, '\n').replace(/\s+$/, '') : box.value.replace(/\r\n/g, '\n').trim();
         if (row.item.kind === 'suggest') row.body = diffOf(row.item.base, row.item.body); else row.body.textContent = row.item.body;
         box.replaceWith(row.body);
+        var pending = loadPending();
+        if (pending[row.item.id]) { pending[row.item.id].body = row.item.body; savePending(pending); }
         focus(at);
       }
       box.addEventListener('keydown', function (e) {
@@ -425,47 +759,13 @@
       box.addEventListener('blur', function () { if (box.parentNode) done(true); });
     }
 
-    function applyAll() {
-      var approved = rows.filter(function (r) { return decided[r.item.id] === 'approve'; }).map(function (r) { return r.item; });
-      var dropped = rows.filter(function (r) { return decided[r.item.id] === 'drop'; }).map(function (r) { return r.item; });
-      if (!approved.length && !dropped.length) return;
-      apply.disabled = allOk.disabled = true;
-      status.textContent = approved.length ? 'Committing ' + approved.length + '…' : 'Telling the Gatehouse…';
-      var stale = [];
-      var write = approved.length ? approveComments(key, approved, 0) : Promise.resolve(null);
-      write.then(function (made) {
-        // A Suggestion whose old text has moved on stays in the queue, undecided, marked stale.
-        stale = made && made.stale || [];
-        stale.forEach(function (c) {
-          delete decided[c.id];
-          rows.forEach(function (r) { if (r.item === c && !r.querySelector('.gq-stale')) r.querySelector('.gq-meta').appendChild(el('span', { 'class': 'gq-flag gq-stale', title: 'The page has changed since: the old text is not in it exactly once. Edit the page by hand, or throw this away.' }, 'stale')); });
-        });
-        approved = approved.filter(function (c) { return stale.indexOf(c) < 0; });
-        var ids = approved.concat(dropped).map(function (c) { return c.id; });
-        return gateAsk(key, 'done', { ids: ids }).then(function () { return made; });
-      }).then(function (made) {
-        rows = rows.filter(function (r) {
-          if (!decided[r.item.id]) return true;
-          delete decided[r.item.id]; r.remove(); return false;
-        });
-        saveDecisions(decided);
-        allOk.disabled = false;
-        refresh();
-        status.textContent = [approved.length ? approved.length + ' approved in one commit, live after the next build' : '',
-          dropped.length ? dropped.length + ' thrown away' : ''].filter(Boolean).join('; ') + '. ' + status.textContent;
-        if (stale.length) status.textContent += ' ' + stale.length + ' suggestion' + (stale.length === 1 ? ' is' : 's are') + ' stale and left waiting.';
-        if (made && made.html_url) { status.appendChild(document.createTextNode(' ')); status.appendChild(el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit')); }
-        focus(0);
-      }, function (err) {
-        allOk.disabled = false; refresh();
-        status.textContent = 'Not applied: ' + err.message + '. Your decisions are kept; try Apply again.';
-      });
-    }
-
-    apply.addEventListener('click', applyAll);
     allOk.addEventListener('click', function () {
-      rows.forEach(function (r) { if (!decided[r.item.id]) decided[r.item.id] = 'approve'; });
-      saveDecisions(decided); refresh();
+      if (writing) return;
+      var pending = loadPending();
+      rows.forEach(function (r) { if (!pending[r.item.id]) pending[r.item.id] = { what: 'approve', body: r.item.body }; });
+      savePending(pending);
+      refresh();
+      settle();
     });
     section.addEventListener('keydown', function (e) {
       if (e.target.closest('textarea, input') || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -474,10 +774,9 @@
       else if (k === 'k' || k === 'ArrowUp') focus(at - 1);
       else if (k === 'a') decide('approve');
       else if (k === 'x' || k === 'Delete' || k === 'Backspace') decide('drop');
-      else if (k === 'u') decide(null, false);
+      else if (k === 'u') decide(null);
       else if (k === 'e') edit();
       else if (k === 'A') allOk.click();
-      else if (k === 'Enter') applyAll();
       else used = false;
       if (used) e.preventDefault();
     });
@@ -531,7 +830,7 @@
       if (!done.length) return { stale: stale };
       files[LEDGER] = ledger;
       var name = function (c) { return (c.kind !== 'suggest' ? 'comment by ' : /\/$/.test(c.source) ? 'edit by ' : 'suggestion by ') + c.author + ' on ' + (c.page || c.post); };
-      var message = done.length === 1 ? (done[0].direct ? 'Trowel: ' : 'Gatehouse: ') + name(done[0])
+      var message = done.length === 1 ? (done[0].direct ? 'Gatehouse: ' : 'Gatehouse: ') + name(done[0])
         : 'Gatehouse: ' + [comments.length ? comments.length + ' comment' + (comments.length === 1 ? '' : 's') : '', applied.length ? applied.length + ' suggestion' + (applied.length === 1 ? '' : 's') : ''].filter(Boolean).join(' and ') + ' approved\n\n' +
           done.map(function (c) { return '- ' + name(c); }).join('\n');
       return commit(key, head, files, message).then(function (made) { made.stale = stale; return made; });
@@ -700,7 +999,7 @@
         newBody = lead + newBody;
         var text = '---\n' + setField(newHeader, 'updated', today()) + '\n---\n' + newBody;
         var id = field(parts.header, 'id') || page.id;
-        var entry = { t: new Date().toISOString(), id: String(id), title: title, file: page.source, kind: publishing ? 'new' : 'edit', by: nameOf(key), via: 'trowel' };
+        var entry = { t: new Date().toISOString(), id: String(id), title: title, file: page.source, kind: publishing ? 'new' : 'edit', by: nameOf(key), via: 'gatehouse' };
         if (summary.value.trim()) entry.note = summary.value.trim().slice(0, 200);
         var counts = lineCounts(parts.body, newBody);
         entry.added = counts.added; entry.removed = counts.removed;
@@ -714,7 +1013,7 @@
           add(links, el('a', { href: back }, 'Back to the page'), document.createTextNode(' · '),
             el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit'), document.createTextNode(' · '),
             el('a', { href: 'https://github.com/' + key.repo + '/actions', target: '_blank', rel: 'noopener' }, 'The build'), document.createTextNode(' · '),
-            el('a', { href: SITE.href + 'trowel/' }, 'The desk'));
+            el('a', { href: SITE.href + 'gatehouse/' }, 'The desk'));
           add(done, el('h2', {}, publishing ? 'Published' : 'Saved'), el('p', {}, (publishing ? '“' + title + '” is published and written in the Ledger. It appears on the site when the build finishes, usually within two minutes.' : 'The edit to “' + title + '” is committed and written in the Ledger. The live page changes when the build finishes, usually within two minutes; until then it shows the old text.')), links);
           desk.appendChild(done);
         }, function (err) {
@@ -737,7 +1036,7 @@
         var files = {};
         files[page.source] = text;
         files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
-        return commit(key, head, files, 'Trowel: ' + (entry.kind === 'new' ? 'publish ' : 'edit ') + entry.title + (entry.note ? '\n\n' + entry.note : ''));
+        return commit(key, head, files, 'Gatehouse: ' + (entry.kind === 'new' ? 'publish ' : 'edit ') + entry.title + (entry.note ? '\n\n' + entry.note : ''));
       }).catch(function (err) {
         // Someone else moved the branch between our read and our write: try once more from the new head.
         if (err.status === 422 && tries < 2) return save(text, entry, tries + 1);
@@ -793,7 +1092,7 @@
     var draft = el('button', { type: 'submit', name: 'status', value: 'draft' }, 'Save as draft');
     var status = el('p', { 'class': 'quiet', role: 'status' });
     var label = el('label', {}, 'Title '); label.appendChild(title);
-    var buttons = el('p'); add(buttons, publish, document.createTextNode(' '), draft, document.createTextNode(' '), el('a', { href: SITE.href + 'trowel/' }, 'Cancel'));
+    var buttons = el('p'); add(buttons, publish, document.createTextNode(' '), draft, document.createTextNode(' '), el('a', { href: SITE.href + 'gatehouse/' }, 'Cancel'));
     add(form, el('h2', {}, 'Write a new page'), label, kinds, body, buttons, status,
       el('p', { 'class': 'quiet' }, 'Essays and wiki pages are made the same way and edited the same way; only the address differs. A draft is kept out of the public site and listed under Drafts until it is published.'));
     desk.appendChild(form);
@@ -816,24 +1115,24 @@
         var have = got[0], clash = have.titles[nameKey(title.value)];
         if (clash || got[1]) {
           var err = new Error('a page called “' + (clash ? clash.title : title.value.trim()) + '” already exists');
-          err.link = clash && clash.url ? { href: SITE.href + clash.url, text: 'Open it' } : { href: SITE.href + 'trowel/?file=' + encodeURIComponent(clash ? clash.file : made.path), text: 'Edit it' };
+          err.link = clash && clash.url ? { href: SITE.href + clash.url, text: 'Open it' } : { href: SITE.href + 'gatehouse/?file=' + encodeURIComponent(clash ? clash.file : made.path), text: 'Edit it' };
           throw err;
         }
         var id = kit.nextId(have.ids);
         made = kit.newPage({ title: title.value, type: type, body: body.value, id: id, author: nameOf(key), status: wanted });
         var ledger = have.ledger && !/\n$/.test(have.ledger) ? have.ledger + '\n' : have.ledger;
-        var entry = { t: new Date().toISOString(), id: id, title: title.value.trim(), file: made.path, kind: wanted === 'draft' ? 'draft' : 'new', by: nameOf(key), via: 'trowel' };
+        var entry = { t: new Date().toISOString(), id: id, title: title.value.trim(), file: made.path, kind: wanted === 'draft' ? 'draft' : 'new', by: nameOf(key), via: 'gatehouse' };
         var files = {}; files[made.path] = made.text; files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
         status.textContent = 'Saving…';
-        return commit(key, head, files, 'Trowel: ' + (wanted === 'draft' ? 'draft ' : 'new ') + kit.KINDS[type].name + ' ' + entry.title);
+        return commit(key, head, files, 'Gatehouse: ' + (wanted === 'draft' ? 'draft ' : 'new ') + kit.KINDS[type].name + ' ' + entry.title);
       }).then(function (commitMade) {
         desk.textContent = '';
         var done = el('div', { 'class': 'trowel-done' }), links = el('p');
         var live = SITE.href + made.url;
-        add(links, el('a', { href: SITE.href + 'trowel/?file=' + encodeURIComponent(made.path) }, 'Keep writing'), document.createTextNode(' · '),
-          wanted === 'draft' ? el('a', { href: SITE.href + 'trowel/?drafts' }, 'Drafts') : el('a', { href: live }, 'The page, once built'), document.createTextNode(' · '),
+        add(links, el('a', { href: SITE.href + 'gatehouse/?file=' + encodeURIComponent(made.path) }, 'Keep writing'), document.createTextNode(' · '),
+          wanted === 'draft' ? el('a', { href: SITE.href + 'gatehouse/?drafts' }, 'Drafts') : el('a', { href: live }, 'The page, once built'), document.createTextNode(' · '),
           el('a', { href: commitMade.html_url, target: '_blank', rel: 'noopener' }, 'The commit'), document.createTextNode(' · '),
-          el('a', { href: SITE.href + 'trowel/' }, 'The desk'));
+          el('a', { href: SITE.href + 'gatehouse/' }, 'The desk'));
         add(done, el('h2', {}, wanted === 'draft' ? 'Saved as a draft' : 'Published'),
           el('p', {}, '“' + title.value.trim() + '” is in ' + made.path + (wanted === 'draft' ? ', kept out of the public site until you publish it.' : ', and will be at /' + made.url + ' when the build finishes, usually within two minutes.')), links);
         desk.appendChild(done);
@@ -850,7 +1149,7 @@
     var section = el('section', { 'class': 'trowel-drafts' });
     var list = el('ul', { 'class': 'plain' });
     add(section, el('h2', {}, 'Drafts'), list);
-    var more = el('p'); add(more, el('a', { href: '?new' }, 'Write a new page'), document.createTextNode(' · '), el('a', { href: SITE.href + 'trowel/' }, 'The desk'));
+    var more = el('p'); add(more, el('a', { href: '?new' }, 'Write a new page'), document.createTextNode(' · '), el('a', { href: SITE.href + 'gatehouse/' }, 'The desk'));
     add(desk, section, more);
     gh(key, 'GET', '/repos/' + key.repo + '/git/ref/heads/' + encodeURIComponent(key.branch)).then(function (ref) {
       return Promise.all([siteJson('drafts.json', []), readFile(key, LEDGER, ref.object.sha), siteJson('site-index.json', { posts: [] })]);
@@ -897,7 +1196,7 @@
       var entry = { t: new Date().toISOString(), id: String(x.post), title: x.title || x.source, file: x.source, kind: 'edit', by: nameOf(key), via: 'section', added: counts.added, removed: counts.removed };
       if (x.summary) entry.note = String(x.summary).slice(0, 200);
       var files = {}; files[x.source] = next; files[LEDGER] = ledger + JSON.stringify(entry) + '\n';
-      return commit(key, head, files, 'Trowel: edit ' + entry.title + (x.heading ? ' § ' + x.heading : '') + (entry.note ? '\n\n' + entry.note : ''));
+      return commit(key, head, files, 'Gatehouse: edit ' + entry.title + (x.heading ? ' § ' + x.heading : '') + (entry.note ? '\n\n' + entry.note : ''));
     }).catch(function (err) {
       if (err.status === 422 && (tries || 0) < 2) return saveSection(key, x, (tries || 0) + 1);
       throw err;
@@ -922,8 +1221,8 @@
       if (ledger && !/\n$/.test(ledger)) ledger += '\n';
       var files = {};
       files[file] = '---\n' + lines.join('\n') + '\n---\n' + String(c.body).replace(/\r\n/g, '\n').trim() + '\n';
-      files[LEDGER] = ledger + JSON.stringify({ t: t, id: String(c.post), title: c.page || String(c.post), file: file, kind: 'comment', by: c.author, via: 'trowel' }) + '\n';
-      return commit(key, head, files, 'Trowel: comment by ' + c.author + ' on ' + (c.page || c.post));
+      files[LEDGER] = ledger + JSON.stringify({ t: t, id: String(c.post), title: c.page || String(c.post), file: file, kind: 'comment', by: c.author, via: 'gatehouse' }) + '\n';
+      return commit(key, head, files, 'Gatehouse: comment by ' + c.author + ' on ' + (c.page || c.post));
     }).catch(function (err) {
       if (err.status === 422 && (tries || 0) < 2) return saveComment(key, c, (tries || 0) + 1);
       throw err;

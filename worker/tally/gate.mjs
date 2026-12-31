@@ -12,11 +12,12 @@
 //   GET  /gate/queue      (reviewer)                comments and suggestions waiting, and recent feedback
 //   POST /gate/done       (reviewer) {ids | id | feedback}  forget them once committed or thrown away
 //
-// A reviewer is anyone whose GitHub token can push to the site's repository (env.REPO): the same key the
-// Trowel signs in with. The token is passed to api.github.com to ask, and never stored.
+// A reviewer is a moderator signed in with a passkey (keys.mjs), or anyone whose GitHub token can push to the
+// site's repository (env.REPO): the spare key. That token is passed to api.github.com to ask, and never stored.
 // Nothing here reads or keeps a reader's address.
 import puzzles from '../../lib/puzzles.js';
 import gate from '../../lib/gate.js';
+import { d1Keys, keyRoute, keeperOf, bearer } from './keys.mjs';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -82,7 +83,8 @@ const tokenKey = token => 'm:' + String(token || '').slice(0, 38);   // the seal
 
 // Is this request from someone who may push to the repository? Remembered for ten minutes per token.
 const reviewers = new Map();
-export async function isReviewer(request, env, fetcher = fetch, now = Date.now()) {
+export async function isReviewer(request, env, fetcher = fetch, now = Date.now(), keys = null) {
+  if (bearer(request).startsWith('gk_')) return !!(await keeperOf(request, keys, now));
   const m = (request.headers.get('authorization') || '').match(/^Bearer\s+([\w.-]{20,255})$/);
   if (!m || !env.REPO) return false;
   const k = await digest(m[1]);
@@ -100,16 +102,20 @@ export async function isReviewer(request, env, fetcher = fetch, now = Date.now()
 
 async function readJson(request, limit) {
   try { return JSON.parse((await request.text()).slice(0, limit) || '{}'); }
-  catch (e) { throw Object.assign(new Error('not JSON'), { status: 400 }); }
+  catch (e) { throw Object.assign(new Error('not JSON, or too large'), { status: 400 }); }
 }
 
-export async function gateRoute(request, env, reply, fromSite, { store = d1Gate(env.DB), fetcher = fetch, now = Date.now() } = {}) {
+export async function gateRoute(request, env, reply, fromSite, { store = d1Gate(env.DB), keys = env.DB && d1Keys(env.DB), fetcher = fetch, now = Date.now() } = {}) {
   const step = new URL(request.url).pathname.replace(/^\/gate\//, '');
   const secret = env.GATE_SECRET;
   if (!secret) return reply(503, { error: 'comments are not set up yet' });
   try {
+    if (step.startsWith('key/') || step.startsWith('repo/')) {
+      const spare = () => isReviewer(request, env, fetcher, now);
+      return await keyRoute(step, request, env, reply, fromSite, { keys, store, fetcher, now, spare, readJson });
+    }
     if (step === 'queue' || step === 'done') {
-      if (!(await isReviewer(request, env, fetcher, now))) return reply(401, { error: 'reviewers only: sign in to the Trowel with a key that can write to the repository' });
+      if (!(await isReviewer(request, env, fetcher, now, keys))) return reply(401, { error: 'moderators only: please sign in at the Gatehouse again' });
       if (step === 'queue') {
         if (request.method !== 'GET') return reply(405, { error: 'GET only' });
         const comments = (await store.list()).map(c => ({ ...c, path: gate.commentPath(c.post, c.id), header: gate.commentHeader(c) }));
@@ -148,7 +154,7 @@ export async function gateRoute(request, env, reply, fromSite, { store = d1Gate(
       const body = await readJson(request, step === 'suggest' ? 2 * gate.LIMITS.section + 4000 : 12000);
       // The admin's own edits (Quill, or a section edit while signed in to the Trowel) carry the Trowel key
       // instead of a pass: no puzzle, no caps, and a project's folder may stand for the file.
-      const reviewer = step === 'suggest' && request.headers.get('authorization') ? await isReviewer(request, env, fetcher, now) : false;
+      const reviewer = step === 'suggest' && request.headers.get('authorization') ? await isReviewer(request, env, fetcher, now, keys) : false;
       const c = step === 'suggest' ? gate.cleanSuggestion(body, { reviewer }) : gate.cleanComment(body);
       if (!reviewer) {
         const verdict = puzzles.checkPass(secret, body.pass, now, { minMs: Number(env.PASS_MIN_MS || 3000) });

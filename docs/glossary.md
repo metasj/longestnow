@@ -285,7 +285,7 @@ to, kept as a reading (and listening, watching, trying) list with each one's fee
 
 The words at the top of the homepage, kept as an ordinary note so the admin edits them like any other
 page: signed in, double-click it on the homepage to edit a section in place (Suggestions, queued in
-the Gate like any page's edit), or use "Edit this page" for the Trowel's whole-page editor.
+the Gate like any page's edit), or use "Edit this page" for the Gatehouse's whole-page editor.
 The site's title and tagline above them still come from `site.json`.
 
 - **Where:** `content/garden/Front page.md` (number 9900, closed to LLM edits and comments), named by
@@ -302,7 +302,7 @@ The site's title and tagline above them still come from `site.json`.
 
 Readers' comments on the live, static site. GitHub Pages cannot take a comment, so the Gatehouse
 routes on the Tally Worker do: the reader solves a puzzle, sends the comment, and it waits in D1. The
-admin reads the queue on the Trowel desk, edits if need be, and approves; the Trowel commits the
+admin reads the queue on the Gatehouse desk, edits if need be, and approves; the Gatehouse commits the
 comment as a file under `content/comments/`, with a Ledger line, and the next build bakes it into the
 page. Nothing a stranger sends is public before that, and no reader's address is read or kept.
 
@@ -312,14 +312,51 @@ page. Nothing a stranger sends is public before that, and no reader's address is
   `test/gate.test.js`. Spec and deploy steps: `docs/gate.md`.
 - **Parts:**
   - *Gate pass*: the one-use pass a solved puzzle earns; a comment must carry one.
-  - *Gate queue*: comments waiting, and Feedback notes, on `/trowel/` for anyone whose GitHub key can
-    push to the repository. Moderated down the list with one key each (`a`, `x`, `e`), then one Apply
-    makes one commit for the whole batch.
+  - *Gate queue*: comments waiting, and Feedback notes, on `/gatehouse/` for anyone whose GitHub key can
+    push to the repository. ✓ (`a`) and ✗ (`x`) mark, `u` unmarks; one commit
+    once all are marked, on leaving, or five minutes after the last mark.
   - *Gate caps*: at most 200 items waiting (comments and Suggestions together), 20 on any one page;
     past that the form says to try later.
   - *Held edit*: the edit button on one's own comment while it waits (`POST /gate/amend`, key kept in the browser).
   - *Suggestion*: see its own entry.
-- **Status:** built 2026-12-20, not yet deployed (needs `GATE_SECRET` and the new tables).
+
+**The editor** (called the Trowel until 2026-12-31; the files keep the name, `theme/trowel.js`). Moderators
+sign in at `/gatehouse/` with a passkey, for 60 days, or with a GitHub token as the spare key. Each save is
+a commit under `content/`; *Recent saves* undoes one. ✓ and ✗ mark waiting comments and suggestions; the marks are
+committed together (all decided, on leaving, or after five minutes). Setup: `docs/gate.md`, "Signing in".
+
+
+- **Where:** `/gatehouse/` on the site; `theme/trowel.js`, `theme/trowel.css`; the desk page is written
+  by `lib/render.js`; the repository is named in `site.json` (`repo`, `branch`).
+- **Parts:**
+  - *key*: the stored sign-in: a 60-day passkey session, or the spare GitHub token (kept for
+    the tab only unless "Remember on this device" is ticked). It is the site's one account: its name signs
+    the admin's comments (committed at once, no puzzle), edits and new pages; no nym is dealt beside it,
+    and the local preview's service offers no sign-in of its own when `site.json` names a repository.
+    The name is given at sign-in and changed on the desk.
+  - *desk*: the `/gatehouse/` page: sign in, open a page by address or number, edit, save, and
+    the latest Ledger entries.
+  - *mark*: points the page's one "edit this page" link (under the title) at the desk, and adds
+    the two-line sidebar box "<name> · log out" / "write · drafts", shown only when signed in.
+  - *Write*: `/gatehouse/?new`, the one way to make a page. Title, kind (essay at /e/ or wiki page at /w/),
+    text, then Publish or Save as draft; one commit with the file and its Ledger line. Refuses a title
+    that is taken (with a link to that page) and ignores a second click while it saves. Every copy of the
+    site, the local preview included, writes this way: the service's own Write, Edit and Drafts pages
+    redirect here when `site.json` names a repository, so no page exists only on one computer.
+  - *Drafts*: `/gatehouse/?drafts`, pages with `status: draft`, from the build's `drafts.json` and from
+    Ledger lines newer than the build; each opens in the editor, which has a Publish button for drafts.
+  - *Section save*: the admin's in-place edit of one section (✎ or double-click, `theme/suggest.js`),
+    read fresh from the repository and committed at once. Readers' suggestions still wait in the Gate.
+  - *Page guard*: refuses to save if the page changed on GitHub since it was opened, and refuses
+    changes to `id`, `title` or `slug` (renames go through `tln rename`, which keeps old addresses).
+- **Tweaking:** token template (name, expiry, permission) is in `signIn()` in `theme/trowel.js`.
+- **Tests:** `test/pagekit.test.js`, and the whole path in a browser, `npm run e2e`
+  (`test/e2e/writing.e2e.js`: write, refuse a duplicate, draft, publish, section edits, whole-page edit,
+  a reader's suggestion with a puzzle, Gate apply, for an essay and a wiki page).
+- **Status:** built 2026-12-19; Write, Drafts and Section save 2026-12-23, not yet pushed. After a
+  edit made there, `git pull` before editing on the Mac.
+
+---
 
 ## Glossary (the wiki page)
 
@@ -364,12 +401,12 @@ figures and some punctuation. SIL OFL 1.1, renamed as the licence requires.
 
 The changelog of page edits: one JSON line per edit, kept in `content/ledger.jsonl` and committed
 with the pages, so it travels with the site. Every door that edits a page writes the same line: the
-Trowel, the local service, the command line, agents, and accepted suggestions. Kept out of the
+Gatehouse, the local service, the command line, agents, and accepted suggestions. Kept out of the
 site's Recent changes for now, until those are designed (that page still reads `data/changes.jsonl`).
 
 - **Where:** `lib/ledger.js` (write and read), called from `saveBody` and `rename` in `lib/ops.js`;
-  the Trowel appends its own line in the same commit as the edit (`theme/trowel.js`). The latest
-  entries are listed on `/trowel/` when signed in. Tests in `test/ledger.test.js`.
+  the Gatehouse appends its own line in the same commit as the edit (`theme/trowel.js`). The latest
+  entries are listed on `/gatehouse/` when signed in. Tests in `test/ledger.test.js`.
 - **Parts:**
   - *Ledger line*: `t` (time), `id`, `title`, `file`, `kind` (edit, llm-edit, rename), `by`, `via`
     (trowel, local, cli, agent, suggestion), `note`, and `added` / `removed`.
@@ -426,7 +463,7 @@ invitation offers a name of one's own, which may be passed over.
   - *Invitation*: the offer to keep a name, after something signed is sent. A name typed into the form is a choice too.
 - **Kept:** `sessionStorage` `tln-nym` for the temporary nym, `localStorage` `tln-nym` for a chosen one,
   until *Let it go*. Members signed in to the local service, and the admin's own edits, are left alone.
-- **Signed in:** with a Trowel key in the browser there is no nym: the account's name signs everything
+- **Signed in:** with a Gatehouse key in the browser there is no nym: the account's name signs everything
   (theme/nym.js, `signedIn`).
 - **Status:** built 2026-12-23, not yet committed.
 
@@ -434,7 +471,7 @@ invitation offers a name of one's own, which may be passed over.
 
 The few rules every door that makes a page must agree on (file name, address, next free number, the
 new file's header, putting a section's new text where its old text stands exactly once), in one file
-that runs both in the browser and in Node, so the Trowel and the engine cannot drift apart.
+that runs both in the browser and in Node, so the Gatehouse and the engine cannot drift apart.
 
 - **Where:** `theme/pagekit.js` (served as `assets/pagekit.js`); checked against `lib/ops.js` and
   `lib/core.js` in `test/pagekit.test.js`.
@@ -482,7 +519,7 @@ is published as it is, so a project is updated by dropping files in.
   - *Members gate*: projects are shown only to those signed in; others are sent to the front page, and the
     pages are kept out of search and search engines. Hides, does not protect. `"projects": "public"`
     in `site.json` lifts it. Since 2026-12-20. Since 2026-12-23 (SJ) only the list is gated, for the admin
-    signed in to the Trowel: `/o/`, the Projects link, each page's Other projects box and its "Projects /" crumb.
+    signed in to the Gatehouse: `/o/`, the Projects link, each page's Other projects box and its "Projects /" crumb.
     Each project page is *unlisted*: open to anyone with its address, kept out of search, search engines and
     what agents are handed (llms.txt, search-index.json; Curator items drop their project link).
     *Public*: `public: true` in a project's header marks it finished: indexed, in search and llms.txt, and
@@ -517,7 +554,7 @@ The page at `/puzzles/` where the day's puzzles are laid out, ours and our frien
 ## Quill
 
 The admin's in-place editing (SJK, 2026-12-21; saving straight to a commit since 2026-12-30). Signed in to
-the Trowel, the admin double-clicks text on a project page, a standalone page such as the Bongard Atlas, or
+the Gatehouse, the admin double-clicks text on a project page, a standalone page such as the Bongard Atlas, or
 a restored old site, edits it where it stands, and saves it; essays and wiki pages open in section-edit mode
 by themselves, with no puzzle. Each save finds the old text in the project's files and commits the new.
 
@@ -666,45 +703,6 @@ The common cleaning chores (text, entities, tags, dates, repeats) run in one bat
 
 - **Where:** `bin/tidy.js`; [still.md](still.md), Large corpora.
 
-## Trowel
-
-The admin's in-browser editor on the live site. GitHub Pages serves only files, so instead of a
-sign-in service the admin signs in once at `/trowel/` with a GitHub fine-grained token that can write
-to the repository. Saving a page makes one commit (the page's markdown plus its Ledger line), and the
-Pages build republishes the site a minute or two later. No outside service beyond GitHub.
-
-- **Where:** `/trowel/` on the site; `theme/trowel.js`, `theme/trowel.css`; the desk page is written
-  by `lib/render.js`; the repository is named in `site.json` (`repo`, `branch`).
-- **Parts:**
-  - *Trowel key*: the stored sign-in (token, GitHub login, repository, and the account's name), kept for
-    the tab only unless "Remember on this device" is ticked. It is the site's one account: its name signs
-    the admin's comments (committed at once, no puzzle), edits and new pages; no nym is dealt beside it,
-    and the local preview's service offers no sign-in of its own when `site.json` names a repository.
-    The name is given at sign-in and changed on the desk.
-  - *Trowel desk*: the `/trowel/` page: sign in, open a page by address or number, edit, save, and
-    the latest Ledger entries.
-  - *Trowel mark*: points the page's one "edit this page" link (under the title) at the desk, and adds
-    the two-line sidebar box "<name> · log out" / "write · drafts", shown only when signed in.
-  - *Write*: `/trowel/?new`, the one way to make a page. Title, kind (essay at /e/ or wiki page at /w/),
-    text, then Publish or Save as draft; one commit with the file and its Ledger line. Refuses a title
-    that is taken (with a link to that page) and ignores a second click while it saves. Every copy of the
-    site, the local preview included, writes this way: the service's own Write, Edit and Drafts pages
-    redirect here when `site.json` names a repository, so no page exists only on one computer.
-  - *Drafts*: `/trowel/?drafts`, pages with `status: draft`, from the build's `drafts.json` and from
-    Ledger lines newer than the build; each opens in the editor, which has a Publish button for drafts.
-  - *Section save*: the admin's in-place edit of one section (✎ or double-click, `theme/suggest.js`),
-    read fresh through GitHub's API and committed at once. Readers' suggestions still wait in the Gate.
-  - *Page guard*: refuses to save if the page changed on GitHub since it was opened, and refuses
-    changes to `id`, `title` or `slug` (renames go through `tln rename`, which keeps old addresses).
-- **Tweaking:** token template (name, expiry, permission) is in `signIn()` in `theme/trowel.js`.
-- **Tests:** `test/pagekit.test.js`, and the whole path in a browser, `npm run e2e`
-  (`test/e2e/writing.e2e.js`: write, refuse a duplicate, draft, publish, section edits, whole-page edit,
-  a reader's suggestion with a puzzle, Gate apply, for an essay and a wiki page).
-- **Status:** built 2026-12-19; Write, Drafts and Section save 2026-12-23, not yet pushed. After a
-  Trowel edit, `git pull` before editing on the Mac.
-
----
-
 ## Wayfinding
 
 Choosing what to read before reading it. **Contents** under the title of any page with three or more
@@ -773,7 +771,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Dials | Theme, Columns, Text buttons | Dials |
 | Difficulty rubric | puzzle levels 1 to 6 | Captcha puzzles |
 | Doors | ways in without the frame | Doors |
-| Drafts | draft pages list | Trowel |
+| Drafts | draft pages list | Gatehouse |
 | Deck-out box | DSKDRV: design panels for the car | DSKDRV |
 | Drift | levels that wander | Sound |
 | DSKDRV | art car webtoy | DSKDRV |
@@ -799,8 +797,8 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Garden pick | homepage's 25 random wiki pages | Front page |
 | Gate caps | limits on the waiting queue | Gatehouse |
 | Gate pass | one-use pass from a solved puzzle | Gatehouse |
-| Gate queue | comments waiting, on the Trowel desk | Gatehouse |
-| Gatehouse | comments on the static site | Gatehouse |
+| Gate queue | comments waiting, on the Gatehouse desk | Gatehouse |
+| Gatehouse | sign-in, editing and comments | Gatehouse |
 | Glossary | the wiki page of names | Glossary (the wiki page) |
 | Gusty | a saddle puzzle with jostled arrows | Captcha puzzles |
 | Held edit | editing one's own waiting comment | Gatehouse |
@@ -831,7 +829,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Nyms | a pattern-and-creature name for every visitor | Nyms |
 | On this day | posts from this date in other years | Sensorium |
 | Own page | a project folder that is its own landing page | Projects (/o/) |
-| Page guard | conflict and rename check | Trowel |
+| Page guard | conflict and rename check | Gatehouse |
 | Pagekit | shared rules for making a page | Pagekit |
 | Palettes | named colour trios | Palettes |
 | Paper | a colour and a pattern behind a page | Patterns |
@@ -852,7 +850,7 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Scene | a named sound mix | Sound |
 | Score | the Sound's rules, in words | Sound |
 | Seams | one file per feature | Seams |
-| Section save | admin's in-place section edit | Trowel |
+| Section save | admin's in-place section edit | Gatehouse |
 | Sensorium | the /exp/ workboard | Sensorium |
 | Service tally | the service's own counter | Tally |
 | Site defaults | the three papers dealt to pages | Patterns |
@@ -883,10 +881,9 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Tidy script | batch cleaning | Tidy script |
 | Tools note | what a page draws on | Context line |
 | Trail | where a page sits | Context line |
-| Trowel | admin's in-browser editor | Trowel |
-| Trowel desk | the /trowel/ page | Trowel |
-| Trowel key | stored admin sign-in | Trowel |
-| Trowel mark | edit link and admin line | Trowel |
+| Gatehouse desk | the /gatehouse/ page | Gatehouse |
+| Gatehouse key | stored sign-in | Gatehouse |
+| Gatehouse mark | edit link and admin line | Gatehouse |
 | Turnover | the mirror puzzle's flipped shape | Captcha puzzles |
 | Umbrella | a problem over problems | Bongard Atlas |
 | Wander | a random door | Sensorium |
@@ -894,6 +891,6 @@ one drawn from its most talked-about post, and `node bin/tln.js years` writes it
 | Weekly gathering | the friends workflow | Friends |
 | Who's who | regulars of the old blog | Who's who |
 | Worlds | the Forge's panel generators | Bongard Atlas |
-| Write | new essay or wiki page | Trowel |
+| Write | new essay or wiki page | Gatehouse |
 | Year lines | a few words under each archive year | Year lines |
 | Year wheel | yearly hue (season papers; formerly the logo) | Almanac |

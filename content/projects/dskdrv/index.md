@@ -4,7 +4,7 @@ tagline: "Armour in ASCII: a car tiled in floppy disks, and a box of toys for de
 year: 2026
 status: in preparation
 order: 6
-thumb: thumb.png
+thumb: thumb.jpg
 demo: car/index.html
 links:
   - { label: Walk round the car, href: "car/#car" }

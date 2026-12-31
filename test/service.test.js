@@ -331,9 +331,9 @@ test('a site with a repository is written only through the Trowel: the service s
   await ann.api('account', { name: 'ann' });
   fs.writeFileSync(path.join(s.dir, 'site.json'), JSON.stringify({ ...JSON.parse(read(s.dir, 'site.json')), repo: 'metasj/longestnow' }));
   const go = async url => { const res = await ann.form(url, {}); return [res.status, res.headers.get('location')]; };
-  assert.deepStrictEqual(await go('/new'), [303, '/trowel/?new']);
-  assert.deepStrictEqual(await go('/edit/w/mulch/'), [303, '/trowel/?url=w%2Fmulch%2F']);
-  assert.deepStrictEqual(await go('/drafts'), [303, '/trowel/?drafts']);
+  assert.deepStrictEqual(await go('/new'), [303, '/gatehouse/?new']);
+  assert.deepStrictEqual(await go('/edit/w/mulch/'), [303, '/gatehouse/?url=w%2Fmulch%2F']);
+  assert.deepStrictEqual(await go('/drafts'), [303, '/gatehouse/?drafts']);
   assert.ok(!fs.existsSync(path.join(s.dir, 'content/garden/Anything.md')));
 });
 

@@ -45,3 +45,10 @@
 .sg-was { opacity: 0.45; }
 .trowel-kinds label { display: inline; }
 #trowel-box p + p { margin-top: 0.15rem; }
+#trowel-desk .trowel-recent, #trowel-desk .trowel-people { margin-top: 2rem; }
+#trowel-desk .trowel-recent h2, #trowel-desk .trowel-people h2 { font-size: 1rem; }
+#trowel-desk .trowel-recent button, #trowel-desk .trowel-people li button { padding: 0 0.4rem; font-size: 0.85em; }
+#trowel-desk .trowel-invite { overflow-wrap: anywhere; }
+#trowel-desk .gq-writing .gq-item { opacity: 0.6; }
+.gq-applied:empty { display: none; }
+#trowel-desk .gq-applied { border-left: 3px solid #3f9150; padding: 0.2rem 0.5rem; }

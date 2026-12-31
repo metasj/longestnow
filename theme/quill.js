@@ -37,7 +37,7 @@
 
   // The pill in the corner: a standing reminder that the page can be edited, and the way to the desk.
   var pill = el('div', { id: 'quill-pill', 'class': 'quill-pill', title: 'Double-click any text on this page to edit it. Each save is a commit; the site shows it after the next build.' });
-  pill.appendChild(el('a', { href: new URL('trowel/', SITE).href }, '\u270e double-click to edit'));
+  pill.appendChild(el('a', { href: new URL('gatehouse/', SITE).href }, '\u270e double-click to edit'));
   var style = el('style', {}, [
     '.quill-pill{position:fixed;right:10px;bottom:10px;z-index:99;font:12px/1.4 system-ui,sans-serif;background:#fff;color:#222;border:1px solid #888;border-radius:12px;padding:2px 10px;opacity:.85}',
     '.quill-pill a{color:inherit}',

@@ -5,7 +5,7 @@ year: 2026
 status: public draft
 order: 1
 public: true             # finished: indexed, named in llms.txt, marked PUBLIC
-thumb: thumb.png
+thumb: thumb.jpg
 demo: atlas/index.html
 links:
   - { label: Open the Atlas, href: atlas/ }

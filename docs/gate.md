@@ -1,7 +1,7 @@
 # The Gatehouse
 
 Comments on the live site, which is static files on GitHub Pages. The Gatehouse is four routes on the
-Tally Worker that take a comment and hold it; the admin approves it from the Trowel desk, which commits
+Tally Worker that take a comment and hold it; the admin approves it from the Gatehouse desk, which commits
 it into the repository like any other edit. Glossary: "Gatehouse".
 
 ## How a comment travels
@@ -11,7 +11,7 @@ it into the repository like any other edit. Glossary: "Gatehouse".
 2. A right answer to `POST /gate/puzzle` earns a *Gate pass*, good once and for two hours.
 3. `POST /gate/comment` checks the pass, the caps and the text (`lib/gate.js`), and keeps the comment in
    the D1 table `gate_pending`. The reader is told it will appear once someone has read it.
-4. On `/trowel/`, signed in, the admin sees *Comments waiting* (and the sidebar's admin line says how
+4. On `/gatehouse/`, signed in, the admin sees *Comments waiting* (and the sidebar's admin line says how
    many). The Worker lets only a key that can push to the repository read the queue: it asks GitHub,
    remembers the answer for ten minutes, and keeps nothing.
 5. Approving commits `content/comments/<page number>/<id>.md` and a Ledger line; a batch of approvals is
@@ -49,8 +49,40 @@ In `worker/tally/` on the Mac:
 4. Push the site as usual. `site.json` already names `"gate"`; until step 2 is done the Worker answers
    "not set up yet" and the comment form stays a demonstration, so the order does not matter.
 
-To check: open a page that takes comments, solve the puzzle, send a comment, then look at `/trowel/`.
+To check: open a page that takes comments, solve the puzzle, send a comment, then look at `/gatehouse/`.
 To read the queue directly: `npx wrangler d1 execute tally --remote --command "SELECT * FROM gate_pending"`.
+
+## Signing in (passkeys)
+
+Moderators sign in at `/gatehouse/` with a passkey (Face ID, Touch ID or a device PIN). The Worker holds the
+one key to the repository, as a GitHub App installed on it alone, and makes each save a commit under
+`content/`, never anywhere else. A session lasts 60 days (`SESSION_DAYS` in `worker/tally/keys.mjs`, or a
+Worker var of that name). Code: `worker/tally/keys.mjs`; tables `gate_keepers`, `gate_invites`,
+`gate_sessions`. Tests: `test/keys.test.js`, and the browser walk `npm run e2e`.
+
+- **Joining:** an owner makes an invitation on the desk (good once, seven days) and sends the link.
+- **Leaving:** an owner presses Remove; that person's sessions end at once.
+- **Undo:** *Recent saves* on the desk puts a commit's files back as they were, unless they changed since.
+- **Spare key:** a GitHub token that can push still signs in, and can invite and remove.
+- **What to watch:** a moderator can edit project pages, which may carry their own HTML and scripts. Invite
+  only people you would trust with that.
+
+### Turning passkeys on (once)
+
+1. Make the GitHub App from this [filled-in form](https://github.com/settings/apps/new?name=longestnow-gatehouse&url=https://longestnow.org&public=false&webhook_active=false&contents=write).
+   Press *Create GitHub App*. Note the **App ID**, press *Generate a private key* (a `.pem` downloads),
+   then under *Install App* install it on `longestnow` only.
+2. In `worker/tally/` on the Mac:
+
+       npx wrangler d1 execute tally --remote --file schema.sql
+       npx wrangler secret put GH_APP_ID          # type the App ID
+       npx wrangler secret put GH_APP_KEY < ~/Downloads/longestnow-gatehouse.*.private-key.pem
+       npx wrangler deploy
+
+   Then delete the `.pem`.
+3. Commit and push the site.
+4. At `/gatehouse/`, signed in with your token, find *Moderators*, invite yourself with *an owner* ticked,
+   open the link and save your passkey.
 
 ## Which pages take comments
 
@@ -61,7 +93,7 @@ longer writes it.
 
 ## Moderating down the list
 
-The *Gate queue* on `/trowel/` is built to be worked through quickly, oldest first:
+The *Gate queue* on `/gatehouse/` is built to be worked through quickly, oldest first:
 
 - One row per comment: name, page, time, the words it is on, the text, and small flags worth a glance
   (links, a web address as the name, the same text sent more than once, very long, all capitals).
@@ -76,7 +108,7 @@ The *Gate queue* on `/trowel/` is built to be worked through quickly, oldest fir
 
 Stage 1 of editing for everyone (SJK, 20 December 2026). On the live site, "Edit, or suggest an edit"
 (or "Edit this page" on a wiki page) turns on suggest mode, unless the reader is signed in to the
-Trowel, whose admin is sent to the desk as before.
+Gatehouse, whose admin is sent to the desk as before.
 
 - The page's markdown is fetched from raw.githubusercontent.com (the article's `data-src`), split at
   its `#` headings outside code fences, and paired with the rendered headings by order and words. If
@@ -99,7 +131,7 @@ After deploying this version: run step 1 above again (it adds `gate_suggest`), t
 SJ, 30 December 2026: each save is a commit, and there is always a way back into editing. This replaces the
 queued edits of 21 December; the Gate queue now holds readers' comments, suggestions and notes.
 
-- Signed in to the Trowel (a key in this browser), essays and wiki pages open in edit mode by themselves:
+- Signed in to the Gatehouse (a key in this browser), essays and wiki pages open in edit mode by themselves:
   the pencils stand by the headings at once, and double-click or a pencil opens that section's markdown in
   place, with no puzzle. **Save** commits it. **Hide pencils** leaves a quiet "edit" link, and double-click
   still works.
@@ -107,7 +139,7 @@ queued edits of 21 December; the Gate queue now holds readers' comments, suggest
   restored old sites), double-click any run of words other than a link or control: it becomes editable in
   place. Ctrl-Enter (or **Save**) commits it, Esc drops it. A small note in the corner says the page can be
   edited. `lib/projects.js` adds the script to a project's own HTML pages when `site.json` names `"gate"`;
-  it does nothing without a Trowel key, and fetches the Trowel only when something is saved.
+  it does nothing without a Gatehouse key, and fetches the Gatehouse only when something is saved.
 - A Quill edit searches the project's folder (`content/projects/<short>/`): its `.md`, `.html` and `.js`
   files (not `data/`) at the branch head, and swaps the old text for the new where it is found exactly once,
   first as the browser gave it, then with HTML's escapes undone. Text a script builds from data or numbers

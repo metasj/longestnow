@@ -345,9 +345,9 @@
     accountBox.appendChild(first);
     if (me.can.indexOf('edit-wiki') >= 0 && !document.getElementById('trowel-box')) {
       var second = el('p');
-      second.appendChild(el('a', { href: new URL('trowel/?new', SITE).href }, 'write'));
+      second.appendChild(el('a', { href: new URL('gatehouse/?new', SITE).href }, 'write'));
       second.appendChild(document.createTextNode(' \u00b7 '));
-      second.appendChild(el('a', { href: new URL('trowel/?drafts', SITE).href }, 'drafts'));
+      second.appendChild(el('a', { href: new URL('gatehouse/?drafts', SITE).href }, 'drafts'));
       accountBox.appendChild(second);
     }
   }

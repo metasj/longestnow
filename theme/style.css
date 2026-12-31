@@ -147,8 +147,8 @@ h2:hover .hlink, h3:hover .hlink { visibility: visible; }
 .manual { font-size: 0.75em; color: var(--quiet); cursor: help; }
 .post p, .post ul, .post ol, .post blockquote, .post pre, .post table { margin: 0 0 0.7rem; }
 .post p { hyphens: auto; text-align: justify; }
-.post.type-post:not(.stream) > p:first-of-type::first-letter { float: left; font-size: 3.5em; line-height: 0.82; padding: 0.06em 0.08em 0 0; font-weight: 600; }
-.post.type-post:not(.stream) > p:first-of-type::first-line { font-variant-caps: small-caps; letter-spacing: 0.04em; }
+.post.type-post:not(.stream) > p:first-of-type:not(.sg-bar)::first-letter { float: left; font-size: 3.5em; line-height: 0.82; padding: 0.06em 0.08em 0 0; font-weight: 600; }
+.post.type-post:not(.stream) > p:first-of-type:not(.sg-bar)::first-line { font-variant-caps: small-caps; letter-spacing: 0.04em; }
 /* No picture is wider than its column; {size=...} in LN markdown sets it narrower (lib/images.js). */
 .post img, .talk img { max-width: 100%; height: auto; }
 .post blockquote { margin-left: 0; padding: 0.5rem 0.9rem 0.05rem; background: var(--wash); border: 1px solid var(--rule); font-size: 0.95em; }

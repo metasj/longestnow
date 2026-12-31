@@ -142,8 +142,8 @@
     var done = el('button', { type: 'button' }, 'Hide pencils');
     done.addEventListener('click', leave);
     bar.appendChild(document.createTextNode(trowel()
-      ? 'Editing: double-click a section, or click ✎. Save commits to the site, which shows it after the next build, in a minute or two. '
-      : admin ? 'Editing: double-click a section, or click ✎. Edits wait in the Gate queue until you apply them together. '
+      ? 'To edit, click ✎ or double-click a section. Saving adds your change to a moderation queue. '
+      : admin ? 'Editing: double-click a section, or click ✎. Edits wait in the Gatehouse queue until you publish them. '
       : 'Suggesting: click ✎ by a section, or double-click it, to propose new text. Someone reads each suggestion before it goes in. '));
     bar.appendChild(done);
     // Pencils first, by the headings on the page; the text follows.
@@ -286,9 +286,9 @@
           sections.forEach(function (q) { if (q !== p && q.start >= p.start + old.length) { q.start += delta; q.end += delta; } });
           p.nodes.forEach(function (n) { n.classList.add('sg-was'); });
         }
-        var note = el('div', { 'class': 'sg-sent' }, saved ? 'Saved as a commit. The page shows the new text after the next build, usually within two minutes; until then the old text stays here, dimmed.'
-          : admin ? 'Queued: apply it from the Trowel desk with the rest.' : 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
-        if (saved && made && made.html_url) { note.appendChild(document.createTextNode(' ')); note.appendChild(el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'The commit')); }
+        var note = el('div', { 'class': 'sg-sent' }, saved ? 'Saved.'
+          : admin ? 'Queued: publish it from the Gatehouse.' : 'Thank you: your suggestion for this section is held for review, and will go in once someone has read it.');
+        if (saved && made && made.html_url) { note.textContent = 'Saved as a '; note.appendChild(el('a', { href: made.html_url, target: '_blank', rel: 'noopener' }, 'commit')); note.appendChild(document.createTextNode('.')); }
         p.nodes[0].parentNode.insertBefore(note, p.nodes[p.nodes.length - 1].nextSibling);
         if (nym) nym.did(typed, note);
       }, function (err) {

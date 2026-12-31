@@ -1,12 +1,14 @@
 'use strict';
 // The whole writing path, in a real browser, for an essay and for a wiki page:
-//   sign in to the Trowel -> Write (publish, and save as draft) -> refuse a second page of the same title ->
+//   sign in at the Gatehouse with the spare key -> Write (publish, and save as draft) -> refuse a second page of the same title ->
 //   Drafts -> publish the draft -> build -> one edit link and the two-line sidebar -> edit a section in place
 //   (twice, so the second edit starts from the first) -> edit the whole page -> a reader suggests a section
-//   with a puzzle -> the admin approves it in the Gate queue and applies it -> build -> the reader's words are live.
+//   with a puzzle -> the admin publishes both from the queue -> build -> the reader's words are live ->
+//   the owner invites a moderator -> the moderator makes a passkey, edits, signs out and in again, undoes the edit ->
+//   the owner removes them.
 //
 // GitHub is played by an in-memory repository that starts as this folder's own files; the Gatehouse is the
-// real Worker code (worker/tally/gate.mjs) over an in-memory store. Each "build" runs bin/tln.js on a copy of
+// real Worker code (worker/tally/gate.mjs) over an in-memory store, its passkey tables in SQLite from schema.sql. Each "build" runs bin/tln.js on a copy of
 // the site holding the repository's files, as the Pages build would.
 //
 //   node test/e2e/writing.e2e.js            (needs Playwright and Chrome; not part of npm test)
@@ -42,29 +44,41 @@ assert.ok(REPO && GATE, 'site.json needs repo and gate');
 // ---- GitHub: refs, commits, trees and files, enough for the Trowel ----
 
 const changed = {};                         // path -> text, on top of the files on disk
-let head = 'c0', n = 0;
-const commits = { c0: { tree: 't0', parents: [] } }, trees = { t0: null }, log = [];
-const fileAt = p => (p in changed ? changed[p] : fs.existsSync(path.join(ROOT, p)) && fs.statSync(path.join(ROOT, p)).isFile() ? fs.readFileSync(path.join(ROOT, p), 'utf8') : null);
+const C0 = '0'.repeat(40);
+let head = C0, n = 0;
+const commits = { [C0]: { tree: 't0', parents: [], snapshot: {}, files: [], message: 'start', author: {} } }, trees = { t0: null }, log = [];
+const fileAt = (p, at = changed) => (p in at ? at[p] : fs.existsSync(path.join(ROOT, p)) && fs.statSync(path.join(ROOT, p)).isFile() ? fs.readFileSync(path.join(ROOT, p), 'utf8') : null);
 const blobSha = t => crypto.createHash('sha1').update(t).digest('hex');
 function github(method, url, body, auth) {
   const u = new URL(url), p = decodeURIComponent(u.pathname);
-  if (auth !== 'Bearer ' + TOKEN) return [401, { message: 'Bad credentials' }];
+  if (/\/installation$/.test(p)) return [200, { id: 7 }];
+  if (/\/access_tokens$/.test(p)) return [201, { token: 'ghs_app' }];
+  if (auth !== 'Bearer ' + TOKEN && auth !== 'Bearer ghs_app') return [401, { message: 'Bad credentials' }];
   const repo = '/repos/' + REPO;
   if (p === '/user') return [200, { login: 'metasj' }];
   if (p === repo) return [200, { permissions: { push: true } }];
   if (p === repo + '/git/ref/heads/' + BRANCH) return [200, { object: { sha: head } }];
   if (p.startsWith(repo + '/contents/')) {
-    const file = p.slice((repo + '/contents/').length), text = fileAt(file);
+    const ref = u.searchParams.get('ref'), at = commits[ref] ? commits[ref].snapshot : changed;
+    const file = p.slice((repo + '/contents/').length), text = fileAt(file, at);
     return text == null ? [404, { message: 'Not Found' }] : [200, { sha: blobSha(text), size: Buffer.byteLength(text), content: Buffer.from(text).toString('base64') }];
   }
   let m;
   if ((m = p.match(/\/git\/commits\/(\w+)$/))) return [200, { tree: { sha: commits[m[1]].tree } }];
+  if (p === repo + '/commits') {
+    const list = [];
+    for (let c = head; c !== C0; c = commits[c].parents[0]) list.push({ sha: c, html_url: 'https://github.com/x/' + c, commit: { message: commits[c].message, author: commits[c].author } });
+    return [200, list.slice(0, 10)];
+  }
+  if ((m = p.match(/\/commits\/([0-9a-f]{40})$/))) return [200, { parents: commits[m[1]].parents.map(sha => ({ sha })), files: commits[m[1]].files }];
   if (p === repo + '/git/trees' && method === 'POST') { const t = 't' + (++n); trees[t] = body; return [201, { sha: t }]; }
-  if (p === repo + '/git/commits' && method === 'POST') { const c = 'c' + (++n); commits[c] = body; return [201, { sha: c, html_url: 'https://github.com/' + REPO + '/commit/' + c }]; }
+  if (p === repo + '/git/commits' && method === 'POST') { const c = (++n).toString(16).padStart(40, '0'); commits[c] = { ...body, author: { name: (body.author || {}).name || 'metasj', date: new Date().toISOString() } }; return [201, { sha: c, html_url: 'https://github.com/' + REPO + '/commit/' + c }]; }
   if (p === repo + '/git/refs/heads/' + BRANCH && method === 'PATCH') {
     if (commits[body.sha].parents[0] !== head) return [422, { message: 'Update is not a fast forward' }];
     head = body.sha;
-    for (const f of trees[commits[head].tree].tree) changed[f.path] = f.content;
+    commits[head].files = trees[commits[head].tree].tree.map(f => ({ filename: f.path, status: f.sha === null ? 'removed' : fileAt(f.path) == null ? 'added' : 'modified' }));
+    for (const f of trees[commits[head].tree].tree) changed[f.path] = f.sha === null ? null : f.content;
+    commits[head].snapshot = { ...changed };
     log.push(commits[head].message.split('\n')[0]);
     return [200, {}];
   }
@@ -92,9 +106,22 @@ function answerOf(token) {   // what the puzzle wants, read the way the Worker r
   d.setAuthTag(raw.subarray(12, 28));
   return JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString());
 }
-const ghFetch = async (url, init) => { const [status, body] = github('GET', url, null, init.headers.authorization); return new Response(JSON.stringify(body), { status }); };
+const ghFetch = async (url, init) => { const [status, body] = github(init.method || 'GET', url, init.body ? JSON.parse(init.body) : null, init.headers.authorization); return new Response(JSON.stringify(body), { status }); };
+const APP_KEY = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs1', format: 'pem' });
+const db = (() => {
+  const { DatabaseSync } = require('node:sqlite');
+  const sql = new DatabaseSync(':memory:');
+  sql.exec(fs.readFileSync(path.join(ROOT, 'worker/tally/schema.sql'), 'utf8'));
+  return { prepare(text) {
+    const q = sql.prepare(text.replace(/\?(\d+)/g, ':p$1'));
+    const named = a => (a.length ? [Object.fromEntries(a.map((v, i) => ['p' + (i + 1), v]))] : []);
+    const bound = a => ({ run: async () => ({ meta: { changes: Number(q.run(...named(a)).changes) } }), first: async () => q.get(...named(a)) || null, all: async () => ({ results: q.all(...named(a)) }) });
+    return { bind: (...a) => bound(a), ...bound([]) };
+  } };
+})();
 async function gatehouse(route) {
   const { gateRoute } = await import(path.join(ROOT, 'worker/tally/gate.mjs'));
+  const { d1Keys } = await import(path.join(ROOT, 'worker/tally/keys.mjs'));
   const req = route.request(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST' };
   if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
   let body = req.postData() || '';
@@ -102,7 +129,8 @@ async function gatehouse(route) {
   if (/\/gate\/puzzle$/.test(req.url())) { const b = JSON.parse(body), a = answerOf(b.token); if (typeof a.text === 'string') b.text = a.text; else { b.x = a.x; b.y = a.y; } body = JSON.stringify(b); }
   const request = new Request(req.url(), { method: req.method(), headers: req.headers(), body: req.method() === 'GET' ? undefined : body });
   const reply = (status, b) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json' } });
-  const res = await gateRoute(request, { GATE_SECRET: SECRET, REPO, PASS_MIN_MS: '0' }, reply, true, { store, fetcher: ghFetch });
+  const env = { GATE_SECRET: SECRET, REPO, PASS_MIN_MS: '0', GH_APP_ID: '1', GH_APP_KEY: APP_KEY, ORIGINS: `http://localhost:${PORT}` };
+  const res = await gateRoute(request, env, reply, true, { store, keys: d1Keys(db), fetcher: ghFetch });
   return route.fulfill({ status: res.status, headers: { ...cors, 'content-type': 'application/json' }, body: await res.text() });
 }
 
@@ -155,20 +183,21 @@ const BODY = 'The opening paragraph, as first written.\n\n## A second part\n\nTh
 
 let admin, reader;
 
-step('sign in to the Trowel', async () => {
-  await admin.goto(BASE + 'trowel/');
+step('sign in at the Gatehouse with the spare key', async () => {
+  await admin.goto(BASE + 'gatehouse/');
+  await admin.click('#trowel-desk summary');
   await admin.fill('#trowel-desk input[name=token]', 'wrong');
-  await admin.click('#trowel-desk button');
+  await admin.click('#trowel-desk details button');
   await admin.waitForFunction(() => /Not signed in/.test(document.querySelector('.trowel-signin [role=status]').textContent));
   await admin.fill('#trowel-desk input[name=token]', TOKEN);
   await admin.fill('#trowel-desk input[name=name]', 'SJ');
-  await admin.click('#trowel-desk button');
+  await admin.click('#trowel-desk details button');
   await admin.waitForSelector('#trowel-desk a[href="?new"]');
 });
 
 for (const k of KINDS) {
   step(`write a new ${k.label.toLowerCase()} (${k.status === 'draft' ? 'save as draft' : 'publish'}), clicking twice`, async () => {
-    await admin.goto(BASE + 'trowel/?new');
+    await admin.goto(BASE + 'gatehouse/?new');
     await admin.fill('.trowel-writer input[name=title]', k.title);
     await admin.check(`.trowel-writer input[value=${k.type}]`);
     await admin.fill('.trowel-writer textarea', BODY);
@@ -183,7 +212,7 @@ for (const k of KINDS) {
     assert.match(changed['content/ledger.jsonl'].trim().split('\n').pop(), new RegExp(`"kind":"${k.status === 'draft' ? 'draft' : 'new'}"`));
   });
   step(`a second ${k.label.toLowerCase()} of the same title is refused, with a link to the first`, async () => {
-    await admin.goto(BASE + 'trowel/?new');
+    await admin.goto(BASE + 'gatehouse/?new');
     await admin.fill('.trowel-writer input[name=title]', k.title.toUpperCase());
     await admin.click('.trowel-writer button[value=published]');
     await admin.waitForFunction(() => /already exists/.test(document.querySelector('.trowel-writer [role=status]').textContent));
@@ -192,7 +221,7 @@ for (const k of KINDS) {
 }
 
 step('the draft is under Drafts before any build, and publishing it there works', async () => {
-  await admin.goto(BASE + 'trowel/?drafts');
+  await admin.goto(BASE + 'gatehouse/?drafts');
   await admin.waitForSelector('.trowel-drafts li a');
   await admin.click(`.trowel-drafts a:has-text("${KINDS[1].title}")`);
   await admin.waitForSelector('.trowel-editor button[value=publish]');
@@ -228,7 +257,7 @@ for (const k of KINDS) {
     const text = changed[`content/${k.type === 'post' ? 'blog' : 'garden'}/${k.title}.md`];
     assert.match(text, /The opening paragraph, edited in place\.\n\n## A second part\n\nThe second part, edited in place\.\n/);
     assert.match(text, /updated: \d{4}-\d\d-\d\d/);
-    assert.strictEqual(log.filter(m => m.startsWith('Trowel: edit ' + k.title)).length, 2);
+    assert.strictEqual(log.filter(m => m.startsWith('Gatehouse: edit ' + k.title)).length, 2);
   });
   step(`${k.label}: edit the whole page from its edit link`, async () => {
     await admin.click('#main a:text-is("edit this page")');
@@ -276,13 +305,24 @@ for (const k of KINDS) {
   });
 }
 
-step('the admin approves both suggestions in the Gate queue and applies them in one commit', async () => {
-  await admin.goto(BASE + 'trowel/');
+step('the admin publishes both suggestions from the queue with one press', async () => {
+  await admin.goto(BASE + 'gatehouse/');
   await admin.waitForSelector('#queue .gq-item');
   assert.strictEqual(await admin.locator('#queue .gq-suggest').count(), 2);
-  await admin.click('#queue button:has-text("Approve the rest")');
-  await admin.click('#queue .gq-bar button:has-text("Apply")');
-  await admin.waitForFunction(() => /approved in one commit/.test(document.querySelector('#queue [role=status]').textContent));
+  const before = log.length;
+  const rows = admin.locator('#queue .gq-item');
+  await rows.nth(0).locator('.gq-yes').click();
+  assert.strictEqual(log.length, before, 'a mark alone writes nothing');
+  assert.match(await admin.textContent('#queue .gq-bar'), /1 marked, 1 still to decide/);
+  // Leaving by a link asks first; staying writes nothing.
+  let asked = '';
+  admin.once('dialog', d => { asked = d.message(); d.dismiss(); });
+  await admin.click('#trowel-desk a[href="?new"]');
+  assert.match(asked, /1 item is still waiting/);
+  assert.strictEqual(log.length, before);
+  await rows.nth(1).locator('.gq-yes').click();
+  await admin.waitForFunction(() => /2 published/.test((document.querySelector('#queue .gq-applied') || {}).textContent));
+  assert.strictEqual(log.length, before + 1, 'one commit for both');
   assert.strictEqual(store.suggest.length, 0, 'the Gatehouse forgot them');
   for (const k of KINDS) assert.match(changed[`content/${k.type === 'post' ? 'blog' : 'garden'}/${k.title}.md`], /as a reader would have it/);
 });
@@ -301,18 +341,128 @@ step('build, and the readers\' words are on both live pages', async () => {
   say('Ledger: ' + ledger.map(e => e.kind + '/' + e.via).join(', '));
 });
 
+let invite, modPage;
+step('the owner invites a moderator from the desk', async () => {
+  await admin.goto(BASE + 'gatehouse/');
+  await admin.fill('.trowel-people input[aria-label="Name of the person to invite"]', 'Ada');
+  await admin.click('.trowel-people button:has-text("Make an invitation")');
+  invite = await admin.locator('.trowel-invite').getAttribute('href');
+  assert.match(invite, /\/gatehouse\/#invite=[\w-]+$/);
+});
+step('the moderator makes a passkey and is signed in for 60 days', async () => {
+  await modPage.goto(invite);
+  await modPage.fill('.trowel-signin input[name=name]', 'Ada');
+  await modPage.click('.trowel-signin button');
+  await modPage.waitForSelector('#trowel-desk a[href="?new"]');
+  const key = await modPage.evaluate(() => JSON.parse(localStorage.getItem('tln-trowel')));
+  assert.ok(key.token.startsWith('gk_') && Math.round((key.expires - Date.now()) / 864e5) === 60);
+  assert.strictEqual(await modPage.locator('.trowel-people').count(), 0, 'a moderator does not invite');
+});
+step('the moderator edits a section: committed under their name, no GitHub token in sight', async () => {
+  await modPage.goto(BASE + KINDS[0].url);
+  await modPage.waitForSelector('#main .sg-pen');
+  assert.match(await modPage.textContent('.sg-bar'), /Saving adds your change to a moderation queue/);
+  await modPage.locator('#main .sg-pen').nth(0).click();
+  await modPage.fill('.sg-editor textarea', 'The opening paragraph, mended by Ada.');
+  await modPage.click('.sg-editor button[type=submit]');
+  await modPage.waitForSelector('.sg-sent');
+  assert.strictEqual(await modPage.textContent('.sg-sent'), 'Saved as a commit.');
+  assert.strictEqual(commits[head].author.name, 'Ada');
+  assert.match(changed[`content/blog/${KINDS[0].title}.md`], /mended by Ada/);
+});
+step('signing out and in again takes one press', async () => {
+  await modPage.click('#trowel-box a:has-text("log out")');
+  await modPage.waitForFunction(() => !localStorage.getItem('tln-trowel') && document.readyState === 'complete' && !document.getElementById('trowel-box'));
+  await modPage.goto(BASE + 'gatehouse/');
+  await modPage.click('.trowel-passkey');
+  await modPage.waitForSelector('#trowel-desk a[href="?new"]');
+});
+step('Undo takes the edit back', async () => {
+  await modPage.locator('.trowel-recent li').first().locator('button').click();
+  await modPage.waitForFunction(() => /Undone|Not undone/.test(document.querySelector('.trowel-recent li button').textContent));
+  assert.strictEqual(await modPage.textContent('.trowel-recent li button'), 'Undone', await modPage.textContent('.trowel-recent li'));
+  assert.doesNotMatch(changed[`content/blog/${KINDS[0].title}.md`], /mended by Ada/);
+});
+step('the owner removes the moderator, whose session ends at once', async () => {
+  await admin.goto(BASE + 'gatehouse/');
+  const row = admin.locator('.trowel-people li', { hasText: 'Ada' });
+  await row.locator('button').click();
+  await row.locator('button').click();
+  await admin.waitForFunction(() => /Nobody holds a passkey/.test(document.querySelector('.trowel-people').textContent));
+  await modPage.goto(BASE + KINDS[0].url);
+  await modPage.waitForFunction(() => /please sign in again/.test(document.querySelector('#main article').textContent));
+  assert.strictEqual(await modPage.evaluate(() => localStorage.getItem('tln-trowel')), null, 'the dead session is forgotten');
+  await modPage.goto(BASE + 'gatehouse/');
+  await modPage.waitForSelector('.trowel-passkey');
+});
+
+// Three waiting comments, for leaving part way and for the five quiet minutes.
+const waitingComments = () => {
+  for (const k of [1, 2, 3]) {
+    const c = { id: '20260101T00000' + k + '-abcdef', post: '9001', page: '/w/mulch/', author: 'Guest ' + k, body: 'Held comment ' + k + '.', t: '2026-01-01T00:00:0' + k + 'Z' };
+    store.pending.push(c);
+  }
+};
+const committed = text => Object.values(changed).some(t => t && t.includes(text));
+step('leaving part way commits what was marked, after asking, and says so on the next page', async () => {
+  waitingComments();
+  await admin.goto(BASE + 'gatehouse/');
+  await admin.locator('#queue .gq-item').first().waitFor();
+  const before = log.length;
+  await admin.locator('#queue .gq-item').nth(0).locator('.gq-yes').click();
+  let asked = '';
+  admin.once('dialog', d => { asked = d.message(); d.accept(); });
+  await admin.click('#trowel-desk a[href="?new"]');
+  await admin.waitForFunction(() => location.search === '?new');
+  await admin.waitForSelector('#trowel-desk .gq-applied');
+  assert.match(await admin.textContent('#trowel-desk .gq-applied'), /1 published/);
+  assert.match(asked, /2 items are still waiting.*1 mark is committed first/);
+  assert.strictEqual(log.length, before + 1);
+  assert.ok(committed('Held comment 1.') && !committed('Held comment 2.'));
+  assert.strictEqual(store.pending.length, 2);
+});
+step('five quiet minutes commit the marks', async () => {
+  await admin.addInitScript(() => { window.tlnGateIdle = 1500; });
+  await admin.goto(BASE + 'gatehouse/');
+  await admin.locator('#queue .gq-item').first().waitFor();
+  const before = log.length;
+  await admin.locator('#queue .gq-item').nth(0).locator('.gq-yes').click();
+  await admin.waitForFunction(() => /1 published/.test(document.querySelector('#queue .gq-applied').textContent));
+  assert.strictEqual(log.length, before + 1);
+  assert.strictEqual(store.pending.length, 1);
+});
+step('a tab closed before the commit is finished by the next signed-in page', async () => {
+  waitingComments();
+  await admin.addInitScript(() => { window.tlnGateIdle = 300000; });
+  await admin.goto(BASE + 'gatehouse/');
+  await admin.locator('#queue .gq-item').first().waitFor();
+  const before = log.length;
+  await admin.locator('#queue .gq-item').nth(0).locator('.gq-yes').click();
+  assert.strictEqual(log.length, before);
+  admin.once('dialog', d => d.accept());   // the browser's own "leave this page?"
+  await admin.goto(BASE + KINDS[0].url);
+  await admin.waitForSelector('#trowel-box .gq-applied');
+  assert.match(await admin.textContent('#trowel-box .gq-applied'), /1 published/);
+  assert.strictEqual(log.length, before + 1);
+  store.pending.length = 0;
+});
+
 (async () => {
   build();
   await new Promise(r => server.listen(PORT, r));
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   admin = await browserFor(await browser.newContext({ viewport: { width: 1280, height: 900 } }));
   reader = await browserFor(await browser.newContext({ viewport: { width: 1280, height: 900 } }));
+  modPage = await browserFor(await browser.newContext({ viewport: { width: 1280, height: 900 } }));
+  const cdp = await modPage.context().newCDPSession(modPage);
+  await cdp.send('WebAuthn.enable');
+  await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
   let failed = 0;
   for (const [name, fn] of steps) {
     try { await fn(); console.log('ok   ' + name); }
     catch (err) {
       failed++; console.log('FAIL ' + name + '\n     ' + String(err.message).split('\n').slice(0, 6).join('\n     '));
-      await (admin.url().includes(PORT) ? admin : reader).screenshot({ path: path.join(os.tmpdir(), 'tln-e2e-fail.png'), fullPage: true }).catch(() => {});
+      await (modPage.url().includes(PORT) ? modPage : admin).screenshot({ path: path.join(os.tmpdir(), 'tln-e2e-fail.png'), fullPage: true }).catch(() => {});
       break;
     }
   }

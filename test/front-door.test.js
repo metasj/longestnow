@@ -46,7 +46,7 @@ test('the Sitemap lists pages a visitor may find, and no redirects or tools', ()
   assert.match(map, /<loc>https:\/\/example\.org\/e\/[^<]+<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/);
   const locs = Array.from(map.matchAll(/<loc>https:\/\/example\.org\/([^<]*)<\/loc>/g), m => m[1]);
   for (const rel of locs) {
-    assert.ok(!/^(id|trowel|find|fragments)\//.test(rel), rel);
+    assert.ok(!/^(id|trowel|gatehouse|find|fragments)\//.test(rel), rel);
     const html = read(dir, 'out', decodeURI(rel), 'index.html');
     assert.ok(!/http-equiv="refresh"|content="noindex"/.test(html), rel);
   }
