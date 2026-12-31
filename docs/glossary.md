@@ -247,7 +247,7 @@ No address, cookie or browser string is kept.
 
 ## Floppy
 
-A tangerine 3.5-inch disk, the site's mark in a browser tab.
+A 3.5-inch disk, tangerine above and blue below the diagonal, the site's mark in a browser tab.
 
 - **Where:** `theme/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`; `lib/features/favicon.js` sets them at the root.
 - **Status:** built 2026-12-30, not yet pushed.

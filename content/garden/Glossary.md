@@ -73,7 +73,7 @@ The newest thirty essays, in full, and the latest Site updates, as one Atom file
 
 ## Floppy
 
-A tangerine 3.5-inch disk, the site's mark in a browser tab.
+A 3.5-inch disk, tangerine above and blue below the diagonal, the site's mark in a browser tab.
 
 ## Fold
 
